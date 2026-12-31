@@ -1,5 +1,5 @@
 {
-    "rev":  2,
+    "rev":  3,
     "kind":  "object",
     "entries":  [
                     {
@@ -89,6 +89,7 @@
                     },
                     {
                         "id":  "OBJ_KAGIT_SEMBOL",
+                        "game_asset":  "Oyun_Projesi/assets/models/kagit_sembol/kagit_sembol.glb",
                         "name":  "Orhan\u0027ın Üç Sembol Kâğıdı",
                         "folder":  "Objeler/OBJ_KAGIT_SEMBOL",
                         "category":  "document",
@@ -327,6 +328,7 @@
                     },
                     {
                         "id":  "OBJ_DOLAP_PLAKA_3DUGME",
+                        "game_asset":  "Oyun_Projesi/assets/models/dolap_plaka_3dugme/dolap_plaka_3dugme.glb",
                         "name":  "Üç Düğmeli Dolap Plakası",
                         "folder":  "Objeler/OBJ_DOLAP_PLAKA_3DUGME",
                         "category":  "furniture",
@@ -497,6 +499,7 @@
                     },
                     {
                         "id":  "OBJ_ANAHTAR_216",
+                        "game_asset":  "Oyun_Projesi/assets/models/anahtar_216/anahtar_216.glb",
                         "name":  "216 / Yedek Anahtar (saatin arkası)",
                         "folder":  "Objeler/OBJ_ANAHTAR_216",
                         "category":  "key",
@@ -837,6 +840,7 @@
                     },
                     {
                         "id":  "OBJ_SERVIS_CIZELGE",
+                        "game_asset":  "Oyun_Projesi/assets/models/servis_cizelge/servis_cizelge.glb",
                         "name":  "Gece Servis Çizelgesi",
                         "folder":  "Objeler/OBJ_SERVIS_CIZELGE",
                         "category":  "document",
@@ -1126,6 +1130,7 @@
                     },
                     {
                         "id":  "OBJ_DUVAR_TELEFONU_KOSE",
+                        "game_asset":  "Oyun_Projesi/assets/models/duvar_telefonu/duvar_telefonu.glb",
                         "name":  "Hemşire Dinlenme Köşesi Duvar Telefonu",
                         "folder":  "Objeler/OBJ_DUVAR_TELEFONU_KOSE",
                         "category":  "device",

@@ -4,3 +4,4 @@ Oyun_Projesi/_shots*/
 Oyun_Projesi/build/
 *.tmp
 yeni sürüm/
+__pycache__/

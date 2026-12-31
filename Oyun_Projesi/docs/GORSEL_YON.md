@@ -19,7 +19,14 @@ iki yanda çelik raflar, masa, dolap, Hat telefonu. Tavan floresanları gerçek 
 | Eşya | saksı bitkisi var; dolap sağlam | bitki yok; toz tabakası; plaka aşınmış (yan düğmeler düz) |
 | Ses | 50/100 Hz uğultu | 50/120 Hz + gürültü |
 
-## Karakterler (UYGULANMADI)
-Sıla/Alp/Nuray/Haluk için 3B modeller **yoktur**. Tasarım niyeti (belgelere dayalı, yeni olay eklemeden):
-Sıla: sade hasta kıyafeti, bileğinde ○/—/△ yapışkanı, lacivert Defter. Alp: günlük sokak kıyafeti (Yıl 1'de hasta bilekliği).
-Nuray: düzgün hemşire üniforması, cebinde üçgen plakalı anahtarlık. Haluk: koyu takım, "Hocam" hitabı. Hepsi gerçekçi oran.
+## Karakterler
+Ortak kural: gerçek insan oranı, PBR kumaş ve deri, sade ve kullanılmış kıyafet. Marka/yazı yok.
+
+**Uygulandı**
+- **Sıla** (1,61 m): omuz hizasında koyu kıvırcık saç, tozlu mavi örgü hırka, krem gömlek, koyu düz pantolon, sol bilekte hasta bilekliği.
+- **Alp** (1,78 m): kısa dağınık koyu saç, kirli sakal, haki gömlek-ceket, koyu lacivert tişört, siyah kot, kahverengi ayakkabı, sol bilekte saat.
+
+**Uygulanmadı** (yalnızca niyet): Nuray, Haluk ve diğer 10 karakter. Kaynak ve öncelik sırası: `VARLIK_MANIFESTI.md`.
+
+## Hero objeler
+Yıpranma hikâyeye hizmet eder: Yıl 1'de yalnızca ipucunu değiştiren yerler aşınır (düğme kabartmaları, telefon kablosu). Semboller her zaman ○ — △ biçimindedir ve oyun mesafesinden okunur.

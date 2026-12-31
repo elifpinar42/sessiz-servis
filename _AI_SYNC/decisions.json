@@ -84,6 +84,13 @@
             "by": "user",
             "status": "final",
             "text": "Game title is Sessiz Servis (supersedes the temporary The Other End Of Yesterday). Main characters renamed: Veyra -> Sila (CHR_SILA, Year 0), Kael -> Alp (CHR_ALP, Year 1). GitHub repo renamed to bycandev/sessiz-servis."
+        },
+        {
+            "id": "D13",
+            "ts": "2026-12-31T20:11:03Z",
+            "by": "user",
+            "status": "final",
+            "text": "Realistic 3D direction in Godot. Claude models assets in small batches (supersedes outsourcing of characters for these). Branch feature/realistic-3d-assets; no direct push/merge to main. Reference folders CHR_VEYRA/CHR_KAEL etc map to SILA/ALP via Oyun_Projesi/docs/varlik_manifesti.json."
         }
     ]
 }

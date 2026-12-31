@@ -1,0 +1,106 @@
+"""Asset manifest: reference folders (read-only) + what really exists in the game -> docs/VARLIK_MANIFESTI.md + docs/varlik_manifesti.json
+
+python tools/make_manifest.py <Karakterler dir> <Objeler dir>
+
+"done" is never typed by hand: an asset counts as modelled only if its GLB exists; triangles, clips and size are read from that file.
+"""
+import sys, os, re, json, struct, glob
+
+REF_C, REF_O = sys.argv[1:3]
+ROOT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "Oyun_Projesi")
+
+ALIAS = {"CHR_VEYRA": "CHR_SILA", "CHR_KAEL": "CHR_ALP", "OBJ_DEFTER_VEYRA": "OBJ_DEFTER_SILA", "OBJ_DOSYA_VEYRA": "OBJ_DOSYA_SILA",
+         "OBJ_HARITA_KAEL": "OBJ_HARITA_ALP", "OBJ_KAEL_TELEFON": "OBJ_ALP_TELEFON"}
+SLICE = {  # game id: (files, where it is used in the playable game, known deviations)
+    "CHR_SILA": (["assets/characters/sila.glb"], "Açılış planı, Hat planı, çağrı portresi (tüm bölümler)", "Yüz ifadesi/göz kırpma yok; birinci şahıs bedeni yok"),
+    "CHR_ALP": (["assets/characters/alp.glb"], "Açılış planı, Hat planı, çağrı portresi, Final (oturan)", "Yüz ifadesi/göz kırpma yok; ceketin alt cepleri referansta yok"),
+    "OBJ_DOLAP_PLAKA_3DUGME": (["assets/models/dolap_plaka_3dugme/dolap_plaka_3dugme.glb"], "9A dolabı: gövde, menteşeli kapak, 3 ayrı düğme; Yıl 1'de △ ve — aşınmış", ""),
+    "OBJ_SERVIS_CIZELGE": (["assets/models/servis_cizelge/servis_cizelge.glb"], "9A ödülü, dolap rafı (Yıl 1)", ""),
+    "OBJ_KAGIT_SEMBOL": (["assets/models/kagit_sembol/kagit_sembol.glb"], "9A ipucu, arşiv masası (Yıl 1)", "Referans kâğıda oyundaki şiir satırları eklendi"),
+    "OBJ_DUVAR_TELEFONU_KOSE": (["assets/models/duvar_telefonu/duvar_telefonu.glb", "assets/models/duvar_telefonu/ahize.glb"], "Arşivdeki Hat noktası (tüm Hat sahneleri) + eldeki ahize", "Referans hemşire köşesi telefonudur; aynı model arşivde kullanılıyor"),
+    "OBJ_ANAHTAR_216": (["assets/models/anahtar_216/anahtar_216.glb"], "9B, saatin arkasındaki kanca (Yıl 0)", "Oyunda 1,5 kat ölçekli; 214/216 yazılı künye oyun metninden eklendi"),
+}
+# scenes per character come from Belgeler/H1-H2 (SCN blocks that name them)
+CHR_SCN = {
+    "CHR_AYSEL": "02_02 03_04 03_05 04_04 08_03 14_03 16_06 19_01 19_04 19_05 20_02 20_04", "CHR_BARIS": "02_04 09C 11_03 12_04 16_06 18_03 18_04 20_04",
+    "CHR_CEMAL": "03_07 17_01 20_04", "CHR_DEFNE": "01_03 02_01 02_02 12_02 15_02 20_01 20_04", "CHR_ECE_KARAMAN": "01_04 03_06 10_03 16_02 16_03 20_04",
+    "CHR_GUL": "07_02 20_04", "CHR_HALUK_ERENSOY": "08_01 13_02 17_02 17_04 19_02 20_04", "CHR_NEHIR": "01_01 01_03 02_01 03_02 03_04 04_05 19_04 20_04",
+    "CHR_NURAY_DEMIRTAS": "01_02 02_02 02_04 02_05 03_04 04_04 04_05 07_03 08_02 09C 10_06 13_02 16_04 16_06 19_03 20_02 20_04",
+    "CHR_ORHAN": "01_03 02_03 04_02 08_04 19_03 19_04 20_04", "CHR_RIFAT": "07_03 16_06 19_01 20_04", "CHR_ZEKI": "02_04 09A 10_04 19_01 20_04",
+    "CHR_SILA": "tüm bölümler", "CHR_ALP": "tüm bölümler + Final"}
+CHR_WAVE = {"CHR_NURAY_DEMIRTAS": 1, "CHR_ZEKI": 1, "CHR_BARIS": 1, "CHR_HALUK_ERENSOY": 2, "CHR_ECE_KARAMAN": 2, "CHR_AYSEL": 2}
+WAVE = {0: "Dikey dilim", 1: "Sıradaki: Bölüm 9 sahnelerini tamamlayanlar", 2: "Bölüm 10–20 + Final, öncelikli", 3: "Bölüm 10–20 + Final, diğer", 4: "Henüz oynanamayan Bölüm 0–8"}
+
+
+def glb_info(p):
+    b = open(p, "rb").read()
+    n = struct.unpack("<I", b[12:16])[0]
+    j = json.loads(b[20:20 + n])
+    used = [nd["mesh"] for nd in j["nodes"] if "mesh" in nd]
+    tris = sum(j["accessors"][pr["indices"]]["count"] // 3 for m in used for pr in j["meshes"][m]["primitives"])
+    return {"tris": tris, "mb": round(len(b) / 1e6, 2), "clips": [a["name"] for a in j.get("animations", [])], "bones": len(j["skins"][0]["joints"]) if j.get("skins") else 0}
+
+
+def chapters(src):
+    c = {int(x) for x in re.findall(r"SCN_(\d\d)", src)} | {int(x) for x in re.findall(r"(\d+)\.\d", src)} | {9 for _ in re.findall(r"9[ABC]", src)}
+    if "Final" in src or "SCN_F" in src:
+        c.add(21)
+    return sorted(c)
+
+
+rows = []
+for kind, ref in (("character", REF_C), ("object", REF_O)):
+    for d in sorted(os.listdir(ref)):
+        mp = os.path.join(ref, d, "meta.json")
+        if not os.path.exists(mp):
+            continue
+        m = json.load(open(mp, encoding="utf-8-sig"))
+        gid = ALIAS.get(d, d)
+        pngs = glob.glob(os.path.join(ref, d, "**", "*.png"), recursive=True)
+        files, use, dev = SLICE.get(gid, ([], "", ""))
+        ok = bool(files) and all(os.path.exists(os.path.join(ROOT, f)) for f in files)
+        name = m.get("name", d).replace("Veyra", "Sıla").replace("Kael", "Alp")
+        if kind == "character":
+            scn = CHR_SCN[gid]
+            wave = 0 if gid in SLICE else CHR_WAVE.get(gid, 3)
+            prio = "hero" if wave < 3 else "normal"
+            tgt = files or ["assets/characters/%s.glb" % gid[4:].lower()]
+            method = "3d_model + rig"
+        else:
+            scn = m["source"]
+            ch = chapters(scn)
+            prio, method = m["priority"], m["build_method"]
+            wave = 0 if gid in SLICE else 1 if 9 in ch else 4 if ch and max(ch) < 9 else 2 if prio == "hero" else 3
+            low = gid[4:].lower()
+            tgt = files or ["assets/models/%s/%s.glb" % (low, low)]
+        rows.append({"id": gid, "ref_id": d, "kind": kind, "name": name, "scenes": scn, "priority": prio, "method": method, "wave": wave,
+                     "ref_images": len(pngs), "model": "in_game" if ok else "missing", "target": tgt, "used_in_game": use, "deviations": dev,
+                     "facts": {f: glb_info(os.path.join(ROOT, f)) for f in files} if ok else {}})
+
+rows.sort(key=lambda r: (r["wave"], {"hero": 0, "normal": 1, "background": 2}[r["priority"]], r["kind"], r["id"]))
+os.makedirs(os.path.join(ROOT, "docs"), exist_ok=True)
+json.dump({"note": "generated by tools/make_manifest.py; ref_id = folder name in the reference set, id = canonical in-game id", "alias": ALIAS, "assets": rows},
+          open(os.path.join(ROOT, "docs", "varlik_manifesti.json"), "w", encoding="utf-8", newline="\n"), ensure_ascii=False, indent=1)
+
+done = [r for r in rows if r["model"] == "in_game"]
+nc, no = sum(r["kind"] == "character" for r in rows), sum(r["kind"] == "object" for r in rows)
+o = ["# Varlık manifesti", "",
+     "`tools/make_manifest.py` tarafından üretilir; elle düzenlemeyin. Makinece okunur hali: `varlik_manifesti.json`.", "",
+     "- **Karakter:** %d referans, **%d** modeli oyunda." % (nc, sum(r["kind"] == "character" for r in done)),
+     "- **Obje:** %d referans, **%d** modeli oyunda. %d objenin referans görseli yok (yalnızca `object.md`)." % (no, sum(r["kind"] == "object" for r in done), sum(r["kind"] == "object" and not r["ref_images"] for r in rows)),
+     "- \"Model: YOK\" olan hiçbir varlık üretilmedi. Hedef yol, model yapıldığında konacağı yerdir.",
+     "- Referans görselleri 3B model değildir ve depoya kopyalanmadı.", "",
+     "## Kimlik eşlemesi", "", "Referans klasörleri eski adları taşır. Klasör kimliği korunur, oyunda ve depoda sağdaki kimlik kullanılır.", "",
+     "| Referans kimliği | Oyun kimliği |", "|---|---|"] + ["| `%s` | `%s` |" % kv for kv in ALIAS.items()]
+o += ["", "## Oyundaki modeller", "", "| Kimlik | Nerede | Üçgen | Boyut | Animasyon | Referanstan sapma |", "|---|---|---|---|---|---|"]
+for r in done:
+    f = list(r["facts"].values())
+    o.append("| `%s` | %s | %s | %.2f MB | %s | %s |" % (r["id"], r["used_in_game"], format(sum(x["tris"] for x in f), ",").replace(",", "."), sum(x["mb"] for x in f), ", ".join(f[0]["clips"]) or "–", r["deviations"] or "–"))
+for w in range(0, 5):
+    o += ["", "## Dalga %d — %s" % (w, WAVE[w]), "", "| Kimlik | Ad | Sahne / kaynak | Öncelik | Yöntem | Ref. görsel | Model | Hedef yol |", "|---|---|---|---|---|---|---|---|"]
+    for r in [r for r in rows if r["wave"] == w]:
+        o.append("| `%s` | %s | %s | %s | %s | %s | %s | %s |" % (r["id"], r["name"].replace("|", "/"), r["scenes"], r["priority"], r["method"], r["ref_images"] or "yok",
+                                                                   "**oyunda**" if r["model"] == "in_game" else "YOK", "<br>".join("`%s`" % t for t in r["target"])))
+open(os.path.join(ROOT, "docs", "VARLIK_MANIFESTI.md"), "w", encoding="utf-8", newline="\n").write("\n".join(o) + "\n")
+print(nc, no, "in game:", [(r["id"], r["facts"]) for r in done])
+print({w: sum(r["wave"] == w for r in rows) for w in WAVE})

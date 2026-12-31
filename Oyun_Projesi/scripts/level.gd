@@ -1,9 +1,10 @@
 extends Node3D
 ## Hastane zemin kat koridoru + arsiv odasi. Iki zaman (Yil 0 / Yil 1) ayni geometri, farkli doku/isik/esya.
-## Tum esyalar Poly Haven (CC0) glTF modelleridir; mimari duz yuzeyler gercek PBR dokularla kaplidir.
+## Esyalar: Poly Haven (CC0) glTF + bu oyun icin uretilen GLB'ler (tools/3d/build_props.py). Mimari duz yuzeyler PBR dokulu.
 
 const CZ := -11.7            # dolap govdesi merkez z
 const DOOR_Z := -11.4        # kapak mentesesi z
+const PHONE_POS := Vector3(2.7, 1.45, -12.0)   # duvar telefonu, kuzey duvari
 
 var door_pivot: Node3D
 var btn_nodes: Array = []
@@ -17,7 +18,9 @@ var mat_floor: StandardMaterial3D
 var mat_wall: StandardMaterial3D
 var mat_ceil: StandardMaterial3D
 var mat_wain: StandardMaterial3D
-var mat_cab: StandardMaterial3D
+var phone_handset: Node3D
+var phone_cord: Node3D
+var held_cord: Node3D
 var mat_brass: StandardMaterial3D
 var cal_label: Label3D
 var is_y1: bool = false
@@ -136,6 +139,8 @@ func _merged_aabb(n: Node3D) -> AABB:
 func prop(id: String, pos: Vector3, rot_y: float = 0.0, scl: float = 1.0, collide: bool = true, tag: String = "") -> Node3D:
 	var path := "res://assets/models/%s/%s.gltf" % [id, id]
 	if not ResourceLoader.exists(path):
+		path = "res://assets/models/%s/%s.glb" % [id, id]
+	if not ResourceLoader.exists(path):
 		push_error("Model yok: " + id)
 		return null
 	var ps: PackedScene = load(path)
@@ -186,8 +191,6 @@ func build() -> void:
 	_pbr(mat_ceil, "ceiling_interior", 0.5)
 	mat_wain = _mk(Color(0.18, 0.3, 0.26))
 	_pbr(mat_wain, "painted_plaster_wall", 0.6)
-	mat_cab = _mk(Color(0.55, 0.62, 0.58))
-	_pbr(mat_cab, "green_metal_rust", 0.9, true)
 	mat_brass = _mk(Color(0.85, 0.7, 0.4))
 	_pbr(mat_brass, "metal_plate", 2.0, true)
 	var mat_dark := _mk(Color(0.06, 0.06, 0.06))
@@ -288,12 +291,13 @@ func build() -> void:
 	var desk := prop("metal_office_desk", Vector3(-2.4, 0.0, -6.8), 90.0)
 	prop("painted_wooden_chair_01", Vector3(-1.5, 0.0, -6.6), -80.0)
 	prop("desk_lamp_arm_01", Vector3(-2.5, 0.75, -7.4), 90.0, 1.0, false)
-	prop("office_notepads", Vector3(-2.3, 0.75, -6.3), 20.0, 1.0, false)
+	prop("office_notepads", Vector3(-2.42, 0.789, -6.3), 90.0, 1.0, false)
 	prop("stationery_supplies", Vector3(-2.6, 0.75, -6.9), 0.0, 1.0, false)
-	var note := prop("clipboard", Vector3(-2.35, 0.78, -7.0), 25.0, 1.0, false, "y1")
+	# OBJ_KAGIT_SEMBOL: ust kenari masanin arkasina bakar, sandalye tarafindan okunur
+	var note := prop("kagit_sembol", Vector3(-2.15, 0.789, -7.12), 80.0, 1.0, false, "y1")
 	if note != null:
 		_inter(note, "note", Vector3(0.45, 0.2, 0.45), Vector3(0, 0.05, 0))
-	var ledger := prop("binder_notebook", Vector3(-2.2, 0.75, -6.7), -30.0, 1.0, false)
+	var ledger := prop("binder_notebook", Vector3(-2.42, 0.79, -6.74), -30.0, 1.0, false)
 	if ledger != null:
 		_inter(ledger, "binder", Vector3(0.45, 0.2, 0.45), Vector3(0, 0.05, 0))
 
@@ -301,10 +305,8 @@ func build() -> void:
 	_build_cabinet()
 
 	# --- Hat telefonu (dolabin yaninda)
-	var ph := prop("korean_public_payphone_01", Vector3(2.7, 1.0, -11.85), 0.0, 1.0, false)
-	if ph != null:
-		_inter(ph, "phone", Vector3(0.7, 1.0, 0.6), Vector3(0, 0.0, 0.15))
-	_label3d(self, "HAT NOKTASI", Vector3(2.7, 2.15, -11.95), 0.003, Color(0.9, 0.8, 0.5))
+	_build_wall_phone()
+	_label3d(self, "HAT NOKTASI", Vector3(2.7, 1.85, -11.95), 0.003, Color(0.9, 0.8, 0.5))
 	cal_label = _label3d(self, "", Vector3(-2.6, 2.1, -11.97), 0.0035, Color(0.9, 0.85, 0.7))
 
 	# --- Bolum 9B/9C ek mekanlari
@@ -332,77 +334,110 @@ func _fixture(pos: Vector3, rot: float) -> void:
 		l.shadow_enabled = true
 
 
+func _solid(parent: Node, size: Vector3, pos: Vector3) -> void:
+	# modelden bagimsiz basit carpisma kutusu
+	var sb := StaticBody3D.new()
+	sb.position = pos
+	var cs := CollisionShape3D.new()
+	var bs := BoxShape3D.new()
+	bs.size = size
+	cs.shape = bs
+	sb.add_child(cs)
+	parent.add_child(sb)
+
+
+func _take(from: Node, part: String, to: Node3D, pos: Vector3 = Vector3.ZERO) -> Node3D:
+	# GLB icindeki adli parcayi oyun dugumune (mentese, dugme) baglar
+	var n: Node3D = from.find_child(part, true, false)
+	n.owner = null
+	n.get_parent().remove_child(n)
+	to.add_child(n)
+	n.transform = Transform3D(Basis.IDENTITY, pos)
+	return n
+
+
 func _build_cabinet() -> void:
-	# gövde
-	_box(self, Vector3(0.04, 1.9, 0.6), Vector3(-0.58, 0.95, CZ), mat_cab)
-	_box(self, Vector3(0.04, 1.9, 0.6), Vector3(0.58, 0.95, CZ), mat_cab)
-	_box(self, Vector3(1.2, 0.04, 0.6), Vector3(0, 1.92, CZ), mat_cab)
-	_box(self, Vector3(1.2, 0.04, 0.6), Vector3(0, 0.02, CZ), mat_cab)
-	_box(self, Vector3(1.2, 1.9, 0.04), Vector3(0, 0.95, CZ - 0.28), mat_cab)
-	_box(self, Vector3(1.1, 0.03, 0.55), Vector3(0, 1.0, CZ), mat_cab, false)
-	var paper := _mk(Color(0.93, 0.9, 0.78))
-	var doc := _box(self, Vector3(0.3, 0.02, 0.22), Vector3(0, 1.03, CZ), paper, false)
-	_inter(doc, "doc", Vector3(0.45, 0.2, 0.35), Vector3(0, 0.05, 0))
-	y1_nodes.append(doc)
+	# OBJ_DOLAP_PLAKA_3DUGME: govde + mentese pivotlu kapak + 3 ayri dugme (dis ikisinin Yil 1'de asinmis hali var)
+	var cab := prop("dolap_plaka_3dugme", Vector3(0, 0, CZ), 0.0, 1.0, false)
+	_solid(self, Vector3(0.04, 1.9, 0.6), Vector3(-0.58, 0.95, CZ))
+	_solid(self, Vector3(0.04, 1.9, 0.6), Vector3(0.58, 0.95, CZ))
+	_solid(self, Vector3(1.2, 0.04, 0.6), Vector3(0, 1.92, CZ))
+	_solid(self, Vector3(1.2, 0.04, 0.6), Vector3(0, 0.02, CZ))
+	_solid(self, Vector3(1.2, 1.9, 0.04), Vector3(0, 0.95, CZ - 0.28))
+	# OBJ_SERVIS_CIZELGE: orta rafta, yalnizca Yil 1
+	var doc := prop("servis_cizelge", Vector3(0, 1.012, CZ + 0.1), 0.0, 1.0, false, "y1")
+	_inter(doc, "doc", Vector3(0.45, 0.2, 0.35), Vector3(0, 0.07, -0.05))
 	# kapak + plaka
 	door_pivot = Node3D.new()
 	door_pivot.position = Vector3(-0.6, 0, DOOR_Z)
 	add_child(door_pivot)
-	_box(door_pivot, Vector3(1.2, 1.9, 0.04), Vector3(0.6, 0.95, 0.02), mat_cab)
-	for yy in [0.35, 0.8]:
-		_box(door_pivot, Vector3(1.0, 0.012, 0.012), Vector3(0.6, yy, 0.047), mat_dark_cached(), false)
-	var mat_plate := _mk(Color(0.07, 0.07, 0.08))
-	mat_plate.metallic = 0.6
-	mat_plate.roughness = 0.45
-	_box(door_pivot, Vector3(0.95, 0.36, 0.03), Vector3(0.6, 1.35, 0.055), mat_plate, false)
-	var lb := _label3d(door_pivot, "GECE SERVİS — ÇİZELGE", Vector3(0.6, 1.72, 0.06), 0.0022, Color(0.92, 0.88, 0.7))
-	lb.name = "EtiketYazi"
+	_solid(door_pivot, Vector3(1.2, 1.9, 0.04), Vector3(0.6, 0.95, 0.02))
 	_inter(door_pivot, "label", Vector3(0.95, 0.16, 0.08), Vector3(0.6, 1.72, 0.07))
-	var sym_mat := _mk(Color(0.92, 0.8, 0.5))
-	sym_mat.metallic = 0.8
-	sym_mat.roughness = 0.3
-	sym_mat.emission_enabled = true
-	sym_mat.emission = Color(0.35, 0.28, 0.12)
-	var offs := [-0.3, 0.0, 0.3]
-	var plate := ["tri", "ring", "bar"]
+	var kapak := _take(cab, "Dolap_Kapak", door_pivot)
 	for i in range(3):
 		var b := Node3D.new()
-		b.position = Vector3(0.6 + offs[i], 1.35, 0.075)
+		b.position = Vector3(0.3 + 0.3 * i, 1.35, 0.075)
 		door_pivot.add_child(b)
 		btn_nodes.append(b)
-		var cyl := MeshInstance3D.new()
-		var cm := CylinderMesh.new()
-		cm.top_radius = 0.085
-		cm.bottom_radius = 0.09
-		cm.height = 0.05
-		cyl.mesh = cm
-		cyl.rotation_degrees.x = 90
-		cyl.material_override = mat_cab
-		b.add_child(cyl)
-		var sm := MeshInstance3D.new()
-		var sym: String = plate[i]
-		if sym == "ring":
-			var tm := TorusMesh.new()
-			tm.inner_radius = 0.03
-			tm.outer_radius = 0.055
-			sm.mesh = tm
-			sm.rotation_degrees.x = 90
-		elif sym == "bar":
-			var bb := BoxMesh.new()
-			bb.size = Vector3(0.115, 0.024, 0.014)
-			sm.mesh = bb
-		else:
-			var pm := PrismMesh.new()
-			pm.size = Vector3(0.105, 0.095, 0.014)
-			sm.mesh = pm
-		sm.material_override = sym_mat
-		sm.position = Vector3(0, 0, 0.03)
-		b.add_child(sm)
-		sym_nodes.append(sm)
+		sym_nodes.append(_take(kapak, "Dugme_%d" % i, b, Vector3(0, 0, -0.035)))
 		if i != 1:
-			var wp := _box(b, Vector3(0.12, 0.12, 0.006), Vector3(0, 0, 0.026), mat_cab, false)
-			y1_nodes.append(wp)
+			y1_nodes.append(_take(kapak, "Dugme_%d_Asinmis" % i, b, Vector3(0, 0, -0.035)))
 		_inter(b, "btn_%d" % i, Vector3(0.18, 0.18, 0.1), Vector3(0, 0, 0.03))
+
+
+func _build_wall_phone() -> void:
+	# OBJ_DUVAR_TELEFONU_KOSE. Yil 0: saglam hat (kablo kanali); Yil 1: kanal sokulmus, kablo kesik.
+	var ph := prop("duvar_telefonu", PHONE_POS, 0.0, 1.0, false)
+	_inter(ph, "phone", Vector3(0.7, 1.1, 0.6), Vector3(0, -0.2, 0.3))
+	phone_handset = ph.find_child("Ahize", true, false)
+	phone_cord = ph.find_child("Kordon", true, false)
+	y0_nodes.append(ph.find_child("Telefon_Kanal", true, false))
+	y1_nodes.append(ph.find_child("Kablo_Kesik", true, false))
+
+
+func lift_handset(on: bool, to: Vector3 = Vector3.ZERO) -> void:
+	# ahize karakterin elindeyken duvardakini gizler ve eldeki ahizeye kordon ceker (yalnizca dis kamera sahnesi)
+	phone_handset.visible = not on
+	phone_cord.visible = not on
+	if held_cord != null:
+		held_cord.queue_free()
+		held_cord = null
+	if not on:
+		return
+	var a := PHONE_POS + Vector3(-0.055, -0.124, 0.02)
+	var curve := Curve3D.new()
+	var turns := 46
+	for i in range(turns * 7 + 1):
+		var t := float(i) / float(turns * 7)
+		var c := a.lerp(to, t) - Vector3(0, 0.34 * (1.0 - pow(2.0 * t - 1.0, 2.0)), 0)
+		var e := minf(1.0, minf(t * 14.0, (1.0 - t) * 14.0)) * 0.0085
+		var an := TAU * turns * t
+		curve.add_point(c + Vector3(cos(an) * e, sin(an) * e, 0))
+	var path := Path3D.new()
+	path.curve = curve
+	held_cord = path
+	add_child(path)
+	var tube := CSGPolygon3D.new()
+	var ring := PackedVector2Array()
+	for k in range(5):
+		ring.append(Vector2.from_angle(TAU * k / 5.0) * 0.0021)
+	tube.polygon = ring
+	tube.mode = CSGPolygon3D.MODE_PATH
+	path.add_child(tube)
+	var fill := OmniLight3D.new()      # yuz okunsun diye sahneye ozel zayif dolgu isigi
+	fill.position = Vector3(2.1, 1.95, -9.9)
+	fill.omni_range = 3.2
+	fill.light_energy = 0.9 if is_y1 else 0.35
+	fill.light_color = Color(0.72, 0.84, 1.0) if is_y1 else Color(1.0, 0.9, 0.72)
+	path.add_child(fill)
+	tube.path_node = NodePath("..")
+	tube.path_interval_type = CSGPolygon3D.PATH_INTERVAL_SUBDIVIDE
+	tube.path_interval = 1.0
+	tube.path_local = true
+	tube.smooth_faces = true
+	var cm := _mk(Color(0.72, 0.65, 0.51))
+	cm.roughness = 0.5
+	tube.material = cm
 
 
 func _sreg(n: Node3D, stage: int, variant: String = "") -> void:
@@ -451,16 +486,17 @@ func _build_nurse_wall() -> void:
 		_sreg(t2, 1)
 	# kanca (iki zamanda da), anahtar (yalniz Yil 0), kazinmis ok + bant izi (yalniz Yil 1)
 	var brass := mat_brass
-	var hook := _box(self, Vector3(0.04, 0.02, 0.02), Vector3(1.58, HOOK_Y + 0.05, HOOK_Z), brass, false)
+	var hook := _box(self, Vector3(0.05, 0.005, 0.006), Vector3(1.575, HOOK_Y + 0.05, HOOK_Z), brass, false)
 	_sreg(hook, 1)
 	key_node = Node3D.new()
 	key_node.position = Vector3(1.575, HOOK_Y - 0.03, HOOK_Z)
 	add_child(key_node)
-	_box(key_node, Vector3(0.012, 0.09, 0.02), Vector3(0, 0, 0), brass, false)
-	_box(key_node, Vector3(0.012, 0.03, 0.045), Vector3(0, -0.05, 0.015), brass, false)
-	var kl := _label3d(key_node, "214/216", Vector3(-0.008, 0.0, 0.0), 0.0007, Color(0.25, 0.2, 0.1))
-	kl.rotation_degrees.y = -90.0
-	kl.outline_size = 0
+	# OBJ_ANAHTAR_216: kancaya halkasindan asili, yuzu koridora bakar
+	var key := prop("anahtar_216", Vector3.ZERO, 0.0, 1.0, false)
+	key.reparent(key_node, false)
+	key.scale = Vector3.ONE * 1.5      # gercek boy 6 cm; koridordan secilsin diye oyunda 9 cm
+	key.position = Vector3(-0.014, 0.088, 0)
+	key.rotation_degrees.y = -90.0
 	_sreg(key_node, 1, "y0")
 	var tape := _box(self, Vector3(0.004, 0.05, 0.09), Vector3(1.585, HOOK_Y - 0.01, HOOK_Z), _mk(Color(0.7, 0.66, 0.5)), false)
 	_sreg(tape, 1, "y1")

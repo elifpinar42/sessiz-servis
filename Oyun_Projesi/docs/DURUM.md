@@ -1,5 +1,7 @@
 # Durum — gerçekten var olanlar ve olmayanlar
 
+> Bölümler tarih sırasıyladır. En güncel durum **en alttadır**; üstteki eski ifadelerle çelişirse alttaki geçerlidir.
+
 ## VAR (oyunda çalışıyor, test edildi)
 - 25 adet CC0 3B model (Poly Haven) ve 9 PBR doku; `assets/LICENSES.md`.
 - Koridor + arşiv mekânı, iki zaman varyantı, gerçek ışıklar, floresan, sis, SSAO.
@@ -109,3 +111,33 @@
 - Sürüm numarası tek yerde: `scripts/main.gd` `VERSION`. Yeni sürüm çıkarırken: VERSION'ı artır → derle → release → **Coolify'da sunucuyu yeniden deploy et** (yoksa sunucu eski sürümü duyurur).
 - Test edildi (yerel): yeni sürüm uyarısı, farklı sürümde eşleşme engeli, aynı sürümde 9A iki oyunculu, derlenmiş exe `AUTOTEST ALL OK`.
 - Test edilmedi: uyarının ekranda görsel görünümü (headless test; yalnızca mantık doğrulandı); uyarı yalnızca sunucuya bağlanınca görünür.
+
+---
+
+## GÜNCELLEME — Gerçekçi 3B dikey dilim (`feature/realistic-3d-assets`, Godot 4.8)
+
+Tüm varlıkların durumu: `docs/VARLIK_MANIFESTI.md` (14 karakterden **2**, 80 objeden **5** modellendi).
+
+**VAR (oyunda, test edildi)**
+- **Sıla ve Alp artık manken değil**, rigli gerçek modeldir: `assets/characters/{sila,alp}.glb`, 54 kemik, 1K dokular (deri 2K). Animasyonlar: `idle`, `walk`, `phone`, `sit`. Açılış planında, Hat planında, çağrı portresinde ve (Alp) Final'de görünürler. Kod: `scripts/character.gd`.
+- **5 hero obje**: üç düğmeli dolap (ayrı kapak ve düğmeler, Yıl 1'de △ ve — aşınmış), gece servis çizelgesi, üç sembol kâğıdı, duvar telefonu + ahize (Yıl 1'de kablosu kesik), 214/216 anahtarı. Kutu tabanlı dolap, plaka, belge ve anahtar kaldırıldı.
+- Belge yazıları referans fotoğraflarından değil oyunun kendi metninden dizildi (`tools/3d/make_documents.py`); Türkçe karakterler doğru.
+- Hat planında karakter artık yüzü kameraya dönük, ahize elinde ve kordon telefona bağlı.
+- Modeller betikle yeniden üretilir: `tools/3d/` (Blender 4.5 + MPFB 2.0). `.blend` dosyaları depoya konmadı.
+- Düzeltme: arşiv masasındaki defter ve not kâğıtları tablanın altında, havada duruyordu; tablaya oturtuldu.
+
+**YOK / EKSİK**
+- **Diğer 12 karakterin ve 75 objenin modeli yok.** Final'deki Görevli ve Hemşire hâlâ geçici mankendir; ekranda öyle yazar.
+- Yüz ifadesi, göz kırpma ve dudak hareketi yok (morph hedefi üretilmedi). Saç ve giysi fiziği yok.
+- Birinci şahıs bedeni/eli yok. Karşı oyuncu sahnede görünmez (iki oyuncu farklı zamandadır); ağ protokolü değişmedi.
+- Saç kart tabanlıdır, yakın planda kart kenarları seçilir. Alp'in ceketindeki alt cepler referansta yoktur.
+- LOD üretimi Godot içe aktarıcısına bırakıldı; düşük donanımda başarım ölçülmedi.
+- Bölüm 10–20 odaları hâlâ ilkel geometridir.
+
+**TEST** (Godot 4.8.stable, Windows, aynı bilgisayar)
+- İçe aktarma: hatasız.
+- `--autotest --autotest-all` (9A → Final): geçti. Pencereli ekran görüntüsü testleri (9A, 9B/9C, 10–20 + Final): geçti.
+- İki süreçli ENet ve sunucu + iki istemcili lobi testi (9A, 127.0.0.1): geçti.
+- Çıkışta görülebilen `2 ObjectDB instances were leaked` uyarısı bu daldan önceki sürümde de var.
+- Lobi sunucusu `assets` klasörü olmadan (Docker'daki gibi) açılıyor.
+- Denenmedi: gerçek LAN/internet, dışa aktarılmış `.exe`, fare bakışı ve elle oynanış.

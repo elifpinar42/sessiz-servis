@@ -19,7 +19,8 @@ const NAMES := ["Sıla", "Alp"]
 const EV_ALLOWED := ["ev_dflag", "ev_start", "ev_chk", "ev_hat_go", "ev_vdesc", "ev_flag", "ev_finish", "ev_pick", "ev_call_say", "ev_chat"]
 const FLAG_ALLOWED := ["door_open", "doc_read", "attempts", "first_try_ok", "describe_correct", "key_found", "room_open", "letter_read", "card_open"]
 const LevelScript := preload("res://scripts/level.gd")
-const ManScript := preload("res://scripts/mannequin.gd")
+const ManScript := preload("res://scripts/mannequin.gd")       # yalnizca modeli olmayan roller (Gorevli, Hemsire)
+const CharScript := preload("res://scripts/character.gd")      # rigli Sila / Alp
 const DynScript := preload("res://scripts/dyn.gd")
 const NetScript := preload("res://scripts/netrel.gd")
 
@@ -243,6 +244,7 @@ var call_title: Label
 var call_status: Label
 var call_names: Label
 var portrait_vp: SubViewport
+var portrait_cam: Camera3D
 var sub_label: RichTextLabel
 var phone_panel: Control
 var phone_tabs: HBoxContainer
@@ -306,7 +308,7 @@ func _ready() -> void:
 	cam_ext.fov = 55.0
 	level.add_child(cam_ext)
 	for r in range(2):
-		var m: Node3D = ManScript.new()
+		var m: Node3D = _new_man(r)
 		level.add_child(m)
 		m.setup(r)
 		m.visible = false
@@ -955,11 +957,11 @@ func _build_ui() -> void:
 	portrait_vp.size = Vector2i(110, 150)
 	portrait_vp.transparent_bg = false
 	svc.add_child(portrait_vp)
-	var pcam := Camera3D.new()
-	pcam.position = Vector3(0, 1.58, -0.85)
-	pcam.rotation_degrees.y = 180
-	pcam.fov = 38
-	portrait_vp.add_child(pcam)
+	portrait_cam = Camera3D.new()
+	portrait_cam.position = Vector3(0, 1.58, -0.85)
+	portrait_cam.rotation_degrees.y = 180
+	portrait_cam.fov = 38
+	portrait_vp.add_child(portrait_cam)
 	var pl := DirectionalLight3D.new()
 	pl.rotation_degrees = Vector3(-30, 200, 0)
 	portrait_vp.add_child(pl)
@@ -1215,7 +1217,7 @@ func _build_ui() -> void:
 		b.visible = false
 		ui.add_child(b)
 		bars.append(b)
-	cine_mark = _lab("GEÇİCİ MANKEN — gerçek karakter modeli henüz yok · E: atla", 15, Color(1, 0.8, 0.5))
+	cine_mark = _lab("E: atla", 15, Color(1, 0.8, 0.5))
 	ui.add_child(cine_mark)
 	cine_mark.set_anchors_preset(Control.PRESET_BOTTOM_LEFT)
 	cine_mark.position = Vector2(20, 690)
@@ -1346,9 +1348,14 @@ func _enter_role() -> void:
 	_set_ambience()
 	if portrait_man != null:
 		portrait_man.queue_free()
-	portrait_man = ManScript.new()
+	portrait_man = _new_man(1 - role)
 	portrait_vp.add_child(portrait_man)
 	portrait_man.setup(1 - role)
+	portrait_man.phone_pose = true
+	if CharScript.has_model(1 - role):
+		var eye: float = CharScript.EYE_H[1 - role]
+		portrait_cam.position = Vector3(0.22, eye + 0.02, -0.80)
+		portrait_cam.look_at_from_position(portrait_cam.position, Vector3(0, eye - 0.03, 0))
 	_update_hud()
 
 
@@ -1946,13 +1953,17 @@ func _prompt_for(id: String) -> String:
 
 
 # ------------------------------------------------------------ dis kamera (sinematik)
+func _new_man(r: int) -> Node3D:
+	return CharScript.new() if CharScript.has_model(r) else ManScript.new()
+
+
 func _cine_begin(label_text: String) -> void:
 	in_cine = true
 	player.active = false
 	for b in bars:
 		b.visible = true
 	cine_mark.visible = true
-	cine_mark.text = "GEÇİCİ MANKEN — gerçek karakter modeli henüz yok · E: atla · " + label_text
+	cine_mark.text = "E: atla · " + label_text
 	hud_root.visible = false
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	cam_ext.make_current()
@@ -1967,6 +1978,7 @@ func _cine_end() -> void:
 		m.visible = false
 		m.walking = false
 		m.phone_pose = false
+	level.lift_handset(false)
 	player.cam.make_current()
 	_update_mouse()
 
@@ -2013,13 +2025,16 @@ func _cine_call() -> void:
 	# Amac: ahizeyi kaldirma/baglanma duygusu; karakterin durusu ve ekspresyonu tek anda okunur. Kisa (3 sn).
 	var my := run_id
 	var man: Node3D = mans[role]
-	man.position = Vector3(2.55, 0.0, -10.9)
-	man.rotation_degrees.y = 0
+	man.position = Vector3(3.0, 0.0, -11.1)      # telefonun yaninda, yuzu kameraya donuk
+	man.rotation_degrees.y = 158
 	man.visible = true
 	man.walking = false
 	man.phone_pose = true
 	_beep("ring")
 	_cine_begin("Hat")
+	if CharScript.has_model(role):
+		man.snap_pose()      # kordon, poz oturduktan sonraki ahizeye baglanir
+		level.lift_handset(true, man.cord_point())
 	cam_ext.position = Vector3(1.4, 1.55, -8.6)
 	cam_ext.look_at(man.position + Vector3(0, 1.5, 0))
 	var tw := create_tween()
@@ -2304,7 +2319,7 @@ func _play_final() -> void:
 	var my := run_id
 	phase = Phase.END
 	_cine_begin("Final")
-	cine_mark.text = "GEÇİCİ MANKEN — gerçek karakter modeli henüz yok"
+	cine_mark.text = "Görevli ve Hemşire: GEÇİCİ MANKEN — karakter modelleri henüz yok"
 	hud_root.visible = false
 	sub_until = 0.0
 	sub_label.text = ""
@@ -2348,7 +2363,7 @@ func _play_final() -> void:
 	amb.volume_db = -22.0
 	amb.play()
 	alp.seated = true
-	alp.position = fo + Vector3(0.3, -0.47, -2.2)
+	alp.position = fo + Vector3(0.3, CharScript.SEAT_Y if CharScript.has_model(1) else -0.47, -2.2)
 	alp.rotation_degrees.y = 0
 	alp.walking = false
 	alp.phone_pose = false

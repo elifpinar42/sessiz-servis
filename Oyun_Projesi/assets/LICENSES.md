@@ -1,6 +1,6 @@
 ﻿# Varlik kaynaklari ve lisanslar
 
-Tum 3B modeller ve PBR dokular **Poly Haven** (https://polyhaven.com) kaynaklidir ve **CC0 (Kamu Malı)** lisanslidir.
+Asagida ayrica belirtilenler disindaki 3B modeller ve PBR dokular **Poly Haven** (https://polyhaven.com) kaynaklidir ve **CC0 (Kamu Malı)** lisanslidir.
 Indirme tarihi: 2026-12-20. Cozunurluk: 1k. API: https://api.polyhaven.com
 
 ## Modeller (assets/models)
@@ -17,5 +17,16 @@ peeling_painted_wall, green_metal_rust, metal_plate, old_wooden_floor_01
 ## Ses
 Hazir ses dosyasi KULLANILMADI. Ortam uğultusu, adim ve etkilesim sesleri kodla uretilmis basit sentetik seslerdir.
 
-## Karakterler
-Bu surumde 3B karakter modeli YOKTUR (bkz. docs/DURUM.md).
+## Bu oyun icin uretilen modeller
+dolap_plaka_3dugme, servis_cizelge, kagit_sembol, duvar_telefonu (+ ahize), anahtar_216
+Geometri ve dokular `tools/3d/build_props.py` ve `tools/3d/make_documents.py` ile sifirdan uretildi; dis varlik icermez.
+Yazilar Windows yazi tipleriyle dizilip geometriye/dokuya cevrildi (Arial Bold, Courier New, Segoe Print/Script); yazi tipi dosyasi dagitilmaz.
+Referans fotograflari yalnizca tasarim kaynagidir, depoda ve dokularda yer almaz.
+
+## Karakterler (assets/characters)
+sila.glb, alp.glb: `tools/3d/build_character.py` ile, MPFB 2.0 (MakeHuman) temel insan modeli uzerine kuruldu.
+MakeHuman temel mesh, hedefler ve asagidaki varliklar **CC0**'dir (http://www.makehumancommunity.org):
+- MakeHuman sistem varliklari: young_caucasian_female/male deri, high-poly goz, eyelashes01, eyebrow001, eyebrow009,
+  female_elegantsuit01, male_casualsuit02, male_casualsuit05, shoes01, shoes04
+- MRT (toigo): toigo_fisherman_sweater, toigo_wool_pants
+Sac, bileklik, saat, dugmeler, kumas renkleri ve animasyonlar bu oyun icin uretildi. MPFB'nin kendisi (GPL) dagitilmaz.
