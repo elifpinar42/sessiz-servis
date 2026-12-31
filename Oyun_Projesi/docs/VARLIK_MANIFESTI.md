@@ -2,8 +2,8 @@
 
 `tools/make_manifest.py` tarafından üretilir; elle düzenlemeyin. Makinece okunur hali: `varlik_manifesti.json`.
 
-- **Karakter:** 14 referans, **2** modeli oyunda.
-- **Obje:** 80 referans, **5** modeli oyunda. 40 objenin referans görseli yok (yalnızca `object.md`).
+- **Karakter:** 14 referans, **5** modeli oyunda.
+- **Obje:** 80 referans, **9** modeli oyunda. 40 objenin referans görseli yok (yalnızca `object.md`).
 - "Model: YOK" olan hiçbir varlık üretilmedi. Hedef yol, model yapıldığında konacağı yerdir.
 - Referans görselleri 3B model değildir ve depoya kopyalanmadı.
 
@@ -31,6 +31,13 @@ Referans klasörleri eski adları taşır. Klasör kimliği korunur, oyunda ve d
 | `OBJ_KAGIT_SEMBOL` | 9A ipucu, arşiv masası (Yıl 1) | 504 | 0.24 MB | – | Referans kâğıda oyundaki şiir satırları eklendi |
 | `OBJ_SERVIS_CIZELGE` | 9A ödülü, dolap rafı (Yıl 1) | 1.116 | 0.47 MB | – | – |
 | `OBJ_ANAHTAR_216` | 9B, saatin arkasındaki kanca (Yıl 0) | 3.180 | 0.26 MB | – | Oyunda 1,5 kat ölçekli; 214/216 yazılı künye oyun metninden eklendi |
+| `CHR_BARIS` | 9C personel kapısı aralığı (Yıl 0); Bölüm 12, 16, 18 (K2), 19 (giriş, K2) | 113.649 | 7.04 MB | idle, walk, talk | Yüz ifadesi/göz kırpma yok; ayakkabı aşınması hafif; kimlik kartında okunur yazı yok |
+| `CHR_NURAY_DEMIRTAS` | 9C personel kapısı aralığı (Yıl 0); Bölüm 16 (oda, K2 kapısı), 19 (K2), 20 (telefon başı) | 103.730 | 6.53 MB | idle, walk, talk | Yüz ifadesi/göz kırpma yok; şakaklardaki kırlar referanstan daha az belirgin; kimlik kartında okunur yazı yok |
+| `CHR_ZEKI` | Bölüm 10 (arşiv), 19 (hastane girişi) | 90.024 | 6.70 MB | idle, walk, talk | Yüz ifadesi/göz kırpma yok; saç referanstan biraz daha gür ve gri; kemer yeleğin altında kalıyor; kimlik kartında okunur yazı yok |
+| `OBJ_NOT1` | 9B, Oda 214 dolabı (Yıl 1); arka tahta açılınca belirir | 1.728 | 0.60 MB | – | İmza oyun metnindeki gibi "— Sıla" (referansta V.) |
+| `OBJ_DUVAR_SAATI_HEMSIRE` | 9B, hemşire istasyonu duvarı (Yıl 0); kayınca kanca ve anahtar görünür. Yıl 0 koridorunda 9A ve 9C'de de asılı | 5.692 | 0.46 MB | – | Akrep/yelkovan sabit (çalışmaz) |
+| `OBJ_INDEKS_SS0417` | 9C, arşiv indeks çekmecesi (Yıl 1); SS-0417 ve çeldirici SS-0471 ayrı kartlar, seçilince döner | 2.124 | 0.73 MB | – | Ön yüzde yalnızca numara var: ayrıntı, bulmaca önceden çözülmesin diye arka yüzde |
+| `OBJ_YANGIN_TALIMAT_PANOSU` | 9B, aynı kanca (Yıl 1); kayınca bant izi ve ok görünür | 1.920 | 0.92 MB | – | Talimat maddeleri oyun için yazıldı; kaynak belgede madde metni yok |
 
 ## Dalga 0 — Dikey dilim
 
@@ -44,18 +51,18 @@ Referans klasörleri eski adları taşır. Klasör kimliği korunur, oyunda ve d
 | `OBJ_SERVIS_CIZELGE` | Gece Servis Çizelgesi | C2 9A; D 6; H1 SCN_09A | hero | texture_only | yok | **oyunda** | `assets/models/servis_cizelge/servis_cizelge.glb` |
 | `OBJ_ANAHTAR_216` | 216 / Yedek Anahtar (saatin arkası) | C2 9B; C3 14.3; H2 SCN_14_03 | normal | simple_mesh | 2 | **oyunda** | `assets/models/anahtar_216/anahtar_216.glb` |
 
-## Dalga 1 — Sıradaki: Bölüm 9 sahnelerini tamamlayanlar
+## Dalga 1 — Bölüm 9 sahnelerini tamamlayanlar
 
 | Kimlik | Ad | Sahne / kaynak | Öncelik | Yöntem | Ref. görsel | Model | Hedef yol |
 |---|---|---|---|---|---|---|---|
-| `CHR_BARIS` | Barış | 02_04 09C 11_03 12_04 16_06 18_03 18_04 20_04 | hero | 3d_model + rig | 1 | YOK | `assets/characters/baris.glb` |
-| `CHR_NURAY_DEMIRTAS` | Nuray Demirtaş | 01_02 02_02 02_04 02_05 03_04 04_04 04_05 07_03 08_02 09C 10_06 13_02 16_04 16_06 19_03 20_02 20_04 | hero | 3d_model + rig | 1 | YOK | `assets/characters/nuray_demirtas.glb` |
-| `CHR_ZEKI` | Zeki | 02_04 09A 10_04 19_01 20_04 | hero | 3d_model + rig | 1 | YOK | `assets/characters/zeki.glb` |
+| `CHR_BARIS` | Barış | 02_04 09C 11_03 12_04 16_06 18_03 18_04 20_04 | hero | 3d_model + rig | 1 | **oyunda** | `assets/characters/baris.glb` |
+| `CHR_NURAY_DEMIRTAS` | Nuray Demirtaş | 01_02 02_02 02_04 02_05 03_04 04_04 04_05 07_03 08_02 09C 10_06 13_02 16_04 16_06 19_03 20_02 20_04 | hero | 3d_model + rig | 1 | **oyunda** | `assets/characters/nuray.glb` |
+| `CHR_ZEKI` | Zeki | 02_04 09A 10_04 19_01 20_04 | hero | 3d_model + rig | 1 | **oyunda** | `assets/characters/zeki.glb` |
 | `OBJ_DOLAP_ARKA_TAHTA` | Dolap Arka Tahtası | C1 4.1, 4.5; C2 9B; H1 SCN_04_01 | hero | simple_mesh | 1 | YOK | `assets/models/dolap_arka_tahta/dolap_arka_tahta.glb` |
-| `OBJ_NOT1` | Not-1 (Sıla'nın Mektubu) | C1 4.1; C2 9B; H1 SCN_04_01, SCN_09B | hero | texture_only | yok | YOK | `assets/models/not1/not1.glb` |
-| `OBJ_DUVAR_SAATI_HEMSIRE` | Hemşire İstasyonu Duvar Saati | C2 9B; H2 EK1 | normal | simple_mesh | 1 | YOK | `assets/models/duvar_saati_hemsire/duvar_saati_hemsire.glb` |
-| `OBJ_INDEKS_SS0417` | SS-0417 İndeks Kartı | C2 9C; H1 SCN_09C | normal | texture_only | 1 | YOK | `assets/models/indeks_ss0417/indeks_ss0417.glb` |
-| `OBJ_YANGIN_TALIMAT_PANOSU` | Yangın Talimat Panosu | C2 9B; H2 EK1 | normal | texture_only | yok | YOK | `assets/models/yangin_talimat_panosu/yangin_talimat_panosu.glb` |
+| `OBJ_NOT1` | Not-1 (Sıla'nın Mektubu) | C1 4.1; C2 9B; H1 SCN_04_01, SCN_09B | hero | texture_only | yok | **oyunda** | `assets/models/not1_mektup/not1_mektup.glb` |
+| `OBJ_DUVAR_SAATI_HEMSIRE` | Hemşire İstasyonu Duvar Saati | C2 9B; H2 EK1 | normal | simple_mesh | 1 | **oyunda** | `assets/models/duvar_saati/duvar_saati.glb` |
+| `OBJ_INDEKS_SS0417` | SS-0417 İndeks Kartı | C2 9C; H1 SCN_09C | normal | texture_only | 1 | **oyunda** | `assets/models/indeks_kartlari/indeks_kartlari.glb` |
+| `OBJ_YANGIN_TALIMAT_PANOSU` | Yangın Talimat Panosu | C2 9B; H2 EK1 | normal | texture_only | yok | **oyunda** | `assets/models/yangin_panosu/yangin_panosu.glb` |
 | `OBJ_YEMEK_ARABASI` | Yemek Arabası | C1 3.5; C2 9.0 | normal | simple_mesh | yok | YOK | `assets/models/yemek_arabasi/yemek_arabasi.glb` |
 | `OBJ_ZEMIN_KARO` | Zemin Karosu (60 cm) | C1 3.3; C2 9B, 10.5; H1 SCN_03_03 | normal | simple_mesh | yok | YOK | `assets/models/zemin_karo/zemin_karo.glb` |
 

@@ -1,12 +1,19 @@
 extends Node3D
-## Rigli karakter (Sila / Alp). mannequin.gd ile ayni arayuz: setup(r), walking, phone_pose, seated, role.
+## Rigli karakter (Sila, Alp; NPC: Nuray, Zeki, Baris). mannequin.gd ile ayni arayuz: setup(r), walking, phone_pose, seated, role.
 ## Kaynak: tools/3d/build_character.py -> assets/characters/*.glb. Yuzu -Z'ye bakar (manken gibi).
 ## Modeli olmayan roller (Final: Gorevli, Hemsire) icin main.gd mankeni kullanmaya devam eder.
 
-const MODELS := ["res://assets/characters/sila.glb", "res://assets/characters/alp.glb"]
+# 2 ve 3 mannequin.gd'nin Gorevli / Hemsire rolleridir; burada bilerek yoklar.
+const NURAY := 4
+const ZEKI := 5
+const BARIS := 6
+const MODELS := {
+	0: "res://assets/characters/sila.glb", 1: "res://assets/characters/alp.glb",
+	NURAY: "res://assets/characters/nuray.glb", ZEKI: "res://assets/characters/zeki.glb", BARIS: "res://assets/characters/baris.glb",
+}
 const HANDSET := "res://assets/models/duvar_telefonu/ahize.glb"
 const EYE_H := [1.495, 1.670]     # portre kamerasi icin goz yuksekligi (m)
-const WALK_MS := [0.60, 0.667]    # yurume klibinin yer hizi (m/sn): adim boyu / 1.2 sn
+const WALK_MS := {0: 0.60, 1: 0.667, NURAY: 0.583, ZEKI: 0.517, BARIS: 0.617}    # yurume klibinin yer hizi (m/sn): adim boyu / 1.2 sn
 const SEAT_Y := -0.418           # Alp otururken dugumun y'si: ayak tabanlari zeminde kalir
 const BLEND := 0.25
 
@@ -19,6 +26,7 @@ var phone_pose: bool = false:
 		if handset != null:
 			handset.visible = v
 var seated: bool = false
+var talking: bool = false          # yalnizca NPC modellerinde "talk" klibi var
 var ap: AnimationPlayer
 var skel: Skeleton3D
 var handset: Node3D
@@ -26,7 +34,7 @@ var shown: bool = false
 
 
 static func has_model(r: int) -> bool:
-	return r >= 0 and r < MODELS.size() and ResourceLoader.exists(MODELS[r])
+	return MODELS.has(r) and ResourceLoader.exists(MODELS[r])
 
 
 func setup(r: int) -> void:
@@ -55,7 +63,9 @@ func _wanted() -> String:
 		return "sit"
 	if walking:
 		return "walk"
-	return "phone" if phone_pose else "idle"
+	if talking and ap.has_animation("talk"):
+		return "talk"
+	return "phone" if phone_pose and ap.has_animation("phone") else "idle"
 
 
 func _play(n: String, blend: float) -> void:

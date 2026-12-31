@@ -31,12 +31,17 @@ var cur_stage: int = 0
 var last_door_open: bool = false
 var stage_nodes: Array = []   # [node, stage (-1 = hep), variant ("", "y0", "y1")]
 var clock_node: Node3D
+var staff_door: Node3D
+var staff_people: Array = []
 var pano_node: Node3D
+var letter_node: Node3D     # Not-1 (9B)
+var card_node: Node3D       # SS-0417 karti (9C)
 var key_node: Node3D
 var tile_plate: Node3D
 var clock_body: StaticBody3D
 var drawer_node: Node3D
 var clock_open: bool = false
+const CharScript := preload("res://scripts/character.gd")
 const ROOM_C := Vector3(-30.0, 0.0, -30.0)    # Oda 214 (koridordan ayri, isinlanma ile girilir)
 
 
@@ -202,7 +207,10 @@ func build() -> void:
 	_box(self, Vector3(11.6, 0.2, 23.4), Vector3(0, 3.1, -0.5), mat_ceil)
 	var h := 3.0
 	_box(self, Vector3(0.2, h, 13.0), Vector3(-1.7, h / 2, 4.5), mat_wall)          # koridor bati
-	_box(self, Vector3(0.2, h, 13.0), Vector3(1.7, h / 2, 4.5), mat_wall)           # koridor dogu
+	# koridor dogu: personel kapisi boslugu (z 0.4..1.4)
+	_box(self, Vector3(0.2, h, 2.4), Vector3(1.7, h / 2, -0.8), mat_wall)
+	_box(self, Vector3(0.2, h, 9.6), Vector3(1.7, h / 2, 6.2), mat_wall)
+	_box(self, Vector3(0.2, h - 2.2, 1.0), Vector3(1.7, 2.2 + (h - 2.2) / 2, 0.9), mat_wall)
 	_box(self, Vector3(3.6, h, 0.2), Vector3(0, h / 2, 11.1), mat_wall)             # koridor guney
 	_box(self, Vector3(4.6, h, 0.2), Vector3(-3.4, h / 2, -2.0), mat_wall)          # arsiv on duvar (bati)
 	_box(self, Vector3(4.6, h, 0.2), Vector3(3.4, h / 2, -2.0), mat_wall)
@@ -213,13 +221,15 @@ func build() -> void:
 	# lambri (alt duvar boyasi) koridor ve arsiv
 	var wh := 1.1
 	_box(self, Vector3(0.05, wh, 13.0), Vector3(-1.575, wh / 2, 4.5), mat_wain, false)
-	_box(self, Vector3(0.05, wh, 13.0), Vector3(1.575, wh / 2, 4.5), mat_wain, false)
+	_box(self, Vector3(0.05, wh, 2.4), Vector3(1.575, wh / 2, -0.8), mat_wain, false)
+	_box(self, Vector3(0.05, wh, 9.6), Vector3(1.575, wh / 2, 6.2), mat_wain, false)
 	_box(self, Vector3(0.05, wh, 10.0), Vector3(-5.475, wh / 2, -7.0), mat_wain, false)
 	_box(self, Vector3(0.05, wh, 10.0), Vector3(5.475, wh / 2, -7.0), mat_wain, false)
 	# supurgelik
 	var mat_base := _mk(Color(0.08, 0.08, 0.08))
 	_box(self, Vector3(0.04, 0.12, 13.0), Vector3(-1.58, 0.06, 4.5), mat_base, false)
-	_box(self, Vector3(0.04, 0.12, 13.0), Vector3(1.58, 0.06, 4.5), mat_base, false)
+	_box(self, Vector3(0.04, 0.12, 2.4), Vector3(1.58, 0.06, -0.8), mat_base, false)
+	_box(self, Vector3(0.04, 0.12, 9.6), Vector3(1.58, 0.06, 6.2), mat_base, false)
 
 	# --- kapilar (koridor bati duvari) ve tabelalar
 	var doors := [["YEMEKHANE", 8.0], ["MUTFAK", 4.0]]
@@ -248,7 +258,8 @@ func build() -> void:
 	# --- koridor esyalari
 	prop("wheelchair_01", Vector3(1.0, 0.0, 6.2), 100.0)
 	prop("standing_chalkboard_01", Vector3(-1.0, 0.0, 9.8), 20.0)
-	clock_node = prop("wall_clock", Vector3(1.64, 2.375, 3.125), -90.0, 1.0, false)
+	# OBJ_DUVAR_SAATI_HEMSIRE: arkasi oyuk, kanca ve anahtar kadranin arkasinda kalir (yalnizca Yil 0)
+	clock_node = prop("duvar_saati", Vector3(WALL_X, HOOK_Y, HOOK_Z), -90.0, 1.0, false)
 	if clock_node != null:
 		_sreg(clock_node, -1, "y0")
 	prop("fire_alarm", Vector3(1.64, 1.4, 7.5), -90.0, 1.0, false)
@@ -448,6 +459,7 @@ const PLATE_X := 1.5935
 const PLATE_X_OPEN := 1.6435
 const HOOK_Z := 3.125      # 11. karo merkezi (kapi kenari z=5.75, 25 cm karo)
 const HOOK_Y := 2.375      # tavandan 3. karo merkezi
+const WALL_X := 1.5915     # karolarin on yuzu: saat ve pano buraya yaslanir
 
 
 func _build_nurse_wall() -> void:
@@ -486,7 +498,7 @@ func _build_nurse_wall() -> void:
 		_sreg(t2, 1)
 	# kanca (iki zamanda da), anahtar (yalniz Yil 0), kazinmis ok + bant izi (yalniz Yil 1)
 	var brass := mat_brass
-	var hook := _box(self, Vector3(0.05, 0.005, 0.006), Vector3(1.575, HOOK_Y + 0.05, HOOK_Z), brass, false)
+	var hook := _box(self, Vector3(0.035, 0.005, 0.006), Vector3(1.5825, HOOK_Y + 0.05, HOOK_Z), brass, false)
 	_sreg(hook, 1)
 	key_node = Node3D.new()
 	key_node.position = Vector3(1.575, HOOK_Y - 0.03, HOOK_Z)
@@ -495,7 +507,7 @@ func _build_nurse_wall() -> void:
 	var key := prop("anahtar_216", Vector3.ZERO, 0.0, 1.0, false)
 	key.reparent(key_node, false)
 	key.scale = Vector3.ONE * 1.5      # gercek boy 6 cm; koridordan secilsin diye oyunda 9 cm
-	key.position = Vector3(-0.014, 0.088, 0)
+	key.position = Vector3(-0.005, 0.088, 0)
 	key.rotation_degrees.y = -90.0
 	_sreg(key_node, 1, "y0")
 	var tape := _box(self, Vector3(0.004, 0.05, 0.09), Vector3(1.585, HOOK_Y - 0.01, HOOK_Z), _mk(Color(0.7, 0.66, 0.5)), false)
@@ -508,12 +520,8 @@ func _build_nurse_wall() -> void:
 	tile_plate = _box(self, Vector3(0.003, cell - 0.012, cell - 0.012), Vector3(PLATE_X, HOOK_Y - cell, HOOK_Z), _mk(Color(0.6, 0.72, 0.68)), false)
 	_sreg(tile_plate, 1)
 	# Yil 1: yangin talimati panosu (saatin yerinde)
-	pano_node = Node3D.new()
-	pano_node.position = Vector3(1.575, HOOK_Y, HOOK_Z)
-	add_child(pano_node)
-	_box(pano_node, Vector3(0.03, 0.9, 0.7), Vector3.ZERO, _mk(Color(0.65, 0.12, 0.1)), false)
-	var pl := _label3d(pano_node, "YANGIN\nTALİMATI", Vector3(-0.018, 0.2, 0.0), 0.0022, Color(0.95, 0.95, 0.9))
-	pl.rotation_degrees.y = -90.0
+	# OBJ_YANGIN_TALIMAT_PANOSU: 40x60 cm, kancayi, bant izini, oku ve gizli karoyu orter
+	pano_node = prop("yangin_panosu", Vector3(WALL_X, HOOK_Y, HOOK_Z), -90.0, 1.0, false)
 	_sreg(pano_node, -1, "y1")
 	# etkilesim govdeleri
 	clock_body = _inter(self, "clock", Vector3(0.2, 0.5, 0.5), Vector3(1.55, HOOK_Y, HOOK_Z))
@@ -530,6 +538,8 @@ func reset_stage_props() -> void:
 	pano_node.position.z = HOOK_Z
 	tile_plate.position.x = PLATE_X
 	clock_open = false
+	show_letter(false)
+	turn_card(false)
 
 
 func _build_room214() -> void:
@@ -569,6 +579,13 @@ func _build_room214() -> void:
 	if cab != null:
 		var bp := _inter(self, "back_panel", Vector3(0.5, 1.4, 1.8), c + Vector3(1.35, 0.9, -0.6))
 		bp.name = "ArkaTahta"
+	# OBJ_NOT1: arka tahtadan cikan mektup ve fotokopiler; Alp bulunca dolabin tezgahinda durur (yalnizca Yil 1)
+	var let := Node3D.new()
+	add_child(let)
+	_sreg(let, 1, "y1")
+	letter_node = prop("not1_mektup", c + Vector3(1.415, 0.912, -0.35), -90.0, 1.0, false)
+	letter_node.reparent(let)
+	letter_node.visible = false
 	# isik + cikis kapisi
 	var l := OmniLight3D.new()
 	l.position = c + Vector3(0, 2.4, 0)
@@ -588,36 +605,87 @@ func _build_room214() -> void:
 
 
 func _build_staff_door() -> void:
-	var door := _box(self, Vector3(0.1, 2.2, 1.0), Vector3(1.56, 1.1, 0.9), _mk(Color(0.2, 0.22, 0.24)), false)
+	# Kapi yalnizca 9C'de Yil 0'da aralik: icerideki Nuray ve Baris duyulur, araliktan gorunur.
+	staff_door = Node3D.new()
+	staff_door.name = "PersonelKapi"
+	staff_door.position = Vector3(1.61, 0.0, 1.4)
+	add_child(staff_door)
+	_box(staff_door, Vector3(0.05, 2.18, 0.98), Vector3(0, 1.1, -0.5), _mk(Color(0.2, 0.22, 0.24)), false)
+	_box(staff_door, Vector3(0.12, 0.03, 0.12), Vector3(-0.04, 1.02, -0.9), mat_brass, false)
+	var frame := _mk(Color(0.1, 0.1, 0.1))
+	for fz in [0.37, 1.43]:
+		_box(self, Vector3(0.24, 2.26, 0.06), Vector3(1.68, 1.13, fz), frame, false)
+	_box(self, Vector3(0.24, 0.06, 1.12), Vector3(1.68, 2.23, 0.9), frame, false)
+	var block := StaticBody3D.new()            # aralik da olsa gecilmez
+	var bcs := CollisionShape3D.new()
+	var bbs := BoxShape3D.new()
+	bbs.size = Vector3(0.2, 2.2, 1.0)
+	bcs.shape = bbs
+	block.position = Vector3(1.7, 1.1, 0.9)
+	block.add_child(bcs)
+	add_child(block)
+	# personel odasi: aralikta gorunen kucuk hacim
+	var room := Node3D.new()
+	add_child(room)
+	var rw := _mk(Color(0.62, 0.6, 0.5))
+	_box(room, Vector3(0.1, 3.0, 3.6), Vector3(3.75, 1.5, 0.3), rw, false)
+	_box(room, Vector3(2.0, 3.0, 0.1), Vector3(2.75, 1.5, -1.5), rw, false)
+	_box(room, Vector3(2.0, 3.0, 0.1), Vector3(2.75, 1.5, 2.1), rw, false)
+	var lamp := OmniLight3D.new()
+	lamp.position = Vector3(2.5, 2.5, 0.6)
+	lamp.omni_range = 3.2
+	lamp.light_energy = 1.3
+	lamp.light_color = Color(1.0, 0.85, 0.6)
+	lamp.shadow_enabled = true
+	room.add_child(lamp)
+	for p in [[CharScript.NURAY, Vector3(2.35, 0, 0.1), -110.0], [CharScript.BARIS, Vector3(3.2, 0, 0.4), 70.0]]:
+		var man := CharScript.new()
+		room.add_child(man)
+		man.setup(p[0])
+		man.talking = true
+		man.position = p[1]
+		man.rotation_degrees.y = p[2]
+		staff_people.append(man)
+	_sreg(room, 2, "y0")
 	var pl := _label3d(self, "PERSONEL", Vector3(1.5, 2.05, 0.9), 0.0026, Color(0.9, 0.9, 0.85))
 	pl.rotation_degrees.y = -90.0
-	var slit_mat := _mk(Color(1.0, 0.85, 0.55))
-	slit_mat.emission_enabled = true
-	slit_mat.emission = Color(1.0, 0.8, 0.45)
-	slit_mat.emission_energy_multiplier = 1.4
-	var slit := _box(self, Vector3(0.02, 2.0, 0.03), Vector3(1.53, 1.1, 0.4), slit_mat, false)
-	_sreg(slit, 2)
 	var lis := _inter(self, "listen", Vector3(0.2, 2.2, 1.0), Vector3(1.5, 1.1, 0.9))
 	_sreg(lis, 2)
-	door.name = "PersonelKapi"
 
 
 func _build_index_cards() -> void:
-	# Arsiv indeks cekmecesi (dolap yaninda). Iki benzer kart: SS-0417 / SS-0471.
-	var paper := _mk(Color(0.9, 0.87, 0.74))
-	var dr := _inter(self, "drawer", Vector3(0.7, 0.9, 0.5), Vector3(-2.0, 0.8, -11.35))
+	# Arsiv indeks cekmecesi (dolap yaninda). OBJ_INDEKS_SS0417 ve ona benzeyen SS-0471: on yuzde yalnizca numara,
+	# arka yuzde arsiv kaydi vardir; kart ancak dogru secilince cevrilir, boylece cevap onceden okunmaz.
+	var front: float = drawer_node.position.z + _merged_aabb(drawer_node).end.z
+	var dr := _inter(self, "drawer", Vector3(0.7, 0.65, 0.1), Vector3(-2.0, 0.72, front + 0.03))   # kartlarin altinda biter, isini kesmez
 	_sreg(dr, 2)
-	var defs := [["card_0417", "SS-0417", -2.2], ["card_0471", "SS-0471", -1.8]]
-	for d in defs:
-		var cx: float = d[2]
-		var card := _box(self, Vector3(0.18, 0.12, 0.012), Vector3(cx, 1.15, -11.28), paper, false)
-		card.rotation_degrees.x = -12.0
-		_sreg(card, 2)
-		var t := _label3d(self, d[1], Vector3(cx, 1.15, -11.268), 0.0014, Color(0.1, 0.1, 0.1))
-		t.outline_size = 0
-		_sreg(t, 2)
-		var b := _inter(self, d[0], Vector3(0.2, 0.14, 0.12), Vector3(cx, 1.15, -11.3))
+	var top: float = drawer_node.position.y + _merged_aabb(drawer_node).end.y
+	var set_n := prop("indeks_kartlari", Vector3(-2.0, top, -11.36), 0.0, 1.0, false)
+	_sreg(set_n, 2, "y1")
+	for d in [["card_0417", "Kart_0417", -0.2], ["card_0471", "Kart_0471", 0.2]]:
+		var stand := Node3D.new()
+		stand.position = Vector3(d[2], 0.062, 0.0)
+		stand.rotation_degrees.x = -12.0
+		set_n.add_child(stand)
+		var k := _take(set_n, d[1], stand)
+		if d[0] == "card_0417":
+			card_node = k
+		var b := _inter(self, d[0], Vector3(0.2, 0.14, 0.12), Vector3(-2.0 + float(d[2]), top + 0.062, -11.34))
 		_sreg(b, 2)
+
+
+## 9B: mektup bulunduktan sonra gorunur.
+func show_letter(on: bool) -> void:
+	letter_node.visible = on
+
+
+## 9C: dogru kart cevrilir, arkasindaki "V-2144/K" kaydi okunur.
+func turn_card(on: bool, anim: bool = false) -> void:
+	var a := PI if on else 0.0
+	if anim:
+		create_tween().tween_property(card_node, "rotation:y", a, 0.6)
+	else:
+		card_node.rotation.y = a
 
 
 func set_stage(st: int) -> void:
@@ -660,6 +728,7 @@ func apply_variant(y1: bool, door_open: bool) -> void:
 	door_pivot.rotation.y = deg_to_rad(-100.0) if (y1 and door_open) else 0.0
 	cal_label.text = ("TAKVİM: %s\n(bir yıl sonra)" if y1 else "TAKVİM: %s") % cal_date
 	last_door_open = door_open
+	staff_door.rotation.y = deg_to_rad(-34.0) if (cur_stage == 2 and not y1) else 0.0
 	for e in stage_nodes:
 		var n: Node3D = e[0]
 		var vis: bool = (int(e[1]) == -1 or int(e[1]) == cur_stage)

@@ -18,15 +18,18 @@ peeling_painted_wall, green_metal_rust, metal_plate, old_wooden_floor_01
 Hazir ses dosyasi KULLANILMADI. Ortam uğultusu, adim ve etkilesim sesleri kodla uretilmis basit sentetik seslerdir.
 
 ## Bu oyun icin uretilen modeller
-dolap_plaka_3dugme, servis_cizelge, kagit_sembol, duvar_telefonu (+ ahize), anahtar_216
+dolap_plaka_3dugme, servis_cizelge, kagit_sembol, duvar_telefonu (+ ahize), anahtar_216,
+duvar_saati, yangin_panosu, indeks_kartlari, not1_mektup
 Geometri ve dokular `tools/3d/build_props.py` ve `tools/3d/make_documents.py` ile sifirdan uretildi; dis varlik icermez.
 Yazilar Windows yazi tipleriyle dizilip geometriye/dokuya cevrildi (Arial Bold, Courier New, Segoe Print/Script); yazi tipi dosyasi dagitilmaz.
 Referans fotograflari yalnizca tasarim kaynagidir, depoda ve dokularda yer almaz.
 
 ## Karakterler (assets/characters)
-sila.glb, alp.glb: `tools/3d/build_character.py` ile, MPFB 2.0 (MakeHuman) temel insan modeli uzerine kuruldu.
+sila.glb, alp.glb, nuray.glb, zeki.glb, baris.glb: `tools/3d/build_character.py` ile, MPFB 2.0 (MakeHuman) temel insan modeli uzerine kuruldu.
 MakeHuman temel mesh, hedefler ve asagidaki varliklar **CC0**'dir (http://www.makehumancommunity.org):
-- MakeHuman sistem varliklari: young_caucasian_female/male deri, high-poly goz, eyelashes01, eyebrow001, eyebrow009,
-  female_elegantsuit01, male_casualsuit02, male_casualsuit05, shoes01, shoes04
+- MakeHuman sistem varliklari: young_caucasian_female/male, middleage_caucasian_female,
+  old_caucasian_female/male deri, high-poly goz, eyelashes01, eyebrow001, eyebrow009,
+  female_elegantsuit01, male_casualsuit02, male_casualsuit03, male_casualsuit05, shoes01, shoes02, shoes04
 - MRT (toigo): toigo_fisherman_sweater, toigo_wool_pants
-Sac, bileklik, saat, dugmeler, kumas renkleri ve animasyonlar bu oyun icin uretildi. MPFB'nin kendisi (GPL) dagitilmaz.
+- Topluluk giysileri: namuhekam_male_polo_shirt (Nuray formasi), elvs_crude_t-shirt_male (Baris formasi)
+Sac, bileklik, saat, gozluk, kimlik kartlari, anahtarlik, eldiven, kapuson, cepler, dugmeler, kumas renkleri ve animasyonlar bu oyun icin uretildi. MPFB'nin kendisi (GPL) dagitilmaz.

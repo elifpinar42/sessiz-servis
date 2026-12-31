@@ -1,10 +1,11 @@
-"""Builds the hero props of the first slice as GLB (Blender 4.5). All geometry/textures are original.
+"""Builds the hero props as GLB (Blender 4.5). All geometry/textures are original.
 
 blender -b --python tools/3d/build_props.py -- <out_dir> [preview_dir]
 
 Blender axes: object front looks to -Y, up is +Z (=> +Z / +Y in Godot). Units: metres.
 Pivots: cabinet = floor centre, door/button nodes = their own hinge/centre, wall phone = wall plane centre,
-handset = centre of its grip, key = hole of the bow, papers = centre of the sheet.
+handset = centre of its grip, key = hole of the bow, papers = centre of the sheet,
+clock and fire board = wall plane centre, index cards = centre of the card.
 """
 import sys, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -157,10 +158,10 @@ def parent(o, p):
     o.location = Vector(o.location) - Vector(p.matrix_world.translation if p.parent is None else p.location)
 
 
-def text_mesh(name, s, size, loc, rot=(math.radians(90), 0, 0), extrude=0.0003, align="CENTER"):
+def text_mesh(name, s, size, loc, rot=(math.radians(90), 0, 0), extrude=0.0003, align="CENTER", ttf="arialbd.ttf"):
     """Real geometry text (Turkish glyphs come from the font, never from a reference picture)."""
     cu = bpy.data.curves.new(name, "FONT")
-    cu.font = bpy.data.fonts.load(r"C:\Windows\Fonts\arialbd.ttf", check_existing=True)
+    cu.font = bpy.data.fonts.load("C:\\Windows\\Fonts\\" + ttf, check_existing=True)
     cu.body = s
     cu.size = size
     cu.extrude = extrude
@@ -613,7 +614,203 @@ def build_key():
         shot(PREV + "/p_anahtar.png", (0.003, 0, -0.030), (0.03, -0.16, -0.01), 60, (560, 700))
 
 
-only = argv[2].split(",") if len(argv) > 2 else ["dolap", "telefon", "kagit", "anahtar"]
-for n, f in (("dolap", build_cabinet), ("telefon", build_phone), ("kagit", build_papers), ("anahtar", build_key)):
+# ================================================================== OBJ_DUVAR_SAATI_HEMSIRE
+def ring_pt(r, deg, y):
+    a = math.radians(90 - deg)
+    return (math.cos(a) * r, y, math.sin(a) * r)
+
+
+def build_clock():
+    """30 cm white plastic clock. Origin = wall plane; the back is hollow so the hook and the key fit behind the dial."""
+    begin()
+    white = mat3("saat_plastik", aged_plastic("saat_plastik", (0.86, 0.86, 0.835), 21))
+    face = mat3("saat_kadran", aged_plastic("saat_kadran", (0.90, 0.90, 0.88), 22))
+    ink = pbr("saat_siyah", (0.022, 0.022, 0.024), rough=0.5)
+    glass = pbr("saat_cam", (0.9, 0.95, 0.95), rough=0.04)
+    glass.node_tree.nodes["Principled BSDF"].inputs["Alpha"].default_value = 0.07
+    glass.surface_render_method = "BLENDED"
+    R = 0.150
+    rim = finish(lathe("rim", [(R - 0.006, 0.0), (R, 0.0015), (R, 0.036), (R - 0.002, 0.045), (R - 0.008, 0.0515), (R - 0.014, 0.053), (R - 0.0185, 0.0515),
+                               (R - 0.0215, 0.047), (R - 0.0225, 0.040), (R - 0.0225, 0.0385)], 72, "Y"), white, 30, cube=4)
+    back = finish(lathe("in", [(R - 0.006, 0.0), (R - 0.008, 0.034), (0, 0.034)], 72, "Y"), white, 30, cube=4)
+    dial = finish(lathe("dial", [(R - 0.021, 0.0385), (0, 0.0385)], 72, "Y"), face, cube=3)
+    parts = [rim, back, dial]
+    yd = -0.0386
+    for m in range(60):
+        big = m % 5 == 0
+        ln, w = (0.0085, 0.0038) if big else (0.0060, 0.0012)
+        t = box("t", (w, 0.0003, ln), (0, 0, 0))
+        t.data.transform(Matrix.Translation(ring_pt(0.1205 - ln / 2, m * 6, yd)) @ Matrix.Rotation(math.radians(m * 6), 4, "Y"))
+        parts.append(finish(t, ink))
+    for h in range(1, 13):
+        t = text_mesh("n", str(h), 0.0285, ring_pt(0.0935, h * 30, yd), extrude=0.0002, ttf="arial.ttf")
+        set_mat(t, ink)
+        parts.append(t)
+    def hand(name, deg, ln, tail, w, dy):
+        o = box(name, (w, 0.0009, ln + tail), (0, 0, (ln - tail) / 2), 0.0003, 1)
+        o.data.transform(Matrix.Rotation(math.radians(deg), 4, "Y"))
+        o.data.transform(Matrix.Translation((0, yd - dy, 0)))
+        return finish(o, ink)
+    akrep = hand("Akrep", 305, 0.066, 0.016, 0.0062, 0.0020)              # 10:10 like the reference
+    yelk = hand("Yelkovan", 60, 0.100, 0.018, 0.0048, 0.0036)
+    san = hand("Saniye", 201, 0.098, 0.034, 0.0011, 0.0050)
+    parts.append(finish(lathe("cap", [(0.0055, 0.0386), (0.0055, 0.0440), (0.0040, 0.0452), (0, 0.0454)], 24, "Y"), ink))
+    body = join(parts, "Saat_Govde")
+    cam = finish(lathe("Cam", [(R - 0.0215, 0.0470), (0.09, 0.0484), (0.045, 0.0490), (0, 0.0492)], 72, "Y"), glass)
+    out = [body, akrep, yelk, san, cam]
+    export(out, "duvar_saati.glb")
+    if PREV:
+        studio()
+        shot(PREV + "/p_saat.png", (0, -0.02, 0), (0.28, -0.75, 0.10), 60, (700, 700))
+
+
+# ================================================================== OBJ_YANGIN_TALIMAT_PANOSU
+def build_board():
+    """40 x 60 cm printed board in a thin metal frame. Origin = wall plane; it stands 36 mm off the wall, hiding the hook."""
+    begin()
+    docs = os.path.join(PREV or OUT, "_docs")
+    red = mat3("pano_kirmizi", painted_metal("pano_kirmizi", (0.60, 0.085, 0.07), 0.15, 31))
+    alu = mat3("pano_cerceve", brushed_metal("pano_cerceve", (0.70, 0.70, 0.69), 32, dirt=0.3))
+    white = pbr("pano_yazi", (0.88, 0.87, 0.83), rough=0.55)
+    W, H, D = 0.40, 0.60, 0.036
+    parts = [finish(box("p", (W - 0.012, 0.003, H - 0.012), (0, -D + 0.0075, 0), 0.0005), red, cube=1.6)]
+    for s in (-1, 1):
+        parts.append(finish(box("fv", (0.014, D, H), (s * (W / 2 - 0.007), -D / 2, 0), 0.0025, 3), alu, cube=5))
+        parts.append(finish(box("fh", (W - 0.024, D, 0.014), (0, -D / 2, s * (H / 2 - 0.007)), 0.0025, 3), alu, cube=5))
+    yf = -D + 0.006
+    t = text_mesh("t", "YANGIN TALİMATI", 0.0405, (0, yf, H / 2 - 0.052), extrude=0.0006)
+    set_mat(t, white)
+    parts.append(t)
+    img = bpy.data.images.load(os.path.join(docs, "yangin_talimati.jpg"))
+    pw, ph = 0.330, 0.495
+    s = sheet("s", pw, ph, img, seed=5, curl=0.0008, nx=6, ny=8)
+    s.data.transform(Matrix.Translation((0, yf - 0.0004, -0.037)) @ Matrix.Rotation(math.radians(90), 4, "X"))
+    parts.append(s)
+    for x in (-1, 1):
+        for z in (-1, 1):
+            parts.append(finish(lathe("v", [(0.0046, 0), (0.0046, 0.001), (0.003, 0.0024), (0, 0.0028)], 16, "Y", (x * 0.176, yf, z * 0.276)), alu, cube=20))
+    b = join(parts, "Pano")
+    export([b], "yangin_panosu.glb")
+    if PREV:
+        studio()
+        shot(PREV + "/p_pano.png", (0, 0, 0), (0.35, -1.25, 0.05), 60, (560, 760))
+
+
+# ================================================================== OBJ_INDEKS_SS0417 (+ the look-alike SS-0471 it is confused with)
+def card(name, front, back, w=0.148, h=0.105, t=0.0006, seed=1):
+    """Standing card: front to -Y, reverse to +Y (turned over in the game), rounded and slightly bent corners. Origin = centre."""
+    r = np.random.default_rng(seed)
+    nx, ny, c = 16, 12, 0.004
+    vs, uv, fs, mi = [], [], [], []
+    k = r.uniform(0.4, 1.0, 4)
+    def pt(i, j):
+        u, v = i / nx * 2 - 1, j / ny * 2 - 1
+        x, z = u * w / 2, v * h / 2
+        ex, ez = abs(x) - (w / 2 - c), abs(z) - (h / 2 - c)
+        if ex > 0 and ez > 0:
+            q = c / max(math.hypot(ex, ez), c)
+            x, z = math.copysign(w / 2 - c + ex * q, x), math.copysign(h / 2 - c + ez * q, z)
+        bend = 0.0035 * max(0, abs(u) + abs(v) - 1.55) ** 1.5 * 6 * k[(u > 0) * 2 + (v > 0)] + 0.0012 * u * u
+        return x, bend, z
+    for side in (0, 1):
+        for j in range(ny + 1):
+            for i in range(nx + 1):
+                x, b, z = pt(i, j)
+                vs.append((x, b + (-t / 2 if side == 0 else t / 2), z))
+                uv.append(((x / w + 0.5) if side == 0 else (0.5 - x / w), z / h + 0.5))
+        for j in range(ny):
+            for i in range(nx):
+                a = side * (nx + 1) * (ny + 1) + j * (nx + 1) + i
+                f = (a, a + 1, a + nx + 2, a + nx + 1)
+                fs.append(f if side == 0 else f[::-1])
+                mi.append(side)
+    n = (nx + 1) * (ny + 1)
+    loop = [i for i in range(nx)] + [j * (nx + 1) + nx for j in range(ny)] + [ny * (nx + 1) + i for i in range(nx, 0, -1)] + [j * (nx + 1) for j in range(ny, 0, -1)]
+    for a, b in zip(loop, loop[1:] + loop[:1]):
+        fs.append((b, a, a + n, b + n))
+        mi.append(0)
+    me = bpy.data.meshes.new(name)
+    me.from_pydata(vs, [], fs)
+    l = me.uv_layers.new(name="UVMap")
+    for lp in me.loops:
+        l.data[lp.index].uv = uv[lp.vertex_index]
+    docs = os.path.join(PREV or OUT, "_docs")
+    for f in (front, back):
+        me.materials.append(pbr(f, rough=0.9, spec=0.2, img=bpy.data.images.load(os.path.join(docs, f + ".jpg"))))
+    for p, m in zip(me.polygons, mi):
+        p.material_index = m
+        p.use_smooth = True
+    o = bpy.data.objects.new(name, me)
+    bpy.context.scene.collection.objects.link(o)
+    return o
+
+
+def build_index():
+    begin()
+    rust = mat3("atac", brushed_metal("atac", (0.42, 0.29, 0.20), 41, dirt=0.8, size=256))
+    wood = pbr("altlik", (0.115, 0.066, 0.040), rough=0.65)
+    out = []
+    for i, num in enumerate(("0417", "0471")):
+        c = card("Kart_" + num, "kart_%s_on" % num, "kart_%s_arka" % num, seed=60 + i)
+        x, z, w = -0.040, 0.040, 0.0038                      # same clip on both cards: it must not give the answer away
+        y = -0.0014
+        path = [(x - w, y, z - 0.008), (x - w, y, z + 0.010), (x - w * 0.6, y, z + 0.0145), (x, y, z + 0.0158), (x + w * 0.6, y, z + 0.0145), (x + w, y, z + 0.010),
+                (x + w, y, z - 0.014), (x + w * 0.5, y, z - 0.0175), (x - w * 0.1, y, z - 0.0175), (x - w * 0.6, y, z - 0.014), (x - w * 0.62, y, z + 0.004)]
+        cl = finish(sweep("clip", path, 0.00045, 6, up=(0, 1, 0)), rust, cube=40)
+        c = join([c, cl], "Kart_" + num)
+        out.append(c)
+    base = finish(box("Altlik", (0.60, 0.034, 0.014), (0, 0, 0.007), 0.002), wood)
+    out.append(base)
+    export(out, "indeks_kartlari.glb")
+    if PREV:
+        studio()
+        base.hide_render = True
+        out[0].location = (-0.08, 0, 0.06)
+        out[1].location = (0.08, 0, 0.06)
+        shot(PREV + "/p_kart_on.png", (0, 0, 0.05), (0.05, -0.62, 0.09), 60, (900, 420))
+        out[1].location = (-0.08, 0, 0.06)
+        out[0].location = (0.08, 0, 0.06)
+        for o in out[:2]:
+            o.rotation_euler = (0, 0, math.pi)
+        shot(PREV + "/p_kart_arka.png", (0, 0, 0.05), (0.05, -0.62, 0.09), 60, (900, 420))
+
+
+# ================================================================== OBJ_NOT1
+def folded(name, img, seed, open_deg, w=0.210, h=0.297):
+    """A4 sheet that was folded in three: the middle lies flat, the outer thirds stay lifted by open_deg."""
+    s = sheet(name, w, h, img, seed=seed, curl=0.0015, nx=12, ny=24)
+    for v in s.data.vertices:
+        for sg, dg in ((1, open_deg[0]), (-1, open_deg[1])):
+            d = v.co.y * sg - h / 6
+            if d > 0:
+                a = math.radians(dg) * min(1.0, d / 0.012)
+                v.co.y = sg * (h / 6 + d * math.cos(a))
+                v.co.z += d * math.sin(a)
+    s.data.update()
+    return s
+
+
+def build_letter():
+    begin()
+    docs = os.path.join(PREV or OUT, "_docs")
+    ld = lambda f: bpy.data.images.load(os.path.join(docs, f))
+    cop = ld("fotokopi_1.jpg")
+    out = []
+    for i, (dx, dy, rz) in enumerate(((0.045, 0.030, -9.0), (0.030, 0.012, 5.0))):
+        s = folded("Fotokopi_%d" % i, cop, 70 + i, (3, 4))
+        s.data.transform(Matrix.Translation((dx, dy, 0.0002 + 0.0022 * i)) @ Matrix.Rotation(math.radians(rz), 4, "Z"))
+        out.append(s)
+    m = folded("Mektup", ld("mektup.jpg"), 75, (9, 12))
+    m.data.transform(Matrix.Translation((-0.012, -0.008, 0.0062)))
+    out.append(m)
+    export(out, "not1_mektup.glb")
+    if PREV:
+        studio()
+        shot(PREV + "/p_mektup.png", (0, 0, 0), (0.0, -0.26, 0.55), 50, (620, 760))
+
+
+only = argv[2].split(",") if len(argv) > 2 else ["dolap", "telefon", "kagit", "anahtar", "saat", "pano", "indeks", "mektup"]
+for n, f in (("dolap", build_cabinet), ("telefon", build_phone), ("kagit", build_papers), ("anahtar", build_key),
+             ("saat", build_clock), ("pano", build_board), ("indeks", build_index), ("mektup", build_letter)):
     if n in only:
         f()

@@ -1,5 +1,5 @@
 {
-    "rev":  3,
+    "rev":  4,
     "kind":  "object",
     "entries":  [
                     {
@@ -517,6 +517,7 @@
                     },
                     {
                         "id":  "OBJ_DUVAR_SAATI_HEMSIRE",
+                        "game_asset":  "Oyun_Projesi/assets/models/duvar_saati/duvar_saati.glb",
                         "name":  "Hemşire İstasyonu Duvar Saati",
                         "folder":  "Objeler/OBJ_DUVAR_SAATI_HEMSIRE",
                         "category":  "furniture",
@@ -534,6 +535,7 @@
                     },
                     {
                         "id":  "OBJ_YANGIN_TALIMAT_PANOSU",
+                        "game_asset":  "Oyun_Projesi/assets/models/yangin_panosu/yangin_panosu.glb",
                         "name":  "Yangın Talimat Panosu",
                         "folder":  "Objeler/OBJ_YANGIN_TALIMAT_PANOSU",
                         "category":  "furniture",
@@ -806,6 +808,7 @@
                     },
                     {
                         "id":  "OBJ_NOT1",
+                        "game_asset":  "Oyun_Projesi/assets/models/not1_mektup/not1_mektup.glb",
                         "name":  "Not-1 (Sıla\u0027nın Mektubu)",
                         "folder":  "Objeler/OBJ_NOT1",
                         "category":  "document",
@@ -858,6 +861,7 @@
                     },
                     {
                         "id":  "OBJ_INDEKS_SS0417",
+                        "game_asset":  "Oyun_Projesi/assets/models/indeks_kartlari/indeks_kartlari.glb",
                         "name":  "SS-0417 İndeks Kartı",
                         "folder":  "Objeler/OBJ_INDEKS_SS0417",
                         "category":  "document",

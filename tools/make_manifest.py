@@ -19,6 +19,14 @@ SLICE = {  # game id: (files, where it is used in the playable game, known devia
     "OBJ_KAGIT_SEMBOL": (["assets/models/kagit_sembol/kagit_sembol.glb"], "9A ipucu, arşiv masası (Yıl 1)", "Referans kâğıda oyundaki şiir satırları eklendi"),
     "OBJ_DUVAR_TELEFONU_KOSE": (["assets/models/duvar_telefonu/duvar_telefonu.glb", "assets/models/duvar_telefonu/ahize.glb"], "Arşivdeki Hat noktası (tüm Hat sahneleri) + eldeki ahize", "Referans hemşire köşesi telefonudur; aynı model arşivde kullanılıyor"),
     "OBJ_ANAHTAR_216": (["assets/models/anahtar_216/anahtar_216.glb"], "9B, saatin arkasındaki kanca (Yıl 0)", "Oyunda 1,5 kat ölçekli; 214/216 yazılı künye oyun metninden eklendi"),
+    # second batch
+    "CHR_NURAY_DEMIRTAS": (["assets/characters/nuray.glb"], "9C personel kapısı aralığı (Yıl 0); Bölüm 16 (oda, K2 kapısı), 19 (K2), 20 (telefon başı)", "Yüz ifadesi/göz kırpma yok; şakaklardaki kırlar referanstan daha az belirgin; kimlik kartında okunur yazı yok"),
+    "CHR_ZEKI": (["assets/characters/zeki.glb"], "Bölüm 10 (arşiv), 19 (hastane girişi)", "Yüz ifadesi/göz kırpma yok; saç referanstan biraz daha gür ve gri; kemer yeleğin altında kalıyor; kimlik kartında okunur yazı yok"),
+    "CHR_BARIS": (["assets/characters/baris.glb"], "9C personel kapısı aralığı (Yıl 0); Bölüm 12, 16, 18 (K2), 19 (giriş, K2)", "Yüz ifadesi/göz kırpma yok; ayakkabı aşınması hafif; kimlik kartında okunur yazı yok"),
+    "OBJ_DUVAR_SAATI_HEMSIRE": (["assets/models/duvar_saati/duvar_saati.glb"], "9B, hemşire istasyonu duvarı (Yıl 0); kayınca kanca ve anahtar görünür. Yıl 0 koridorunda 9A ve 9C'de de asılı", "Akrep/yelkovan sabit (çalışmaz)"),
+    "OBJ_YANGIN_TALIMAT_PANOSU": (["assets/models/yangin_panosu/yangin_panosu.glb"], "9B, aynı kanca (Yıl 1); kayınca bant izi ve ok görünür", "Talimat maddeleri oyun için yazıldı; kaynak belgede madde metni yok"),
+    "OBJ_INDEKS_SS0417": (["assets/models/indeks_kartlari/indeks_kartlari.glb"], "9C, arşiv indeks çekmecesi (Yıl 1); SS-0417 ve çeldirici SS-0471 ayrı kartlar, seçilince döner", "Ön yüzde yalnızca numara var: ayrıntı, bulmaca önceden çözülmesin diye arka yüzde"),
+    "OBJ_NOT1": (["assets/models/not1_mektup/not1_mektup.glb"], "9B, Oda 214 dolabı (Yıl 1); arka tahta açılınca belirir", "İmza oyun metnindeki gibi \"— Sıla\" (referansta V.)"),
 }
 # scenes per character come from Belgeler/H1-H2 (SCN blocks that name them)
 CHR_SCN = {
@@ -29,7 +37,8 @@ CHR_SCN = {
     "CHR_ORHAN": "01_03 02_03 04_02 08_04 19_03 19_04 20_04", "CHR_RIFAT": "07_03 16_06 19_01 20_04", "CHR_ZEKI": "02_04 09A 10_04 19_01 20_04",
     "CHR_SILA": "tüm bölümler", "CHR_ALP": "tüm bölümler + Final"}
 CHR_WAVE = {"CHR_NURAY_DEMIRTAS": 1, "CHR_ZEKI": 1, "CHR_BARIS": 1, "CHR_HALUK_ERENSOY": 2, "CHR_ECE_KARAMAN": 2, "CHR_AYSEL": 2}
-WAVE = {0: "Dikey dilim", 1: "Sıradaki: Bölüm 9 sahnelerini tamamlayanlar", 2: "Bölüm 10–20 + Final, öncelikli", 3: "Bölüm 10–20 + Final, diğer", 4: "Henüz oynanamayan Bölüm 0–8"}
+BATCH2 = {"CHR_NURAY_DEMIRTAS", "CHR_ZEKI", "CHR_BARIS", "OBJ_DUVAR_SAATI_HEMSIRE", "OBJ_YANGIN_TALIMAT_PANOSU", "OBJ_INDEKS_SS0417", "OBJ_NOT1"}
+WAVE = {0: "Dikey dilim", 1: "Bölüm 9 sahnelerini tamamlayanlar", 2: "Bölüm 10–20 + Final, öncelikli", 3: "Bölüm 10–20 + Final, diğer", 4: "Henüz oynanamayan Bölüm 0–8"}
 
 
 def glb_info(p):
@@ -62,7 +71,7 @@ for kind, ref in (("character", REF_C), ("object", REF_O)):
         name = m.get("name", d).replace("Veyra", "Sıla").replace("Kael", "Alp")
         if kind == "character":
             scn = CHR_SCN[gid]
-            wave = 0 if gid in SLICE else CHR_WAVE.get(gid, 3)
+            wave = 0 if gid in SLICE and gid not in BATCH2 else CHR_WAVE.get(gid, 3)
             prio = "hero" if wave < 3 else "normal"
             tgt = files or ["assets/characters/%s.glb" % gid[4:].lower()]
             method = "3d_model + rig"
@@ -70,7 +79,7 @@ for kind, ref in (("character", REF_C), ("object", REF_O)):
             scn = m["source"]
             ch = chapters(scn)
             prio, method = m["priority"], m["build_method"]
-            wave = 0 if gid in SLICE else 1 if 9 in ch else 4 if ch and max(ch) < 9 else 2 if prio == "hero" else 3
+            wave = 0 if gid in SLICE and gid not in BATCH2 else 1 if 9 in ch else 4 if ch and max(ch) < 9 else 2 if prio == "hero" else 3
             low = gid[4:].lower()
             tgt = files or ["assets/models/%s/%s.glb" % (low, low)]
         rows.append({"id": gid, "ref_id": d, "kind": kind, "name": name, "scenes": scn, "priority": prio, "method": method, "wave": wave,

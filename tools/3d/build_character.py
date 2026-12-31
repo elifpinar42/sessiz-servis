@@ -1,10 +1,11 @@
-"""Builds the rigged Sila / Alp GLB files.
+"""Builds the rigged character GLB files.
 
-blender -b --python tools/3d/build_character.py -- <sila|alp> <mh_assets_dir> <out_glb> [preview_dir]
+blender -b --python tools/3d/build_character.py -- <sila|alp|nuray|zeki|baris> <mh_assets_dir> <out_glb> [preview_dir]
 
 Needs: Blender 4.5 + MPFB 2.0.18 and the extracted MakeHuman CC0 packs
 (makehuman_system_assets_cc0, pants01, shirts01). See assets/LICENSES.md.
-Hair, cardigan cut, rolled sleeves, wristband, watch and all animations are generated here.
+Hair, garment cuts (cardigan, tunic, vest, hoodie), wristband, watches, badges, glasses, keyring and all
+animations are generated here. sila/alp export idle, walk, phone, sit; the staff roles export idle, walk, talk.
 """
 import sys, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -17,7 +18,9 @@ ROLE, MH, OUT = argv[0], argv[1], argv[2]
 PREV = argv[3] if len(argv) > 3 else None
 TEX = os.path.join(os.path.dirname(OUT) if not PREV else PREV, "_tex_" + ROLE)
 SILA = ROLE == "sila"
-rng = np.random.default_rng(417 if SILA else 534)
+FEM = ROLE in ("sila", "nuray")
+PLAYER = ROLE in ("sila", "alp")
+rng = np.random.default_rng({"sila": 417, "alp": 534, "nuray": 52, "zeki": 58, "baris": 24}[ROLE])
 
 bpy.ops.preferences.addon_enable(module="bl_ext.user_default.mpfb")
 from bl_ext.user_default.mpfb.services.humanservice import HumanService
@@ -32,7 +35,8 @@ SPEC = {
               "chin-width-decr": 0.2, "l-cheek-bones-incr": 0.25, "r-cheek-bones-incr": 0.25},
         skin="skins/young_caucasian_female/young_caucasian_female.mhmat", skin_tint=(0.97, 0.885, 0.80),
         brows="eyebrows/eyebrow001/eyebrow001.mhclo", lashes="eyelashes/eyelashes01/eyelashes01.mhclo",
-        shoes="clothes/shoes04/shoes04.mhclo"),
+        shoes="clothes/shoes04/shoes04.mhclo", shoe=(1.1, (0.42, 0.40, 0.40)),
+        hair=(0.215, 0.150, 0.115), scalp=(0.185, 0.135, 0.108), brow=((0.13, 0.095, 0.075), 1.15)),
     "alp": dict(
         macro=dict(gender=1.0, age=0.53, muscle=0.42, weight=0.42, proportions=0.6, height=0.55),
         face={"head-rectangular": 0.3, "chin-width-incr": 0.1, "chin-prominent-incr": 0.15, "nose-hump-incr": 0.4,
@@ -40,7 +44,42 @@ SPEC = {
               "l-cheek-bones-incr": 0.3, "r-cheek-bones-incr": 0.3, "l-cheek-volume-decr": 0.35, "r-cheek-volume-decr": 0.35},
         skin="skins/young_caucasian_male/young_caucasian_male.mhmat", skin_tint=(0.95, 0.885, 0.825),
         brows="eyebrows/eyebrow009/eyebrow009.mhclo", lashes="eyelashes/eyelashes01/eyelashes01.mhclo",
-        shoes="clothes/shoes01/shoes01.mhclo"),
+        shoes="clothes/shoes01/shoes01.mhclo", shoe=(1.25, (0.50, 0.36, 0.27)),
+        hair=(0.165, 0.125, 0.105), scalp=(0.14, 0.11, 0.095), brow=((0.13, 0.095, 0.075), 1.2),
+        beard=(1.0, (0.13, 0.10, 0.085))),
+    # ~52, medium build, composed; chestnut low bun with a few silver strands
+    "nuray": dict(
+        macro=dict(gender=0.0, age=0.77, muscle=0.45, weight=0.58, proportions=0.5, height=0.52),
+        face={"head-oval": 0.4, "nose-hump-incr": 0.3, "nose-scale-vert-incr": 0.25, "nose-point-width-decr": 0.1, "nose-width1-decr": 0.2,
+              "mouth-angles-up": 0.50, "eyebrows-angle-up": 0.22, "mouth-laugh-lines-in": 0.35, "l-cheek-bones-incr": 0.35, "r-cheek-bones-incr": 0.35,
+              "l-eye-bag-incr": 0.35, "r-eye-bag-incr": 0.35, "chin-prominent-incr": 0.15, "neck-double-incr": 0.10},
+        skin="skins/middleage_caucasian_female/x.mhmat", skin_mix=("skins/old_caucasian_female", 0.62), skin_tint=(0.93, 0.86, 0.78),
+        brows="eyebrows/eyebrow001/eyebrow001.mhclo", lashes="eyelashes/eyelashes01/eyelashes01.mhclo",
+        shoes="clothes/shoes04/shoes04.mhclo", shoe=(None, (0.86, 0.85, 0.82)),
+        hair=(0.150, 0.098, 0.072), scalp=(0.120, 0.082, 0.064), brow=((0.10, 0.072, 0.058), 1.1),
+        silver=(0.01, 0.01, 0.02, 0.02, 0.03, 0.03, 0.15, 0.20), silver_col=(0.40, 0.37, 0.35)),
+    # late 50s, thin, narrow anxious face, thinning side-combed salt-and-pepper hair
+    "zeki": dict(
+        macro=dict(gender=1.0, age=0.77, muscle=0.34, weight=0.40, proportions=0.45, height=0.47),
+        face={"head-rectangular": 0.35, "head-scale-horiz-decr": 0.35, "nose-hump-incr": 0.35, "nose-scale-vert-incr": 0.35, "nose-point-down": 0.25,
+              "l-cheek-volume-decr": 0.5, "r-cheek-volume-decr": 0.5, "l-eye-bag-incr": 0.6, "r-eye-bag-incr": 0.6, "mouth-angles-down": 0.45,
+              "mouth-laugh-lines-in": 0.5, "eyebrows-angle-down": 0.0, "eyebrows-angle-up": 0.5, "mouth-upperlip-volume-decr": 0.3},
+        skin="skins/old_caucasian_male/x.mhmat", skin_tint=(0.90, 0.865, 0.835),
+        brows="eyebrows/eyebrow009/eyebrow009.mhclo", lashes="eyelashes/eyelashes01/eyelashes01.mhclo",
+        shoes="clothes/shoes04/shoes04.mhclo", shoe=(1.1, (0.30, 0.29, 0.29)),
+        hair=(0.20, 0.175, 0.16), scalp=(0.36, 0.30, 0.265), scalp_k=0.45, brow=((0.15, 0.128, 0.115), 1.9),
+        beard=(0.38, (0.36, 0.34, 0.325)), silver=(0.45, 0.5, 0.4, 0.55, 0.5, 0.6, 0.7, 0.7)),
+    # ~24, slim, soft tired face, short messy black hair, minimal stubble
+    "baris": dict(
+        macro=dict(gender=1.0, age=0.49, muscle=0.34, weight=0.36, proportions=0.6, height=0.54),
+        face={"head-oval": 0.35, "nose-hump-incr": 0.2, "nose-scale-vert-incr": 0.15, "l-eye-bag-incr": 0.45, "r-eye-bag-incr": 0.45,
+              "eyebrows-angle-up": 0.35, "eyebrows-trans-down": 0.15, "mouth-angles-down": 0.25, "mouth-lowerlip-volume-incr": 0.3,
+              "l-eye-scale-incr": 0.2, "r-eye-scale-incr": 0.2, "l-cheek-volume-decr": 0.2, "r-cheek-volume-decr": 0.2},
+        skin="skins/young_caucasian_male/young_caucasian_male.mhmat", skin_tint=(0.96, 0.905, 0.85),
+        brows="eyebrows/eyebrow009/eyebrow009.mhclo", lashes="eyelashes/eyelashes01/eyelashes01.mhclo",
+        shoes="clothes/shoes02/shoes02.mhclo", shoe=(None, (0.74, 0.73, 0.70)),
+        hair=(0.085, 0.070, 0.062), scalp=(0.080, 0.066, 0.058), brow=((0.07, 0.056, 0.05), 1.3),
+        beard=(0.42, (0.13, 0.10, 0.085))),
 }[ROLE]
 
 # ================================================================== 1. body + rig
@@ -70,10 +109,24 @@ if SILA:
     g_pants = add("clothes/toigo_wool_pants/toigo_wool_pants.mhclo")
     g_outer = add("clothes/toigo_fisherman_sweater/toigo_fisherman_sweater.mhclo")
     garments = [g_blouse, g_pants, g_outer]
-else:
+elif ROLE == "alp":
     g_outer = add("clothes/male_casualsuit05/male_casualsuit05.mhclo")
     g_inner = add("clothes/male_casualsuit02/male_casualsuit02.mhclo")
     garments = [g_outer, g_inner]
+elif ROLE == "nuray":
+    g_outer = add("clothes/namuhekam_male_polo_shirt/namuhekam_male_polo_shirt.mhclo")
+    g_pants = add("clothes/toigo_wool_pants/toigo_wool_pants.mhclo")
+    garments = [g_outer, g_pants]
+elif ROLE == "zeki":
+    g_inner = add("clothes/male_casualsuit03/male_casualsuit03.mhclo")
+    g_pants = add("clothes/toigo_wool_pants/toigo_wool_pants.mhclo")
+    g_outer = add("clothes/toigo_fisherman_sweater/toigo_fisherman_sweater.mhclo")
+    garments = [g_inner, g_pants, g_outer]
+else:
+    g_inner = add("clothes/elvs_crude_t-shirt_male/elvs_crude_t-shirt_male.mhclo")
+    g_pants = add("clothes/male_casualsuit02/male_casualsuit02.mhclo")
+    g_outer = add("clothes/toigo_fisherman_sweater/toigo_fisherman_sweater.mhclo")
+    garments = [g_inner, g_pants, g_outer]
 meshes = [body, eyes, brows, lashes, shoes] + garments
 
 # bake object transforms, one clean armature modifier each, soles on z = 0
@@ -310,16 +363,21 @@ skin_dir = os.path.join(MH, os.path.dirname(SPEC["skin"]))
 diff = [f for f in os.listdir(skin_dir) if "diffuse" in f.lower() and f.endswith(".png")][0]
 SK = 2048
 skin = resize(load_rgba(os.path.join(skin_dir, diff))[..., :3], SK)
+if "skin_mix" in SPEC:
+    d2 = os.path.join(MH, SPEC["skin_mix"][0])
+    f2 = [f for f in os.listdir(d2) if "diffuse" in f.lower() and f.endswith(".png")][0]
+    skin += (resize(load_rgba(os.path.join(d2, f2))[..., :3], SK) - skin) * SPEC["skin_mix"][1]
 skin = skin * np.array(SPEC["skin_tint"], np.float32)
 scalp_w = weights(body, "scalp")
-if SILA:
+if FEM:
     lips_w = weights(body, "lips")
     lm = blur(raster(body, lips_w, SK), 3)[..., None]
     skin = skin * (1 - lm * np.array([0.04, 0.12, 0.10], np.float32))
 sm = blur(raster(body, scalp_w, SK), 10)[..., None]
 strand = 0.75 + 0.5 * value_noise(SK, 256, rng, 3)[..., None]
-skin = skin * (1 - sm) + sm * np.array([0.185, 0.135, 0.108] if SILA else [0.14, 0.11, 0.095], np.float32) * strand
-if not SILA:
+sm = sm * SPEC.get("scalp_k", 1.0)
+skin = skin * (1 - sm) + sm * np.array(SPEC["scalp"], np.float32) * strand
+if "beard" in SPEC:
     lips_w = weights(body, "lips")
     x, y, z = bc[:, 0], bc[:, 1], bc[:, 2]
     ez = EYE_Z
@@ -333,8 +391,8 @@ if not SILA:
     bmask = blur(raster(body, beard, SK), 8)
     dots = np.clip((rng.random((SK, SK)).astype(np.float32) - 0.45) * 2.4, 0, 1)
     dots = np.clip(blur(dots, 1) * 1.5, 0, 1) * (0.55 + 0.7 * value_noise(SK, 64, rng, 2))
-    k = (bmask * np.clip(0.26 + 0.52 * dots, 0, 0.86))[..., None]
-    skin = skin * (1 - k) + k * np.array([0.13, 0.10, 0.085], np.float32)
+    k = (bmask * np.clip(0.26 + 0.52 * dots, 0, 0.86) * SPEC["beard"][0])[..., None]
+    skin = skin * (1 - k) + k * np.array(SPEC["beard"][1], np.float32)
 pores = value_noise(SK, 512, rng, 2)
 skin_nrm = normal_from_height(resize(pores, 1024), 0.55)
 M_skin = pbr("skin", rough=0.52, spec=0.35, img=to_image(ROLE + "_skin", skin, TEX, quality=90),
@@ -364,7 +422,7 @@ def alpha_part(o, tint, name, gain):
     set_mat(o, pbr(name, rough=0.8, spec=0.1, img=im, alpha="blend", double=True))
 
 
-alpha_part(brows, (0.13, 0.095, 0.075), ROLE + "_brow", 1.15 if SILA else 1.2)
+alpha_part(brows, SPEC["brow"][0], ROLE + "_brow", SPEC["brow"][1])
 alpha_part(lashes, (0.05, 0.04, 0.035), ROLE + "_lash", 0.75)
 
 # ================================================================== 3. garments
@@ -554,8 +612,215 @@ def disc(name, center, normal, r, h, seg=14, holes=False):
     return new_mesh(name, vs, fs, [(0.5, 0.5)] * len(vs))
 
 
+def straight_legs(o, leg_r):
+    """Straight trouser leg instead of the tapered original."""
+    c = coords(o)
+    for s, sg in (("l", 1), ("r", -1)):
+        hip, knee = (np.array(v) for v in B["thigh_" + s])
+        ank = np.array(B["calf_" + s][1])
+        sel = (c[:, 0] * sg > 0.0) & (c[:, 2] < hip[2] - 0.10)
+        z = c[sel, 2]
+        axx = np.interp(z, [ank[2], knee[2], hip[2]], [ank[0], knee[0], hip[0]])
+        axy = np.interp(z, [ank[2], knee[2], hip[2]], [ank[1] - 0.005, knee[1] + 0.005, hip[1]])
+        dx, dy = c[sel, 0] - axx, c[sel, 1] - axy
+        r = np.hypot(dx, dy)
+        k = np.clip((knee[2] + 0.16 - z) / 0.22, 0, 1)
+        r2 = r * (1 - k) + np.maximum(r, leg_r) * k
+        lim = np.maximum(axx * sg - 0.006, 0.02)                 # do not cross the mid line
+        f = r2 / np.maximum(r, 1e-4)
+        dx2 = dx * f
+        inner = dx2 * sg < 0
+        dx2[inner] = np.maximum(np.abs(dx2[inner]) * -1, -lim[inner]) * sg
+        c[sel, 0], c[sel, 1] = axx + dx2, axy + dy * f
+        c[sel, 2] = np.where(z < 0.35, z - (0.35 - z) / 0.29 * (c[sel, 2].min() - 0.035), z)
+    set_coords(o, c + vert_normals(o) * 0.004)
+    smooth(o, 4, 0.5, mask=((coords(o)[:, 2] < 0.7) & (coords(o)[:, 2] > 0.09)).astype(np.float32))
+    subdivide(o)
+
+
+def tube(name, pts, r, seg=8, closed=False, flat=1.0):
+    P = [Vector(p) for p in pts]
+    n, vs, uv, fs, prev = len(P), [], [], [], None
+    for i, p in enumerate(P):
+        a = P[(i - 1) % n] if closed or i else P[0]
+        b = P[(i + 1) % n] if closed or i < n - 1 else P[-1]
+        tn = (b - a).normalized()
+        sd = (prev - tn * prev.dot(tn)).normalized() if prev is not None else tn.orthogonal().normalized()
+        prev = sd
+        up = tn.cross(sd)
+        rr = r[i] if isinstance(r, (list, tuple)) else r
+        for k in range(seg):
+            an = 2 * math.pi * k / seg
+            vs.append(p + sd * math.cos(an) * rr + up * math.sin(an) * rr * flat)
+            uv.append((k / seg, i / n))
+    for i in range(n if closed else n - 1):
+        for k in range(seg):
+            j = (k + 1) % seg
+            i2 = (i + 1) % n
+            fs.append((i * seg + k, i * seg + j, i2 * seg + j, i2 * seg + k))
+    if not closed:
+        fs += [tuple(range(seg))[::-1], tuple((n - 1) * seg + k for k in range(seg))]
+    return new_mesh(name, vs, fs, uv)
+
+
+def ball(C, ax, bx, cx, ra, rb, nt=10, np_=20):
+    vs, fs = [], []
+    for i in range(nt + 1):
+        th = math.pi * i / nt
+        for k in range(np_):
+            ph = 2 * math.pi * k / np_
+            vs.append(C + ax * math.cos(th) * ra + (bx * math.cos(ph) + cx * math.sin(ph)) * math.sin(th) * rb)
+    for i in range(nt):
+        for k in range(np_):
+            j = (k + 1) % np_
+            fs.append((i * np_ + k, (i + 1) * np_ + k, (i + 1) * np_ + j, i * np_ + j))
+    return vs, fs, [(0.5, 0.5)] * len(vs)
+
+
+TAU_ = 2 * math.pi
+
+
+def tree(*obs):
+    vs, fs = [], []
+    for o in obs:
+        k = len(vs)
+        vs += [v.co.copy() for v in o.data.vertices]
+        fs += [tuple(i + k for i in p.vertices) for p in o.data.polygons]
+    return BVHTree.FromPolygons(vs, fs)
+
+
+def even_edges(o, xmin, it=14):
+    """Smooths ragged boundary loops (arm holes) away from the middle of the garment."""
+    def f(bm):
+        vs = [v for v in bm.verts if v.is_boundary and abs(v.co.x) > xmin]
+        for _ in range(it):
+            new = {}
+            for v in vs:
+                nb = [e.other_vert(v).co for e in v.link_edges if e.is_boundary]
+                if len(nb) == 2:
+                    new[v] = v.co * 0.5 + (nb[0] + nb[1]) * 0.25
+            for v, c in new.items():
+                v.co = c
+    edit(o, f)
+
+
+def rigid(o, src, at):
+    """The whole object follows one point of the garment."""
+    v = min(src.data.vertices, key=lambda q: (q.co - Vector(at)).length_squared)
+    o.vertex_groups.clear()
+    for g in v.groups:
+        n = src.vertex_groups[g.group].name
+        if n in B:
+            o.vertex_groups.new(name=n).add(list(range(len(o.data.vertices))), g.weight, "REPLACE")
+
+
+def to_bone(o, bone):
+    o.vertex_groups.clear()
+    o.vertex_groups.new(name=bone).add(list(range(len(o.data.vertices))), 1.0, "REPLACE")
+
+
+def pocket(o, name, c, u, v, w, h, ray, lift=0.0022, n=10):
+    """Patch pocket projected on the garment, edges sewn down."""
+    bvh, c, u, v, ray = tree(o), Vector(c), Vector(u), Vector(v), Vector(ray).normalized()
+    ts = [0.0, 0.03] + [0.03 + 0.94 * i / n for i in range(1, n)] + [0.97, 1.0]
+    m, vs, uv, fs = len(ts), [], [], []
+    for j, b in enumerate(ts):
+        for i, a in enumerate(ts):
+            q = c + u * (a - 0.5) * w + v * (b - 0.5) * h
+            hit = bvh.ray_cast(q - ray * 0.2, ray, 0.4)
+            edge = i in (0, m - 1) or j in (0, m - 1)
+            y = hit[0] if hit[0] is not None else q
+            vs.append(y - ray * (-0.003 if edge else lift + (0.0012 if b > 0.88 else 0)))
+            uv.append((a * w * 9, b * h * 9))
+    for j in range(m - 1):
+        for i in range(m - 1):
+            k = j * m + i
+            fs.append((k, k + 1, k + m + 1, k + m))
+    e = new_mesh(name, vs, fs, uv)
+    nn = e.data.polygons[len(fs) // 2].normal
+    if nn.dot(ray) > 0:
+        e.data.flip_normals()
+    copy_weights(o, e)
+    return e
+
+
+def id_card_img(name, band):
+    """Plain staff card: neutral silhouette and unreadable print lines, no invented text."""
+    H, W = 384, 256
+    y, x = np.mgrid[0:H, 0:W]
+    a = np.ones((H, W, 3), np.float32) * np.array([0.90, 0.90, 0.88], np.float32)
+    a[H - 52:] = band
+    f = (np.abs(x - 128) < 62) & (y > 150) & (y < 312)
+    a[f] = (0.74, 0.77, 0.79)
+    s = (((x - 128) / 27.0) ** 2 + ((y - 250) / 35.0) ** 2 < 1) | ((((x - 128) / 56.0) ** 2 + ((y - 150) / 58.0) ** 2 < 1) & (y > 150))
+    a[s] = (0.36, 0.37, 0.39)
+    for yy, ww in ((118, 150), (92, 110), (60, 170), (40, 130)):
+        a[yy:yy + (12 if yy > 80 else 6), 128 - ww // 2:128 + ww // 2] = (0.33, 0.34, 0.37)
+    return to_image(name, a, TEX, quality=88)
+
+
+def badge(o, x, z, band, name, drop=0.030, gap=0.005, ray=(0, 1, 0)):
+    """Retractable reel + hanging card on the front of a garment."""
+    bvh = tree(o)
+    r = Vector(ray)
+    hit = lambda zz: bvh.ray_cast(Vector((x, 0, zz)) - r * 0.5, r, 1.0)
+    p, n = hit(z)[:2]
+    if n.dot(r) > 0:
+        n = -n
+    reel = disc(name + "_makara", p, n, 0.0155, 0.007, 20)
+    set_mat(reel, pbr("makara", (0.03, 0.03, 0.032), rough=0.4))
+    W, H = 0.054, 0.083
+    top = z - drop
+    ys = [hit(top - H * k / 6)[0] for k in range(7)]
+    front = min((q.y for q in ys if q is not None), default=p.y) - gap
+    strap = tube(name + "_ip", [p + n * 0.006, Vector((x, front, top - 0.004))], 0.0022, 6)
+    set_mat(strap, pbr("askim", (0.55, 0.56, 0.57), rough=0.35, metal=1.0))
+    vs, uv = [], []
+    for dy in (-0.0009, 0.0009):
+        for a, b in ((0, 0), (1, 0), (1, 1), (0, 1)):
+            vs.append((x + (a - 0.5) * W, front + dy, top - H + b * H))
+            uv.append((a, b))
+    c = new_mesh(name + "_kart", vs, [(0, 1, 2, 3), (7, 6, 5, 4), (0, 4, 5, 1), (1, 5, 6, 2), (2, 6, 7, 3), (3, 7, 4, 0)], uv)
+    set_mat(c, pbr("yaka_karti", rough=0.25, img=id_card_img(ROLE + "_kart", band)))
+    for q in (reel, strap, c):
+        rigid(q, o, p)
+        extra.append(q)
+
+
+def v_neck(o, half, depth):
+    """Cuts a V into the front; returns (x_top, z_top, 0, z_apex) for the edge bands."""
+    zt = float(coords(o)[:, 2].max())
+    za = B["neck_01"][0].z - depth
+    front_opening(o, half, zt, 0.0, za)
+    return half, zt, 0.0, za
+
+
+def v_edges(o, V, width, thick, mat, name):
+    for sx in (1, -1):
+        ln = edge_line(o, sx, *V)
+        ln = ln[ln[:, 2] > V[3] - 0.001]
+        if ln[0, 2] > V[3] + 0.002:              # the band has to start at the very tip of the cut
+            ln = np.concatenate([[[sx * 0.0005, ln[0, 1], V[3] - 0.004]], ln])
+        bd = placket(o, ln, sx, width, thick, name + ("L" if sx > 0 else "R"))
+        set_mat(bd, mat)
+        extra.append(bd)
+
+
+def cube_uvs(o, scale):
+    """Box projection for plain cloth: even weave size on every panel."""
+    me = o.data
+    uv = me.uv_layers.active or me.uv_layers.new(name="UVMap")
+    for p in me.polygons:
+        n = p.normal
+        ax = 0 if abs(n.x) > abs(n.y) and abs(n.x) > abs(n.z) else (1 if abs(n.y) >= abs(n.z) else 2)
+        a, b = ((1, 2), (0, 2), (0, 1))[ax]
+        for li in p.loop_indices:
+            co = me.vertices[me.loops[li].vertex_index].co
+            uv.data[li].uv = (co[a] * scale, co[b] * scale)
+
+
+
 extra = []
-keep_forearm_from = 0.35
 if SILA:
     # --- blouse: keep the shirt part of the suit, drop the skirt and sleeves (hidden by the cardigan)
     parts = split_loose(g_blouse)
@@ -574,29 +839,7 @@ if SILA:
     set_mat(g_blouse, pbr("gomlek", rough=0.85, img=d, nrm=n, spec=0.25, double=True))
     g_blouse.name = "Sila_Gomlek"
 
-    # --- trousers: straight leg instead of the tapered original
-    c = coords(g_pants)
-    for s, sg in (("l", 1), ("r", -1)):
-        hip, knee = (np.array(v) for v in B["thigh_" + s])
-        ank = np.array(B["calf_" + s][1])
-        sel = (c[:, 0] * sg > 0.0) & (c[:, 2] < hip[2] - 0.10)
-        z = c[sel, 2]
-        axx = np.interp(z, [ank[2], knee[2], hip[2]], [ank[0], knee[0], hip[0]])
-        axy = np.interp(z, [ank[2], knee[2], hip[2]], [ank[1] - 0.005, knee[1] + 0.005, hip[1]])
-        dx, dy = c[sel, 0] - axx, c[sel, 1] - axy
-        r = np.hypot(dx, dy)
-        k = np.clip((knee[2] + 0.16 - z) / 0.22, 0, 1)
-        r2 = r * (1 - k) + np.maximum(r, 0.088) * k
-        lim = np.maximum(axx * sg - 0.006, 0.02)                 # do not cross the mid line
-        f = r2 / np.maximum(r, 1e-4)
-        dx2 = dx * f
-        inner = dx2 * sg < 0
-        dx2[inner] = np.maximum(np.abs(dx2[inner]) * -1, -lim[inner]) * sg
-        c[sel, 0], c[sel, 1] = axx + dx2, axy + dy * f
-        c[sel, 2] = np.where(z < 0.35, z - (0.35 - z) / 0.29 * (c[sel, 2].min() - 0.035), z)
-    set_coords(g_pants, c + vert_normals(g_pants) * 0.004)
-    smooth(g_pants, 4, 0.5, mask=((coords(g_pants)[:, 2] < 0.7) & (coords(g_pants)[:, 2] > 0.09)).astype(np.float32))
-    subdivide(g_pants)
+    straight_legs(g_pants, 0.088)
     d, n = garment_tex("toigo_wool_pants", (0.215, 0.205, 0.21), "sila_pantolon", detail=0.5)
     weave = normal_from_height(value_noise(1024, 256, rng, 2) * 0.6 + value_noise(1024, 6, rng, 3) * 6.0, 0.8)
     n = to_image("sila_pantolon_n", weave, TEX, quality=85, noncolor=True)
@@ -639,7 +882,7 @@ if SILA:
     solidify(g_outer, 0.0035)
     g_outer.name = "Sila_Hirka"
     CUT = 0.62
-else:
+elif ROLE == "alp":
     # --- overshirt: jacket part of suit05; tee + jeans: suit02
     c = coords(g_outer)
     parts = split_loose(g_outer)
@@ -679,6 +922,292 @@ else:
     solidify(g_outer, 0.003)
     g_outer.name = "Alp_Gomlek"
     CUT = 0.55
+elif ROLE == "nuray":
+    # --- pale sage nurse tunic (polo cut open to a V, lengthened to the hip) + matching straight trousers
+    SAGE = (0.495, 0.565, 0.505)
+    straight_legs(g_pants, 0.080)
+    edit(g_outer, lambda bm: bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=0.0025))      # sewn seams, no gaps
+    parts = split_loose(g_outer)
+    c = coords(g_outer)
+    print("POLO", [(len(p), round(float(c[p, 2].min()), 2), round(float(c[p, 2].max()), 2)) for p in parts])
+    strip = np.zeros(len(c), bool)              # separate hem band: the shell itself becomes the hem
+    for p in parts:
+        strip[p] = c[p, 2].max() < B["spine_02"][0].z
+    delete_verts(g_outer, strip)
+    subdivide(g_outer)
+    zt = float(coords(g_outer)[:, 2].max())
+    loosen(g_outer, 0.008, 0.985, zt - 0.20)
+    c = coords(g_outer) - vert_normals(g_outer) * (0.009 * np.clip(weights(g_outer, *ARM, "clavicle_l", "clavicle_r") * 1.2, 0, 1))[:, None]
+    zb = float(c[:, 2].min())
+    hem = B["thigh_l"][0].z - 0.075
+    wz = B["spine_01"][0].z + 0.03
+    k = np.clip((wz - c[:, 2]) / (wz - zb), 0, 1) * (np.clip(weights(g_outer, *ARM) * 2, 0, 1) < 0.5)
+    c[:, 2] -= k * (zb - hem)
+    ay = body_axis(c, c[:, 2])
+    c[:, 0] *= 1 + 0.05 * k
+    c[:, 1] = ay + (c[:, 1] - ay) * (1 + 0.02 * k)
+    set_coords(g_outer, c)
+    keep_outside(g_outer, [g_pants], 0.008)
+    delete_verts(g_pants, coords(g_pants)[:, 2] > hem + 0.075)      # hidden by the tunic
+    c = coords(g_outer)                         # straight hem
+    e = np.clip((hem + 0.035 - c[:, 2]) / 0.035, 0, 1)
+    c[:, 2] += (hem - c[:, 2]) * e
+    edge = np.zeros(len(c), bool)
+    edge[list(edit(g_outer, lambda bm: [v.index for v in bm.verts if v.is_boundary and v.co.z < hem + 0.06]))] = True
+    c[edge, 2] = hem
+    set_coords(g_outer, c)
+    V = v_neck(g_outer, 0.052, 0.105)
+    weave = normal_from_height(value_noise(1024, 256, rng, 2) * 0.35 + value_noise(1024, 5, rng, 3) * 7.0, 0.7)
+    n = to_image("nuray_kumas_n", weave, TEX, quality=85, noncolor=True)
+    tone = np.array(SAGE, np.float32) * (0.93 + 0.12 * value_noise(1024, 6, rng, 3) + 0.05 * (value_noise(1024, 256, rng, 2) - 0.5))[..., None]
+    M_sage = pbr("forma", rough=0.88, img=to_image("nuray_forma", tone, TEX), nrm=n, nrm_strength=0.6, spec=0.2, double=True)
+    M_seam = pbr("forma_kenar", tuple(0.93 * q for q in SAGE), rough=0.88, spec=0.2, double=True)
+    v_edges(g_outer, V, 0.030, 0.0030, M_sage, "Nuray_Yaka")
+    # fly front from the V to the hem
+    bvh = tree(g_outer)
+    zs = np.linspace(float(coords(g_outer)[:, 2].min()) + 0.004, V[3] + 0.004, 26)
+    ln = []
+    for z in zs:
+        h = bvh.ray_cast(Vector((0.0, -0.5, z)), Vector((0, 1, 0)), 1.0)[0]
+        if h or ln:
+            ln.append((-0.013, h.y if h else ln[-1][1], z))
+    fly = placket(g_outer, np.array(ln), 1, 0.028, 0.0022, "Nuray_Pat")
+    set_mat(fly, M_sage)
+    extra.append(fly)
+    hz = hem + 0.105
+    for sx in (1, -1):
+        e = pocket(g_outer, "Nuray_Cep%d" % sx, (sx * 0.105, 0, hz), (1, 0, 0), (0, 0, 1), 0.115, 0.135, (0, 1, 0))
+        set_mat(e, M_sage)
+        extra.append(e)
+    e = pocket(g_outer, "Nuray_CepG", (0.082, 0, B["spine_03"][0].z + 0.085), (1, 0, 0), (0, 0, 1), 0.085, 0.095, (0, 1, 0))
+    set_mat(e, M_sage)
+    extra.append(e)
+    badge(g_outer, 0.082, B["spine_03"][0].z + 0.128, (0.33, 0.45, 0.40), "Nuray_Kart")
+    # keyring with the triangular tag, clipped on the left hip pocket
+    bvh = tree(g_outer, extra[-6] if len(extra) > 6 else g_outer)
+    kp = bvh.ray_cast(Vector((0.120, -0.6, hz + 0.062)), Vector((0, 1, 0)), 1.0)[0] + Vector((0, -0.007, 0))
+    metal = pbr("anahtarlik", (0.60, 0.60, 0.59), rough=0.3, metal=1.0)
+    ring = tube("r", [kp + Vector((math.cos(TAU_ * k / 20) * 0.009, 0, math.sin(TAU_ * k / 20) * 0.011)) for k in range(20)], 0.0009, 6, True)
+    tz = kp + Vector((0, -0.001, -0.034))
+    tri = [tz + Vector((math.cos(math.radians(a)) * 0.021, 0, math.sin(math.radians(a)) * 0.021)) for a in (90, 210, 330)]
+    tag = new_mesh("t", [q + Vector((0, d, 0)) for d in (-0.0011, 0.0011) for q in tri], [(0, 1, 2), (5, 4, 3), (0, 3, 4, 1), (1, 4, 5, 2), (2, 5, 3, 0)], [(0, 0)] * 6)
+    key = tube("k", [kp + Vector((0.004, 0.001, -0.010)), kp + Vector((0.007, 0.001, -0.075))], 0.0017, 6)
+    bit = tube("k2", [kp + Vector((0.006, 0.001, -0.066)), kp + Vector((0.014, 0.001, -0.067))], 0.0024, 6, flat=0.5)
+    for q_ in (ring, tag, key, bit):
+        set_mat(q_, metal)
+        rigid(q_, g_outer, kp)
+        extra.append(q_)
+    set_mat(g_outer, M_sage)
+    cube_uvs(g_outer, 2.2)
+    solidify(g_outer, 0.0022)
+    set_mat(g_pants, M_sage)
+    cube_uvs(g_pants, 2.2)
+    g_outer.name, g_pants.name = "Nuray_Forma", "Nuray_Pantolon"
+    CUT = 0.0
+elif ROLE == "zeki":
+    # --- striped shirt (suit03 without its jeans), knitted vest, dark brown trousers
+    parts = split_loose(g_inner)
+    c = coords(g_inner)
+    low = np.zeros(len(c), bool)
+    for p in parts:
+        if c[p, 2].min() < 0.4:
+            low[p] = True
+    delete_verts(g_inner, low)
+    straight_legs(g_pants, 0.079)
+    waist = float(coords(g_pants)[:, 2].max())
+    c = coords(g_inner)
+    k = np.clip((waist + 0.05 - c[:, 2]) / 0.05, 0, 1) * (1 - np.clip(weights(g_inner, *ARM) * 2, 0, 1))
+    set_coords(g_inner, c - vert_normals(g_inner) * (0.010 * k)[:, None])
+    delete_verts(g_inner, (coords(g_inner)[:, 2] < waist - 0.03) & (weights(g_inner, *ARM) < 0.3))
+    subdivide(g_inner)
+    d0 = os.path.join(MH, "clothes", "male_casualsuit03")
+    L = lum(resize(load_rgba(os.path.join(d0, "male_casualsuit03_diffuse.png"))[..., :3], 1024))
+    lo = blur(L, 10)
+    st = np.clip((L - lo) * 9 + 0.5, 0, 1)[..., None]
+    A = resize(load_rgba(os.path.join(d0, "male_casualsuit03_ao.png"))[..., :1], 1024)
+    shirt = ((1 - st) * np.array([0.58, 0.64, 0.73], np.float32) + st * np.array([0.80, 0.83, 0.87], np.float32)) * (0.35 + 0.65 * A)
+    n = to_image("zeki_gomlek_n", resize(load_rgba(os.path.join(d0, "male_casualsuit03_normal.png"))[..., :3], 1024), TEX, quality=88, noncolor=True)
+    set_mat(g_inner, pbr("gomlek_cizgili", rough=0.85, img=to_image("zeki_gomlek", shirt, TEX), nrm=n, spec=0.25, double=True))
+    subdivide(g_outer)
+    zt = float(coords(g_outer)[:, 2].max())
+    loosen(g_outer, 0.006, 0.985, zt - 0.18)
+    delete_verts(g_outer, weights(g_outer, "upperarm_l", "lowerarm_l", "hand_l", "upperarm_r", "lowerarm_r", "hand_r") > 0.42)
+    even_edges(g_outer, 0.10)
+    keep_outside(g_outer, [g_pants, g_inner], 0.0065)
+    V = v_neck(g_outer, 0.066, 0.186)      # deep enough to swallow the keyhole of the source sweater
+    d, n = garment_tex("toigo_fisherman_sweater", (0.60, 0.515, 0.415), "zeki_yelek", detail=0.35)
+    fine = normal_from_height(value_noise(1024, 256, rng, 2) + 0.4 * value_noise(1024, 128, rng, 2), 1.0)
+    M_vest = pbr("yelek", rough=0.96, img=d, nrm=to_image("zeki_yelek_n", fine, TEX, noncolor=True), nrm_strength=0.7, spec=0.12, double=True)
+    rib = np.tile((np.sin(np.arange(256) * 2 * np.pi / 16) * 0.5 + 0.5)[None, :], (256, 1)).astype(np.float32)
+    M_rib = pbr("yelek_lastik", rough=0.96, spec=0.12, double=True, img=to_image("zeki_lastik", np.array((0.565, 0.48, 0.385), np.float32) * (0.72 + 0.34 * rib)[..., None], TEX),
+                nrm=to_image("zeki_lastik_n", normal_from_height(rib, 1.2), TEX, noncolor=True))
+    v_edges(g_outer, V, 0.021, 0.0035, M_rib, "Zeki_Yaka")
+    c = coords(g_inner)                         # the shirt under the vest is never seen
+    delete_verts(g_inner, (c[:, 2] < V[3] + 0.004) & (np.abs(c[:, 0]) < 0.125) & (weights(g_inner, *ARM) < 0.25))
+    set_mat(g_outer, M_vest)
+    solidify(g_outer, 0.0045)
+    tw = np.array((0.175, 0.132, 0.110), np.float32) * (0.85 + 0.25 * value_noise(1024, 8, rng, 3) + 0.25 * (value_noise(1024, 256, rng, 2) - 0.5))[..., None]
+    nn = to_image("zeki_pantolon_n", normal_from_height(value_noise(1024, 256, rng, 2) * 0.6 + value_noise(1024, 6, rng, 3) * 6.0, 0.8), TEX, quality=85, noncolor=True)
+    set_mat(g_pants, pbr("pantolon", rough=0.92, img=to_image("zeki_pantolon", tw, TEX), nrm=nn, nrm_strength=0.7, spec=0.2, double=True))
+    # wire-frame reading glasses
+    steel = pbr("gozluk", (0.33, 0.32, 0.31), rough=0.28, metal=1.0)
+    ew = coords(eyes)
+    fr = []
+    for sg in (1, -1):
+        e = ew[ew[:, 0] * sg > 0]
+        ce = Vector((float((e[:, 0].min() + e[:, 0].max()) / 2), float(e[:, 1].min()) - 0.0135, EYE_Z - 0.004))
+        rim = [ce + Vector((math.cos(TAU_ * k / 40) * 0.0220, 0.0022 * (abs(math.cos(TAU_ * k / 40)) if math.cos(TAU_ * k / 40) * sg > 0 else 0), math.sin(TAU_ * k / 40) * 0.0195)) for k in range(40)]
+        fr.append(tube("g", rim, 0.00085, 6, True))
+        lens = new_mesh("c", [ce] + rim, [(0, k + 1, (k + 1) % 40 + 1) for k in range(40)], [(0.5, 0.5)] * 41)
+        mc = pbr("gozluk_cam", (0.9, 0.95, 0.97), rough=0.03, double=True)
+        mc.node_tree.nodes["Principled BSDF"].inputs["Alpha"].default_value = 0.08
+        mc.surface_render_method = "BLENDED"
+        set_mat(lens, mc)
+        to_bone(lens, "head")
+        extra.append(lens)
+        hx = float(np.abs(bc[:BODY_N][(np.abs(bc[:BODY_N, 2] - EYE_Z) < 0.012) & (np.abs(bc[:BODY_N, 1] - (ce.y + 0.085)) < 0.012)][:, 0]).max()) + 0.0022
+        a = ce + Vector((sg * 0.0220, 0.0022, 0.003))
+        fr.append(tube("s", [a, Vector((sg * max(hx - 0.001, abs(a.x) + 0.004), a.y + 0.012, EYE_Z)), Vector((sg * hx, ce.y + 0.060, EYE_Z)), Vector((sg * hx, ce.y + 0.100, EYE_Z - 0.002)), Vector((sg * (hx - 0.002), ce.y + 0.118, EYE_Z - 0.022))], 0.00095, 6))
+        if sg > 0:
+            xi = abs(ce.x) - 0.0220
+            fr.append(tube("b", [(xi, ce.y, ce.z + 0.004), (xi * 0.5, ce.y - 0.0015, ce.z + 0.0085), (-xi * 0.5, ce.y - 0.0015, ce.z + 0.0085), (-xi, ce.y, ce.z + 0.004)], 0.00085, 6))
+    for q_ in fr:
+        set_mat(q_, steel)
+        to_bone(q_, "head")
+        extra.append(q_)
+    badge(g_pants, 0.088, float(coords(g_outer)[:, 2].min()) + 0.012, (0.42, 0.36, 0.28), "Zeki_Kart", drop=0.022, gap=0.015)
+    g_inner.name, g_pants.name, g_outer.name = "Zeki_Gomlek", "Zeki_Pantolon", "Zeki_Yelek"
+    CUT = 1.0
+else:
+    # --- navy scrub top under a charcoal zip hoodie, dark work trousers
+    NAVY, COAL = (0.118, 0.142, 0.215), (0.205, 0.207, 0.220)
+    parts = split_loose(g_pants)
+    c = coords(g_pants)
+    top = np.zeros(len(c), bool)
+    for p in parts:
+        if c[p, 2].min() > 0.6:
+            top[p] = True
+    delete_verts(g_pants, top)
+    subdivide(g_pants)
+    set_coords(g_pants, coords(g_pants) + vert_normals(g_pants) * 0.005)
+    d, n = garment_tex("male_casualsuit02", (0.155, 0.160, 0.185), "baris_pantolon", detail=0.45, ao=0.6)
+    M_work = pbr("is_pantolonu", rough=0.88, img=d, nrm=n, spec=0.2, double=True)
+    set_mat(g_pants, M_work)
+    M_pk = pbr("is_pantolonu_cep", (0.0195, 0.0205, 0.0275), rough=0.9, spec=0.2, double=True)      # linear value of the trousers
+    # scrub top: deeper V, a little longer than the hoodie
+    subdivide(g_inner)
+    c = coords(g_inner)
+    zi = float(c[:, 2].min())
+    k = np.clip((B["spine_02"][0].z - c[:, 2]) / (B["spine_02"][0].z - zi), 0, 1) * (1 - np.clip(weights(g_inner, *ARM) * 2, 0, 1))
+    c[:, 2] -= k * (zi - (B["thigh_l"][0].z - 0.055))
+    set_coords(g_inner, c + vert_normals(g_inner) * 0.004)
+    keep_outside(g_inner, [g_pants], 0.005)
+    V = v_neck(g_inner, 0.098, 0.170)
+    tone = np.array(NAVY, np.float32) * (0.88 + 0.22 * value_noise(1024, 6, rng, 3) + 0.10 * (value_noise(1024, 256, rng, 2) - 0.5))[..., None]
+    nn = to_image("baris_kumas_n", normal_from_height(value_noise(1024, 256, rng, 2) * 0.35 + value_noise(1024, 5, rng, 3) * 7.0, 0.7), TEX, quality=85, noncolor=True)
+    M_navy = pbr("scrub", rough=0.88, img=to_image("baris_scrub", tone, TEX), nrm=nn, nrm_strength=0.6, spec=0.2, double=True)
+    v_edges(g_inner, V, 0.020, 0.0022, M_navy, "Baris_ScrubYaka")
+    set_mat(g_inner, M_navy)
+    cube_uvs(g_inner, 2.2)
+    # hoodie from the sweater
+    zt, zb = float(coords(g_outer)[:, 2].max()), float(coords(g_outer)[:, 2].min())
+    subdivide(g_outer)
+    loosen(g_outer, 0.007, 0.985, zt - 0.17)
+    c = coords(g_outer)
+    k = np.clip((zt - 0.20 - c[:, 2]) / (zt - 0.20 - zb), 0, 1) * (1 - np.clip(weights(g_outer, *ARM) * 2, 0, 1))
+    dz = zb - (B["thigh_l"][0].z - 0.015)
+    c -= vert_normals(g_outer) * (0.011 * np.clip(weights(g_outer, "upperarm_l", "upperarm_r", "clavicle_l", "clavicle_r") * 1.2, 0, 1))[:, None]
+    c[:, 2] -= k * dz
+    set_coords(g_outer, c)
+    keep_outside(g_outer, [g_pants, g_inner], 0.009)
+    zb -= dz
+    XT, XB = 0.070, 0.066
+    front_opening(g_outer, XT, zt, XB, zb)
+    cut_sleeves(g_outer, 0.60, cuff=0.17, flare=0.006, ripple=0.0045)
+    fl = np.array(COAL, np.float32) * (0.86 + 0.24 * value_noise(1024, 8, rng, 3) + 0.30 * (value_noise(1024, 256, rng, 2) - 0.5))[..., None]
+    nf = to_image("baris_polar_n", normal_from_height(value_noise(1024, 200, rng, 2) * 0.8 + value_noise(1024, 6, rng, 3) * 7.0, 0.8), TEX, quality=85, noncolor=True)
+    M_fleece = pbr("kapsonlu", rough=0.97, img=to_image("baris_polar", fl, TEX), nrm=nf, nrm_strength=0.7, spec=0.12, double=True)
+    M_zip = pbr("fermuar", (0.30, 0.30, 0.31), rough=0.35, metal=1.0)
+    for sx in (1, -1):
+        ln = edge_line(g_outer, sx, XT, zt, XB, zb)
+        bd = placket(g_outer, ln, sx, 0.013, 0.0030, "Baris_Kenar%d" % sx)
+        set_mat(bd, M_fleece)
+        z_ = placket(g_outer, ln, -sx, 0.0040, 0.0018, "Baris_Fermuar%d" % sx)
+        set_mat(z_, M_zip)
+        extra += [bd, z_]
+        e = pocket(g_outer, "Baris_Cep%d" % sx, (sx * 0.125, 0, zb + 0.125), (1, 0, 0), (0, 0, 1), 0.095, 0.140, (0, 1, 0))
+        set_mat(e, M_fleece)
+        extra.append(e)
+        t0 = Vector(ln[-5]) + Vector((sx * 0.018, -0.008, 0))       # draw string
+        cs = tree(g_outer)
+        pts = []
+        for i in range(8):
+            q_ = t0 + Vector((sx * 0.002 * i, 0, -0.020 * i))
+            h = cs.ray_cast(Vector((q_.x, -0.5, q_.z)), Vector((0, 1, 0)), 1.0)[0]
+            pts.append((q_.x, (h.y if h else q_.y) - 0.0035, q_.z))
+        st = tube("Baris_Ip%d" % sx, pts, 0.0020, 6)
+        set_mat(st, M_fleece)
+        copy_weights(g_outer, st)
+        extra.append(st)
+        # cargo pocket on the outer thigh
+        th, kn = B["thigh_l"][0], B["calf_l"][0]
+        m_ = th.lerp(kn, 0.62)
+        e = pocket(g_pants, "Baris_Kargo%d" % sx, (sx * m_.x, m_.y - 0.005, m_.z), (0, 1, 0), (0, 0, 1), 0.120, 0.165, (-sx, 0, 0), lift=0.0045)
+        set_mat(e, M_pk)
+        extra.append(e)
+        e = pocket(g_pants, "Baris_Kapak%d" % sx, (sx * m_.x, m_.y - 0.005, m_.z + 0.075), (0, 1, 0), (0, 0, 1), 0.126, 0.045, (-sx, 0, 0), lift=0.0075)
+        set_mat(e, M_pk)
+        extra.append(e)
+    # hood lying on the shoulders
+    nk = Vector(B["neck_01"][0])
+    vs, uv, fs = [], [], []
+    NS, NP = 44, 16
+    bv = tree(g_outer)
+    for i in range(NS + 1):
+        a = math.radians(-32 + 244 * i / NS)                       # front left -> back -> front right
+        bk = max(0.0, math.sin(a)) ** 1.3                           # 1 at the back
+        c0 = Vector((math.cos(a) * (0.083 + 0.004 * bk), nk.y + 0.004 + math.sin(a) * 0.074 + 0.022 * bk, nk.z + 0.022 - 0.030 * bk - 0.034 * max(0.0, -math.sin(a)) * 2))
+        out = Vector((math.cos(a), math.sin(a), 0))
+        ro, rz = 0.013 + 0.032 * bk, 0.019 + 0.068 * bk
+        for k in range(NP):
+            b_ = TAU_ * k / NP
+            fold_ = 1 + 0.10 * math.sin(3 * b_ + 5 * a) * bk
+            q_ = c0 + out * math.cos(b_) * ro * fold_ + Vector((0, 0, math.sin(b_) * rz * fold_ - 0.022 * bk * max(0.0, math.cos(b_))))
+            loc, nn_, _, dd = bv.find_nearest(q_, 0.05)
+            if loc is not None and (q_ - loc).dot(nn_) < 0.002 and math.cos(b_) > -0.4:
+                q_ = loc + nn_ * 0.002
+            vs.append(q_)
+            uv.append((i / NS * 1.3, k / NP * 0.5))
+    for i in range(NS):
+        for k in range(NP):
+            j = (k + 1) % NP
+            fs.append((i * NP + k, i * NP + j, (i + 1) * NP + j, (i + 1) * NP + k))
+    fs += [tuple(range(NP))[::-1], tuple(NS * NP + k for k in range(NP))]
+    hood = new_mesh("Baris_Kapson", vs, fs, uv)
+    subdivide(hood)
+    copy_weights(g_outer, hood)
+    set_mat(hood, M_fleece)
+    extra.append(hood)
+    set_mat(g_outer, M_fleece)
+    cube_uvs(g_outer, 2.0)
+    solidify(g_outer, 0.0040)
+    badge(g_outer, 0.092, B["spine_03"][0].z + 0.070, (0.20, 0.34, 0.52), "Baris_Kart", gap=0.010)
+    # disposable gloves tucked into the left trouser pocket
+    M_gl = pbr("eldiven", (0.80, 0.80, 0.76), rough=0.55, double=True)
+    gp = Vector((B["thigh_l"][0].x + 0.075, B["thigh_l"][0].y - 0.062, B["thigh_l"][0].z - 0.015))
+    bp = tree(g_pants)
+    for i, (dx, ln_) in enumerate(((-0.022, 0.062), (-0.010, 0.080), (0.002, 0.084), (0.014, 0.074), (0.0, 0.040))):
+        pts = []
+        for k in range(6):
+            q_ = gp + Vector((dx * (0.5 + 0.5 * k / 5), 0, -0.010 - ln_ * k / 5))
+            h = bp.ray_cast(Vector((q_.x, -0.6, q_.z)), Vector((0, 1, 0)), 1.0)[0]
+            pts.append((q_.x, (h.y if h else q_.y) - 0.004 - 0.002 * (i % 2), q_.z))
+        f_ = tube("Baris_Eldiven%d" % i, pts, [0.0085, 0.0085, 0.0078, 0.0075, 0.0070, 0.0030] if i < 4 else [0.017, 0.019, 0.018, 0.016, 0.013, 0.008], 8, flat=0.35)
+        set_mat(f_, M_gl)
+        rigid(f_, g_pants, gp)
+        extra.append(f_)
+    g_inner.name, g_pants.name, g_outer.name = "Baris_Scrub", "Baris_Pantolon", "Baris_Kapsonlu"
+    CUT = 0.60
 
 # shoes
 sd = os.path.join(MH, os.path.dirname(SPEC["shoes"]))
@@ -686,10 +1215,12 @@ sf = [f for f in os.listdir(sd) if f.endswith(".png")]
 sdif = next(f for f in sf if "diff" in f.lower() or "norm" not in f.lower() and "ao" not in f.lower())
 a = resize(load_rgba(os.path.join(sd, sdif))[..., :3], 1024)
 L = lum(a)[..., None]
-if SILA:
-    a = np.clip(L * 1.1, 0, 1) * np.array([0.42, 0.40, 0.40], np.float32)
-else:
-    a = np.clip(L * 1.25, 0, 1) * np.array([0.50, 0.36, 0.27], np.float32)
+gain, col = SPEC["shoe"]
+if gain is None:                            # white leather: keep only the local detail of the dark original
+    loc = blur(blur(L[..., 0], 30), 30) + 0.04
+    L = (1 + (np.clip(L[..., 0] / loc, 0.35, 1.35) - 1) * (0.45 if FEM else 0.24))[..., None]
+    gain = 1.0
+a = np.clip(L * gain, 0, 1 if gain != 1.0 else 1.3) * np.array(col, np.float32)
 snrm = next((f for f in sf if "norm" in f.lower()), None)
 set_mat(shoes, pbr("ayakkabi", rough=0.5, spec=0.4, double=True, img=to_image(ROLE + "_ayakkabi", a, TEX),
                    nrm=to_image(ROLE + "_ayakkabi_n", resize(load_rgba(os.path.join(sd, snrm))[..., :3], 1024), TEX, noncolor=True) if snrm else None))
@@ -703,6 +1234,16 @@ fore = np.zeros(len(bc), bool)
 for s in "lr":
     u, _ = arm_t(bc, s)
     fore |= (weights(body, "lowerarm_" + s, "hand_" + s) > 0.5) & (u > CUT - 0.16)
+if ROLE in ("nuray", "baris"):              # open V neck: the skin under it stays
+    fore |= (np.abs(bc[:, 0]) < 0.085) & (bc[:, 2] > B["neck_01"][0].z - 0.19) & (weights(body, *ARM) < 0.1)
+if not PLAYER:                              # nothing of the body may show through pocket slits
+    arm_w = weights(body, *ARM, *[g.name for g in body.vertex_groups if g.name in B and any(f in g.name for f in ("index", "middle", "ring", "pinky", "thumb"))])
+    kill |= (bc[:, 2] > 0.16) & (bc[:, 2] < B["spine_02"][0].z) & (arm_w < 0.3)
+if ROLE == "nuray":                         # shoulder and upper arm under the short sleeve
+    for s in "lr":
+        h, e = (np.array(x) for x in B["upperarm_" + s])
+        u = (bc - h) @ (e - h) / ((e - h) @ (e - h))
+        kill |= (weights(body, "upperarm_" + s, "clavicle_" + s) > 0.5) & (u < 0.52) & (np.abs(bc[:, 0]) > 0.10)
 kill |= hidden & ~fore
 scalp_keep = scalp_w.copy()
 hairbase = dup(body, "hairbase")            # untouched copy used for growing hair
@@ -714,7 +1255,7 @@ def hair_texture(name, strips=8, size=1024):
     rgb = np.zeros((size, size, 3), np.float32)
     alpha = np.zeros((size, size), np.float32)
     v = np.linspace(0, 1, size)                       # 0 tip .. 1 root
-    base = np.array([0.215, 0.150, 0.115] if SILA else [0.165, 0.125, 0.105], np.float32)
+    base = np.array(SPEC["hair"], np.float32)
     rgb[:] = base * 0.75
     sw = size // strips
     for s in range(strips):
@@ -726,6 +1267,8 @@ def hair_texture(name, strips=8, size=1024):
             xs = (conv + amp * np.sin(fr * 6.28 * v + ph)) * sw + s * sw
             w = rng.uniform(1.0, 2.6) * np.clip((v - tip) / 0.25, 0, 1) ** 0.6
             col = base * rng.uniform(0.65, 1.55)
+            if "silver" in SPEC and rng.random() < SPEC["silver"][s]:
+                col = np.array(SPEC.get("silver_col", (0.50, 0.485, 0.47)), np.float32) * rng.uniform(0.7, 1.15)
             for y in np.nonzero(v > tip)[0]:
                 a0, a1 = int(xs[y] - w[y]), int(xs[y] + w[y]) + 1
                 a0, a1 = max(a0, s * sw + 1), min(a1, (s + 1) * sw - 1)
@@ -743,8 +1286,6 @@ def grow_hair():
     tris = np.array([t.vertices[:] for t in hb.data.loop_triangles])
     tris = tris[(tris < BODY_N).all(1)]
     sc = scalp_keep[tris].min(1) > 0.5
-    if SILA:
-        pass
     st = tris[sc]
     area = np.linalg.norm(np.cross(P[st[:, 1]] - P[st[:, 0]], P[st[:, 2]] - P[st[:, 0]]), axis=1)
     obst_v, obst_f = [Vector(p) for p in P[:BODY_N]], [tuple(int(i) for i in t) for t in tris]
@@ -753,7 +1294,7 @@ def grow_hair():
         obst_v += [v.co.copy() for v in g.data.vertices]
         obst_f += [tuple(i + off for i in p.vertices) for p in g.data.polygons]
     bvh = BVHTree.FromPolygons(obst_v, obst_f)
-    n_cards = 950 if SILA else 1500
+    n_cards = {"sila": 950, "alp": 1500, "nuray": 1500, "zeki": 1500, "baris": 1900}[ROLE]
     pick = rng.choice(len(st), n_cards, p=area / area.sum())
     r1, r2 = rng.random(n_cards), rng.random(n_cards)
     s1 = np.sqrt(r1)
@@ -782,6 +1323,35 @@ def grow_hair():
             off = 0.004 + 0.014 * layer
             grav, amp, wl = 0.17, rng.uniform(0.005, 0.010), rng.uniform(0.055, 0.085)
             width = rng.uniform(0.013, 0.022)
+        elif ROLE == "nuray":                   # combed flat towards the bun
+            if p[2] < EYE_Z + 0.004 and p[1] < HEAD_C[1] + 0.030:
+                continue                            # nothing over the ears
+            seg, steps, zend = 0.011, 26, -9
+            v = BUN - p
+            v -= n * (v @ n)
+            off = 0.002 + 0.008 * layer * (0.45 + 0.55 * up)
+            grav, amp, wl = 0.0, rng.uniform(0.0004, 0.0012), rng.uniform(0.06, 0.10)
+            width = rng.uniform(0.011, 0.018)
+        elif ROLE == "zeki":                    # receding and thin on top, parted on his left, combed over to the right
+            if (front > 0.45 and abs(p[0] - 0.006) > 0.040 and p[2] > EYE_Z + 0.052) or (front > 0.45 and p[2] < EYE_Z + 0.072 and abs(p[0]) < 0.055) or (up > 0.5 and rng.random() < 0.22):
+                continue
+            sd = 1.0 if p[0] > 0.034 else -1.0
+            steps = 10
+            seg = (0.030 + 0.030 * up) * rng.uniform(0.8, 1.15) / steps
+            v = n * 0.05 + np.array([sd * 0.9 * up, 0.70 + 0.55 * front * up, -0.95 * (1 - up)]) + rng.normal(0, 0.05, 3)
+            zend, off = -9, 0.002 + 0.008 * layer * (0.55 + 0.45 * up)
+            grav, amp, wl = 0.20 - 0.14 * up * front, rng.uniform(0.0008, 0.0022), rng.uniform(0.05, 0.08)
+            width = rng.uniform(0.008, 0.013)
+        elif ROLE == "baris":                   # short, messy, a few locks fall on the forehead
+            ln = (0.026 + 0.034 * up + 0.018 * front * up) * rng.uniform(0.75, 1.25)
+            steps = 11
+            seg = ln / steps
+            mess = 0.9 * math.sin(p[0] * 55 + 1.3) + 0.7 * math.cos(p[1] * 48)
+            sweep = np.array([0.45 * mess * up + 0.25 * np.sign(p[0]) * (1 - up), -0.75 * front * up + 0.50 * (1 - front), 0.20 * up - 0.9 * (1 - up)])
+            v = n * (0.08 + 0.14 * up) + sweep * 0.95 + rng.normal(0, 0.12, 3)
+            zend, off = -9, 0.003 + 0.016 * layer * (0.35 + 0.65 * up)
+            grav, amp, wl = 0.20, rng.uniform(0.0020, 0.0045), rng.uniform(0.034, 0.052)
+            width = rng.uniform(0.010, 0.017)
         else:
             ln = (0.030 + 0.034 * up + 0.012 * front) * rng.uniform(0.8, 1.15)
             steps = 10
@@ -798,6 +1368,12 @@ def grow_hair():
             left -= 1
             if left < 0:
                 break
+            if ROLE == "nuray":
+                nn = np.array(bvh.find_nearest(Vector(path[-1]))[1])
+                v = BUN - path[-1]
+                if np.linalg.norm(v) < 0.022:
+                    break
+                v -= nn * (v @ nn)
             v = v * (1 - grav) + down * grav
             v /= np.linalg.norm(v)
             q = path[-1] + v * seg
@@ -805,6 +1381,9 @@ def grow_hair():
             if loc is not None:
                 sd = (Vector(q) - loc).dot(nn)
                 want = off * min(1.0, (k + 1) / 3)
+                cap = {"zeki": 0.002, "baris": 0.009}.get(ROLE)
+                if cap is not None and sd > want + cap:             # hair lies on the head, no spikes
+                    q = np.array(loc + nn * (want + cap))
                 if sd < want and dist < 0.06:
                     if SILA and q[2] < B["neck_01"][0].z + 0.02:
                         want = min(want, 0.008)                         # rests on the shoulder, then ends
@@ -842,6 +1421,8 @@ def grow_hair():
         side = wv * np.cos(tw)[:, None] + out * np.sin(tw)[:, None]
         w = width * (0.75 + 0.45 * np.sin(np.pi * np.clip(t * 0.9 + 0.1, 0, 1))) * 0.5
         s = rng.integers(0, 8)
+        if ROLE == "nuray":                     # silver strands only at the temples
+            s = rng.integers(6, 8) if (front > 0.4 and abs(roots[i][0]) > 0.035 and rng.random() < 0.6) else rng.integers(0, 6)
         base = len(V)
         v0 = 1.0 - 0.0
         for k in range(m):
@@ -856,6 +1437,8 @@ def grow_hair():
             if k:
                 b = base + 2 * k
                 F.append((b - 2, b - 1, b + 1, b))
+    if ROLE == "nuray":
+        add_bun(V, F, U, NR)
     o = new_mesh(ROLE.capitalize() + "_Sac", V, F, U)
     NR = np.array(NR)
     NR /= np.linalg.norm(NR, axis=1, keepdims=True)
@@ -872,6 +1455,42 @@ def grow_hair():
             g2.add([vtx.index], k, "REPLACE")
     set_mat(o, pbr("sac", rough=0.72, spec=0.18, img=hair_texture(ROLE + "_sac"), alpha=True, double=True))
     return o
+
+
+P0 = coords(hairbase)[:BODY_N]
+_sel = P0[(np.abs(P0[:, 0]) < 0.02) & (np.abs(P0[:, 2] - (EYE_Z - 0.022)) < 0.012)]
+BUN = np.array([0.0, float(_sel[:, 1].max()), EYE_Z - 0.022])       # where the low bun sits on the skull
+
+
+def add_bun(V, F, U, NR):
+    """Coiled bun: strand cards wound around a flattened ball."""
+    ax = np.array([0, 0.985, -0.17])
+    bx = np.array([1.0, 0, 0])
+    cx = np.cross(ax, bx)
+    C = BUN + ax * 0.024
+    pt = lambda th, ph, k: C + ax * math.cos(th) * 0.033 * k + (bx * math.cos(ph) + cx * math.sin(ph)) * math.sin(th) * 0.047 * k
+    for i in range(420):
+        th, ph, ln, k = rng.uniform(0.12, 1.9), rng.uniform(0, TAU_), rng.uniform(1.0, 2.0), 1 + rng.uniform(-0.03, 0.07)
+        s, w = rng.integers(0, 6), rng.uniform(0.10, 0.17)
+        k += 0.045 * math.sin(th * 7.0 + ph * 0.9)                  # rope-like coils
+        base, m = len(V), 10
+        for j in range(m + 1):
+            q, a = j / m, ph + ln * j / m
+            t2 = th + 0.28 * q
+            e = 0.35 + 0.65 * math.sin(math.pi * min(1, q * 0.9 + 0.08))
+            for sg in (-1, 1):
+                x = pt(t2 + sg * w * e, a, k)
+                V.append(x)
+                U.append(((s + (0.02 if sg < 0 else 0.98)) / 8, 0.995 - 0.7 * q))
+                nn = x - C
+                NR.append(nn / np.linalg.norm(nn))
+            if j:
+                b2 = base + 2 * j
+                F.append((b2 - 2, b2 - 1, b2 + 1, b2))
+    core = new_mesh("Nuray_Topuz", *ball(C, ax, bx, cx, 0.031, 0.044))
+    core.vertex_groups.new(name="head").add(list(range(len(core.data.vertices))), 1.0, "REPLACE")
+    set_mat(core, pbr("topuz", tuple(0.75 * c for c in SPEC["hair"]), rough=0.9, spec=0.1))
+    extra.append(core)
 
 
 hair = grow_hair()
@@ -915,9 +1534,13 @@ if SILA:
     band, _, _ = wrist_ring("Sila_Bileklik", "l", 0.90, 0.0008, 0.019)
     set_mat(band, pbr("bileklik", (0.90, 0.90, 0.87), rough=0.45, double=True))
     extra.append(band)
-else:
-    strap, c0, d = wrist_ring("Alp_SaatKayis", "l", 0.86, 0.0022, 0.017)
-    set_mat(strap, pbr("saat_kayis", (0.075, 0.045, 0.03), rough=0.65, double=True))
+elif ROLE in ("alp", "nuray"):
+    NM = ROLE.capitalize()
+    strap, c0, d = wrist_ring(NM + "_SaatKayis", "l", 0.86, 0.0022, 0.017 if ROLE == "alp" else 0.012)
+    if ROLE == "alp":
+        set_mat(strap, pbr("saat_kayis", (0.075, 0.045, 0.03), rough=0.65, double=True))
+    else:
+        set_mat(strap, pbr("saat_kayis", (0.48, 0.48, 0.47), rough=0.32, metal=1.0, double=True))
     extra.append(strap)
     # outer side of the wrist = away from the body
     hd = Vector(B["hand_l"][1]) - Vector(B["hand_l"][0])
@@ -926,10 +1549,10 @@ else:
         pn = -pn
     pn = (pn - d * pn.dot(d)).normalized()
     far = max(((v.co - c0) - d * (v.co - c0).dot(d)).dot(pn) for v in strap.data.vertices)
-    case = disc("Alp_SaatKasa", c0 + pn * (far - 0.002), pn, 0.0195, 0.0085, 28)
+    case = disc(NM + "_SaatKasa", c0 + pn * (far - 0.002), pn, 0.0195 if ROLE == "alp" else 0.0135, 0.0085 if ROLE == "alp" else 0.0065, 28)
     set_mat(case, pbr("saat_kasa", (0.45, 0.45, 0.46), rough=0.3, metal=1.0))
-    dial = disc("Alp_SaatKadran", c0 + pn * (far + 0.0052), pn, 0.0165, 0.0012, 28)
-    set_mat(dial, pbr("saat_kadran", (0.02, 0.02, 0.025), rough=0.12))
+    dial = disc(NM + "_SaatKadran", c0 + pn * (far + (0.0052 if ROLE == "alp" else 0.0033)), pn, 0.0165 if ROLE == "alp" else 0.0112, 0.0012, 28)
+    set_mat(dial, pbr("saat_kadran", (0.02, 0.02, 0.025) if ROLE == "alp" else (0.80, 0.80, 0.76), rough=0.12))
     for q in (case, dial):
         q.vertex_groups.new(name="lowerarm_l").add(list(range(len(q.data.vertices))), 1.0, "REPLACE")
         extra.append(q)
@@ -971,6 +1594,8 @@ if btns:
 bands = [o for o in bpy.data.objects if o.name.startswith("Sila_HirkaKenar")]
 if bands:
     join(bands, "Sila_HirkaKenar")
+if not PLAYER and extra:
+    join(extra, ROLE.capitalize() + "_Aksesuar")
 objs = [o for o in bpy.data.objects if o.type == "MESH"]
 for o in objs:
     o.parent = rig
@@ -1108,7 +1733,7 @@ def stance(p, arm_swing=(0.0, 0.0), br=0.0):
     """Relaxed upright stance: arms hang, forearms slightly bent and turned in."""
     for s, sg, sw in (("l", 1, arm_swing[0]), ("r", -1, arm_swing[1])):
         p.rot("clavicle_" + s, q(Y, 4 * sg))
-        out = 0.17 if SILA else 0.21
+        out = 0.17 if FEM else 0.21
         up = Vector((sg * out, 0.05, -1)).normalized()
         up = q(X, -sw) @ up
         p.aim("upperarm_" + s, up, "lowerarm_" + s)
@@ -1144,9 +1769,116 @@ TAU = 2 * math.pi
 def legs_neutral(p, tw=1.0):
     for s, sg in (("l", 1), ("r", -1)):
         hip, ank = Vector(B["thigh_" + s][0]), Vector(B["foot_" + s][0])
-        p.ik("thigh_" + s, "calf_" + s, "foot_" + s, Vector((sg * (0.088 if SILA else 0.10), ank.y, ank.z)), (sg * 0.12, -1, 0))
+        p.ik("thigh_" + s, "calf_" + s, "foot_" + s, Vector((sg * (0.088 if FEM else 0.10), ank.y, ank.z)), (sg * 0.12, -1, 0))
         r = p.acc("calf_" + s)
         p.d["foot_" + s] = r.inverted() @ q(Z, sg * 6)
+
+
+def hand_to(p, s, tgt, pole, hd, want, fingers, thumb=6):
+    """Puts one wrist at tgt; the hand points along hd and the palm faces want. Half of the twist goes to the forearm."""
+    p.d["upperarm_" + s] = I
+    p.d["lowerarm_" + s] = I
+    p.ik("upperarm_" + s, "lowerarm_" + s, "hand_" + s, tgt, pole)
+    hd, want = Vector(hd).normalized(), Vector(want)
+    rest = (Vector(B["middle_01_" + s][0]) - Vector(B["hand_" + s][0])).normalized()
+    for half in (True, False):
+        pr = p.acc("lowerarm_" + s)
+        r0 = (pr @ rest).rotation_difference(hd)
+        cur = r0 @ pr @ PALM_IN[s]
+        c1 = (cur - hd * cur.dot(hd)).normalized()
+        c2 = (want - hd * want.dot(hd)).normalized()
+        ang = math.atan2(hd.dot(c1.cross(c2)), c1.dot(c2))
+        if half:
+            lo = (p.head("hand_" + s) - p.head("lowerarm_" + s)).normalized()
+            pu = p.acc("upperarm_" + s)
+            p.d["lowerarm_" + s] = pu.inverted() @ Quaternion(lo, ang * 0.5) @ pu @ p.d["lowerarm_" + s]
+        else:
+            p.d["hand_" + s] = pr.inverted() @ Quaternion(hd, ang) @ r0 @ pr
+    for f in FINGERS + ["thumb"]:
+        for k in (1, 2, 3):
+            p.d.pop("%s_0%d_%s" % (f, k, s), None)
+    curl(p, s, fingers, thumb)
+
+
+def posture(p):
+    """Role-specific spine: Nuray upright, Zeki bent from years among the shelves, Baris drawn in."""
+    if ROLE == "nuray":
+        p.rot("spine_03", q(X, -1.5))
+    elif ROLE == "zeki":
+        p.rot("spine_01", q(X, 1.5))
+        p.rot("spine_02", q(X, 3))
+        p.rot("spine_03", q(X, 5))
+        p.rot("neck_01", q(X, 4))
+        p.rot("head", q(X, -11))
+    elif ROLE == "baris":
+        p.rot("spine_02", q(X, 2))
+        p.rot("spine_03", q(X, 6))
+        p.rot("neck_01", q(X, 4))
+        p.rot("head", q(X, -8))
+        for s, sg in (("l", 1), ("r", -1)):
+            p.rot("clavicle_" + s, q(Z, -7 * sg))
+
+
+def belly_y(z):
+    c = np.concatenate([coords(o) for o in garments])
+    m = (np.abs(c[:, 0]) < 0.06) & (np.abs(c[:, 2] - z) < 0.03)
+    return float(c[m, 1].min())
+
+
+CLASP_Z = B["spine_01"][0].z + 0.015
+CLASP_Y = belly_y(CLASP_Z) if not PLAYER else 0.0
+
+
+def clasp(p, dz=0.0):
+    """Hands folded in front of the body: left hand below, right hand over it."""
+    hand_to(p, "l", (0.062, CLASP_Y - 0.040, CLASP_Z + dz), (1, 0.5, -0.6), (-0.86, -0.12, -0.50), (0.1, 1, 0.1), [16, 20, 22, 24])
+    hand_to(p, "r", (-0.060, CLASP_Y - 0.078, CLASP_Z + 0.012 + dz), (-1, 0.5, -0.6), (0.86, -0.10, -0.50), (-0.1, 1, 0.1), [22, 24, 26, 28])
+
+
+def staff_idle(p, t, br, sway):
+    posture(p)
+    legs_neutral(p)
+    stance(p, (0.6 * sway, -0.6 * sway), br)
+    if ROLE == "nuray":
+        clasp(p, 0.002 * br)
+        p.rot("head", q(Z, 2.0 * math.sin(TAU * t + 0.8)))
+    elif ROLE == "zeki":                        # alert to a distant sound: short looks to the side
+        look = math.sin(TAU * t) ** 3
+        p.rot("head", q(Z, 9 * look), q(X, 0.8 * br))
+    else:
+        p.rot("head", q(Z, 2.5 * math.sin(TAU * t + 0.8)), q(X, 4 + 0.8 * br))
+    return p
+
+
+def a_talk(t):
+    """Conversation loop used where the character stands at an interaction point."""
+    p = Pose()
+    br, sway = math.sin(TAU * t * 2), math.sin(TAU * t)
+    p.loc = Vector((0.005 * sway, 0, -0.004))
+    posture(p)
+    legs_neutral(p)
+    stance(p, (0.6 * sway, -0.6 * sway), br)
+    lift = 0.5 - 0.5 * math.cos(TAU * t)         # 0 -> 1 -> 0
+    beat = math.sin(TAU * t * 4) * lift
+    if ROLE == "nuray":                          # calm: the hands stay folded, one short opening of the right hand
+        clasp(p, 0.002 * br)
+        a, b = Vector((-0.060, CLASP_Y - 0.078, CLASP_Z + 0.012)), Vector((-0.150, CLASP_Y - 0.150, CLASP_Z + 0.060 + 0.008 * beat))
+        k = lift ** 1.5
+        hand_to(p, "r", a.lerp(b, k), (-1, 0.5, -0.6), Vector((0.86, -0.10, -0.50)).lerp(Vector((0.35, -0.90, 0.10)), k), Vector((-0.1, 1, 0.1)).lerp(Vector((0.75, 0.1, 0.55)), k), [22, 24, 26, 28])
+        p.rot("head", q(Z, 2 * sway), q(Y, 2.5 * lift), q(X, 1.5 * math.sin(TAU * t * 3)))
+    elif ROLE == "zeki":                         # both hands close to the chest, small nervous movements
+        z = B["spine_03"][0].z + 0.02
+        for s, sg in (("l", 1), ("r", -1)):
+            hand_to(p, s, (sg * (0.075 + 0.010 * lift), CLASP_Y - 0.085, z + 0.012 * beat * sg + 0.02 * lift), (sg, 0.4, -0.9), (-sg * 0.62, -0.30, 0.55), (-sg * 0.35, 1, 0.1), [30, 34, 38, 40], 10)
+        p.rot("head", q(Z, 7 * math.sin(TAU * t) ** 3), q(X, 2.0 * math.sin(TAU * t * 3)))
+    else:                                        # open palms, low, then dropping again
+        for s, sg in (("l", 1), ("r", -1)):
+            k = 0.35 + 0.65 * lift
+            tgt = Vector((sg * (0.20 + 0.03 * lift), CLASP_Y - 0.06 - 0.07 * k, CLASP_Z - 0.02 + 0.09 * k + 0.008 * beat))
+            hand_to(p, s, tgt, (sg, 0.6, -0.7), (-sg * 0.10, -1, -0.15 + 0.15 * k), (-sg * 0.75, 0.1, 0.65 * k), [14, 18, 22, 26])
+        p.rot("head", q(Z, 5 * math.sin(TAU * t * 2) * lift), q(X, 5 - 4 * lift))
+    return p
+
 
 
 def a_idle(t):
@@ -1155,6 +1887,8 @@ def a_idle(t):
     sway = math.sin(TAU * t)
     p.loc = Vector((0.006 * sway, 0, -0.004))
     p.rot("spine_01", q(Y, -0.6 * sway))
+    if not PLAYER:
+        return staff_idle(p, t, br, sway)
     if SILA:                                    # guarded: shoulders slightly drawn in, head a little low
         p.rot("spine_03", q(X, 2.5))
     else:                                       # weight slightly forward
@@ -1165,7 +1899,7 @@ def a_idle(t):
     return p
 
 
-STRIDE = 0.72 if SILA else 0.80
+STRIDE = {"sila": 0.72, "alp": 0.80, "nuray": 0.70, "zeki": 0.62, "baris": 0.74}[ROLE]
 
 
 def a_walk(t):
@@ -1194,7 +1928,8 @@ def a_walk(t):
         p.d["foot_" + s] = r.inverted() @ q(X, pitch) @ q(Z, sg * 5)
         if u < st:
             p.rot("ball_" + s, q(X, -22 * max(0.0, (u / st - 0.72) / 0.28)))
-    sw = 13 * math.cos(TAU * t)
+    sw = {"zeki": 8, "nuray": 10, "baris": 9}.get(ROLE, 13) * math.cos(TAU * t)
+    posture(p)
     stance(p, (-sw, sw))
     p.rot("head", q(Z, 1.5 * math.cos(TAU * t)), q(X, 2))
     return p
@@ -1320,7 +2055,9 @@ sc = bpy.context.scene
 sc.render.fps = 30
 rig.animation_data_create()
 acts = {}
-for name, frames, fn, step in (("idle", 150, a_idle, 5), ("walk", 36, a_walk, 1), ("phone", 150, a_phone, 5), ("sit", 150, a_sit, 5)):
+CLIPS = [("idle", 150, a_idle, 5), ("walk", 36, a_walk, 1)]
+CLIPS += [("phone", 150, a_phone, 5), ("sit", 150, a_sit, 5)] if PLAYER else [("talk", 150, a_talk, 5)]
+for name, frames, fn, step in CLIPS:
     act = bpy.data.actions.new(name)
     act.use_fake_user = True
     rig.animation_data.action = act
@@ -1352,6 +2089,12 @@ if PREV:
     shot(PREV + "/%s_face.png" % ROLE, (0, 0, ez - 0.03), (0.22, -0.95, ez), 75, (620, 860))
     show("walk", 4)
     shot(PREV + "/%s_walk.png" % ROLE, (0, 0, HEIGHT * 0.5), (3.2, -2.7, HEIGHT * 0.55), 62, (480, 860))
+    if not PLAYER:
+        shot(PREV + "/%s_chest.png" % ROLE, (0, 0, B["spine_03"][0].z + 0.08), (0.1, -1.0, B["spine_03"][0].z + 0.15), 60, (620, 620))
+        shot(PREV + "/%s_walk2.png" % ROLE, (0, 0, HEIGHT * 0.5), (-3.2, -2.7, HEIGHT * 0.55), 62, (480, 860))
+        show("talk", 40)
+        shot(PREV + "/%s_talk.png" % ROLE, (0, 0, HEIGHT * 0.66), (-1.2, -2.6, ez), 60, (620, 860))
+if PREV and PLAYER:
     show("phone", 0)
     hs = os.path.join(PREV, "..", "glbp", "ahize.glb")
     if os.path.exists(hs):

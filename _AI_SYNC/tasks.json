@@ -106,6 +106,15 @@
             "status": "done",
             "locks": [],
             "result": "assets/characters/{sila,alp}.glb (idle/walk/phone/sit), dolap_plaka_3dugme, servis_cizelge, kagit_sembol, duvar_telefonu+ahize, anahtar_216; scripts/character.gd; tools/3d + tools/make_manifest.py. Autotest 9A..Final, 2-process ENet and 3-process lobby OK on Godot 4.8. Other 12 characters / 75 objects NOT modelled."
+        },
+        {
+            "id": "T5.5",
+            "title": "Realistic 3D batch 2: Nuray, Zeki, Baris + Ch9 clock, fire board, SS-0417 card, Not-1 letter",
+            "phase": 5,
+            "owner": "claude",
+            "status": "done",
+            "locks": [],
+            "result": "assets/characters/{nuray,zeki,baris}.glb (54 bones; idle/walk/talk), models/{duvar_saati,yangin_panosu,indeks_kartlari,not1_mektup}. NPCs placed via 'who' in data/stages_more.json (ch 10,12,16,18,19,20) and ajar staff door in 9C Y0. Gorevli/Hemsire untouched. Autotest 9A..Final, 2-process ENet, 3-process lobby, ray check OK on Godot 4.8. Not modelled: 9 characters / 71 objects. Belgeler C2 Not-1 still signed 'V.' (R8, not edited)."
         }
     ]
 }

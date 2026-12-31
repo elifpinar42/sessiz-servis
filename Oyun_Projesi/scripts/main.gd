@@ -20,7 +20,7 @@ const EV_ALLOWED := ["ev_dflag", "ev_start", "ev_chk", "ev_hat_go", "ev_vdesc", 
 const FLAG_ALLOWED := ["door_open", "doc_read", "attempts", "first_try_ok", "describe_correct", "key_found", "room_open", "letter_read", "card_open"]
 const LevelScript := preload("res://scripts/level.gd")
 const ManScript := preload("res://scripts/mannequin.gd")       # yalnizca modeli olmayan roller (Gorevli, Hemsire)
-const CharScript := preload("res://scripts/character.gd")      # rigli Sila / Alp
+const CharScript := preload("res://scripts/character.gd")      # rigli Sila / Alp / Nuray / Zeki / Baris
 const DynScript := preload("res://scripts/dyn.gd")
 const NetScript := preload("res://scripts/netrel.gd")
 
@@ -89,7 +89,7 @@ const CALL_C := [
 	{"s": 1, "t": "Biliyorum. Ben de senin yanındayım. Her zaman."},
 ]
 
-const LETTER := "Bunu okuyan kişi kimse, beni tanımıyor olabilirsin. Ama ben seni tanımıyorum diye bunu yazmaktan vazgeçmedim.\n\nBurada kayıtlar değişiyor. İnsanlar kayboluyor. Kimse sormuyor.\nBen sormaya başladım. Eğer sorularım yarım kalırsa… sen devam et.\n\nAlp'a söyle, 'kırmızı çay' dedi. O anlar.\n\n— V.\n\n(Alp'ın nefesi buğulanıyor.)"
+const LETTER := "Bunu okuyan kişi kimse, beni tanımıyor olabilirsin. Ama ben seni tanımıyorum diye bunu yazmaktan vazgeçmedim.\n\nBurada kayıtlar değişiyor. İnsanlar kayboluyor. Kimse sormuyor.\nBen sormaya başladım. Eğer sorularım yarım kalırsa… sen devam et.\n\nAlp'a söyle, 'kırmızı çay' dedi. O anlar.\n\n— Sıla\n\n(Alp'ın nefesi buğulanıyor.)"
 const LISTEN_TEXT := "Nuray: …\"V-iki-bir-dört-dört\"ü kapatın. SS'ye devredilecek.\nBarış: Sıfır… dört… bir yedi. Doğru mu?\nNuray: Doğru. Başka numara karışmasın.\nBarış: (sesi kısık) …Bu bir kız, değil mi?\nNuray: Barış.\nBarış: Tamam.\n\nSıla'nın net duyduğu: \"SS\" · \"sıfır-dört-bir-yedi\" · \"kapatılacak\". Kimin dosyası olduğunu \"iki-bir-dört-dört\"den çıkarıyor; kendi numarası olduğunu hâlâ kesin bilmiyor."
 
 # Bolum tablosu: gorevler (rol basina [anahtar, etiket]), Hat saati, ipuclari, test girdileri.
@@ -1365,6 +1365,8 @@ func _apply_reveals() -> void:
 	level.pano_node.position.z = level.HOOK_Z + 0.55 if revealed[1] else level.HOOK_Z
 	level.tile_plate.position.x = level.PLATE_X_OPEN if (key_found and role == 1) else level.PLATE_X
 	level.clock_open = revealed[role]
+	level.show_letter(letter_read)
+	level.turn_card(card_open)
 	level.apply_variant(role == 1, (door_open or stage > 0) and role == 1)
 
 
@@ -1448,6 +1450,10 @@ func ev_flag(a: Array) -> void:
 		if n == "door_open" and a[1] and role == 1:
 			var tw := create_tween()
 			tw.tween_property(level.door_pivot, "rotation:y", deg_to_rad(-100.0), 1.4)
+		elif n == "letter_read":
+			level.show_letter(a[1])
+		elif n == "card_open":
+			level.turn_card(a[1], true)
 		_update_hud()
 
 
@@ -2637,6 +2643,14 @@ func _autotest_shots2() -> void:
 		[10, 1, "hhodasi", Vector3(0, 0, 1.0), 0.0, "d18_hhodasi"],
 		[9, 1, "k2", Vector3(0, 0, 1.0), 0.0, "d17_k2"],
 		[13, 1, "mezarlik", Vector3(0, 0, 1.0), 0.0, "d20_mezarlik"],
+		[3, 1, "arsiv", Vector3(-1.6, 0, -2.6), 0.75, "n10_zeki"],
+		[5, 1, "k2", Vector3(2.4, 0, -3.0), -0.45, "n12_baris"],
+		[9, 1, "nuray", Vector3(0.6, 0, -1.7), -0.2, "n16_nuray"],
+		[9, 1, "k2", Vector3(0, 0, -2.5), 0.0, "n16_k2_kapi"],
+		[11, 1, "k2", Vector3(-1.0, 0, -2.9), 0.0, "n18_baris"],
+		[12, 1, "giris", Vector3(-1.9, 0, -2.4), 0.0, "n19_giris"],
+		[12, 1, "k2", Vector3(0, 0, -2.5), 0.0, "n19_k2"],
+		[13, 0, "koridor", Vector3(-0.3, 0, -7.6), -0.55, "n20_telefon"],
 	]
 	for v in views:
 		_start_local(v[0])

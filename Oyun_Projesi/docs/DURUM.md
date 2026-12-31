@@ -141,3 +141,31 @@ Tüm varlıkların durumu: `docs/VARLIK_MANIFESTI.md` (14 karakterden **2**, 80 
 - Çıkışta görülebilen `2 ObjectDB instances were leaked` uyarısı bu daldan önceki sürümde de var.
 - Lobi sunucusu `assets` klasörü olmadan (Docker'daki gibi) açılıyor.
 - Denenmedi: gerçek LAN/internet, dışa aktarılmış `.exe`, fare bakışı ve elle oynanış.
+
+---
+
+## GÜNCELLEME — Gerçekçi 3B, ikinci grup: Nuray, Zeki, Barış + Bölüm 9'un kalan 4 objesi (Godot 4.8)
+
+Toplam: 14 karakterden **5**, 80 objeden **9** modellendi (`docs/VARLIK_MANIFESTI.md`).
+
+**VAR (oyunda, test edildi)**
+- **Nuray, Zeki, Barış**: `assets/characters/{nuray,zeki,baris}.glb`; Sıla/Alp ile aynı 54 kemik ve aynı üretim betiği. Klipler: `idle`, `walk`, `talk`. Telefon tutmadıkları için `phone` klibi üretilmedi.
+- **Sahnedeki yerleri**: 9C'de (Yıl 0) personel kapısı gerçekten aralık; arkasındaki küçük odada Nuray ile Barış konuşur. Bölüm 10 Zeki; 12 ve 18 Barış; 16 Nuray (oda) ve Nuray + Barış (K2 kapısı); 19 Zeki + Barış (giriş), Nuray + Barış (K2); 20 Nuray (telefon başı). Bölüm 13'te yalnızca sesleri duyulduğu için figür konmadı.
+- Bölüm 10–20'de kişiler `data/stages_more.json` içindeki `who` alanıyla yerleşir (`scripts/dyn.gd`). Etkileşim kimlikleri, ağ olayları ve görev kaydı değişmedi. Kişilerin gövde çarpışması vardır; gizlenince o da kapanır.
+- **Duvar saati** (Yıl 0) ve **yangın talimatı panosu** (Yıl 1): aynı kancada; ikisi de kayınca arkasındaki ipucu görünür. Eski hazır saat modeli duvara gömülüydü ve anahtar önceden görünüyordu; düzeldi.
+- **SS-0417 / SS-0471 kartları**: çekmecenin üstünde iki ayrı kart; doğru kart açılınca döner ve "Bodrum, K2" okunur.
+- **Sıla'nın mektubu (Not-1)**: arka tahta açılınca dolapta belirir. İmza "— Sıla" (eski ad kısaltması "V." oyundan kalktı).
+
+**YOK / EKSİK**
+- Diğer 9 karakterin ve 71 objenin modeli yok. Final'deki Görevli ve Hemşire hâlâ geçici mankendir (bu gruba dahil değildi).
+- Yeni karakterler sahnede durur ya da konuşur; yürüme klibi var ve çalışıyor ama oyunda yürüdükleri bir sahne yok.
+- Yüz ifadesi, göz kırpma, dudak hareketi, saç/giysi fiziği yok. Saç kart tabanlıdır, yakında kenarlar seçilir.
+- Bölüm 10–20 odaları hâlâ ilkel geometridir; kişilerin üstündeki etiket ve renkli görev işareti duruyor.
+- Yangın talimatının maddeleri oyun için yazıldı; kaynak belgede yoktur. Nuray ve Barış'ın 9C'de aralıktan **görünmesi** de bir sahneleme kararıdır; kaynak yalnızca duyulduklarını söyler.
+- `assets/models/wall_clock` artık kullanılmıyor, depoda bırakıldı.
+
+**TEST** (Godot 4.8.stable, Windows, aynı bilgisayar)
+- İçe aktarma: hatasız. `--autotest --autotest-all` (9A → Final): geçti. Pencereli görüntü testleri: geçti.
+- İki süreçli ENet ve sunucu + iki istemcili lobi testi (9A, 127.0.0.1): geçti.
+- Göz hizasından etkileşim ışını denetimi: saat, pano, mektup dolabı, çekmece, iki kart, personel kapısı ve kişilerin bulunduğu odalardaki noktalar doğru nesneye gidiyor.
+- Denenmedi: fareyle elle oynanış, gerçek LAN/internet, dışa aktarılmış `.exe`, düşük donanımda başarım, 9B ve sonrasının iki süreçli ağ testi.

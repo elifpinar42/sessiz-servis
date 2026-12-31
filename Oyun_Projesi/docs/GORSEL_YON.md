@@ -26,7 +26,11 @@ Ortak kural: gerçek insan oranı, PBR kumaş ve deri, sade ve kullanılmış k�
 - **Sıla** (1,61 m): omuz hizasında koyu kıvırcık saç, tozlu mavi örgü hırka, krem gömlek, koyu düz pantolon, sol bilekte hasta bilekliği.
 - **Alp** (1,78 m): kısa dağınık koyu saç, kirli sakal, haki gömlek-ceket, koyu lacivert tişört, siyah kot, kahverengi ayakkabı, sol bilekte saat.
 
-**Uygulanmadı** (yalnızca niyet): Nuray, Haluk ve diğer 10 karakter. Kaynak ve öncelik sırası: `VARLIK_MANIFESTI.md`.
+- **Nuray** (1,61 m): ensede toplu koyu kestane saç, adaçayı yeşili kısa kollu forma ve pantolon, beyaz ayakkabı, yaka kartı, cepte üçgen plaketli anahtarlık, sol bilekte saat; ellerini önde kavuşturur.
+- **Zeki** (~1,73 m, hafif öne eğik): yana taranmış kır saç, yuvarlak tel gözlük, kahve-bej örgü yelek, mavi-beyaz çizgili gömlek, koyu kahve pantolon, siyah ayakkabı.
+- **Barış** (~1,80 m): alnına düşen dağınık siyah saç, kirli sakal, lacivert forma, kolları sıyrılmış antrasit kapüşonlu, koyu kargo pantolon, beyaz spor ayakkabı, cebinde eldiven.
+
+**Uygulanmadı** (yalnızca niyet): Haluk ve diğer 8 karakter. Kaynak ve öncelik sırası: `VARLIK_MANIFESTI.md`.
 
 ## Hero objeler
 Yıpranma hikâyeye hizmet eder: Yıl 1'de yalnızca ipucunu değiştiren yerler aşınır (düğme kabartmaları, telefon kablosu). Semboller her zaman ○ — △ biçimindedir ve oyun mesafesinden okunur.

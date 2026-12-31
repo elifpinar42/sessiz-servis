@@ -211,13 +211,24 @@
    "method": "3d_model + rig",
    "wave": 1,
    "ref_images": 1,
-   "model": "missing",
+   "model": "in_game",
    "target": [
     "assets/characters/baris.glb"
    ],
-   "used_in_game": "",
-   "deviations": "",
-   "facts": {}
+   "used_in_game": "9C personel kapısı aralığı (Yıl 0); Bölüm 12, 16, 18 (K2), 19 (giriş, K2)",
+   "deviations": "Yüz ifadesi/göz kırpma yok; ayakkabı aşınması hafif; kimlik kartında okunur yazı yok",
+   "facts": {
+    "assets/characters/baris.glb": {
+     "tris": 113649,
+     "mb": 7.04,
+     "clips": [
+      "idle",
+      "walk",
+      "talk"
+     ],
+     "bones": 54
+    }
+   }
   },
   {
    "id": "CHR_NURAY_DEMIRTAS",
@@ -229,13 +240,24 @@
    "method": "3d_model + rig",
    "wave": 1,
    "ref_images": 1,
-   "model": "missing",
+   "model": "in_game",
    "target": [
-    "assets/characters/nuray_demirtas.glb"
+    "assets/characters/nuray.glb"
    ],
-   "used_in_game": "",
-   "deviations": "",
-   "facts": {}
+   "used_in_game": "9C personel kapısı aralığı (Yıl 0); Bölüm 16 (oda, K2 kapısı), 19 (K2), 20 (telefon başı)",
+   "deviations": "Yüz ifadesi/göz kırpma yok; şakaklardaki kırlar referanstan daha az belirgin; kimlik kartında okunur yazı yok",
+   "facts": {
+    "assets/characters/nuray.glb": {
+     "tris": 103730,
+     "mb": 6.53,
+     "clips": [
+      "idle",
+      "walk",
+      "talk"
+     ],
+     "bones": 54
+    }
+   }
   },
   {
    "id": "CHR_ZEKI",
@@ -247,13 +269,24 @@
    "method": "3d_model + rig",
    "wave": 1,
    "ref_images": 1,
-   "model": "missing",
+   "model": "in_game",
    "target": [
     "assets/characters/zeki.glb"
    ],
-   "used_in_game": "",
-   "deviations": "",
-   "facts": {}
+   "used_in_game": "Bölüm 10 (arşiv), 19 (hastane girişi)",
+   "deviations": "Yüz ifadesi/göz kırpma yok; saç referanstan biraz daha gür ve gri; kemer yeleğin altında kalıyor; kimlik kartında okunur yazı yok",
+   "facts": {
+    "assets/characters/zeki.glb": {
+     "tris": 90024,
+     "mb": 6.7,
+     "clips": [
+      "idle",
+      "walk",
+      "talk"
+     ],
+     "bones": 54
+    }
+   }
   },
   {
    "id": "OBJ_DOLAP_ARKA_TAHTA",
@@ -283,13 +316,20 @@
    "method": "texture_only",
    "wave": 1,
    "ref_images": 0,
-   "model": "missing",
+   "model": "in_game",
    "target": [
-    "assets/models/not1/not1.glb"
+    "assets/models/not1_mektup/not1_mektup.glb"
    ],
-   "used_in_game": "",
-   "deviations": "",
-   "facts": {}
+   "used_in_game": "9B, Oda 214 dolabı (Yıl 1); arka tahta açılınca belirir",
+   "deviations": "İmza oyun metnindeki gibi \"— Sıla\" (referansta V.)",
+   "facts": {
+    "assets/models/not1_mektup/not1_mektup.glb": {
+     "tris": 1728,
+     "mb": 0.6,
+     "clips": [],
+     "bones": 0
+    }
+   }
   },
   {
    "id": "OBJ_DUVAR_SAATI_HEMSIRE",
@@ -301,13 +341,20 @@
    "method": "simple_mesh",
    "wave": 1,
    "ref_images": 1,
-   "model": "missing",
+   "model": "in_game",
    "target": [
-    "assets/models/duvar_saati_hemsire/duvar_saati_hemsire.glb"
+    "assets/models/duvar_saati/duvar_saati.glb"
    ],
-   "used_in_game": "",
-   "deviations": "",
-   "facts": {}
+   "used_in_game": "9B, hemşire istasyonu duvarı (Yıl 0); kayınca kanca ve anahtar görünür. Yıl 0 koridorunda 9A ve 9C'de de asılı",
+   "deviations": "Akrep/yelkovan sabit (çalışmaz)",
+   "facts": {
+    "assets/models/duvar_saati/duvar_saati.glb": {
+     "tris": 5692,
+     "mb": 0.46,
+     "clips": [],
+     "bones": 0
+    }
+   }
   },
   {
    "id": "OBJ_INDEKS_SS0417",
@@ -319,13 +366,20 @@
    "method": "texture_only",
    "wave": 1,
    "ref_images": 1,
-   "model": "missing",
+   "model": "in_game",
    "target": [
-    "assets/models/indeks_ss0417/indeks_ss0417.glb"
+    "assets/models/indeks_kartlari/indeks_kartlari.glb"
    ],
-   "used_in_game": "",
-   "deviations": "",
-   "facts": {}
+   "used_in_game": "9C, arşiv indeks çekmecesi (Yıl 1); SS-0417 ve çeldirici SS-0471 ayrı kartlar, seçilince döner",
+   "deviations": "Ön yüzde yalnızca numara var: ayrıntı, bulmaca önceden çözülmesin diye arka yüzde",
+   "facts": {
+    "assets/models/indeks_kartlari/indeks_kartlari.glb": {
+     "tris": 2124,
+     "mb": 0.73,
+     "clips": [],
+     "bones": 0
+    }
+   }
   },
   {
    "id": "OBJ_YANGIN_TALIMAT_PANOSU",
@@ -337,13 +391,20 @@
    "method": "texture_only",
    "wave": 1,
    "ref_images": 0,
-   "model": "missing",
+   "model": "in_game",
    "target": [
-    "assets/models/yangin_talimat_panosu/yangin_talimat_panosu.glb"
+    "assets/models/yangin_panosu/yangin_panosu.glb"
    ],
-   "used_in_game": "",
-   "deviations": "",
-   "facts": {}
+   "used_in_game": "9B, aynı kanca (Yıl 1); kayınca bant izi ve ok görünür",
+   "deviations": "Talimat maddeleri oyun için yazıldı; kaynak belgede madde metni yok",
+   "facts": {
+    "assets/models/yangin_panosu/yangin_panosu.glb": {
+     "tris": 1920,
+     "mb": 0.92,
+     "clips": [],
+     "bones": 0
+    }
+   }
   },
   {
    "id": "OBJ_YEMEK_ARABASI",

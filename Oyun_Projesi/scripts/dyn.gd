@@ -1,7 +1,8 @@
 extends Node3D
-## Bolum 10-20 + Final dunyasi: ilkel geometriden odalar (yeni model/karakter yok) ve veri tablosundan (data/stages_more.json)
+## Bolum 10-20 + Final dunyasi: ilkel geometriden odalar ve veri tablosundan (data/stages_more.json)
 ## uretilen etkilesim noktalari. Odalar ana hastane haritasindan uzakta, her biri kendi koordinat orijininde durur.
 
+const CharScript := preload("res://scripts/character.gd")
 const ORIGIN := Vector3(300.0, 0.0, 300.0)
 const H := 3.0
 
@@ -237,8 +238,42 @@ func load_stage(spots: Array) -> void:
 		mesh.material_override = _mat(col, 0.9)
 		body.add_child(mesh)
 		var lab := _text(body, String(sp["t"]), Vector3(0, 0.55, 0), 0.0045, Color(1, 0.97, 0.85))
+		var solids: Array = _add_people(body, sp["who"], bs, mesh, lab) if sp.has("who") else []
 		add_child(body)
-		spot_nodes.append({"body": body, "mesh": mesh, "label": lab, "col": col})
+		spot_nodes.append({"body": body, "mesh": mesh, "label": lab, "col": col, "solids": solids})
+
+
+## "who": [[rol, x, z, yon (derece), "idle"|"talk"], ...] oda koordinatinda. Kutu yerine kisiler durur;
+## renkli isaret kucuk kalir (gorev durumu rengi) ve etiketle birlikte baslarin ustune cikar.
+func _add_people(body: StaticBody3D, who: Array, bs: BoxShape3D, mesh: MeshInstance3D, lab: Label3D) -> Array:
+	var solids: Array = []
+	var origin := Vector3(roundf((body.position.x - ORIGIN.x) / 40.0) * 40.0, 0.0, 0.0) + ORIGIN
+	var half := 0.35
+	for w in who:
+		var at: Vector3 = origin + Vector3(float(w[1]), 0.0, float(w[2])) - body.position
+		var man := CharScript.new()
+		body.add_child(man)
+		man.setup(int(w[0]))
+		man.talking = String(w[4]) == "talk"
+		man.position = at.rotated(Vector3.UP, -body.rotation.y)
+		man.rotation.y = deg_to_rad(float(w[3])) - body.rotation.y
+		half = maxf(half, absf(man.position.x) + 0.3)
+		var sb := StaticBody3D.new()
+		var cs := CollisionShape3D.new()
+		var cap := CapsuleShape3D.new()
+		cap.radius = 0.22
+		cap.height = 1.7
+		cs.shape = cap
+		cs.position = Vector3(0, 0.85, 0)
+		sb.add_child(cs)
+		man.add_child(sb)
+		solids.append(sb)
+	if String(who[0][-1]) != "yan":           # "yan": kisi nesnenin yaninda durur, etkilesim nesnede kalir
+		bs.size = Vector3(half * 2.0, 1.7, 0.9)
+		(mesh.mesh as BoxMesh).size = Vector3(0.09, 0.09, 0.09)
+		mesh.position.y = 0.80
+		lab.position.y = 0.98
+	return solids
 
 
 func set_visible_spot(i: int, v: bool) -> void:
@@ -246,6 +281,8 @@ func set_visible_spot(i: int, v: bool) -> void:
 	var b: StaticBody3D = sn["body"]
 	b.visible = v
 	b.collision_layer = 2 if v else 0
+	for sb in sn["solids"]:
+		(sb as StaticBody3D).collision_layer = 1 if v else 0
 
 
 func set_done(i: int, done: bool) -> void:

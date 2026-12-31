@@ -120,4 +120,95 @@ for i, s in enumerate(("Halka bekler,", "çizgi izler,", "üçgen gider.")):
     hand(im, (190, 742 + i * 124), s, hf, (36, 40, 72), 1.0)
 im = fold(im, [H // 3, 2 * H // 3], [W // 2])
 im.save(os.path.join(OUT, "kagit_sembol.jpg"), quality=90)
+
+
+# ---------------------------------------------------------------- second batch (chapter 9B / 9C)
+def fire_board():
+    """Body text of the Year 1 board. General fire instructions only; the story gives no wording, no phone number and no plan."""
+    W, H = 1024, 1536
+    im = paper(W, H, (244, 242, 236), 0.30)
+    d = ImageDraw.Draw(im)
+    red, ink = (168, 24, 20), (34, 32, 32)
+    y = 60
+    for head, rows in (
+        ("YANGINI GÖRÜRSENİZ", ("Sakin olun, çevrenizdekileri uyarın.", "En yakın yangın ihbar düğmesine basın.", "Nöbetçi hemşireye ve itfaiyeye haber verin.")),
+        ("MÜDAHALE", ("Kendinizi tehlikeye atmadan söndürme", "cihazını kullanın.", "Elektrik ve oksijen vanalarını kapatın.")),
+        ("BOŞALTMA", ("Önce hastaları güvenli alana taşıyın.", "Asansörü kullanmayın, merdivenden inin.", "Kapıları kapatın, kilitlemeyin.", "Toplanma yerinde sayım yapın."))):
+        d.rectangle((50, y, W - 50, y + 86), fill=red)
+        d.text((80, y + 43), head, font=font("arialbd.ttf", 50), fill=(250, 248, 242), anchor="lm")
+        y += 130
+        for r in rows:
+            if r != "cihazını kullanın.":
+                d.ellipse((74, y + 14, 96, y + 36), fill=red)
+            d.text((122, y + 25), r, font=font("arial.ttf", 43), fill=ink, anchor="lm")
+            y += 78
+        y += 44
+    d.text((W / 2, H - 62), "BU TALİMATI GÖRÜNÜR YERDE BULUNDURUN", font=font("arialbd.ttf", 34), fill=red, anchor="mm")
+    im.save(os.path.join(OUT, "yangin_talimati.jpg"), quality=92)
+
+
+def index_card(fn, number=None, lines=()):
+    """Ruled A6 card. The number is on the front; the archive text (card_0417 in main.gd) is typed on the back."""
+    W, H = 1184, 840
+    im = paper(W, H, (233, 222, 190), 0.40)
+    d = ImageDraw.Draw(im)
+    d.line((0, 170, W, 170), fill=(196, 104, 98), width=4)
+    for y in range(248, H - 30, 78):
+        d.line((0, y, W, y), fill=(150, 172, 184), width=2)
+    if number:
+        d.text((W - 60, 100), number, font=font("courbd.ttf", 150), fill=(36, 34, 34), anchor="rm")
+    for i, t in enumerate(lines):
+        x = 60
+        for ch in t:                                       # typewriter: tiny vertical jitter and uneven ink
+            v = rnd.randint(24, 58)
+            d.text((x, 248 + i * 156 - 34 + rnd.uniform(-1.5, 1.5)), ch, font=font("courbd.ttf", 66), fill=(v, v, v), anchor="lm")
+            x += 39.6
+    im.save(os.path.join(OUT, fn), quality=92)
+
+
+LETTER = ["Bunu okuyan kişi kimse, beni tanımıyor", "olabilirsin. Ama ben seni tanımıyorum diye", "bunu yazmaktan vazgeçmedim.", "",
+          "Burada kayıtlar değişiyor. İnsanlar", "kayboluyor. Kimse sormuyor.", "Ben sormaya başladım. Eğer sorularım", "yarım kalırsa… sen devam et.", "",
+          "Alp'a söyle, 'kırmızı çay' dedi. O anlar.", "", "                                        — Sıla"]
+
+
+def letter():
+    W, H = 1240, 1754
+    im = paper(W, H, (240, 236, 224), 0.45)
+    hf = font("segoepr.ttf", 50)
+    for i, t in enumerate(LETTER):
+        if t:
+            hand(im, (120 + rnd.uniform(-8, 8), 230 + i * 104), t, hf, (30, 44, 116), 0.3)
+    fold(im, [H // 3, 2 * H // 3]).save(os.path.join(OUT, "mektup.jpg"), quality=92)
+
+
+def photocopy(fn, seed):
+    """Copy of Sila's file cover: only the number and name known from the game are readable, the rest is toner noise."""
+    W, H = 1024, 1448
+    im = paper(W, H, (226, 226, 224), 0.25)
+    d = ImageDraw.Draw(im)
+    r = random.Random(seed)
+    ink = (58, 58, 60)
+    d.rectangle((0, 0, 26, H), fill=(70, 70, 72))
+    d.text((110, 150), "DOSYA NO: V-2144/K", font=font("courbd.ttf", 54), fill=ink, anchor="lm")
+    d.text((110, 240), "AD: SILA", font=font("courbd.ttf", 54), fill=ink, anchor="lm")
+    d.line((90, 300, W - 80, 300), fill=ink, width=4)
+    l = Image.new("L", im.size, 0)
+    dl = ImageDraw.Draw(l)
+    for k in range(17):
+        x, y = 110, 370 + k * 58
+        while x < W - 170 - (k % 4) * 90:
+            w = r.randint(40, 130)
+            dl.rectangle((x, y, x + w, y + 17), fill=r.randint(70, 150))
+            x += w + 18
+    im.paste(Image.new("RGB", im.size, ink), (0, 0), l.filter(ImageFilter.GaussianBlur(5)))
+    fold(im, [H // 3, 2 * H // 3]).save(os.path.join(OUT, fn), quality=88)
+
+
+fire_board()
+index_card("kart_0417_on.jpg", "SS-0417")
+index_card("kart_0417_arka.jpg", None, ("V-2144/K — KAPATILDI", "SS-0417'ye devredildi", "Bodrum, K2"))
+index_card("kart_0471_on.jpg", "SS-0471")
+index_card("kart_0471_arka.jpg")
+letter()
+photocopy("fotokopi_1.jpg", 1)
 print("documents ->", OUT)
