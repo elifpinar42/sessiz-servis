@@ -213,7 +213,7 @@ Ayrıntı ve kaynak farkları: `docs/SENARYO_ESLEME.md`. **Üstteki eski "YOK" s
 **EKSİK**
 - 71 objenin gerçek modeli yok; odalar basit geometridir, etiketler ve renkli görev işaretleri duruyor.
 - Eş bağlantısı: 5 sn sessizlikte ekranda uyarı, 20 sn'de kopma; yaklaşık 12 sn'lik donma bağlantıyı koparmaz. Kopan eş yeniden katılabilir ama oyun Bölüm 1'den başlar.
-- 19.3'te hastaların sedyeye alınması yalnızca yazıyla anlatılır. 18.4'te hastalar görünür biçimde uyanır; ampulün içirilmesi ve monitör ritmi yazıdır. Yüz ifadesi ve dudak hareketi yok.
+- Yüz ifadesi ve dudak hareketi yok. (18.4 ve 19.3 sonraki güncellemede sahnelendi, aşağıya bakın.)
 
 **TEST** — `powershell -File tools\run_tests.ps1` (geçici kopyada)
 - `play`: bot bütün bölümleri yürüyerek ve E ile oynar; ışınlanmaz, ilerleme durumunu doğrudan yazmaz. Kilitli olması gereken her şeyi de dener. Ardından replikler kaynakla karşılaştırılır.
@@ -221,3 +221,18 @@ Ayrıntı ve kaynak farkları: `docs/SENARYO_ESLEME.md`. **Üstteki eski "YOK" s
 - Eski `--autotest-all` ve durum atlatan bölüm testleri kaldırıldı.
 - `netplay`: iki ayrı işlem, her biri yalnızca kendi rolünü oynar; Bölüm 1–20 + Final, aynı bilgisayarda (127.0.0.1), doğrudan bağlantı. Lobi sunucusu üzerinden yalnızca 9A denendi.
 - Test edilmedi: gerçek LAN/internet, dışa aktarılmış `.exe`, düşük donanım, bir insanın baştan sona oynaması.
+
+---
+
+## GÜNCELLEME — 18.4, 19.3 ve kopma testleri (`feature/realistic-3d-assets`, Godot 4.8)
+
+- **18.4 ve 19.3 sahnede.** Ayrıntı ve hâlâ yalnızca yazı olan anlar: `docs/SENARYO_ESLEME.md`. Karar bekleyen konular ve varlık sırası: `docs/KARARLAR_VE_PLAN.md`.
+- **Yeniden katılma kaldığı yerden sürdürmez.** Kopan oyuncu geri gelince oyun iki taraf için de **Bölüm 1'den** başlar; o ana kadarki ilerleme gider. Kayıt ve devam etme özelliği yoktur.
+- Ampul, monitör ekranı ve sedye kodla kurulan basit geometridir, gerçek model değildir.
+
+**TEST** — `tools\run_tests.ps1` içindeki yeni gruplar
+- `drop`: iki ayrı işlem. Biri penceresini kapatır, işlemi öldürülür ya da 12 sn donar (oyunda ve bölüm açılırken); doğrudan bağlantı, ayrıca kapatma ve çökme için lobi. Kalan taraf yalnızca oyuncunun gördüğünü okur: uyarı satırı, menü ve lobi yazısı, bölüm. Çökmeden sonra üçüncü bir işlem yeniden katılır; Bölüm 5'te kopan oyunun Bölüm 1'den başladığı sınanır. Süreleri test ölçer, oyunun koduna ölçüm satırı eklenmez.
+- `skip`: 18 ve 19, geç tuşuna sürekli basılarak. Sahnedeki olayların tamamı yine sırasıyla gerçekleşmelidir.
+- `scenes`: 18 ve 19 pencerede, görüntülerle.
+- Her olay, sahnedeki durum ölçülünce yazılır: ampul dudağa 4 cm'den yakın mı, ritim düzenli mi, gözler açık mı, hasta sedyenin üstünde ve Barış yanında mı.
+- Özet, sonuçları beş gruba ayırır: içe aktarma, tek oyunculu, pencereli, iki oyunculu, kopma ve yeniden katılma.

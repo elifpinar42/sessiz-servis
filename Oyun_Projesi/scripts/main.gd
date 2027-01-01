@@ -377,6 +377,8 @@ func _ready() -> void:
 		_autotest_shots2()
 	elif "--autotest-shots" in args:
 		_autotest_shots()
+	elif "--drop" in args:
+		_autotest_drop("--autotest-host" in args)
 	elif "--autotest-host" in args:
 		_autotest_net(true)
 	elif "--autotest-client" in args:
@@ -1531,10 +1533,7 @@ func _start(st: int = 0) -> void:
 	if _is_dyn():
 		dyn.load_stage(Array(STAGES[stage].get("spots", [])))
 		dyn.load_actors(Array(STAGES[stage].get("actors", [])))
-		for p in dyn.patients:
-			p.visible = not bool(STAGES[stage].get("k2_empty", false))
-			if p is CharScript:
-				p.wake = 0.0
+		dyn.reset_k2(STAGES[stage])
 	else:
 		dyn.show_phone([], false)            # onceki bolumun telefonu kalmasin
 		level.set_stage(stage)
@@ -3600,18 +3599,14 @@ func _staff_state() -> Array:
 	return [absf(level.staff_door.rotation.y) > 0.1, seen, level.listen_body.collision_layer == 2]
 
 
-func _autotest_net(is_host: bool) -> void:
-	# --play=1,2,...: iki surecte bot, her taraf yalnizca kendi rolunu yuruyerek oynar. Secenek yoksa 9A'nin eski ag denetimi.
-	var plays: Array = Array(OS.get_cmdline_user_args()).filter(func(a): return a.begins_with("--play="))
-	_t_begin(110.0 if plays.is_empty() else 600.0)
-	scn.bot = not plays.is_empty()                   # ilk sahne baglanir baglanmaz baslayabilir
-	await get_tree().create_timer(0.8).timeout
+## Iki tarafi da oyuncunun kullandigi yoldan baglar: dogrudan (_host/_join) ya da lobi sunucusu (--lobby).
+func _net_connect(is_host: bool, any_stage: bool) -> bool:
 	var tag := "host" if is_host else "client"
 	var lobby_mode: bool = "--lobby" in OS.get_cmdline_user_args()
 	if lobby_mode:
 		if not is_host:
 			await get_tree().create_timer(3.0).timeout
-		_connect_server("127.0.0.1")
+		_connect_server("127.0.0.1:%d" % _port())
 		var up: bool = await _wait_for(func(): return relay and modal == "lobby", 15.0)
 		print("NET[", tag, "] lobiye girdi=", up)
 		if is_host:
@@ -3629,7 +3624,18 @@ func _autotest_net(is_host: bool) -> void:
 		_join("127.0.0.1")
 	var ok: bool = await _wait_for(func(): return phase == Phase.FAZ1, 20.0)
 	print("NET[", tag, "] baglandi=", ok, " role=", role)
-	_chk(ok and (stage == ORDER[0] or not plays.is_empty()) and role == (0 if is_host else 1), "NET[%s] baglandi, bolum acildi" % tag)
+	_chk(ok and (stage == ORDER[0] or any_stage) and role == (0 if is_host else 1), "NET[%s] baglandi, bolum acildi" % tag)
+	return ok
+
+
+func _autotest_net(is_host: bool) -> void:
+	# --play=1,2,...: iki surecte bot, her taraf yalnizca kendi rolunu yuruyerek oynar. Secenek yoksa 9A'nin eski ag denetimi.
+	var plays: Array = Array(OS.get_cmdline_user_args()).filter(func(a): return a.begins_with("--play="))
+	_t_begin(110.0 if plays.is_empty() else 600.0)
+	scn.bot = not plays.is_empty()                   # ilk sahne baglanir baglanmaz baslayabilir
+	await get_tree().create_timer(0.8).timeout
+	var tag := "host" if is_host else "client"
+	var ok: bool = await _net_connect(is_host, not plays.is_empty())
 	if not ok:
 		_t_end("NET[%s]" % tag)
 		return
@@ -3673,6 +3679,129 @@ func _autotest_net(is_host: bool) -> void:
 	_chk(ok, "NET[%s] bolum iki tarafta da bitti" % tag)
 	await get_tree().create_timer(1.0).timeout
 	_t_end("NET[%s] 9A" % tag)
+
+
+# ------------------------------------------------------------ kopma testi (--autotest-host|client --drop --case=.. --leave=host|client [--lobby])
+func _opt(key: String, def: String = "") -> String:
+	for a in OS.get_cmdline_user_args():
+		if a.begins_with("--%s=" % key):
+			return a.substr(key.length() + 3)
+	return def
+
+
+## Iki gercek surec. Giden taraf penceresini kapatir (quit), sureci oldurulur (crash) ya da 12 sn donar (freeze; load: bolum acilirken).
+## Kalan taraf yalnizca oyuncunun gordugunu okur: uyari satiri, menu / lobi yazisi, bolum. Sureler burada olculur, oyunun icine ek satir girmez.
+## Ayrilmadan hemen onceki "gidiyorum" iletisi oyunun sohbetinden gider; kalan taraf saati onunla baslatir.
+func _autotest_drop(is_host: bool) -> void:
+	var what := _opt("case")
+	var tag := "%s %s" % [what, "host" if is_host else "client"]
+	var leaver: bool = _opt("leave") == ("host" if is_host else "client")
+	var lobby_mode: bool = "--lobby" in OS.get_cmdline_user_args()
+	_t_begin(150.0)
+	await get_tree().create_timer(0.8).timeout
+	var ok: bool = await _net_connect(is_host, true)
+	if not ok:
+		_t_end("KOPMA[%s]" % tag)
+		return
+	_chk(stage == ORDER[0] and String(STAGES[stage]["id"]) == "1", "%s: baglaninca Bolum 1 acildi (%s)" % [tag, STAGES[stage]["id"]])
+	_ack()
+	if what == "rejoin":                                # cokmeden sonra geri gelen oyuncu
+		_chk(chk[0].values().count(true) + chk[1].values().count(true) == 0 and dflags.is_empty(), "%s: ilerleme yok, bastan basladi" % tag)
+		ok = await _wait_for(func(): return chat_log.any(func(c): return c["text"] == "hosgeldin"), 20.0)
+		_chk(ok, "%s: kalan oyuncudan ileti geldi" % tag)
+		_net_do("ev_chat", [role, "geldim"])
+		await get_tree().create_timer(2.0).timeout
+		_t_end("KOPMA[%s]" % tag)
+		return
+	var st := 0                                         # kopma Bolum 5'te denenir: yeniden katilinca 1'e donuldugu boyle gorulur
+	while String(STAGES[st]["id"]) != "5":
+		st += 1
+	if is_host:
+		await _wait_ack()
+		_go_stage(st)
+	var t_end := Time.get_ticks_msec() + 20000
+	while stage != st and Time.get_ticks_msec() < t_end:
+		await get_tree().process_frame
+	_chk(stage == st, "%s: iki taraf Bolum 5'te" % tag)
+	var said := func(x: String) -> bool: return chat_log.any(func(c): return c["text"] == x)
+	if leaver:
+		if what != "load":
+			await get_tree().create_timer(3.0).timeout
+		_net_do("ev_chat", [role, "gidiyorum"])
+		await get_tree().create_timer(0.3).timeout
+		if what == "quit":
+			print("KOPMA[%s] %s (%d kontrol)" % [tag, "OK" if _t_ok() else "BASARISIZ:", t_checks])
+			if _t_ok():
+				get_tree().root.propagate_notification(NOTIFICATION_WM_CLOSE_REQUEST)     # pencerenin X dugmesi
+			else:
+				get_tree().quit(1)
+			return
+		if what == "crash":
+			print("COKUYOR ", tag)
+			OS.kill(OS.get_process_id())
+			return
+		OS.delay_msec(12000)
+		ok = await _wait_for(func(): return said.call("buradasin"), 20.0)
+		_chk(ok and net and _has_partner() and stage == st and phase == Phase.FAZ1, "%s: 12 sn dondu, baglanti ve bolum duruyor" % tag)
+		_net_do("ev_chat", [role, "buradayim"])
+		await get_tree().create_timer(2.0).timeout
+		_t_end("KOPMA[%s]" % tag)
+		return
+	ok = false
+	while not ok and Time.get_ticks_msec() < t_end + 20000:
+		ok = said.call("gidiyorum")
+		await get_tree().process_frame
+	_chk(ok, "%s: esin son iletisi geldi" % tag)
+	var t0 := Time.get_ticks_msec()
+	var warn := -1.0
+	var gone := -1.0
+	var back := -1.0
+	var wtext := ""
+	while gone < 0.0 and back < 0.0 and Time.get_ticks_msec() - t0 < 30000:
+		await get_tree().process_frame
+		var s := (Time.get_ticks_msec() - t0) / 1000.0
+		if link_gone or phase == Phase.MENU:
+			gone = s
+		elif link_label.visible and warn < 0.0:
+			warn = s
+			wtext = link_label.text
+		elif warn >= 0.0 and not link_label.visible:
+			back = s
+	print("  SURE %s: uyari %.1f sn, kopma %.1f sn, geri donus %.1f sn" % [tag, warn, gone, back])
+	if what in ["crash", "freeze", "load"]:
+		_chk(warn > 3.0 and warn < 8.0 and wtext.contains("yanıt yok"), "%s: 5 sn sessizlikte uyari (%.1f sn) '%s'" % [tag, warn, wtext])
+	if what in ["freeze", "load"]:
+		_chk(gone < 0.0 and back > 10.0 and back < 16.0, "%s: donma bitince uyari kalkti, kopma olmadi" % tag)
+		_net_do("ev_chat", [role, "buradasin"])
+		ok = await _wait_for(func(): return said.call("buradayim"), 20.0)
+		_chk(ok and net and _has_partner() and stage == st and phase == Phase.FAZ1, "%s: oyun ayni bolumde iki yonlu suruyor" % tag)
+		_t_end("KOPMA[%s]" % tag)
+		return
+	if what == "quit":
+		_chk(gone >= 0.0 and gone < 3.0, "%s: kapanan oyun hemen anlasildi (%.1f sn)" % [tag, gone])
+	else:
+		_chk(gone > 17.0 and gone < 25.0, "%s: coken oyun 20 sn'de kopmus sayildi (%.1f sn)" % [tag, gone])
+	await get_tree().create_timer(0.5).timeout
+	if lobby_mode:
+		_chk(modal == "lobby" and (lobby_status.text.contains("ayrıldı") or lobby_status.text.contains("koptu")), "%s: lobiye dondu: '%s'" % [tag, lobby_status.text])
+	elif is_host:
+		_chk(link_label.visible and link_label.text.contains("bağlantısı koptu") and stage == st and phase == Phase.FAZ1, "%s: oyunda kaldi, yazi: '%s'" % [tag, link_label.text])
+	else:
+		_chk(modal == "menu" and menu_status.text.contains("bağlantı koptu"), "%s: ana menuye dondu: '%s'" % [tag, menu_status.text])
+	if what == "crash" and is_host:
+		var my := run_id
+		if lobby_mode:
+			_lobby_create()
+			await _wait_for(func(): return in_room, 10.0)
+		print("YENIDEN BEKLENIYOR")                     # run_tests.ps1 esi simdi yeniden acar
+		ok = await _wait_for(func(): return run_id > my and phase == Phase.FAZ1 and net and _has_partner(), 60.0)
+		_chk(ok, "%s: es yeniden katildi" % tag)
+		_chk(ok and stage == ORDER[0], "%s: kaldigi yerden (5) degil, Bolum 1'den basladi (%s)" % [tag, STAGES[stage]["id"]])
+		await _wait_ack()
+		_net_do("ev_chat", [role, "hosgeldin"])
+		ok = await _wait_for(func(): return said.call("geldim"), 20.0)
+		_chk(ok and not link_label.visible, "%s: yeni baglanti iki yonlu, uyari yok" % tag)
+	_t_end("KOPMA[%s]" % tag)
 
 
 # ------------------------------------------------------------ oynayan test (--autotest-play --play=1,2 | 11 [--play-late])
@@ -3923,6 +4052,8 @@ func _play_stage(st: int, late: bool) -> void:
 			break
 		last = sig
 		var did: bool = await _p_step()
+		if scn.bot_skip and sid == "19" and role == 1 and not _cond("s:k2b"):      # cikis, K2 bosalmadan verilmez
+			_chk(not _cond("m:cikis"), "19: K2 bosalmadan cikis yok")
 		if did or run_id != my:
 			idle = 0
 			continue
@@ -3945,6 +4076,10 @@ func _play_stage(st: int, late: bool) -> void:
 	_chk(fin, "%s bastan sona oynandi: %.0f m yuruyerek, %d sahne, %d sirasiz deneme reddedildi, %d kez geri dondu" % [sid, scn.bot_metres - m0, scn.tested.size(), probes, scn.fails])
 	if sid == "18" and role == 1:
 		_chk(dyn.patients.filter(func(p): return p is CharScript and p.eyes_open() > 0.99).size() == 3, "18: uc hastanin gozleri acik")
+		_chk(scn.events == ["ampul R", "ritim R", "uyandi R", "ampul B", "ritim B", "uyandi B", "ampul M", "ritim M", "uyandi M", "Alp oturdu"], "18.4: olaylar sahnede ve sirasinda: %s" % [scn.events])
+	if sid == "19" and role == 1:
+		_chk(scn.events == ["sedyede R", "sedyede B", "sedyede M", "cikti M", "cikti B", "cikti R"], "19.3: olaylar sahnede ve sirasinda: %s" % [scn.events])
+		_chk(dyn.patients.all(func(p): return not p.is_visible_in_tree()) and dyn.stretchers.all(func(s): return not s.visible), "19.3: K2 bosaldi, yatakta ve sedyede kimse yok")
 	_ack()
 	if late:
 		_chk(scn.fails > 0, sid + ": gec kalan/gorunen oyuncu sahneyi gecemedi, bastan aldi")
@@ -4055,6 +4190,7 @@ func _autotest_play(tag: String = "") -> void:
 	player.no_capture = DisplayServer.get_name() == "headless"
 	scn.bot_keys = "--play-keys" in OS.get_cmdline_user_args()
 	scn.shots = shots_dir != ""
+	scn.bot_skip = "--play-skip" in OS.get_cmdline_user_args()
 	var ts := 3.0 if scn.shots else (3.0 if scn.bot_keys else 6.0)
 	Engine.time_scale = ts
 	Engine.physics_ticks_per_second = int(60 * ts)

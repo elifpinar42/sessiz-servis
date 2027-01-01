@@ -45,7 +45,10 @@ var spots_data: Array = []
 var rooms: Dictionary = {}       # loc -> kok dugum
 var doors: Dictionary = {}       # ad -> {pivot, open, locked}
 var actors: Dictionary = {}      # ad -> {node, d (veri satiri), loc}
-var patients: Array = []         # K2'de uyuyan uc hasta (Bolum 19'a kadar yataklarda)
+var patients: Array = []         # K2'deki uc hasta: [kisi, battaniye, ...] sirayla R., B., M.
+var patient_home: Array = []     # yataktaki yerleri
+var stretchers: Array = []       # 19.3: uc sedye, hastalarla ayni sirada
+var monitors: Array = []         # {mm, at, seed, calm}: calm 0 duzensiz, 1 duzenli ritim
 var glow_door: Node3D            # koridor: 4.4 ve 20.3'teki gizli kapinin isigi
 var mats: Dictionary = {}
 
@@ -565,17 +568,15 @@ func _build_k2(root: Node3D, d: Dictionary, wall_m: Material) -> void:
 		_box(root, Vector3(0.24, 0.3, 0.05), Vector3(6.45, 0.98 if k < 5 else 1.45, kz), _mat(Color(0.8, 0.78, 0.7)), false)
 		_box(root, Vector3(0.005, 0.07, 0.04), Vector3(6.325, 1.0 if k < 5 else 1.47, kz), _mat(Color(0.15, 0.35, 0.75)), false)
 	for i in range(5):
-		var x := -6.1 + i * 1.75
+		var x: float = BED_X[i]
 		_bed(root, x, z0 + 1.35, Color(0.8, 0.86, 0.9))
 		_box(root, Vector3(0.46, 0.32, 0.06), Vector3(x + 0.66, 1.42, z0 + 0.4), _mat(Color(0.03, 0.05, 0.05)), false)
 		_box(root, Vector3(0.04, 1.3, 0.04), Vector3(x + 0.66, 0.65, z0 + 0.4), steel, false)
 		if i in [0, 2, 3]:
-			for k in 12:         # yesil nabiz cizgisi
-				var yy: float = 1.42 + ([0.0, 0.0, 0.02, 0.09, -0.05, 0.01][k % 6])
-				_box(root, Vector3(0.036, 0.008, 0.004), Vector3(x + 0.66 - 0.2 + k * 0.036, yy, z0 + 0.435), _mat(Color(0.2, 1.0, 0.5), 2.0), false)
+			_monitor_line(root, Vector3(x + 0.66, 1.42, z0 + 0.435))
 	var who := [["hasta_e", 0], ["hasta_k", 2], ["hasta_e", 3]]
 	for w in who:
-		var x := -6.1 + float(w[1]) * 1.75
+		var x: float = BED_X[w[1]]
 		var man := CharScript.new()
 		root.add_child(man)
 		if CharScript.has_model(CharScript.id_of(w[0])):
@@ -594,6 +595,9 @@ func _build_k2(root: Node3D, d: Dictionary, wall_m: Material) -> void:
 		bl.material_override = _surf(Color(0.60, 0.70, 0.76), "painted_plaster_wall", 2.2, 1.2)
 		root.add_child(bl)
 		patients.append(bl)
+		patient_home.append(man.transform)
+		patient_home.append(bl.transform)
+		stretchers.append(_stretcher(root))
 	# depo: sogutucu SK-9 ve kilitli S- dolabi
 	_box(root, Vector3(1.3, 2.0, 0.8), Vector3(5.9, 1.0, z0 + 0.6), _surf(Color(0.85, 0.88, 0.9), "metal_plate", 0.5, 1.2))
 	_box(root, Vector3(0.9, 1.9, 0.6), Vector3(4.3, 0.95, z0 + 0.5), _surf(Color(0.4, 0.44, 0.47), "metal_plate", 0.5, 1.3))
@@ -616,6 +620,162 @@ func _build_k2(root: Node3D, d: Dictionary, wall_m: Material) -> void:
 		l.light_energy = 0.8
 		l.light_color = d["light"]
 		root.add_child(l)
+
+
+const BED_X := [-6.1, -4.35, -2.6, -0.85, 0.9]
+const BED_OF := [0, 2, 3]                   # hasta sirasi (R., B., M.) -> yatak
+const ECG_N := 130
+
+
+func _monitor_line(root: Node3D, at: Vector3) -> void:
+	var mi := MultiMeshInstance3D.new()
+	var mm := MultiMesh.new()
+	mm.transform_format = MultiMesh.TRANSFORM_3D
+	var bm := BoxMesh.new()
+	bm.size = Vector3.ONE
+	mm.mesh = bm
+	mm.instance_count = ECG_N
+	mi.multimesh = mm
+	mi.material_override = _mat(Color(0.2, 1.0, 0.5), 2.0)
+	mi.position = at
+	mi.custom_aabb = AABB(Vector3(-0.25, -0.2, -0.05), Vector3(0.5, 0.4, 0.1))
+	root.add_child(mi)
+	monitors.append({"node": mi, "mm": mm, "seed": monitors.size() * 1.7, "calm": 1.0})
+
+
+## n. vurusun ani (sn). Duzensizken vuruslar arasi degisir; calm 1 iken tam esit aralikli.
+func beat_time(i: int, n: int) -> float:
+	var k: float = 1.0 - float(monitors[i]["calm"])
+	return n * 1.05 + k * (0.30 * sin(n * 2.4 + monitors[i]["seed"]) + 0.12 * sin(n * 5.1))
+
+
+## Ritim duzensizligi: on vurus araliginin en buyugu ile en kucugunun farki (sn).
+func rhythm_spread(i: int) -> float:
+	var lo := 9.0
+	var hi := 0.0
+	for n in 10:
+		var d := beat_time(i, n + 1) - beat_time(i, n)
+		lo = minf(lo, d)
+		hi = maxf(hi, d)
+	return hi - lo
+
+
+func _ecg(i: int, t: float) -> float:
+	var calm: float = monitors[i]["calm"]
+	var y := 0.0
+	var n0 := int(t / 1.05)
+	for n in range(n0 - 1, n0 + 2):
+		var p := t - beat_time(i, n)
+		if absf(p) < 0.5:
+			y += 0.012 * exp(-pow((p + 0.16) / 0.035, 2.0)) + 0.095 * exp(-pow(p / 0.022, 2.0)) - 0.035 * exp(-pow((p - 0.055) / 0.022, 2.0)) + 0.022 * exp(-pow((p - 0.24) / 0.05, 2.0))
+	return y * lerpf(0.5, 1.0, calm)
+
+
+func _draw_monitors() -> void:
+	var now := Time.get_ticks_msec() / 1000.0
+	for i in monitors.size():
+		var mm: MultiMesh = monitors[i]["mm"]
+		var dx := 0.42 / ECG_N
+		var a := _ecg(i, now + 10.0)
+		for k in ECG_N:                                # en yeni deger sagda
+			var b := _ecg(i, now + 10.0 - (k + 1) * 0.019)
+			mm.set_instance_transform(k, Transform3D(Basis.from_scale(Vector3(dx * 1.3, absf(a - b) + 0.005, 0.004)), Vector3(0.21 - (k + 0.5) * dx, (a + b) * 0.5, 0.0)))
+			a = b
+
+
+## Tekerlekli sedye: basi -Z'de, tutamagi +Z'de; yatak yuzu K2 yataklariyla ayni yukseklikte.
+func _stretcher(root: Node3D) -> Node3D:
+	var s := Node3D.new()
+	root.add_child(s)
+	var steel := _mat(Color(0.68, 0.70, 0.72))
+	steel.metallic = 0.7
+	steel.roughness = 0.35
+	var dark := _mat(Color(0.10, 0.10, 0.11))
+	_box(s, Vector3(0.58, 0.05, 1.90), Vector3(0, 0.44, 0), steel, false)
+	_box(s, Vector3(0.56, 0.09, 1.86), Vector3(0, 0.515, 0), _surf(Color(0.86, 0.52, 0.16), "painted_plaster_wall", 1.6, 1.1), false)
+	_box(s, Vector3(0.44, 0.07, 0.30), Vector3(0, 0.59, -0.76), _mat(Color(0.93, 0.93, 0.91)), false)
+	for x in [-0.30, 0.30]:
+		_box(s, Vector3(0.025, 0.025, 1.20), Vector3(x, 0.70, 0.05), steel, false)
+		for z in [-0.5, 0.05, 0.6]:
+			_box(s, Vector3(0.02, 0.26, 0.02), Vector3(x, 0.57, z), steel, false)
+		_box(s, Vector3(0.03, 0.03, 0.22), Vector3(x * 0.8, 0.80, 1.02), steel, false)
+		_box(s, Vector3(0.03, 0.36, 0.03), Vector3(x * 0.8, 0.62, 0.93), steel, false)
+		for z in [-0.78, 0.78]:
+			_box(s, Vector3(0.03, 0.34, 0.03), Vector3(x * 0.8, 0.26, z), steel, false)
+			var wh := MeshInstance3D.new()
+			var cy := CylinderMesh.new()
+			cy.top_radius = 0.07
+			cy.bottom_radius = 0.07
+			cy.height = 0.04
+			wh.mesh = cy
+			wh.material_override = dark
+			wh.rotation_degrees.z = 90.0
+			wh.position = Vector3(x * 0.8, 0.07, z)
+			s.add_child(wh)
+	_box(s, Vector3(0.52, 0.03, 0.03), Vector3(0, 0.80, 1.13), steel, false)
+	_box(s, Vector3(0.42, 0.03, 1.5), Vector3(0, 0.20, 0), steel, false)
+	var sb := StaticBody3D.new()
+	var cs := CollisionShape3D.new()
+	var bs := BoxShape3D.new()
+	bs.size = Vector3(0.62, 1.0, 2.2)
+	cs.shape = bs
+	cs.position = Vector3(0, 0.5, 0.1)
+	sb.add_child(cs)
+	s.add_child(sb)
+	s.set_meta("solid", sb)
+	show_stretcher(s, false)
+	return s
+
+
+func show_stretcher(s: Node3D, v: bool) -> void:
+	s.visible = v
+	(s.get_meta("solid") as StaticBody3D).collision_layer = 1 if v else 0
+
+
+## Bolum basi: hastalar yatakta (ya da yok), sedyeler varsa yataklarin yaninda, ritim bolumun verisindeki gibi.
+func reset_k2(st: Dictionary) -> void:
+	var root: Node3D = rooms["k2"]
+	for k in patients.size():
+		var p: Node3D = patients[k]
+		if p.get_parent() != root:
+			p.get_parent().remove_child(p)
+			root.add_child(p)
+		p.transform = patient_home[k]
+		p.visible = not bool(st.get("k2_empty", false))
+		if p is CharScript:
+			p.wake = float(st.get("k2_awake", 0.0))
+	for i in stretchers.size():
+		var s: Node3D = stretchers[i]
+		s.position = Vector3(BED_X[BED_OF[i]] + 0.88, 0, -10.45)
+		s.rotation = Vector3.ZERO
+		show_stretcher(s, bool(st.get("k2_stretchers", false)))
+		monitors[i]["calm"] = float(st.get("k2_calm", 1.0))
+		(monitors[i]["node"] as Node3D).visible = not bool(st.get("k2_empty", false))
+
+
+## Hasta i sedyenin ustunde mi: dugumu sedyeye bagli, govdesi sedyenin ortasinda.
+func on_stretcher(i: int) -> bool:
+	var p: Node3D = patients[i * 2]
+	return p.get_parent() == stretchers[i] and absf(p.position.x) < 0.02 and absf(p.position.z - 0.77) < 0.03 and p.is_visible_in_tree()
+
+
+## 7 cm cam ampul, mavi etiketli (OBJ_AMPUL_SAFAK tarifi); basit geometri.
+func ampoule() -> Node3D:
+	var n := Node3D.new()
+	var glass := _mat(Color(0.80, 0.92, 0.96, 0.45))
+	glass.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	glass.roughness = 0.05
+	for q in [[0.0085, 0.0085, 0.046, 0.0, glass], [0.0035, 0.0085, 0.008, 0.027, glass], [0.0045, 0.0035, 0.016, 0.039, glass], [0.0088, 0.0088, 0.022, -0.004, _mat(Color(0.12, 0.33, 0.72))]]:
+		var mi := MeshInstance3D.new()
+		var cy := CylinderMesh.new()
+		cy.top_radius = q[0]
+		cy.bottom_radius = q[1]
+		cy.height = q[2]
+		mi.mesh = cy
+		mi.position.y = q[3]
+		mi.material_override = q[4]
+		n.add_child(mi)
+	return n
 
 
 ## C4 16.6: ana koridor A (x -1.5..1.5), paralel yan koridor B (x 5..8), baglantilar z -4..-6.5, -14..-16.5, -22..-24.5.
@@ -666,6 +826,8 @@ func _process(_dt: float) -> void:
 	for loc in rooms:
 		var r: Node3D = rooms[loc]
 		r.visible = absf(cam.global_position.x - r.global_position.x) < 20.0
+	if (rooms["k2"] as Node3D).visible:
+		_draw_monitors()
 
 
 # ---------------------------------------------------------------- etkilesim noktalari
@@ -853,6 +1015,8 @@ func load_actors(list: Array) -> void:
 		var man := CharScript.new()
 		add_child(man)
 		man.setup(CharScript.id_of(String(a.get("c", a["id"]))))
+		if a.has("kit"):                       # saglik ekibi: kiyafet renkleri + maske
+			man.disguise(Color(a["kit"][0]), Color(a["kit"][1]))
 		var sb := StaticBody3D.new()
 		var cs := CollisionShape3D.new()
 		var cap := CapsuleShape3D.new()

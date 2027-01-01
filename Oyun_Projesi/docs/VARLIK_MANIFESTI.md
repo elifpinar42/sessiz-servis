@@ -56,8 +56,8 @@ Görünüşleri üretim tercihidir.
 |---|---|---|---|
 | `assets/characters/hatice.glb` | Hatice | 100.104 | 6.17 MB |
 | `assets/characters/meltem.glb` | Meltem | 101.112 | 6.24 MB |
-| `assets/characters/tuna.glb` | Tuna; ayrıca Bölüm 19'daki Denetçi | 94.157 | 6.01 MB |
-| `assets/characters/gorevli.glb` | Final Görevlisi; ayrıca Bölüm 19'daki Doktor | 89.981 | 5.84 MB |
+| `assets/characters/tuna.glb` | Tuna; ayrıca Bölüm 19'daki Denetçi, Nuray'a eşlik eden görevli ve sağlık ekibinden biri | 94.157 | 6.01 MB |
+| `assets/characters/gorevli.glb` | Final Görevlisi; ayrıca Bölüm 19'daki Doktor ve sağlık ekibinden ikisi (maskeli) | 89.981 | 5.84 MB |
 | `assets/characters/hemsire.glb` | Final Hemşiresi | 103.370 | 6.43 MB |
 | `assets/characters/alp_hasta.glb` | Final: Alp, hastane kıyafeti ve bileklik | 93.529 | 6.25 MB |
 | `assets/characters/hasta_k.glb` | K2 hastası | 100.402 | 6.47 MB |

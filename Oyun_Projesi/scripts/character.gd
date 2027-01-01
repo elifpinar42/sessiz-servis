@@ -36,6 +36,106 @@ var handset: Node3D
 var shown: bool = false
 var wake: float = 0.0              # K2 hastalari: 0 uyuyor, 1 gozleri acik ve basi kalkik
 var _wake_base: Dictionary = {}    # kemik -> uyanma baslarkenki yerel donus
+# El uzatma: hedef her karede sorulur (dunya noktasi); parmak ucu hedefe gider, govde egilir.
+var reach: Dictionary = {}         # "r" / "l" -> Callable() -> Vector3
+var reach_w: float = 0.0
+var lean: float = 0.0              # derece
+var held: Node3D                   # parmak ucunda tasinan nesne (sag el)
+var _ik: Dictionary = {}           # kemik -> [klipten gelen donus, bizim yazdigimiz]
+
+
+## Klibin o karedeki donusu. Klip bu kemige yazmiyorsa kendi yazdigimizin ustune eklememek icin eskisi kullanilir.
+func _clip_rot(b: int) -> Quaternion:
+	var now := skel.get_bone_pose_rotation(b)
+	if _ik.has(b) and now.is_equal_approx(_ik[b][1]):
+		return _ik[b][0]
+	return now
+
+
+func _ik_set(b: int, clip: Quaternion, q: Quaternion) -> void:
+	skel.set_bone_pose_rotation(b, q)
+	_ik[b] = [clip, skel.get_bone_pose_rotation(b)]
+
+
+func _turn(b: int, by: Quaternion, clip: Quaternion) -> void:      # iskelet uzayinda dondurur
+	var up := skel.get_bone_global_pose(skel.get_bone_parent(b)).basis.get_rotation_quaternion()
+	_ik_set(b, clip, up.inverse() * by * up * clip)
+
+
+func tip(side: String = "r") -> Vector3:
+	return skel.global_transform * skel.get_bone_global_pose(skel.find_bone("index_02_" + side)).origin
+
+
+## Agiz (bas kemigine gore): K2'de ampulun goturuldugu nokta.
+func lips() -> Vector3:
+	var g := skel.get_bone_global_pose(skel.find_bone("head"))
+	var rest := skel.get_bone_global_rest(skel.find_bone("head"))
+	return skel.global_transform * (g * (rest.affine_inverse() * (rest.origin + Vector3(0, -0.022, 0.13))))
+
+
+func _apply_reach() -> void:
+	if reach_w <= 0.0 and _ik.is_empty():
+		return
+	var w := smoothstep(0.0, 1.0, reach_w)
+	for q in [["spine_01", 0.5], ["spine_03", 0.5]]:
+		var b := skel.find_bone(q[0])
+		_turn(b, Quaternion(Vector3.RIGHT, deg_to_rad(lean * q[1]) * w), _clip_rot(b))
+	for side in ["r", "l"]:
+		var up := skel.find_bone("upperarm_" + side)
+		var low := skel.find_bone("lowerarm_" + side)
+		var c0 := _clip_rot(up)
+		var c1 := _clip_rot(low)
+		_ik_set(up, c0, c0)
+		_ik_set(low, c1, c1)
+		if not reach.has(side) or w <= 0.0:
+			continue
+		var at: Vector3 = skel.global_transform.affine_inverse() * (reach[side].call() as Vector3)
+		var s := skel.get_bone_global_pose(up).origin
+		var e := skel.get_bone_global_pose(low).origin
+		var h := skel.get_bone_global_pose(skel.find_bone("index_02_" + side)).origin
+		var a := s.distance_to(e)
+		var f := e.distance_to(h)
+		var d := at - s
+		var n := d.normalized()
+		var l := clampf(d.length(), absf(a - f) + 0.02, a + f - 0.005)
+		var along := (a * a - f * f + l * l) / (2.0 * l)
+		var out := Vector3(-0.5 if side == "r" else 0.5, -1.0, -0.3)      # dirsek asagi ve disa
+		out = (out - n * out.dot(n)).normalized()
+		var elbow := s + n * along + out * sqrt(maxf(0.0, a * a - along * along))
+		_turn(up, Quaternion.IDENTITY.slerp(Quaternion((e - s).normalized(), (elbow - s).normalized()), w), c0)
+		e = skel.get_bone_global_pose(low).origin
+		h = skel.get_bone_global_pose(skel.find_bone("index_02_" + side)).origin
+		_turn(low, Quaternion.IDENTITY.slerp(Quaternion((h - e).normalized(), (s + n * l - e).normalized()), w), c1)
+	if reach_w <= 0.0:
+		_ik = {}
+
+
+## Saglik ekibi: ayni govde, baska kiyafet rengi ve maske (yeni model degil).
+func disguise(top: Color, trousers: Color) -> void:
+	for mi: MeshInstance3D in skel.find_children("*", "MeshInstance3D", true, false):
+		for k in mi.mesh.get_surface_count():
+			var sm := mi.mesh.surface_get_material(k) as StandardMaterial3D
+			if sm == null or not String(sm.resource_name) in ["scrub", "kapsonlu", "is_pantolonu"]:
+				continue
+			sm = sm.duplicate()
+			sm.albedo_color = trousers if sm.resource_name == "is_pantolonu" else top
+			mi.set_surface_override_material(k, sm)
+	var hb := skel.find_bone("head")
+	var at := BoneAttachment3D.new()
+	at.bone_name = "head"
+	skel.add_child(at)
+	var mask := MeshInstance3D.new()
+	var sp := SphereMesh.new()
+	sp.radius = 0.5
+	sp.height = 1.0
+	mask.mesh = sp
+	var mm := StandardMaterial3D.new()
+	mm.albedo_color = Color(0.62, 0.78, 0.84)
+	mm.roughness = 0.9
+	mask.material_override = mm
+	var rest := skel.get_bone_global_rest(hb)
+	mask.transform = rest.affine_inverse() * Transform3D(Basis.from_scale(Vector3(0.118, 0.095, 0.125)), rest.origin + Vector3(0, -0.025, 0.07))
+	at.add_child(mask)
 
 
 ## Gozler once acilir, sonra bas ve omuzlar yastiktan kalkar. Yalnizca "uyan" hedefi olan modellerde.
@@ -86,6 +186,7 @@ static func has_model(r: int) -> bool:
 
 func setup(r: int) -> void:
 	role = r
+	process_priority = 1                  # AnimationPlayer'dan sonra: klip, uyanma ve el uzatmanin ustune yazmasin
 	var ps: PackedScene = load(path_of(r))
 	walk_ms = float(CAST[name_of(r)][1])
 	var body: Node3D = ps.instantiate()
@@ -131,6 +232,10 @@ func _process(_d: float) -> void:
 		_play(_wanted(), blend if shown else 0.0)      # yeni gorunen karakter poza gecisle degil dogrudan girer
 		ap.speed_scale = ground_speed / walk_ms if walking else 1.0
 		_apply_wake()                                  # AnimationPlayer'dan sonra calisir
+		_apply_reach()
+		if held != null:
+			held.global_position = tip("r") + Vector3(0.0, 0.03, 0.0)      # boynu asagi, dudaga bakar
+			held.global_basis = Basis(Vector3.BACK, PI - 0.5)
 	shown = vis
 
 

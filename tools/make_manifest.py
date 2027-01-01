@@ -38,7 +38,7 @@ SLICE = {  # game id: (files, where it is used in the playable game, known devia
     "CHR_ORHAN": (["assets/characters/orhan.glb"], "Bölüm 1, 2, 4, 5, 8, 19", "Yüz, saç ve kıyafet üretim tercihidir; referans görsellerle karşılaştırılmadı. Yüz ifadesi/göz kırpma yok"),
     "CHR_RIFAT": (["assets/characters/rifat.glb"], "Bölüm 7, 16, 19", "Yüz, saç ve kıyafet üretim tercihidir; referans görsellerle karşılaştırılmadı. Yüz ifadesi/göz kırpma yok"),
 }
-EXTRA = [("hatice", "Hatice"), ("meltem", "Meltem"), ("tuna", "Tuna; ayrıca Bölüm 19'daki Denetçi"), ("gorevli", "Final Görevlisi; ayrıca Bölüm 19'daki Doktor"), ("hemsire", "Final Hemşiresi"),
+EXTRA = [("hatice", "Hatice"), ("meltem", "Meltem"), ("tuna", "Tuna; ayrıca Bölüm 19'daki Denetçi, Nuray'a eşlik eden görevli ve sağlık ekibinden biri"), ("gorevli", "Final Görevlisi; ayrıca Bölüm 19'daki Doktor ve sağlık ekibinden ikisi (maskeli)"), ("hemsire", "Final Hemşiresi"),
          ("alp_hasta", "Final: Alp, hastane kıyafeti ve bileklik"), ("hasta_k", "K2 hastası"), ("hasta_e", "K2 hastası")]  # no reference folder
 # scenes per character come from Belgeler/H1-H2 (SCN blocks that name them)
 CHR_SCN = {

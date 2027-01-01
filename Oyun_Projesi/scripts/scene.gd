@@ -9,6 +9,9 @@ extends Node
 ##   toast metin | doc baslik metin | choice soru [secenek] [yanit] | flag ad | give esya | mark gorev
 ##   fade a sn | goto loc x z yon | hold 0/1 | look x y z sn | cam [x,y,z] [bakis] sn | camoff | hide [x0,z0,x1,z1] kisi yazi | unhide
 ##   chase | fall | night 0/1 | slow k | clock "17.30"|"" | text metin sn | prop ad model x y z yon olcek | unprop ad | fx ad
+##   cam [..] [..] sn 1 [bakis2]: son 1 = gecilemez; bakis2 verilirse kamera oraya doner
+##   give_amp kisi hasta: eline ampul alir, hastanin dudagina goturur, indirir | rhythm hasta sn | wake hasta sn | awake | sit kisi x y z yon | event ad
+##   transfer hasta ekip sn: ekip uyesi hastayi yataktan sedyeye ceker | tow hasta ekip [[x,z]..] hiz | towed hasta z: sedye o cizgiyi gecene kadar bekler | out hasta
 ##   attach kisi model|"@kisi" y z olcek | link soru [kart] dogru yanit yanlis
 
 const CharScript := preload("res://scripts/character.gd")
@@ -53,12 +56,18 @@ var hits: int = 0                  # botun nisan aldigi noktaya gercekten basila
 var aim_id: String = ""
 var shots: bool = false            # --shots: konusmalardan goruntu (insan bakar)
 var shot_n: int = 0
+var bot_skip: bool = false         # --play-skip: gec tusuna surekli basar
+var events: Array = []             # K2 sahnelerinde gercekten olanlar: her biri sahnedeki durum olculerek yazilir
+var tweens: Array = []
+var tows: Dictionary = {}          # hasta sirasi -> ekip uyesi
+const PAT := ["R", "B", "M"]
 
 
 func reset() -> void:
 	running = ""
 	_clear()
 	said = []
+	events = []
 	fails = 0
 	night = false
 
@@ -68,6 +77,10 @@ func _clear() -> void:
 	hold = false
 	hide_zone = []
 	caught = false
+	for tw: Tween in tweens:
+		tw.kill()
+	tweens = []
+	tows = {}
 	for k in acts:
 		acts[k]["body"].queue_free()
 	acts = {}
@@ -183,11 +196,52 @@ func _beat(b: Array) -> void:
 			_vis(b[1], true)
 		"face":
 			await _face(String(b[1]), b[2])
-		"wake":                                # K2 hastasi: [sira, sure]; beklemez
-			m.create_tween().tween_property(dyn.patients[int(b[1]) * 2], "wake", 1.0, float(b[2]))
-		"awake":                               # yakin plan atlansa da ucu uyanmadan sahne ilerlemez
-			while dyn.patients.any(func(p): return p is CharScript and p.wake < 1.0) and m.run_id == my:
+		"wake":                                # beklemez; gozler gercekten acilinca yazilir
+			var wi := int(b[1])
+			var pm: Node3D = dyn.patients[wi * 2]
+			_tween(pm, "wake", 1.0, float(b[2])).tween_callback(func(): _event("uyandi " + PAT[wi], pm.wake >= 1.0)).set_delay(0.1)
+		"rhythm":
+			var ri := int(b[1])
+			var was: float = dyn.rhythm_spread(ri)
+			_tween(dyn.monitors[ri], "calm", 1.0, float(b[2])).tween_callback(func(): _event("ritim " + PAT[ri], was > 0.3 and dyn.rhythm_spread(ri) < 0.01))
+		"awake":                               # ucu uyanip ritimleri duzelmeden sahne ilerlemez
+			while m.run_id == my and not (range(3).all(func(k): return dyn.patients[k * 2].wake >= 1.0 and dyn.monitors[k]["calm"] >= 1.0)):
 				await _tick()
+		"give_amp":
+			await _give_amp(String(b[1]), int(b[2]))
+		"sit":
+			dyn.place_actor(b[1], loc, b[2], b[4], b[5])
+			dyn.set_clip(b[1], "sit")
+			var sm: Node3D = dyn.actors[b[1]]["node"]
+			sm.position.y += float(b[3])
+			sm.snap_pose()
+			_vis(b[1], true)
+			await _tick()
+			_event("Alp oturdu", sm.is_visible_in_tree() and sm.ap.current_animation == "sit")
+		"transfer":
+			await _transfer(int(b[1]), String(b[2]), float(b[3]))
+		"tow":
+			_hands(String(b[2]), func(): return dyn.stretchers[int(b[1])].to_global(Vector3(-0.1, 0.80, 1.13)), Callable(), 0.0)
+			_tween(dyn.actors[b[2]]["node"], "reach_w", 1.0, 0.4)
+			tows[int(b[1])] = String(b[2])
+			var tp: Array = []
+			for q in b[3]:
+				tp.append(w(q[0], q[1]))
+			go(String(b[2]), tp, float(b[4]))
+		"towed":
+			while m.run_id == my and dyn.stretchers[int(b[1])].position.z < float(b[2]):
+				await _tick()
+			if shots and m.run_id == my:
+				shot_n += 1
+				await m._shot("19_%03d_cikis" % shot_n)
+		"out":
+			var oi := int(b[1])
+			var rode: bool = dyn.on_stretcher(oi) and dyn.stretchers[oi].position.z > -8.6
+			tows.erase(oi)
+			for k in 2:
+				dyn.patients[oi * 2 + k].visible = false
+			dyn.show_stretcher(dyn.stretchers[oi], false)
+			_event("cikti " + PAT[oi], rode)
 		"clip":
 			dyn.set_clip(b[1], b[2])
 		"pose":
@@ -234,12 +288,20 @@ func _beat(b: Array) -> void:
 		"cam":
 			if not m.in_cine:
 				m._cine_begin("")
-			m.cam_ext.look_at_from_position(w(b[1][0], b[1][2], b[1][1]), w(b[2][0], b[2][2], b[2][1]))
+			var must: bool = b.size() > 4 and bool(b[4])
+			var from: Vector3 = w(b[1][0], b[1][2], b[1][1])
+			var l0: Vector3 = w(b[2][0], b[2][2], b[2][1])
+			var l1: Vector3 = w(b[5][0], b[5][2], b[5][1]) if b.size() > 5 else l0
+			m.cine_mark.visible = not must
 			var t2 := 0.0
 			skip = false
-			while t2 < (0.1 if bot else float(b[3])) and m.run_id == my and m.in_cine and not skip:
+			while t2 < (0.1 if bot and not must else float(b[3])) and m.run_id == my and m.in_cine and (must or not skip):
+				m.cam_ext.look_at_from_position(from, l0.lerp(l1, smoothstep(0.1, 0.9, t2 / float(b[3]))))
 				await _tick()
 				t2 += get_process_delta_time()
+			if shots and must and m.run_id == my:
+				shot_n += 1
+				await m._shot("%s_%03d_plan" % [m.STAGES[m.stage]["id"], shot_n])
 		"camoff":
 			if m.in_cine:
 				m._cine_end()
@@ -293,6 +355,93 @@ func _beat(b: Array) -> void:
 			await m._fall()
 		_:
 			push_error("bilinmeyen vurus: %s" % [b])
+
+
+func _event(what: String, ok: bool) -> void:
+	events.append(what if ok else "OLMADI: " + what)
+	if not ok:
+		print("  OLMADI ", what)
+
+
+func _tween(o: Variant, prop: String, to: float, secs: float) -> Tween:
+	var tw: Tween = m.create_tween()
+	tweens.append(tw)
+	if o is Dictionary:
+		tw.tween_method(func(v: float): o[prop] = v, float(o[prop]), to, secs)
+	else:
+		tw.tween_property(o, prop, to, secs)
+	return tw
+
+
+func _hands(id: String, r: Callable, l: Callable, bend: float) -> void:
+	var man: Node3D = dyn.actors[id]["node"]
+	man.reach = {}
+	if r.is_valid():
+		man.reach["r"] = r
+	if l.is_valid():
+		man.reach["l"] = l
+	man.lean = bend
+
+
+## 18.4: kamera yakinda, yalnizca el, ampul ve dudak. Gecilemez.
+func _give_amp(id: String, i: int) -> void:
+	var my: int = m.run_id
+	var man: Node3D = dyn.actors[id]["node"]
+	var pm: Node3D = dyn.patients[i * 2]
+	var amp: Node3D = dyn.ampoule()
+	man.add_child(amp)
+	carried.append(amp)
+	man.held = amp
+	_hands(id, pm.lips, Callable(), 52.0)
+	_tween(man, "reach_w", 1.0, 1.5)
+	var f: Vector3 = pm.lips() - dyn.origin_of(loc)
+	await _beat(["cam", [f.x - 0.42, f.y + 0.34, f.z + 0.52], [f.x + 0.05, f.y + 0.03, f.z], 2.4, 1])
+	if m.run_id != my:
+		return
+	print("  ampul-dudak %s: %.3f m" % [PAT[i], amp.global_position.distance_to(pm.lips())])
+	_event("ampul " + PAT[i], amp.is_visible_in_tree() and amp.global_position.distance_to(pm.lips()) < 0.04)
+	_tween(man, "reach_w", 0.0, 1.0)
+	await _beat(["cam", [f.x - 0.42, f.y + 0.34, f.z + 0.52], [f.x + 0.05, f.y + 0.03, f.z], 0.9, 1])
+	if m.run_id != my:
+		return
+	man.held = null
+	amp.visible = false
+
+
+## 19.3: ekip uyesi battaniyenin ucundan tutup hastayi yataktan yanindaki sedyeye kaydirir.
+func _transfer(i: int, id: String, secs: float) -> void:
+	var my: int = m.run_id
+	var s: Node3D = dyn.stretchers[i]
+	var man: Node3D = dyn.actors[id]["node"]
+	var parts: Array = [dyn.patients[i * 2], dyn.patients[i * 2 + 1]]
+	var bl: Node3D = parts[1]
+	_hands(id, func(): return bl.global_position + Vector3(0.14, 0.12, 0.70), func(): return bl.global_position + Vector3(-0.14, 0.12, 0.70), 30.0)
+	await _tween(man, "reach_w", 1.0, 0.7).finished
+	if m.run_id != my:
+		return
+	var from: Array = parts.map(func(p): return p.position)
+	var shift: Vector3 = s.position - Vector3(dyn.BED_X[dyn.BED_OF[i]], 0, -10.65)
+	var t := 0.0
+	while t < 1.0 and m.run_id == my:
+		t = minf(1.0, t + get_process_delta_time() / secs)
+		for k in 2:
+			parts[k].position = from[k] + shift * smoothstep(0.0, 1.0, t) + Vector3(0, 0.05 * sin(PI * t), 0)
+		await _tick()
+	if m.run_id != my:
+		return
+	for p in parts:
+		p.reparent(s, true)
+	(dyn.monitors[i]["node"] as Node3D).visible = false       # monitor hastadan ayrildi
+	_event("sedyede " + PAT[i], dyn.on_stretcher(i) and parts[0].wake >= 1.0 and _near_actor("baris_k2b", s.global_position, 2.4))
+	if shots:
+		shot_n += 1
+		await m._shot("19_%03d_sedye" % shot_n)
+	_tween(man, "reach_w", 0.0, 0.6)
+
+
+func _near_actor(id: String, at: Vector3, r: float) -> bool:
+	var n: Node3D = dyn.actors[id]["node"]
+	return n.is_visible_in_tree() and Vector2(n.global_position.x - at.x, n.global_position.z - at.z).length() < r
 
 
 ## Kisinin ittigi / tasidigi nesne (koltuk, koli arabasi); "@kisi" koltukta uyuyan hasta.
@@ -538,6 +687,13 @@ func _process(dt: float) -> void:
 			continue
 		man.global_position += d.normalized() * step
 		man.rotation.y = lerp_angle(man.rotation.y, atan2(-d.x, -d.z), minf(1.0, dt * 7.0))
+	for i in tows:                         # sedye, onden cekeni romork gibi izler
+		var s: Node3D = dyn.stretchers[i]
+		var v: Vector3 = pos_of(tows[i]) - s.global_position
+		v.y = 0.0
+		if v.length() > 1.55:
+			s.global_position += v.normalized() * (v.length() - 1.55)
+			s.rotation.y = atan2(v.x, v.z)
 	if not hide_zone.is_empty() and _seen():
 		caught = true
 
@@ -794,6 +950,9 @@ func _bot_release() -> void:
 func _physics_process(dt: float) -> void:
 	if not bot:
 		return
+	if bot_skip and running != "" and (skippable or m.in_cine):
+		m._t_key(KEY_E, true)
+		m._t_key(KEY_E, false)
 	var p: CharacterBody3D = m.player
 	var moved: float = (p.position - last_p).length()
 	if moved < 0.4:

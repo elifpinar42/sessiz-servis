@@ -65,8 +65,9 @@ Kanonik kaynak `Belgeler/C1–C4`; `H1–H2` yalnızca uygulama ayrıntısı iç
 ## Bilinen eksikler
 
 - Denetçi Tuna'nın, Doktor Görevli'nin modelini kullanır. Kartpostalın ve alınan anahtarlığın elde modeli yok.
-- **18.4 büyük ölçüde var:** Barış üç yatağa tek tek gider; yakın planda üç hasta gözlerini açar ve başını kaldırır, üçü uyanmadan sahne ilerlemez. Yalnızca yazı: elin dudağa gidişi, monitör ritminin düzelmesi, "Neredeyim?" mırıltısı, Alp'ın yatağın kenarına oturması.
-- **19.3 kısmen var:** Nuray ve Orhan'la konuşma sahnededir; hastaların sedyeye alınması yalnızca yazıdır, yataklar sahne başlamadan boştur.
+- **18.4 sahnede:** Barış R., B., M. sırasıyla yataklara gider; her birinde elini ve ampulü hastanın dudağına götürür, monitördeki düzensiz ritim düzelir, hasta gözlerini açıp başını kaldırır. Sonra bir hasta "Neredeyim?" der, Barış onlara dönük yanıtlar, oyuncu yatağa gidip E ile oturur, kamera üç yüzü dolaşır. Bu planlar geçilemez. "Neredeyim?" diyenin kim olduğunu kaynak yazmaz ("biri"); oyunda "Hasta" yazar.
+- **19.3 sahnede:** üç kişilik maskeli sağlık ekibi uyanık hastaları yataktan sedyeye çeker, Barış her birinin yanındadır; Nuray bir görevliyle geçer ve konuşur; sedyeler koğuştan çıkar, K2 boşalır; ardından Orhan konuşur. Sahneleme tercihleri: ekibin üç kişi olması (kaynak sayı vermez), sedyelerin sırası, Orhan'ın K2 boşaldıktan sonra görünmesi, görevlilerde Denetçi ve Doktor modellerinin kullanılması.
+- **Hâlâ yalnızca yazı olan anlar** (konuşmalar sahnededir, eylem yazıyla anlatılır): 10 Zeki'nin klasörü düşürmesi, Ece'nin fotokopisi · 14 bankta uyanma, Aysel'in anahtarı düşürmesi · 15 köprü kazıması, tepsiler · 16.4 çekmecedeki yazılar · 17.1 Cemal'e defterin gösterilmesi · 18.1 Aysel'in Alp'ı kaldırması · 18.3 Alp'ın masaya oturması ve ampulü içmesi · 19.2 Haluk'un çayı, Ece'nin kayıt cihazını alması, bonsai · 19.3 Orhan'ın uzattığı kâğıt · 19.4 Nehir'in omzundaki el, Orhan'ın bileği, kartpostalın cebe konması · 19.5 palto ve kartpostal, bahçeye yürüyüş.
 - 20.3: Nuray'ın elini Sıla'nın omzuna koyması gösterilmez.
 - Yüz ifadesi, dudak hareketi ve "yüzünü elleriyle kapatma" gibi özel hareketler yok.
 - Odalar basit geometridir; etiketler ve renkli görev işaretleri duruyor.
