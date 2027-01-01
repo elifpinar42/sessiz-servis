@@ -1598,6 +1598,22 @@ elif BUILD == "nuray":
             if h and h.y < c[i, 1] + 0.035 and c[i, 1] < h.y + 0.012:
                 c[i, 1] = h.y + 0.012
         set_coords(g_outer, c)
+        ht = tree(g_hirka)
+        ax = body_axis(c, c[:, 2])
+        for i in range(len(c)):                 # sides and back: the tunic stays inside the hem of the cardigan
+            d = Vector((c[i, 0], c[i, 1] - ax[i], 0))
+            r = d.length
+            if not hem + 0.015 < c[i, 2] < hem + 0.16 or r < 0.02 or (abs(c[i, 0]) < 0.105 and c[i, 1] < ax[i]):
+                continue
+            lim = r
+            for dz in (0.0, 0.012, 0.024, 0.036):
+                h = ht.ray_cast(Vector((0, ax[i], c[i, 2] + dz)), d / r, 0.4)[0]
+                if h:
+                    lim = min(lim, (h - Vector((0, ax[i], c[i, 2] + dz))).length - 0.009 + dz * 0.15)
+            c[i, :2] = (d.x / r * lim, ax[i] + d.y / r * lim)
+        set_coords(g_outer, c)
+        delete_verts(g_pants, coords(g_pants)[:, 2] > hem + 0.032)      # the narrower tunic needs the room
+        delete_verts(g_outer, (c[:, 2] > hem + 0.10) & (c[:, 1] > B["neck_01"][0].y - 0.004))      # back of the tunic collar: it came through the cardigan at the nape
         badge(g_hirka, 0.108, B["spine_03"][0].z + 0.070, (0.33, 0.45, 0.60), "Aysel_Kart", gap=0.010)
         CUT = 0.66
 elif BUILD == "zeki":
@@ -1985,8 +2001,11 @@ if HIRKA or BUILD == "suit":                # arms under long sleeves
     for s in "lr":
         u, _ = arm_t(bc, s)
         kill |= (weights(body, "upperarm_" + s, "lowerarm_" + s) > 0.5) & (u < CUT - 0.20)
-if HIRKA and BUILD == "nuray":              # shoulders and sides of the chest under the cardigan
-    kill |= (np.abs(bc[:, 0]) > 0.092) & (bc[:, 2] < B["neck_01"][0].z - 0.02) & (bc[:, 2] > B["spine_01"][0].z) & (weights(body, "lowerarm_l", "lowerarm_r", "hand_l", "hand_r") < 0.05)
+if HIRKA and BUILD == "nuray":
+    finger = weights(body, *[g.name for g in body.vertex_groups if any(f in g.name for f in ("index", "middle", "ring", "pinky", "thumb"))])      # the fingers have bones of their own
+    # shoulders and sides of the chest under the cardigan
+    kill |= (np.abs(bc[:, 0]) > 0.092) & (bc[:, 2] < B["neck_01"][0].z - 0.02) & (bc[:, 2] > B["spine_01"][0].z) & (weights(body, "lowerarm_l", "lowerarm_r", "hand_l", "hand_r") < 0.05) & (finger < 0.05)
+    kill |= (bc[:, 1] > B["neck_01"][0].y + 0.010) & (bc[:, 2] < B["neck_01"][0].z - 0.004) & (bc[:, 2] > B["spine_02"][0].z) & (weights(body, *ARM) < 0.3)      # nape below the collar
 kill |= hidden & ~fore
 scalp_keep = scalp_w.copy()
 hairbase = dup(body, "hairbase")            # untouched copy used for growing hair

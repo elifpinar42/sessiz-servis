@@ -282,6 +282,7 @@ Sahne ayrıntısı ve **hâlâ yalnızca yazı olan anlar**: `SENARYO_ESLEME.md`
 - **Nesneler:** bileklik (○ ve —), çöp sepeti (△), gece koltuğu ve battaniye, Alp'ın telefonu, temizlik dolabı, saksı ve hap, not, kaşık, kaktüs, gençlik fotoğrafı, Ece'nin klasörü. **80 objeden 22'sinin modeli yok.**
 - **Odalar:** ortak pencere manzarası, ışığın altında görünen tavan lambası, süpürgelik. Duvarlar ve mobilyalar hâlâ sade. 9B'deki Oda 214 ayrı kurulduğu için penceresinde eski, düz ağaç şekli duruyor.
 - **Düzeltilen hatalar:** 16'da çekmeceler odaya bakmadan açılabiliyordu; gece koltuğundaki hasta havada oturuyordu; Oda 216'da sepet yoktu, oyuncu boş yere bakıyordu; 18.1'de Aysel'in yüzü karanlıkta kalıyordu.
+- **Son görüntü kontrolünde düzeltilenler:** Aysel'in parmakları eksikti (hırkanın altındaki teni silen kural onları da siliyordu); mavi önlük ensede ve arka etekte hırkadan taşıyordu; 16.6'daki anahtarlık aktarımında Aysel'in yüzü karanlıktaydı, iki dolgu ışığı eklendi.
 - **Test:** `skip` artık 2, 3, 11, 13, 16, 17, 18 ve 19'u sınar: geç tuşuna sürekli basılsa da sahnedeki olayların hepsi sırasıyla gerçekleşir.
 - **Değişmeyenler:** karar bekleyen beş konu (`KARARLAR_VE_PLAN.md`).
 - **Test edilmedi:** gerçek LAN/internet, dışa aktarılmış `.exe`, düşük donanım (başarım ölçülmedi), bir insanın baştan sona oynaması.
