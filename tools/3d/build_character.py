@@ -1096,7 +1096,11 @@ elif ROLE == "nuray":
     set_mat(g_outer, M_sage)
     cube_uvs(g_outer, 2.2)
     solidify(g_outer, 0.0022)
-    set_mat(g_pants, M_sage)
+    if "c2" in SPEC:            # trousers in another colour than the tunic
+        tone2 = np.array(SPEC["c2"], np.float32) * (0.93 + 0.12 * value_noise(1024, 6, rng, 3) + 0.05 * (value_noise(1024, 256, rng, 2) - 0.5))[..., None]
+        set_mat(g_pants, pbr("pantolon", rough=0.88, img=to_image("pantolon", tone2, TEX), nrm=n, nrm_strength=0.6, spec=0.2, double=True))
+    else:
+        set_mat(g_pants, M_sage)
     cube_uvs(g_pants, 2.2)
     g_outer.name, g_pants.name = "Nuray_Forma", "Nuray_Pantolon"
     CUT = 0.0

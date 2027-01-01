@@ -27,16 +27,28 @@ SLICE = {  # game id: (files, where it is used in the playable game, known devia
     "OBJ_YANGIN_TALIMAT_PANOSU": (["assets/models/yangin_panosu/yangin_panosu.glb"], "9B, aynı kanca (Yıl 1); kayınca bant izi ve ok görünür", "OYUN İÇİN YAZILMIŞ METİN: kaynak belgede madde metni yok. Boyut 40×60 cm dikey; referans önerisi 60×40 cm yatay tahliye planı. Dikey bırakıldı: C2 9B 'talimat panosu' diyor ve 60 cm boy kancayı, bant izini, oku ve gizli karonun yarısından fazlasını örtüyor"),
     "OBJ_INDEKS_SS0417": (["assets/models/indeks_kartlari/indeks_kartlari.glb"], "9C, arşiv indeks çekmecesi (Yıl 1); SS-0417 ve çeldirici SS-0471 ayrı kartlar, seçilince döner", "Ön yüzde yalnızca numara var: ayrıntı, bulmaca önceden çözülmesin diye arka yüzde"),
     "OBJ_NOT1": (["assets/models/not1_mektup/not1_mektup.glb"], "9B, Oda 214 dolabı (Yıl 1); arka tahta öne devrilince ardında görünür", "İmza \"— Sıla\": D12 kararı (Veyra → Sıla). C2:463 ve referansta eski kısaltma \"V.\" duruyor"),
+    # priority props
+    "OBJ_AMPUL_SAFAK": (["assets/models/ampul_safak/ampul_safak.glb"], "Bölüm 18: kasa çekmecesi, eldeki ampul, K2 hastaları", ""),
+    "OBJ_KASA_6HANE": (["assets/models/kasa_6hane/kasa_6hane.glb"], "Başhekim odası (Bölüm 4, 8, 14, 17–19), bonsainin arkasında; kapı ve çekmece açılır", "Boya düz gri; çizik ve aşınma yok denecek kadar az"),
+    "OBJ_ONAY_DEFTERI": (["assets/models/onay_defteri/onay_defteri.glb"], "Bölüm 18: çekmece açılınca masada", "Referans görseli yok; biçim üretim tercihidir"),
+    "OBJ_YATAK_K2": (["assets/models/yatak_k2/yatak_k2.glb"], "K2, beş yatak (Bölüm 11, 12, 15, 16, 18, 19)", "Referans görseli yok; biçim üretim tercihidir"),
+    "OBJ_MONITOR_K2": (["assets/models/monitor_k2/monitor_k2.glb"], "K2, yatak başları ve Bölüm 18 masası", "Referans görseli yok; biçim üretim tercihidir"),
+    "OBJ_ANAHTARLIK_NURAY": (["assets/models/anahtarlik_nuray/anahtarlik_nuray.glb"], "Bölüm 16 (Aysel uzatır), Bölüm 18 (masada)", ""),
+    "OBJ_KAYIT_CIHAZI": (["assets/models/kayit_cihazi/kayit_cihazi.glb"], "Başhekim masası (Bölüm 14, 17, 19); Ece eline alır", ""),
+    "OBJ_KARTPOSTAL": (["assets/models/kartpostal/kartpostal.glb"], "Bölüm 19 (Sıla → Aysel → Alp), Bölüm 20 ve Final (K-17 taşı)", "Yazılar oyunun metninden; referanstaki İngilizce tabela ve adres kullanılmadı"),
+    "OBJ_BONSAI": (["assets/models/bonsai/bonsai.glb"], "Başhekim odası", ""),
+    "OBJ_FOTO_ILK_GRUP": (["assets/models/foto_ilk_grup/foto_ilk_grup.glb"], "Bölüm 18: masada, arka yüzü üstte", "Yalnızca arka yüz (\"İlk grup.\") görünür; kişilerin olduğu ön yüz yapılmadı"),
+    "OBJ_FINCAN_IKI": (["assets/models/fincan/fincan.glb"], "Bölüm 19: Haluk içer", "Tek fincan; Bölüm 5'teki iki fincanlık sahnede kullanılmıyor"),
     # story batch
-    "CHR_AYSEL": (["assets/characters/aysel.glb"], "Bölüm 2, 3, 4, 8, 14, 16, 18, 19, 20", "Yüz, saç ve kıyafet üretim tercihidir; referans görsellerle karşılaştırılmadı. Yüz ifadesi/göz kırpma yok"),
-    "CHR_CEMAL": (["assets/characters/cemal.glb"], "Bölüm 3, 17, 19", "Yüz, saç ve kıyafet üretim tercihidir; referans görsellerle karşılaştırılmadı. Yüz ifadesi/göz kırpma yok"),
-    "CHR_DEFNE": (["assets/characters/defne.glb"], "Bölüm 1", "Yüz, saç ve kıyafet üretim tercihidir; referans görsellerle karşılaştırılmadı. Yüz ifadesi/göz kırpma yok"),
-    "CHR_ECE_KARAMAN": (["assets/characters/ece.glb"], "Bölüm 1, 3, 10, 16, 19", "Yüz, saç ve kıyafet üretim tercihidir; referans görsellerle karşılaştırılmadı. Yüz ifadesi/göz kırpma yok"),
-    "CHR_GUL": (["assets/characters/gul.glb"], "Bölüm 7", "Yüz, saç ve kıyafet üretim tercihidir; referans görsellerle karşılaştırılmadı. Yüz ifadesi/göz kırpma yok"),
-    "CHR_HALUK_ERENSOY": (["assets/characters/haluk.glb"], "Bölüm 8, 14, 17, 19", "Yüz, saç ve kıyafet üretim tercihidir; referans görsellerle karşılaştırılmadı. Yüz ifadesi/göz kırpma yok"),
-    "CHR_NEHIR": (["assets/characters/nehir.glb"], "Bölüm 1, 2, 3, 4, 19", "Yüz, saç ve kıyafet üretim tercihidir; referans görsellerle karşılaştırılmadı. Yüz ifadesi/göz kırpma yok"),
-    "CHR_ORHAN": (["assets/characters/orhan.glb"], "Bölüm 1, 2, 4, 5, 8, 19", "Yüz, saç ve kıyafet üretim tercihidir; referans görsellerle karşılaştırılmadı. Yüz ifadesi/göz kırpma yok"),
-    "CHR_RIFAT": (["assets/characters/rifat.glb"], "Bölüm 7, 16, 19", "Yüz, saç ve kıyafet üretim tercihidir; referans görsellerle karşılaştırılmadı. Yüz ifadesi/göz kırpma yok"),
+    "CHR_AYSEL": (["assets/characters/aysel.glb"], "Bölüm 2, 3, 4, 8, 14, 16, 18, 19, 20", "Referansla karşılaştırıldı: önlük ve pantolon rengi uyuyor. Kalan: lacivert hırka yok, saç at kuyruğu yerine topuz. Yüz ifadesi/göz kırpma yok"),
+    "CHR_CEMAL": (["assets/characters/cemal.glb"], "Bölüm 3, 17, 19", "Referansla karşılaştırıldı: renkler uyuyor, kilo arttı. Kalan: takım ceketi, kravat ve bıyık yok; referanstan zayıf ve genç duruyor. Yüz ifadesi/göz kırpma yok"),
+    "CHR_DEFNE": (["assets/characters/defne.glb"], "Bölüm 1", "Referansla karşılaştırıldı: saç ve hırka rengi uyuyor. Kalan: uzun etek yerine pantolon, küt saç yerine uzun dalgalı saç. Yüz ifadesi/göz kırpma yok"),
+    "CHR_ECE_KARAMAN": (["assets/characters/ece.glb"], "Bölüm 1, 3, 10, 16, 19", "Referansla karşılaştırıldı: renkler uyuyor. Kalan: blazer yerine hırka, boğazlı kazak yerine gömlek, küt saç ve gözlük yok, yaka kartı yok. Yüz ifadesi/göz kırpma yok"),
+    "CHR_GUL": (["assets/characters/gul.glb"], "Bölüm 7", "Referansla karşılaştırıldı: renkler uyuyor. Kalan: saç at kuyruğu değil, yaka kartı yok, ayakkabı babet değil. Yüz ifadesi/göz kırpma yok"),
+    "CHR_HALUK_ERENSOY": (["assets/characters/haluk.glb"], "Bölüm 8, 14, 17, 19", "Referansla karşılaştırıldı: lacivert-mavi renkler, kır saç ve gözlük uyuyor. Kalan: beyaz önlük, ceket ve kravat yok. Yüz ifadesi/göz kırpma yok"),
+    "CHR_NEHIR": (["assets/characters/nehir.glb"], "Bölüm 1, 2, 3, 4, 19", "Referansla karşılaştırıldı: renkler uyuyor. Kalan: kot ceket yerine örgü hırka, saç toplu değil, ayakkabı beyaz spor değil. Yüz ifadesi/göz kırpma yok"),
+    "CHR_ORHAN": (["assets/characters/orhan.glb"], "Bölüm 1, 2, 4, 5, 8, 19", "Referansla karşılaştırıldı: renkler ve kır saç uyuyor. Kalan: uzun kollu hırka yerine yelek, ekose yerine çizgili gömlek, sakal daha kısa, terlik yok. Yüz ifadesi/göz kırpma yok"),
+    "CHR_RIFAT": (["assets/characters/rifat.glb"], "Bölüm 7, 16, 19", "Referansla karşılaştırıldı: renkler ve yaka kartı uyuyor, kilo arttı. Kalan: saç daha uzun, ayakkabı beyaz (referans siyah), telsiz yok, referanstan zayıf. Yüz ifadesi/göz kırpma yok"),
 }
 EXTRA = [("hatice", "Hatice"), ("meltem", "Meltem"), ("tuna", "Tuna; ayrıca Bölüm 19'daki Denetçi, Nuray'a eşlik eden görevli ve sağlık ekibinden biri"), ("gorevli", "Final Görevlisi; ayrıca Bölüm 19'daki Doktor ve sağlık ekibinden ikisi (maskeli)"), ("hemsire", "Final Hemşiresi"),
          ("alp_hasta", "Final: Alp, hastane kıyafeti ve bileklik"), ("hasta_k", "K2 hastası"), ("hasta_e", "K2 hastası")]  # no reference folder
@@ -49,7 +61,8 @@ CHR_SCN = {
     "CHR_ORHAN": "01_03 02_03 04_02 08_04 19_03 19_04 20_04", "CHR_RIFAT": "07_03 16_06 19_01 20_04", "CHR_ZEKI": "02_04 09A 10_04 19_01 20_04",
     "CHR_SILA": "tüm bölümler", "CHR_ALP": "tüm bölümler + Final"}
 CHR_WAVE = {"CHR_NURAY_DEMIRTAS": 1, "CHR_ZEKI": 1, "CHR_BARIS": 1, "CHR_HALUK_ERENSOY": 2, "CHR_ECE_KARAMAN": 2, "CHR_AYSEL": 2}
-BATCH2 = {"CHR_NURAY_DEMIRTAS", "CHR_ZEKI", "CHR_BARIS", "OBJ_DUVAR_SAATI_HEMSIRE", "OBJ_YANGIN_TALIMAT_PANOSU", "OBJ_INDEKS_SS0417", "OBJ_NOT1"}
+BATCH2 = {"CHR_NURAY_DEMIRTAS", "CHR_ZEKI", "CHR_BARIS", "OBJ_DUVAR_SAATI_HEMSIRE", "OBJ_YANGIN_TALIMAT_PANOSU", "OBJ_INDEKS_SS0417", "OBJ_NOT1",
+          "OBJ_AMPUL_SAFAK", "OBJ_KASA_6HANE", "OBJ_ONAY_DEFTERI", "OBJ_YATAK_K2", "OBJ_MONITOR_K2", "OBJ_ANAHTARLIK_NURAY", "OBJ_KAYIT_CIHAZI", "OBJ_KARTPOSTAL", "OBJ_BONSAI", "OBJ_FOTO_ILK_GRUP", "OBJ_FINCAN_IKI"}
 WAVE = {0: "Dikey dilim", 1: "Bölüm 9 sahnelerini tamamlayanlar", 2: "Bölüm 10–20 + Final, öncelikli", 3: "Bölüm 10–20 + Final, diğer", 4: "Yalnızca Bölüm 0–8'de geçenler"}
 
 
@@ -117,6 +130,10 @@ o += ["", "## Oyundaki modeller", "", "| Kimlik | Nerede | Üçgen | Boyut | Ani
 for r in done:
     f = list(r["facts"].values())
     o.append("| `%s` | %s | %s | %.2f MB | %s | %s |" % (r["id"], r["used_in_game"], format(sum(x["tris"] for x in f), ",").replace(",", "."), sum(x["mb"] for x in f), ", ".join(f[0]["clips"]) or "–", r["deviations"] or "–"))
+o += ["", "## Referans klasörü olmayan nesneler", "", "Biçimleri üretim tercihidir.", "", "| Dosya | Nerede | Üçgen | Boyut |", "|---|---|---|---|"]
+for f, who in (("sedye", "Bölüm 19: üç sedye"), ("palto", "Bölüm 19: Haluk'un kolunda, Aysel'in Alp'a verdiği palto")):
+    i = glb_info(os.path.join(ROOT, "assets", "models", f, f + ".glb"))
+    o.append("| `assets/models/%s/%s.glb` | %s | %s | %.2f MB |" % (f, f, who, format(i["tris"], ",").replace(",", "."), i["mb"]))
 o += ["", "## Referans klasörü olmayan karakter modelleri", "", "Görünüşleri üretim tercihidir.", "", "| Dosya | Kim | Üçgen | Boyut |", "|---|---|---|---|"]
 for f, who in EXTRA:
     i = glb_info(os.path.join(ROOT, "assets", "characters", f + ".glb"))

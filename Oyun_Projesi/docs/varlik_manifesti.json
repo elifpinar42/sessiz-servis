@@ -54,11 +54,11 @@
     "assets/characters/aysel.glb"
    ],
    "used_in_game": "Bölüm 2, 3, 4, 8, 14, 16, 18, 19, 20",
-   "deviations": "Yüz, saç ve kıyafet üretim tercihidir; referans görsellerle karşılaştırılmadı. Yüz ifadesi/göz kırpma yok",
+   "deviations": "Referansla karşılaştırıldı: önlük ve pantolon rengi uyuyor. Kalan: lacivert hırka yok, saç at kuyruğu yerine topuz. Yüz ifadesi/göz kırpma yok",
    "facts": {
     "assets/characters/aysel.glb": {
-     "tris": 101280,
-     "mb": 6.21,
+     "tris": 99854,
+     "mb": 6.17,
      "clips": [
       "idle",
       "walk",
@@ -84,11 +84,11 @@
     "assets/characters/cemal.glb"
    ],
    "used_in_game": "Bölüm 3, 17, 19",
-   "deviations": "Yüz, saç ve kıyafet üretim tercihidir; referans görsellerle karşılaştırılmadı. Yüz ifadesi/göz kırpma yok",
+   "deviations": "Referansla karşılaştırıldı: renkler uyuyor, kilo arttı. Kalan: takım ceketi, kravat ve bıyık yok; referanstan zayıf ve genç duruyor. Yüz ifadesi/göz kırpma yok",
    "facts": {
     "assets/characters/cemal.glb": {
-     "tris": 88562,
-     "mb": 6.09,
+     "tris": 88932,
+     "mb": 6.05,
      "clips": [
       "idle",
       "walk",
@@ -114,11 +114,11 @@
     "assets/characters/defne.glb"
    ],
    "used_in_game": "Bölüm 1",
-   "deviations": "Yüz, saç ve kıyafet üretim tercihidir; referans görsellerle karşılaştırılmadı. Yüz ifadesi/göz kırpma yok",
+   "deviations": "Referansla karşılaştırıldı: saç ve hırka rengi uyuyor. Kalan: uzun etek yerine pantolon, küt saç yerine uzun dalgalı saç. Yüz ifadesi/göz kırpma yok",
    "facts": {
     "assets/characters/defne.glb": {
      "tris": 95884,
-     "mb": 6.27,
+     "mb": 6.1,
      "clips": [
       "idle",
       "walk",
@@ -144,11 +144,11 @@
     "assets/characters/ece.glb"
    ],
    "used_in_game": "Bölüm 1, 3, 10, 16, 19",
-   "deviations": "Yüz, saç ve kıyafet üretim tercihidir; referans görsellerle karşılaştırılmadı. Yüz ifadesi/göz kırpma yok",
+   "deviations": "Referansla karşılaştırıldı: renkler uyuyor. Kalan: blazer yerine hırka, boğazlı kazak yerine gömlek, küt saç ve gözlük yok, yaka kartı yok. Yüz ifadesi/göz kırpma yok",
    "facts": {
     "assets/characters/ece.glb": {
      "tris": 96878,
-     "mb": 6.22,
+     "mb": 6.05,
      "clips": [
       "idle",
       "walk",
@@ -174,11 +174,11 @@
     "assets/characters/gul.glb"
    ],
    "used_in_game": "Bölüm 7",
-   "deviations": "Yüz, saç ve kıyafet üretim tercihidir; referans görsellerle karşılaştırılmadı. Yüz ifadesi/göz kırpma yok",
+   "deviations": "Referansla karşılaştırıldı: renkler uyuyor. Kalan: saç at kuyruğu değil, yaka kartı yok, ayakkabı babet değil. Yüz ifadesi/göz kırpma yok",
    "facts": {
     "assets/characters/gul.glb": {
      "tris": 96752,
-     "mb": 6.18,
+     "mb": 6.22,
      "clips": [
       "idle",
       "walk",
@@ -204,11 +204,11 @@
     "assets/characters/haluk.glb"
    ],
    "used_in_game": "Bölüm 8, 14, 17, 19",
-   "deviations": "Yüz, saç ve kıyafet üretim tercihidir; referans görsellerle karşılaştırılmadı. Yüz ifadesi/göz kırpma yok",
+   "deviations": "Referansla karşılaştırıldı: lacivert-mavi renkler, kır saç ve gözlük uyuyor. Kalan: beyaz önlük, ceket ve kravat yok. Yüz ifadesi/göz kırpma yok",
    "facts": {
     "assets/characters/haluk.glb": {
      "tris": 89464,
-     "mb": 6.14,
+     "mb": 6.11,
      "clips": [
       "idle",
       "walk",
@@ -234,11 +234,11 @@
     "assets/characters/nehir.glb"
    ],
    "used_in_game": "Bölüm 1, 2, 3, 4, 19",
-   "deviations": "Yüz, saç ve kıyafet üretim tercihidir; referans görsellerle karşılaştırılmadı. Yüz ifadesi/göz kırpma yok",
+   "deviations": "Referansla karşılaştırıldı: renkler uyuyor. Kalan: kot ceket yerine örgü hırka, saç toplu değil, ayakkabı beyaz spor değil. Yüz ifadesi/göz kırpma yok",
    "facts": {
     "assets/characters/nehir.glb": {
      "tris": 96724,
-     "mb": 6.2,
+     "mb": 6.17,
      "clips": [
       "idle",
       "walk",
@@ -264,11 +264,11 @@
     "assets/characters/orhan.glb"
    ],
    "used_in_game": "Bölüm 1, 2, 4, 5, 8, 19",
-   "deviations": "Yüz, saç ve kıyafet üretim tercihidir; referans görsellerle karşılaştırılmadı. Yüz ifadesi/göz kırpma yok",
+   "deviations": "Referansla karşılaştırıldı: renkler ve kır saç uyuyor. Kalan: uzun kollu hırka yerine yelek, ekose yerine çizgili gömlek, sakal daha kısa, terlik yok. Yüz ifadesi/göz kırpma yok",
    "facts": {
     "assets/characters/orhan.glb": {
      "tris": 88174,
-     "mb": 6.26,
+     "mb": 6.2,
      "clips": [
       "idle",
       "walk",
@@ -294,11 +294,11 @@
     "assets/characters/rifat.glb"
    ],
    "used_in_game": "Bölüm 7, 16, 19",
-   "deviations": "Yüz, saç ve kıyafet üretim tercihidir; referans görsellerle karşılaştırılmadı. Yüz ifadesi/göz kırpma yok",
+   "deviations": "Referansla karşılaştırıldı: renkler ve yaka kartı uyuyor, kilo arttı. Kalan: saç daha uzun, ayakkabı beyaz (referans siyah), telsiz yok, referanstan zayıf. Yüz ifadesi/göz kırpma yok",
    "facts": {
     "assets/characters/rifat.glb": {
-     "tris": 92065,
-     "mb": 5.68,
+     "tris": 91505,
+     "mb": 5.61,
      "clips": [
       "idle",
       "walk",
@@ -740,13 +740,20 @@
    "method": "simple_mesh",
    "wave": 2,
    "ref_images": 2,
-   "model": "missing",
+   "model": "in_game",
    "target": [
     "assets/models/ampul_safak/ampul_safak.glb"
    ],
-   "used_in_game": "",
+   "used_in_game": "Bölüm 18: kasa çekmecesi, eldeki ampul, K2 hastaları",
    "deviations": "",
-   "facts": {}
+   "facts": {
+    "assets/models/ampul_safak/ampul_safak.glb": {
+     "tris": 2444,
+     "mb": 0.13,
+     "clips": [],
+     "bones": 0
+    }
+   }
   },
   {
    "id": "OBJ_ANAHTARLIK_NURAY",
@@ -758,13 +765,20 @@
    "method": "3d_model",
    "wave": 2,
    "ref_images": 2,
-   "model": "missing",
+   "model": "in_game",
    "target": [
     "assets/models/anahtarlik_nuray/anahtarlik_nuray.glb"
    ],
-   "used_in_game": "",
+   "used_in_game": "Bölüm 16 (Aysel uzatır), Bölüm 18 (masada)",
    "deviations": "",
-   "facts": {}
+   "facts": {
+    "assets/models/anahtarlik_nuray/anahtarlik_nuray.glb": {
+     "tris": 3074,
+     "mb": 0.34,
+     "clips": [],
+     "bones": 0
+    }
+   }
   },
   {
    "id": "OBJ_BARIS_GUNLUK",
@@ -866,13 +880,20 @@
    "method": "simple_mesh",
    "wave": 2,
    "ref_images": 1,
-   "model": "missing",
+   "model": "in_game",
    "target": [
     "assets/models/kartpostal/kartpostal.glb"
    ],
-   "used_in_game": "",
-   "deviations": "",
-   "facts": {}
+   "used_in_game": "Bölüm 19 (Sıla → Aysel → Alp), Bölüm 20 ve Final (K-17 taşı)",
+   "deviations": "Yazılar oyunun metninden; referanstaki İngilizce tabela ve adres kullanılmadı",
+   "facts": {
+    "assets/models/kartpostal/kartpostal.glb": {
+     "tris": 864,
+     "mb": 0.31,
+     "clips": [],
+     "bones": 0
+    }
+   }
   },
   {
    "id": "OBJ_KASA_6HANE",
@@ -884,13 +905,20 @@
    "method": "3d_model",
    "wave": 2,
    "ref_images": 1,
-   "model": "missing",
+   "model": "in_game",
    "target": [
     "assets/models/kasa_6hane/kasa_6hane.glb"
    ],
-   "used_in_game": "",
-   "deviations": "",
-   "facts": {}
+   "used_in_game": "Başhekim odası (Bölüm 4, 8, 14, 17–19), bonsainin arkasında; kapı ve çekmece açılır",
+   "deviations": "Boya düz gri; çizik ve aşınma yok denecek kadar az",
+   "facts": {
+    "assets/models/kasa_6hane/kasa_6hane.glb": {
+     "tris": 5982,
+     "mb": 0.68,
+     "clips": [],
+     "bones": 0
+    }
+   }
   },
   {
    "id": "OBJ_KAYIT_CIHAZI",
@@ -902,13 +930,20 @@
    "method": "simple_mesh",
    "wave": 2,
    "ref_images": 1,
-   "model": "missing",
+   "model": "in_game",
    "target": [
     "assets/models/kayit_cihazi/kayit_cihazi.glb"
    ],
-   "used_in_game": "",
+   "used_in_game": "Başhekim masası (Bölüm 14, 17, 19); Ece eline alır",
    "deviations": "",
-   "facts": {}
+   "facts": {
+    "assets/models/kayit_cihazi/kayit_cihazi.glb": {
+     "tris": 2500,
+     "mb": 0.17,
+     "clips": [],
+     "bones": 0
+    }
+   }
   },
   {
    "id": "OBJ_MANDAL_VIDA",
@@ -938,13 +973,20 @@
    "method": "simple_mesh",
    "wave": 2,
    "ref_images": 0,
-   "model": "missing",
+   "model": "in_game",
    "target": [
     "assets/models/onay_defteri/onay_defteri.glb"
    ],
-   "used_in_game": "",
-   "deviations": "",
-   "facts": {}
+   "used_in_game": "Bölüm 18: çekmece açılınca masada",
+   "deviations": "Referans görseli yok; biçim üretim tercihidir",
+   "facts": {
+    "assets/models/onay_defteri/onay_defteri.glb": {
+     "tris": 1560,
+     "mb": 0.44,
+     "clips": [],
+     "bones": 0
+    }
+   }
   },
   {
    "id": "OBJ_PANO_KAPI_YENI",
@@ -1100,13 +1142,20 @@
    "method": "simple_mesh",
    "wave": 3,
    "ref_images": 1,
-   "model": "missing",
+   "model": "in_game",
    "target": [
     "assets/models/bonsai/bonsai.glb"
    ],
-   "used_in_game": "",
+   "used_in_game": "Başhekim odası",
    "deviations": "",
-   "facts": {}
+   "facts": {
+    "assets/models/bonsai/bonsai.glb": {
+     "tris": 12600,
+     "mb": 1.31,
+     "clips": [],
+     "bones": 0
+    }
+   }
   },
   {
    "id": "OBJ_BOZUK_PARA",
@@ -1190,13 +1239,20 @@
    "method": "texture_only",
    "wave": 3,
    "ref_images": 1,
-   "model": "missing",
+   "model": "in_game",
    "target": [
     "assets/models/foto_ilk_grup/foto_ilk_grup.glb"
    ],
-   "used_in_game": "",
-   "deviations": "",
-   "facts": {}
+   "used_in_game": "Bölüm 18: masada, arka yüzü üstte",
+   "deviations": "Yalnızca arka yüz (\"İlk grup.\") görünür; kişilerin olduğu ön yüz yapılmadı",
+   "facts": {
+    "assets/models/foto_ilk_grup/foto_ilk_grup.glb": {
+     "tris": 280,
+     "mb": 0.09,
+     "clips": [],
+     "bones": 0
+    }
+   }
   },
   {
    "id": "OBJ_KAPAK_V2144",
@@ -1334,13 +1390,20 @@
    "method": "simple_mesh",
    "wave": 3,
    "ref_images": 0,
-   "model": "missing",
+   "model": "in_game",
    "target": [
     "assets/models/monitor_k2/monitor_k2.glb"
    ],
-   "used_in_game": "",
-   "deviations": "",
-   "facts": {}
+   "used_in_game": "K2, yatak başları ve Bölüm 18 masası",
+   "deviations": "Referans görseli yok; biçim üretim tercihidir",
+   "facts": {
+    "assets/models/monitor_k2/monitor_k2.glb": {
+     "tris": 3556,
+     "mb": 0.29,
+     "clips": [],
+     "bones": 0
+    }
+   }
   },
   {
    "id": "OBJ_MUTFAK_DEFTER",
@@ -1460,13 +1523,20 @@
    "method": "simple_mesh",
    "wave": 3,
    "ref_images": 0,
-   "model": "missing",
+   "model": "in_game",
    "target": [
     "assets/models/yatak_k2/yatak_k2.glb"
    ],
-   "used_in_game": "",
-   "deviations": "",
-   "facts": {}
+   "used_in_game": "K2, beş yatak (Bölüm 11, 12, 15, 16, 18, 19)",
+   "deviations": "Referans görseli yok; biçim üretim tercihidir",
+   "facts": {
+    "assets/models/yatak_k2/yatak_k2.glb": {
+     "tris": 12868,
+     "mb": 1.34,
+     "clips": [],
+     "bones": 0
+    }
+   }
   },
   {
    "id": "OBJ_YEDEK_ANAHTAR_BASHEKIM",
@@ -1622,13 +1692,20 @@
    "method": "simple_mesh",
    "wave": 4,
    "ref_images": 1,
-   "model": "missing",
+   "model": "in_game",
    "target": [
-    "assets/models/fincan_iki/fincan_iki.glb"
+    "assets/models/fincan/fincan.glb"
    ],
-   "used_in_game": "",
-   "deviations": "",
-   "facts": {}
+   "used_in_game": "Bölüm 19: Haluk içer",
+   "deviations": "Tek fincan; Bölüm 5'teki iki fincanlık sahnede kullanılmıyor",
+   "facts": {
+    "assets/models/fincan/fincan.glb": {
+     "tris": 1628,
+     "mb": 0.1,
+     "clips": [],
+     "bones": 0
+    }
+   }
   },
   {
    "id": "OBJ_HARITA_ALP",

@@ -20,6 +20,8 @@ Hazir ses dosyasi KULLANILMADI. Ortam uğultusu, adim ve etkilesim sesleri kodla
 ## Bu oyun icin uretilen modeller
 dolap_plaka_3dugme, servis_cizelge, kagit_sembol, duvar_telefonu (+ ahize), anahtar_216,
 duvar_saati, yangin_panosu, indeks_kartlari, not1_mektup
+Ikinci grup (`tools/3d/build_props2.py`, `tools/3d/make_documents2.ps1`): ampul_safak, kasa_6hane, onay_defteri, yatak_k2,
+monitor_k2, sedye, kartpostal, kayit_cihazi, bonsai, anahtarlik_nuray, foto_ilk_grup, fincan, palto. Sifirdan uretildi; dis varlik, indirilen model ya da referans fotografi icermez.
 Geometri ve dokular `tools/3d/build_props.py` ve `tools/3d/make_documents.py` ile sifirdan uretildi; dis varlik icermez.
 Yazilar Windows yazi tipleriyle dizilip geometriye/dokuya cevrildi (Arial Bold, Courier New, Segoe Print/Script); yazi tipi dosyasi dagitilmaz.
 Referans fotograflari yalnizca tasarim kaynagidir, depoda ve dokularda yer almaz.

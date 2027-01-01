@@ -1,5 +1,5 @@
 {
-    "rev": 10,
+    "rev": 12,
     "tasks": [
         {
             "id": "T0.1",
@@ -133,6 +133,24 @@
             "status": "done",
             "locks": [],
             "result": "Chapters 1-8 added (data/stages_early.json generated from Belgeler by tools/make_story.py), scene engine scripts/scene.gd, 10-20 + Final staged as live scenes, 17 new characters. Walking bot plays 1-20 + Final alone and as two processes (127.0.0.1); dialogue compared with Belgeler (tools/check_dialogue.py). Open source differences: Oyun_Projesi/docs/SENARYO_ESLEME.md. Not tested: real LAN, exported exe, low-end hardware, full human play."
+        },
+        {
+            "id": "T5.8",
+            "title": "Stage 18.4 and 19.3; permanent drop/rejoin tests",
+            "phase": 5,
+            "owner": "claude",
+            "status": "done",
+            "locks": [],
+            "result": "Commit e1957f5."
+        },
+        {
+            "id": "T5.9",
+            "title": "Scenario gaps (9A timer/Zeki/tries, 18.3, 19.2-19.5, 20.3, Final door) + reference comparison + priority props",
+            "phase": 5,
+            "owner": "claude",
+            "status": "done",
+            "locks": [],
+            "result": "9A timer/Zeki/hide/3 tries, 18.3, 19.2-19.5, 20.3 touch and a real Final door staged with measured events; 13 new props, 9 characters recoloured towards references (cut differences remain: docs/REFERANS_KARSILASTIRMA.md); 60 objects still without a model; decisions still open. Not tested: real LAN/internet, exported exe, low-end hardware, full human play."
         }
     ]
 }

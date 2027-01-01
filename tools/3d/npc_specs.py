@@ -21,7 +21,7 @@ def m(g, age, weight, height, muscle=0.4, prop=0.5):
 
 NPCS = {
     # nurses and staff (tunic build)
-    "aysel": dict(base="nuray", drop=(KEYS,), spec=dict(macro=m(0.0, 0.70, 0.52, 0.47), skin=MF, skin_mix=None, skin_tint=(0.95, 0.87, 0.79), c1=(0.52, 0.60, 0.70),
+    "aysel": dict(base="nuray", drop=(KEYS,), spec=dict(macro=m(0.0, 0.70, 0.57, 0.47), skin=MF, skin_mix=None, skin_tint=(0.95, 0.87, 0.79), c1=(0.50, 0.63, 0.84), c2=(0.13, 0.15, 0.23),
         face={"head-round": 0.45, "nose-scale-vert-incr": 0.1, "mouth-angles-down": 0.35, "eyebrows-angle-up": 0.6, "l-eye-bag-incr": 0.65, "r-eye-bag-incr": 0.65, "l-cheek-volume-incr": 0.2, "r-cheek-volume-incr": 0.2},
         hair=(0.10, 0.075, 0.062), scalp=(0.085, 0.066, 0.056), silver=(0.02, 0.03, 0.03, 0.04, 0.05, 0.05, 0.3, 0.35))),
     "hemsire": dict(base="nuray", clips=("bend",), drop=(KEYS,), spec=dict(macro=m(0.0, 0.56, 0.45, 0.53), skin=YF, skin_mix=None, skin_tint=(0.97, 0.90, 0.83), c1=(0.80, 0.82, 0.82),
@@ -32,23 +32,23 @@ NPCS = {
     "hatice": dict(base="nuray", drop=(KEYS,) + CARD, spec=dict(macro=m(0.0, 0.76, 0.74, 0.44), skin=MF, skin_tint=(0.95, 0.85, 0.76), c1=(0.86, 0.84, 0.79),
         face={"head-round": 0.7, "l-cheek-volume-incr": 0.45, "r-cheek-volume-incr": 0.45, "mouth-angles-up": 0.5, "neck-double-incr": 0.4, "nose-width1-decr": 0.0}, hair=(0.12, 0.09, 0.075), scalp=(0.10, 0.078, 0.066))),
     # cardigan build
-    "ece": dict(base="sila", drop=("bileklik",), spec=dict(macro=m(0.0, 0.60, 0.42, 0.55, prop=0.6), skin=MF, skin_tint=(0.98, 0.90, 0.82), c1=(0.88, 0.88, 0.90), c2=(0.13, 0.14, 0.18), c3=(0.60, 0.545, 0.46),
+    "ece": dict(base="sila", drop=("bileklik",), spec=dict(macro=m(0.0, 0.60, 0.42, 0.55, prop=0.6), skin=MF, skin_tint=(0.98, 0.90, 0.82), c1=(0.50, 0.51, 0.53), c2=(0.10, 0.10, 0.11), c3=(0.09, 0.21, 0.225),
         face={"head-rectangular": 0.25, "nose-hump-incr": 0.15, "nose-scale-vert-incr": 0.25, "chin-prominent-incr": 0.2, "l-cheek-bones-incr": 0.35, "r-cheek-bones-incr": 0.35}, hair=(0.115, 0.075, 0.055), scalp=(0.10, 0.068, 0.052))),
-    "gul": dict(base="sila", drop=("bileklik",), spec=dict(macro=m(0.0, 0.57, 0.50, 0.49), skin=YF, skin_tint=(0.97, 0.89, 0.80), c1=(0.90, 0.86, 0.84), c2=(0.16, 0.15, 0.17), c3=(0.40, 0.20, 0.235),
-        face={"head-oval": 0.6, "mouth-angles-up": 0.4, "l-cheek-volume-incr": 0.2, "r-cheek-volume-incr": 0.2}, hair=(0.34, 0.225, 0.14), scalp=(0.27, 0.185, 0.12))),
-    "nehir": dict(base="sila", spec=dict(macro=m(0.0, 0.51, 0.40, 0.46, prop=0.55), skin=YF, skin_tint=(0.94, 0.85, 0.76), c1=(0.80, 0.78, 0.74), c2=(0.26, 0.27, 0.31), c3=(0.42, 0.45, 0.36),
-        face={"head-rectangular": 0.2, "nose-point-width-decr": 0.3, "mouth-upperlip-volume-decr": 0.2, "eyebrows-trans-down": 0.3, "l-eye-bag-incr": 0.2, "r-eye-bag-incr": 0.2}, hair=(0.075, 0.060, 0.055), scalp=(0.07, 0.056, 0.05))),
-    "defne": dict(base="sila", seed=11, spec=dict(macro=m(0.0, 0.47, 0.38, 0.45, prop=0.6), skin=YF, skin_tint=(1.0, 0.91, 0.84), c1=(0.92, 0.89, 0.80), c2=(0.34, 0.36, 0.42), c3=(0.74, 0.56, 0.32),
-        face={"head-round": 0.5, "mouth-angles-up": 0.5, "l-eye-scale-incr": 0.35, "r-eye-scale-incr": 0.35, "nose-scale-vert-incr": 0.0}, hair=(0.36, 0.215, 0.12), scalp=(0.28, 0.175, 0.105))),
+    "gul": dict(base="sila", drop=("bileklik",), spec=dict(macro=m(0.0, 0.57, 0.50, 0.49), skin=YF, skin_tint=(0.97, 0.89, 0.80), c1=(0.92, 0.88, 0.80), c2=(0.12, 0.13, 0.20), c3=(0.74, 0.33, 0.31),
+        face={"head-oval": 0.6, "mouth-angles-up": 0.4, "l-cheek-volume-incr": 0.2, "r-cheek-volume-incr": 0.2}, hair=(0.17, 0.115, 0.085), scalp=(0.145, 0.10, 0.075))),
+    "nehir": dict(base="sila", spec=dict(macro=m(0.0, 0.51, 0.40, 0.46, prop=0.55), skin=YF, skin_tint=(0.94, 0.85, 0.76), c1=(0.82, 0.60, 0.22), c2=(0.15, 0.18, 0.25), c3=(0.27, 0.36, 0.46),
+        face={"head-rectangular": 0.2, "nose-point-width-decr": 0.3, "mouth-upperlip-volume-decr": 0.2, "eyebrows-trans-down": 0.3, "l-eye-bag-incr": 0.2, "r-eye-bag-incr": 0.2}, hair=(0.15, 0.10, 0.075), scalp=(0.125, 0.085, 0.065))),
+    "defne": dict(base="sila", seed=11, spec=dict(macro=m(0.0, 0.47, 0.38, 0.45, prop=0.6), skin=YF, skin_tint=(1.0, 0.91, 0.84), c1=(0.90, 0.87, 0.81), c2=(0.33, 0.33, 0.34), c3=(0.34, 0.10, 0.13),
+        face={"head-round": 0.5, "mouth-angles-up": 0.5, "l-eye-scale-incr": 0.35, "r-eye-scale-incr": 0.35, "nose-scale-vert-incr": 0.0}, hair=(0.30, 0.14, 0.095), scalp=(0.24, 0.12, 0.085))),
     # vest build
-    "orhan": dict(base="zeki", drop=("gozluk",) + CARD, bileklik=True, spec=dict(macro=m(1.0, 0.93, 0.42, 0.46, 0.33, 0.45), skin=OM, skin_tint=(0.93, 0.87, 0.81), c1=(0.33, 0.37, 0.33), c1b=(0.29, 0.33, 0.29), c2=(0.28, 0.27, 0.27), c3=(0.70, 0.66, 0.60), c3b=(0.84, 0.81, 0.75),
+    "orhan": dict(base="zeki", drop=("gozluk",) + CARD, bileklik=True, spec=dict(macro=m(1.0, 0.93, 0.42, 0.46, 0.33, 0.45), skin=OM, skin_tint=(0.93, 0.87, 0.81), c1=(0.31, 0.205, 0.145), c1b=(0.27, 0.18, 0.125), c2=(0.23, 0.23, 0.24), c3=(0.33, 0.35, 0.42), c3b=(0.50, 0.43, 0.38),
         face={"head-oval": 0.4, "nose-point-down": 0.4, "l-eye-bag-incr": 0.7, "r-eye-bag-incr": 0.7, "mouth-laugh-lines-in": 0.6, "eyebrows-angle-up": 0.3}, hair=(0.42, 0.40, 0.385), scalp=(0.42, 0.37, 0.34), beard=(0.8, (0.52, 0.50, 0.48)), silver=(0.95,) * 8, silver_col=(0.62, 0.61, 0.59))),
-    "haluk": dict(base="zeki", drop=CARD, spec=dict(macro=m(1.0, 0.79, 0.50, 0.58, 0.45, 0.6), skin=MM, skin_tint=(0.95, 0.88, 0.82), c1=(0.17, 0.18, 0.215), c1b=(0.15, 0.16, 0.195), c2=(0.12, 0.125, 0.145), c3=(0.78, 0.80, 0.84), c3b=(0.88, 0.89, 0.91),
+    "haluk": dict(base="zeki", drop=CARD, spec=dict(macro=m(1.0, 0.79, 0.50, 0.58, 0.45, 0.6), skin=MM, skin_tint=(0.95, 0.88, 0.82), c1=(0.13, 0.15, 0.215), c1b=(0.115, 0.135, 0.19), c2=(0.12, 0.135, 0.19), c3=(0.60, 0.70, 0.84), c3b=(0.67, 0.76, 0.88),
         face={"head-rectangular": 0.5, "chin-prominent-incr": 0.3, "nose-hump-incr": 0.25, "mouth-angles-up": 0.15, "mouth-laugh-lines-in": 0.3}, hair=(0.36, 0.35, 0.34), scalp=(0.38, 0.33, 0.30), beard=(0.0, (0.4, 0.38, 0.36)), silver=(0.9,) * 8, silver_col=(0.56, 0.555, 0.55))),
-    "cemal": dict(base="zeki", drop=("gozluk",) + CARD, spec=dict(macro=m(1.0, 0.70, 0.66, 0.49), skin=MM, skin_tint=(0.93, 0.85, 0.77), c1=(0.27, 0.22, 0.19), c1b=(0.24, 0.195, 0.165), c2=(0.16, 0.15, 0.15), c3=(0.80, 0.77, 0.70), c3b=(0.88, 0.86, 0.80),
+    "cemal": dict(base="zeki", drop=("gozluk",) + CARD, spec=dict(macro=m(1.0, 0.72, 0.80, 0.49), skin=MM, skin_tint=(0.93, 0.85, 0.77), c1=(0.17, 0.17, 0.18), c1b=(0.15, 0.15, 0.16), c2=(0.15, 0.15, 0.16), c3=(0.89, 0.89, 0.89), c3b=(0.93, 0.93, 0.93),
         face={"head-round": 0.5, "l-cheek-volume-incr": 0.35, "r-cheek-volume-incr": 0.35, "neck-double-incr": 0.35, "mouth-angles-down": 0.2}, hair=(0.115, 0.095, 0.085), scalp=(0.11, 0.09, 0.08), silver=(0.12,) * 8, beard=(0.45, (0.17, 0.145, 0.13)))),
     # hoodie/scrub build
-    "rifat": dict(base="baris", hair_as="zeki", drop=HOOD + ("eldiven",), spec=dict(macro=m(1.0, 0.68, 0.58, 0.57, 0.62), skin=MM, skin_tint=(0.90, 0.82, 0.74), c1=(0.38, 0.45, 0.56), c2=(0.075, 0.085, 0.12), c3=(0.085, 0.09, 0.115),
+    "rifat": dict(base="baris", hair_as="zeki", drop=HOOD + ("eldiven",), spec=dict(macro=m(1.0, 0.68, 0.72, 0.57, 0.62), skin=MM, skin_tint=(0.90, 0.82, 0.74), c1=(0.10, 0.20, 0.145), c2=(0.105, 0.105, 0.11), c3=(0.10, 0.10, 0.105),
         face={"head-rectangular": 0.6, "chin-width-incr": 0.4, "nose-hump-incr": 0.35, "eyebrows-trans-down": 0.4, "mouth-angles-down": 0.2}, hair=(0.085, 0.07, 0.062), scalp=(0.08, 0.066, 0.058), scalp_k=0.8, silver=(0.12,) * 8, beard=(0.9, (0.13, 0.11, 0.10)))),
     "tuna": dict(base="baris", hair_as="alp", drop=LAB, spec=dict(macro=m(1.0, 0.52, 0.50, 0.52), skin=YM, skin_tint=(0.98, 0.90, 0.83), c1=(0.80, 0.80, 0.78), c2=(0.42, 0.30, 0.20), c3=(0.20, 0.23, 0.31),
         face={"head-round": 0.45, "mouth-angles-up": 0.3, "l-cheek-volume-incr": 0.2, "r-cheek-volume-incr": 0.2}, hair=(0.24, 0.165, 0.115), scalp=(0.19, 0.135, 0.10), beard=(0.55, (0.24, 0.17, 0.12)))),

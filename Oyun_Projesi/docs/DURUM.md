@@ -236,3 +236,19 @@ Ayrıntı ve kaynak farkları: `docs/SENARYO_ESLEME.md`. **Üstteki eski "YOK" s
 - `scenes`: 18 ve 19 pencerede, görüntülerle.
 - Her olay, sahnedeki durum ölçülünce yazılır: ampul dudağa 4 cm'den yakın mı, ritim düzenli mi, gözler açık mı, hasta sedyenin üstünde ve Barış yanında mı.
 - Özet, sonuçları beş gruba ayırır: içe aktarma, tek oyunculu, pencereli, iki oyunculu, kopma ve yeniden katılma.
+
+---
+
+## GÜNCELLEME — 9A süresi, 18.3, 19.2–19.5, 20, Final kapısı, referanslar (`feature/realistic-3d-assets`, Godot 4.8)
+
+Sahne ayrıntısı ve **hâlâ yalnızca yazı olan anlar**: `SENARYO_ESLEME.md`. Referans farkları: `REFERANS_KARSILASTIRMA.md`. Bekleyen kararlar: `KARARLAR_VE_PLAN.md`.
+
+- **Oyun:** 9A'da 40 saniye, dönen Zeki, saklanma ve en çok üç deneme; 18.3, 19.2–19.5 ve 20'deki omuz dokunuşu sahnede; Final'de gerçek kapı ve koridor.
+- **Görsel:** 13 yeni model (11 listedeki obje, sedye, palto); dokuz karakterde renk, saç tonu ve kilo düzeltmesi. **80 objeden 60'ının modeli yok; karakterlerde kesim farkları duruyor.**
+- Oda adları kalktı, görev işaretleri küçük noktalara indi.
+- **Düzeltilen hatalar:** 9A'da kapı eşikteki oyuncunun üstüne kapanabiliyordu; kasa kapağı açılmayabiliyordu; K2 masasındaki sandalye tersti; Zeki'nin adımları oyuncunun adım sesini kalıcı kısıyordu. İki oyuncuda Final'i önce bitiren ayrılınca ötekinin Final'i yarıda kesiliyordu.
+
+**TEST** — yeni denetimler `tools\run_tests.ps1` gruplarının içindedir
+- 16, 18, 19 ve 20'de sahne olayları sırasıyla beklenir. Her olay sahneden ölçülür: el hedefe yeterince yakın mı, ampul dudakta mı, ritim aynı mı kaldı, zil telefonun yerinden mi geliyor, kasa açık mı.
+- `play`, `late`, `skip`, `netplay`, `keys`: bot yürür ve E ile oynar. `parts` ve `9a` motor denetimidir, işaretleri doğrudan verir. `shots`, `shots2` oyuncuyu ışınlayıp görüntü alır; oynanış kanıtı değildir.
+- **Test edilmedi:** gerçek LAN/internet, dışa aktarılmış `.exe`, düşük donanım (başarım ölçülmedi), bir insanın baştan sona oynaması.

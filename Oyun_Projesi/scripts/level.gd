@@ -45,6 +45,7 @@ var tile_plate: Node3D
 var clock_body: StaticBody3D
 var drawer_node: Node3D
 var clock_open: bool = false
+var archive_door: Node3D
 const CharScript := preload("res://scripts/character.gd")
 const ROOM_C := Vector3(-30.0, 0.0, -30.0)    # Oda 214 (koridordan ayri, isinlanma ile girilir)
 
@@ -301,6 +302,19 @@ func build() -> void:
 	prop("vintage_cabinet_01", Vector3(3.8, 0.0, -11.5), 0.0)
 	drawer_node = prop("vintage_wooden_drawer_01", Vector3(-2.0, 0.0, -11.6), 0.0)
 	prop("industrial_storage_cart", Vector3(3.2, 0.0, -3.2), 20.0)
+	# serbest duran raf sirasi: 9A'da Sila arkasina saklanir
+	for i in 4:
+		var fz := -5.6 - i * 0.78
+		prop("steel_frame_shelves_02", Vector3(2.9, 0.0, fz), 90.0)
+		for lv in [0.1, 0.56, 1.02, 1.48]:
+			prop("cardboard_box_01", Vector3(2.9, lv, fz + (0.06 if int(lv * 10.0) % 2 == 0 else -0.07)), 90.0 + 4.0 * i, 0.6, false)
+	# arsiv kapisi: 19.00 penceresi disinda Sila icin kapali
+	archive_door = Node3D.new()
+	add_child(archive_door)
+	for sx in [-0.55, 0.55]:
+		_box(archive_door, Vector3(1.09, 2.4, 0.06), Vector3(sx, 1.2, -2.0), mat_wood)
+		_box(archive_door, Vector3(0.04, 0.16, 0.12), Vector3(sx * 0.16, 1.02, -2.0), mat_brass, false)
+	set_archive_door(false)
 
 	# masa: Alp'ın notu burada
 	var desk := prop("metal_office_desk", Vector3(-2.4, 0.0, -6.8), 90.0)
@@ -335,6 +349,12 @@ func build() -> void:
 		var dp := _box(self, Vector3(1.6, 0.006, 1.2), p, _mk(Color(0.35, 0.35, 0.33, 0.55)), false)
 		(dp.material_override as StandardMaterial3D).transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 		y1_nodes.append(dp)
+
+
+func set_archive_door(closed: bool) -> void:
+	archive_door.visible = closed
+	for sb in archive_door.find_children("*", "StaticBody3D", true, false):
+		(sb as StaticBody3D).collision_layer = 1 if closed else 0
 
 
 func _fixture(pos: Vector3, rot: float) -> void:

@@ -12,6 +12,10 @@ extends Node
 ##   cam [..] [..] sn 1 [bakis2]: son 1 = gecilemez; bakis2 verilirse kamera oraya doner
 ##   give_amp kisi hasta: eline ampul alir, hastanin dudagina goturur, indirir | rhythm hasta sn | wake hasta sn | awake | sit kisi x y z yon | event ad
 ##   transfer hasta ekip sn: ekip uyesi hastayi yataktan sedyeye ceker | tow hasta ekip [[x,z]..] hiz | towed hasta z: sedye o cizgiyi gecene kadar bekler | out hasta
+##   reach kisi r|l nokta sn [egilme] | unreach kisi sn | tut kisi model|"" [konum] [donus] olcek | pov model|"" [konum] [donus] olcek | olay ad nokta nokta enfazla
+##   otur_ben x z yon goz | kalk_ben x z | bilek kisi r|l isaret sn | drink kisi [kamera] [bakis] | silence monitor sn1 sn2 [kamera] [bakis] | ofis esya 0/1 | detach kisi | egil kisi derece sn | dark oda
+##   reach2 kisi r|l nokta sn: eli birakmadan yeni noktaya
+##   nokta: [x,y,z] | "el:kisi" | "omuz:kisi:r" | "dudak:kisi" | "cep:kisi" | "kol:kisi" | "prop:ad"
 ##   attach kisi model|"@kisi" y z olcek | link soru [kart] dogru yanit yanlis
 
 const CharScript := preload("res://scripts/character.gd")
@@ -61,6 +65,9 @@ var events: Array = []             # K2 sahnelerinde gercekten olanlar: her biri
 var tweens: Array = []
 var tows: Dictionary = {}          # hasta sirasi -> ekip uyesi
 const PAT := ["R", "B", "M"]
+var seat: bool = false             # oyuncu sandalyede: yerinden kalkmaz, E calisir
+var pov_n: Node3D                  # oyuncunun elinde, goz onunde
+var kept: Array = []               # sahne bitince de kalan nesneler (K-17'deki kartpostal)
 
 
 func reset() -> void:
@@ -70,6 +77,9 @@ func reset() -> void:
 	events = []
 	fails = 0
 	night = false
+	for n in kept:
+		n.queue_free()
+	kept = []
 
 
 func _clear() -> void:
@@ -95,6 +105,13 @@ func _clear() -> void:
 		if is_instance_valid(n):
 			n.queue_free()
 	carried = []
+	_pov("")
+	_stand()
+	for k in dyn.actors:
+		var an: Node3D = dyn.actors[k]["node"]
+		an.reach_w = 0.0
+		an.held = null
+		an.held_off = null
 	nav = []
 	aim = Vector3.INF
 	_bot_release()
@@ -180,6 +197,8 @@ func _beat(b: Array) -> void:
 			skippable = false
 		"near":
 			await _near(float(b[1]), float(b[2]), float(b[3]), String(b[4]), b[5] if b.size() > 5 else [])
+			if loc == "bahce":
+				await _pic("bahce")
 		"act":
 			await _act(Vector3(b[1], b[2], b[3]), String(b[4]), b[5] if b.size() > 5 else [], b[6] if b.size() > 6 else [])
 		"walk", "walkw":
@@ -217,7 +236,7 @@ func _beat(b: Array) -> void:
 			sm.snap_pose()
 			_vis(b[1], true)
 			await _tick()
-			_event("Alp oturdu", sm.is_visible_in_tree() and sm.ap.current_animation == "sit")
+			_event("Alp yatakta" if b[1] == "alp_uc" else "Alp oturdu", sm.is_visible_in_tree() and sm.ap.current_animation == "sit")
 		"transfer":
 			await _transfer(int(b[1]), String(b[2]), float(b[3]))
 		"tow":
@@ -252,6 +271,8 @@ func _beat(b: Array) -> void:
 			dyn.set_door(b[1], bool(b[2]))
 			m._beep("m")
 			await _beat(["wait", 0.8])        # kanat acilirken yol kapali
+			if loc == "bahce":
+				await _pic("kapi")
 		"glow":
 			dyn.glow_door.visible = bool(b[1])
 		"snd":
@@ -339,7 +360,85 @@ func _beat(b: Array) -> void:
 			pn.global_position = w(b[3], b[5], b[4])
 			pn.rotation_degrees.y = float(b[6]) if b.size() > 6 else 0.0
 			pn.scale = Vector3.ONE * (float(b[7]) if b.size() > 7 else 1.0)
-			props[String(b[1])] = pn
+			if String(b[1]).begins_with("*"):
+				kept.append(pn)
+			else:
+				props[String(b[1])] = pn
+		"reach":
+			var rs := String(b[2])
+			var rc := _pt(b[3])
+			_hands(b[1], rc if rs == "r" else Callable(), rc if rs == "l" else Callable(), float(b[5]) if b.size() > 5 else 0.0)
+			var rn: Node3D = dyn.actors[b[1]]["node"]
+			rn.reach_w = 0.0
+			await _done(_tween(rn, "reach_w", 1.0, float(b[4])))
+		"reach2":                              # zaten uzanmis el yeni noktaya kayar
+			var r2: Node3D = dyn.actors[b[1]]["node"]
+			var old: Callable = r2.reach[b[2]]
+			var nw := _pt(b[3])
+			var q2 := {"t": 0.0}
+			r2.reach[b[2]] = func() -> Vector3: return (old.call() as Vector3).lerp(nw.call(), smoothstep(0.0, 1.0, q2["t"]))
+			await _done(_tween(q2, "t", 1.0, float(b[4])))
+			r2.reach[b[2]] = nw
+		"unreach":
+			await _done(_tween(dyn.actors[b[1]]["node"], "reach_w", 0.0, float(b[2])))
+		"egil":
+			var en: Node3D = dyn.actors[b[1]]["node"]
+			_hands(b[1], Callable(), Callable(), float(b[2]))
+			await _done(_tween(en, "reach_w", 1.0, float(b[3])))
+		"tut":
+			var tn: Node3D = dyn.actors[b[1]]["node"]
+			if tn.held != null:
+				tn.held.queue_free()
+				carried.erase(tn.held)
+				tn.held = null
+			if String(b[2]) != "":
+				var hn: Node3D = dyn.model(String(b[2]))
+				tn.add_child(hn)
+				hn.scale = Vector3.ONE * float(b[5])
+				carried.append(hn)
+				tn.held = hn
+				tn.held_off = Vector3(b[3][0], b[3][1], b[3][2])
+				tn.held_rot = Vector3(b[4][0], b[4][1], b[4][2])
+		"pov":
+			_pov(String(b[1]), b[2] if b.size() > 2 else [], b[3] if b.size() > 3 else [], float(b[4]) if b.size() > 4 else 1.0)
+		"olay":
+			await _tick()
+			var oa: Vector3 = _pt(b[2]).call()
+			var ob2: Vector3 = _pt(b[3]).call()
+			if oa.distance_to(ob2) > float(b[4]):
+				print("  uzaklik %s: %.3f m" % [b[1], oa.distance_to(ob2)])
+			_event(String(b[1]), oa.distance_to(ob2) <= float(b[4]))
+			if not m.in_cine:
+				await _pic("olay")
+		"otur_ben":
+			m._teleport(w(b[1], b[2], 0.02), deg_to_rad(float(b[3])))
+			m.player.head.position.y = float(b[4])
+			hold = true
+			seat = true
+		"kalk_ben":
+			_stand()
+			hold = false
+			m._teleport(w(b[1], b[2], 0.02), m.player.yaw)
+		"bilek":
+			await _wrist(String(b[1]), String(b[2]), String(b[3]), float(b[4]))
+		"drink":
+			await _drink(String(b[1]), b[2], b[3])
+		"silence":
+			var s0: float = dyn.rhythm_spread(int(b[1]))
+			await _beat(["cam", b[4], b[5], b[2], 1])
+			await _beat(["cam", b[4], b[5], b[3]])
+			_event("cizgi degismedi", s0 > 0.3 and is_equal_approx(s0, dyn.rhythm_spread(int(b[1]))) and dyn.desk_mon.is_visible_in_tree())
+		"ofis":
+			dyn.office[b[1]].visible = bool(b[2])
+		"detach":
+			for c in carried.duplicate():
+				if c.get_parent() == dyn.actors[b[1]]["node"]:
+					carried.erase(c)
+					c.queue_free()
+		"dark":                                # isik soner
+			dyn.set_night(loc, true, 0.05)
+			_event("isik sondu", true)
+			await _pic("karanlik")
 		"unprop":
 			props[String(b[1])].queue_free()
 			props.erase(String(b[1]))
@@ -355,6 +454,138 @@ func _beat(b: Array) -> void:
 			await m._fall()
 		_:
 			push_error("bilinmeyen vurus: %s" % [b])
+
+
+## Yalnizca --shots: insan bakacagi kare.
+func _pic(tag: String) -> void:
+	if shots:
+		shot_n += 1
+		await m._shot("%s_%03d_%s" % [m.STAGES[m.stage]["id"], shot_n, tag])
+
+
+func _done(tw: Tween) -> void:
+	var my: int = m.run_id
+	while tw.is_valid() and tw.is_running() and m.run_id == my:
+		await _tick()
+
+
+func _stand() -> void:
+	if seat:
+		seat = false
+		m.player.head.position.y = 1.6
+
+
+func _pov(id: String, pos: Array = [], rot: Array = [], scl: float = 1.0) -> void:
+	if pov_n != null:
+		pov_n.queue_free()
+		pov_n = null
+	if id == "":
+		return
+	pov_n = dyn.model(id)
+	m.player.cam.add_child(pov_n)
+	pov_n.position = Vector3(pos[0], pos[1] - 0.25, pos[2])
+	pov_n.rotation_degrees = Vector3(rot[0], rot[1], rot[2])
+	pov_n.scale = Vector3.ONE * scl
+	var pl := OmniLight3D.new()                    # elde tutulan kagit karanlikta da okunur
+	pl.omni_range = 1.0
+	pl.light_energy = 0.22
+	pl.position = Vector3(-0.10, 0.12, 0.25)
+	pov_n.add_child(pl)
+	pl.top_level = false
+	pov_n.create_tween().set_trans(Tween.TRANS_SINE).tween_property(pov_n, "position:y", float(pos[1]), 0.5)
+
+
+func _pt(t: Variant) -> Callable:
+	if t is Array:
+		var p := w(t[0], t[2], t[1])
+		return func() -> Vector3: return p
+	var q: PackedStringArray = String(t).split(":")
+	if q[0] == "zil":                # calan telefonun sesi nereden geliyor (calmiyorsa uzak)
+		return func() -> Vector3: return m.ring3.global_position if m.ring3.playing else Vector3.INF
+	if q[0] == "prop":
+		return func() -> Vector3: return props[q[1]].global_position
+	if q[0] == "kept":
+		return func() -> Vector3: return kept[-1].global_position
+	var man: Node3D = dyn.actors[q[1]]["node"]
+	match q[0]:
+		"el":
+			return func() -> Vector3: return man.tip_now(q[2] if q.size() > 2 else "r")
+		"omuz":
+			return func() -> Vector3: return man.bone("upperarm_" + q[2]) + Vector3(0, 0.055, 0)
+		"dudak":
+			return man.lips
+		"cep":
+			return man.pocket
+	return func() -> Vector3: return man.global_transform * Vector3(0.0, 1.06, -0.34)      # kol: on kol govdenin onunde
+
+
+## Bilekteki isaret: kamera bilege yaklasir, isaret kameraya bakan yuzde.
+func _wrist(id: String, side: String, sym: String, secs: float) -> void:
+	var man: Node3D = dyn.actors[id]["node"]
+	var e: Vector3 = man.bone("lowerarm_" + side)
+	var h: Vector3 = man.bone("hand_" + side)
+	var ax := (h - e).normalized()
+	var at: Vector3 = h + ax * 0.012               # kol agzinin hemen disi: ten
+	var cam: Vector3 = at + man.global_basis * Vector3(0, 0.21, -0.11)
+	var nrm := cam - at
+	nrm = (nrm - ax * nrm.dot(ax)).normalized()
+	var ink := StandardMaterial3D.new()
+	ink.albedo_color = Color(0.05, 0.06, 0.12)
+	ink.roughness = 0.9
+	ink.no_depth_test = true                       # deri kivrimi isareti yarida kesmesin
+	var mk := Node3D.new()
+	if sym == "○":
+		var mi := MeshInstance3D.new()
+		var tm := TorusMesh.new()
+		tm.inner_radius = 0.0075
+		tm.outer_radius = 0.0092
+		mi.mesh = tm
+		mi.material_override = ink
+		mi.scale = Vector3(1, 0.5, 1)
+		mk.add_child(mi)
+	else:
+		for k in 3:
+			var a := TAU * k / 3.0
+			var ln: MeshInstance3D = dyn._box(mk, Vector3(0.0185, 0.0008, 0.0018), Vector3(sin(a) * 0.0053, 0, cos(a) * 0.0053), ink, false)
+			ln.rotation.y = a
+	var ba := BoneAttachment3D.new()
+	ba.bone_name = "hand_" + side
+	man.skel.add_child(ba)
+	carried.append(ba)
+	ba.add_child(mk)
+	await _tick()
+	mk.global_transform = Transform3D(Basis(nrm.cross(ax), nrm, ax).orthonormalized(), at + nrm * 0.024)
+	var o: Vector3 = dyn.origin_of(loc)
+	var c0 := cam - o + man.global_basis * Vector3(0.02, 0.03, -0.02)
+	var l0 := at - o
+	await _beat(["cam", [c0.x, c0.y, c0.z], [l0.x, l0.y, l0.z], secs, 1])
+	_event("bilek " + ("halka" if sym == "○" else "ucgen"), mk.is_visible_in_tree() and mk.global_position.distance_to(man.bone("hand_" + side)) < 0.09)
+
+
+## 18.3: Alp ampulu icer. Kadrajda gogus, monitor ve yukari kalkan el; acilmaz, acilinca gosterilmez (kaynak: hic aci yok).
+func _drink(id: String, cam: Array, at: Array) -> void:
+	var my: int = m.run_id
+	var man: Node3D = dyn.actors[id]["node"]
+	var amp: Node3D = dyn.ampoule()
+	man.add_child(amp)
+	carried.append(amp)
+	man.held = amp
+	man.held_off = null
+	_hands(id, func() -> Vector3: return man.global_transform * Vector3(0.10, 1.38, -0.34), Callable(), 0.0)
+	await _done(_tween(man, "reach_w", 1.0, 0.1))
+	await _beat(["cam", cam, at, 1.6, 1])
+	var low: Callable = man.reach["r"]
+	var st := {"t": 0.0}
+	man.reach["r"] = func() -> Vector3: return (low.call() as Vector3).lerp(man.lips(), smoothstep(0.0, 1.0, st["t"]))
+	_tween(st, "t", 1.0, 1.5)
+	await _beat(["cam", cam, at, 2.3, 1])
+	if m.run_id != my:
+		return
+	_event("Alp icti", amp.is_visible_in_tree() and amp.global_position.distance_to(man.lips()) < 0.06)
+	_tween(man, "reach_w", 0.0, 1.2)
+	await _beat(["cam", cam, at, 1.3, 1])
+	man.held = null
+	amp.visible = false
 
 
 func _event(what: String, ok: bool) -> void:
@@ -653,7 +884,7 @@ func _face(id: String, to: Variant) -> void:
 
 func _look(at: Vector3, secs: float) -> void:
 	var p: CharacterBody3D = m.player
-	var d: Vector3 = at - (p.position + Vector3(0, 1.6, 0))
+	var d: Vector3 = at - (p.position + p.head.position)
 	var yaw := atan2(-d.x, -d.z)
 	var pit := atan2(d.y, Vector2(d.x, d.z).length())
 	var y0: float = p.yaw
@@ -819,6 +1050,10 @@ func _go_bot(_via: Array, end: Array) -> void:
 
 
 func _bot_act(id: String, _via: Array) -> void:
+	if seat:                           # oturuyor: yurumeden bakar ve basar
+		aim = acts[id]["body"].global_position
+		aim_id = "sact:" + id
+		return
 	bot_stand(acts[id]["body"].global_position, "sact:" + id)
 
 
@@ -834,7 +1069,8 @@ func _grid(at: Vector3) -> AStarGrid2D:
 		d = {"hx": 5.0, "z0": -6.0, "z1": 5.0}
 		o = m.level.ROOM_C
 	elif at.z > 100.0:
-		d = dyn.LOCS[l]
+		d = (dyn.LOCS[l] as Dictionary).duplicate()
+		d["z0"] = d.get("gz0", d["z0"])
 		o = dyn.origin_of(l)
 	var g := AStarGrid2D.new()
 	var c := 0.2
@@ -876,8 +1112,19 @@ func _cell(g: AStarGrid2D, p: Vector3) -> Vector2i:
 
 func _route(g: AStarGrid2D, to: Vector2i) -> Array:
 	var out: Array = []
-	for p in g.get_point_path(_cell(g, m.player.position), to):
-		out.append(Vector3(p.x, 0, p.y))
+	var c := _cell(g, m.player.position)
+	var near: Array = [c]                 # en yakin bos hucre esyalarin arasinda kapali bir cep olabilir: komsular da denenir
+	for x in range(-2, 3):
+		for z in range(-2, 3):
+			var n := c + Vector2i(x, z)
+			if n != c and g.region.has_point(n) and not g.is_point_solid(n):
+				near.append(n)
+	near.sort_custom(func(a, b): return Vector2(a - c).length_squared() < Vector2(b - c).length_squared())
+	for n in near:
+		for p in g.get_point_path(n, to):
+			out.append(Vector3(p.x, 0, p.y))
+		if not out.is_empty():
+			break
 	return out
 
 
@@ -958,7 +1205,7 @@ func _physics_process(dt: float) -> void:
 	if moved < 0.4:
 		bot_metres += moved
 	last_p = p.position
-	if m.modal != "" or m.in_cine or hold:
+	if m.modal != "" or m.in_cine or (hold and not seat):
 		_bot_release()
 		return
 	while not nav.is_empty() and Vector2(nav[0].x - p.position.x, nav[0].z - p.position.z).length() < (0.14 if nav.size() > 1 else 0.10):
@@ -987,7 +1234,7 @@ func _physics_process(dt: float) -> void:
 		return
 	_bot_release()
 	if aim != Vector3.INF:
-		var a: Vector3 = aim - (p.position + Vector3(0, 1.6, 0))
+		var a: Vector3 = aim - (p.position + p.head.position)
 		p.yaw = atan2(-a.x, -a.z)
 		p.pitch = atan2(a.y, Vector2(a.x, a.z).length())
 		p.apply_look()

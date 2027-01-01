@@ -3535,11 +3535,83 @@
       0
      ],
      [
+      "tut",
+      "aysel",
+      "anahtarlik_nuray",
+      [
+       0,
+       0.005,
+       -0.03
+      ],
+      [
+       20,
+       0,
+       0
+      ],
+      1.0
+     ],
+     [
+      "reach",
+      "aysel",
+      "r",
+      [
+       0.58,
+       1.14,
+       -25.8
+      ],
+      0.7,
+      4
+     ],
+     [
       "act",
       0.55,
       1.15,
       -25.75,
       "Anahtarlığı Aysel'den al"
+     ],
+     [
+      "olay",
+      "anahtarlik uzatildi",
+      "el:aysel",
+      [
+       0.58,
+       1.14,
+       -25.8
+      ],
+      0.08
+     ],
+     [
+      "tut",
+      "aysel",
+      ""
+     ],
+     [
+      "unreach",
+      "aysel",
+      0.3
+     ],
+     [
+      "pov",
+      "anahtarlik_nuray",
+      [
+       0.03,
+       -0.02,
+       -0.26
+      ],
+      [
+       62,
+       0,
+       0
+      ],
+      1.0
+     ],
+     [
+      "wait",
+      1.8
+     ],
+     [
+      "pov",
+      ""
      ],
      [
       "give",
@@ -3926,9 +3998,9 @@
     "loc": "hhodasi",
     "t": "BONSAİ'NİN ARKASINDAKİ KASA",
     "p": [
-     0.4,
-     0.9,
-     -4.7
+     0.55,
+     0.69,
+     -4.5
     ],
     "role": 0,
     "ph": "any",
@@ -3940,7 +4012,12 @@
     "need": [
      "m:cerceve"
     ],
-    "needm": "Önce listedeki bir önceki adımı tamamla."
+    "needm": "Önce listedeki bir önceki adımı tamamla.",
+    "size": [
+     0.38,
+     0.22,
+     0.16
+    ]
    },
    {
     "loc": "hhodasi",
@@ -4484,9 +4561,9 @@
     "loc": "hhodasi",
     "t": "KASA (altı haneli)",
     "p": [
-     0.4,
-     0.9,
-     -4.7
+     0.55,
+     0.69,
+     -4.5
     ],
     "role": 1,
     "ph": "any",
@@ -4502,15 +4579,20 @@
     "need": [
      "m:uyan"
     ],
-    "needm": "Önce kalk."
+    "needm": "Önce kalk.",
+    "size": [
+     0.38,
+     0.22,
+     0.16
+    ]
    },
    {
     "loc": "hhodasi",
     "t": "KASANIN ALTINDAKİ ÇEKMECE (üçgen delik)",
     "p": [
-     0.4,
-     0.45,
-     -4.6
+     0.55,
+     0.49,
+     -4.48
     ],
     "role": 1,
     "ph": "any",
@@ -4529,7 +4611,12 @@
      0.95,
      0.5
     ],
-    "small": true
+    "small": true,
+    "size": [
+     0.38,
+     0.1,
+     0.18
+    ]
    },
    {
     "loc": "k2",
@@ -4634,9 +4721,64 @@
     "loc": "k2",
     "beats": [
      [
-      "text",
-      "Alp zor soluyarak gelir. Barış onu masaya oturtur.",
-      4.5
+      "walk",
+      "baris",
+      [
+       [
+        -2.6,
+        -2.4
+       ],
+       [
+        -5.55,
+        -1.35
+       ]
+      ],
+      1.5
+     ],
+     [
+      "act",
+      -4.67,
+      0.75,
+      0.6,
+      "Masaya otur"
+     ],
+     [
+      "otur_ben",
+      -4.62,
+      0.6,
+      90,
+      1.22
+     ],
+     [
+      "walkw",
+      "baris",
+      [
+       [
+        -5.55,
+        -1.35
+       ]
+      ],
+      1.5
+     ],
+     [
+      "face",
+      "baris",
+      "player"
+     ],
+     [
+      "pov",
+      "ampul_safak",
+      [
+       0.05,
+       -0.05,
+       -0.3
+      ],
+      [
+       8,
+       0,
+       -14
+      ],
+      1.0
      ],
      [
       "say",
@@ -4665,15 +4807,75 @@
      ],
      [
       "act",
-      -0.3,
-      1.15,
-      -2.7,
+      -5.05,
+      0.95,
+      0.55,
       "Ampulü iç"
      ],
      [
-      "text",
-      "Alp ampulü içer. (Yalnızca göğüs kafesi, monitör, dalgalı yeşil çizgi; hiç acı yok.) Sessizlik. 30 saniye. Çizgi değişmez.",
-      8.1
+      "pov",
+      ""
+     ],
+     [
+      "sit",
+      "alp_masa",
+      -4.6,
+      0.0,
+      0.6,
+      90
+     ],
+     [
+      "drink",
+      "alp_masa",
+      [
+       -5.5,
+       1.18,
+       0.95
+      ],
+      [
+       -4.62,
+       1.14,
+       0.33
+      ]
+     ],
+     [
+      "silence",
+      3,
+      9.0,
+      21.0,
+      [
+       -5.5,
+       1.18,
+       0.95
+      ],
+      [
+       -4.5,
+       1.16,
+       0.18
+      ]
+     ],
+     [
+      "cam",
+      [
+       -3.0,
+       1.62,
+       0.75
+      ],
+      [
+       -4.75,
+       1.25,
+       -1.0
+      ],
+      3.0,
+      1
+     ],
+     [
+      "vis",
+      "alp_masa",
+      0
+     ],
+     [
+      "camoff"
      ],
      [
       "say",
@@ -4704,6 +4906,11 @@
       "say",
       "Alp",
       "Biliyordum. Ama denemem gerekiyordu."
+     ],
+     [
+      "kalk_ben",
+      -3.9,
+      1.1
      ]
     ],
     "mark": "safak18",
@@ -5139,6 +5346,13 @@
     "ph": "any",
     "posts": [],
     "c": "alp"
+   },
+   {
+    "id": "alp_masa",
+    "role": 1,
+    "ph": "any",
+    "posts": [],
+    "c": "alp"
    }
   ],
   "autos": [],
@@ -5257,7 +5471,7 @@
     "p": [
      -1.0,
      1.1,
-     -2.0
+     -4.3
     ],
     "role": 1,
     "ph": "any",
@@ -5481,9 +5695,134 @@
     "loc": "hhodasi",
     "beats": [
      [
-      "text",
-      "Haluk oturmuş, çayını içiyor; kayıt cihazı hâlâ yeşil.",
-      4.7
+      "fade",
+      1,
+      0.3
+     ],
+     [
+      "goto",
+      "hhodasi",
+      0.15,
+      -1.35,
+      22
+     ],
+     [
+      "fade",
+      0,
+      0.4
+     ],
+     [
+      "look",
+      -1.0,
+      1.1,
+      -4.2,
+      0.6
+     ],
+     [
+      "reach",
+      "haluk",
+      "r",
+      [
+       -0.72,
+       0.86,
+       -3.8
+      ],
+      0.8,
+      10
+     ],
+     [
+      "ofis",
+      "fincan",
+      0
+     ],
+     [
+      "tut",
+      "haluk",
+      "fincan",
+      [
+       0.0,
+       -0.045,
+       -0.045
+      ],
+      [
+       0,
+       -60,
+       0
+      ],
+      1.0
+     ],
+     [
+      "reach2",
+      "haluk",
+      "r",
+      "dudak:haluk",
+      1.3
+     ],
+     [
+      "cam",
+      [
+       -0.3,
+       1.28,
+       -3.15
+      ],
+      [
+       -1.0,
+       1.08,
+       -4.25
+      ],
+      1.4,
+      1
+     ],
+     [
+      "olay",
+      "Haluk cay icti",
+      "el:haluk",
+      "dudak:haluk",
+      0.05
+     ],
+     [
+      "reach2",
+      "haluk",
+      "r",
+      [
+       -0.72,
+       0.86,
+       -3.8
+      ],
+      1.0
+     ],
+     [
+      "tut",
+      "haluk",
+      ""
+     ],
+     [
+      "ofis",
+      "fincan",
+      1
+     ],
+     [
+      "unreach",
+      "haluk",
+      0.6
+     ],
+     [
+      "cam",
+      [
+       -1.15,
+       1.1,
+       -2.75
+      ],
+      [
+       -1.62,
+       0.8,
+       -3.2
+      ],
+      1.8,
+      1
+     ],
+     [
+      "camoff"
      ],
      [
       "say",
@@ -5521,9 +5860,190 @@
       "(kısa sessizlik) …Biliyorum."
      ],
      [
-      "text",
-      "Ece, kayıt cihazını eline alır: \"Bu, her şeyin kaydı.\"\nHaluk, bonsai'nin yanında bir an durur:",
-      6.7
+      "walkw",
+      "ece_haluk19",
+      [
+       [
+        0.55,
+        -2.2
+       ],
+       [
+        -1.52,
+        -2.66
+       ]
+      ],
+      1.2
+     ],
+     [
+      "face",
+      "ece_haluk19",
+      12
+     ],
+     [
+      "reach",
+      "ece_haluk19",
+      "r",
+      [
+       -1.6,
+       0.83,
+       -3.15
+      ],
+      0.9,
+      22
+     ],
+     [
+      "olay",
+      "Ece kaydi aldi",
+      "el:ece_haluk19",
+      [
+       -1.6,
+       0.83,
+       -3.15
+      ],
+      0.08
+     ],
+     [
+      "ofis",
+      "kayit",
+      0
+     ],
+     [
+      "tut",
+      "ece_haluk19",
+      "kayit_cihazi",
+      [
+       0,
+       0.01,
+       -0.04
+      ],
+      [
+       60,
+       0,
+       0
+      ],
+      1.0
+     ],
+     [
+      "reach2",
+      "ece_haluk19",
+      "r",
+      "kol:ece_haluk19",
+      0.8
+     ],
+     [
+      "face",
+      "ece_haluk19",
+      "player"
+     ],
+     [
+      "cam",
+      [
+       -0.35,
+       1.45,
+       -1.75
+      ],
+      [
+       -1.5,
+       1.12,
+       -2.75
+      ],
+      1.4,
+      1
+     ],
+     [
+      "camoff"
+     ],
+     [
+      "say",
+      "Ece",
+      "Bu, her şeyin kaydı."
+     ],
+     [
+      "walk",
+      "ece_haluk19",
+      [
+       [
+        -2.3,
+        -1.6
+       ]
+      ],
+      1.1
+     ],
+     [
+      "walkw",
+      "haluk",
+      [
+       [
+        -0.05,
+        -4.28
+       ]
+      ],
+      0.7
+     ],
+     [
+      "attach",
+      "haluk",
+      "palto",
+      1.1,
+      -0.24,
+      1.0,
+      180
+     ],
+     [
+      "reach",
+      "haluk",
+      "l",
+      "kol:haluk",
+      0.6
+     ],
+     [
+      "walkw",
+      "haluk",
+      [
+       [
+        -0.12,
+        -3.5
+       ]
+      ],
+      0.8
+     ],
+     [
+      "face",
+      "haluk",
+      -28
+     ],
+     [
+      "wait",
+      0.5
+     ],
+     [
+      "cam",
+      [
+       0.3,
+       1.5,
+       -2.05
+      ],
+      [
+       0.02,
+       0.95,
+       -3.75
+      ],
+      2.2,
+      1
+     ],
+     [
+      "camoff"
+     ],
+     [
+      "look",
+      -0.05,
+      1.2,
+      -3.8,
+      0.5
+     ],
+     [
+      "wait",
+      1.2
      ],
      [
       "say",
@@ -5539,6 +6059,79 @@
       "say",
       "Haluk",
       "(başını eğer) …Teşekkür ederim."
+     ],
+     [
+      "egil",
+      "haluk",
+      16,
+      0.8
+     ],
+     [
+      "wait",
+      0.8,
+      1
+     ],
+     [
+      "walk",
+      "haluk",
+      [
+       [
+        -0.9,
+        -1.9
+       ],
+       [
+        -1.4,
+        2.4
+       ]
+      ],
+      0.95
+     ],
+     [
+      "wait",
+      1.2
+     ],
+     [
+      "walk",
+      "denetci",
+      [
+       [
+        -0.4,
+        -1.9
+       ],
+       [
+        -1.1,
+        2.0
+       ]
+      ],
+      0.95
+     ],
+     [
+      "wait",
+      2.6
+     ],
+     [
+      "fade",
+      1,
+      0.6
+     ],
+     [
+      "vis",
+      "haluk",
+      0
+     ],
+     [
+      "vis",
+      "denetci",
+      0
+     ],
+     [
+      "detach",
+      "haluk"
+     ],
+     [
+      "fade",
+      0,
+      0.6
      ]
     ],
     "mark": "haluk19"
@@ -5991,14 +6584,123 @@
       0
      ],
      [
-      "text",
-      "Orhan, Alp'a bir kâğıt uzatır:",
-      3.5
+      "tut",
+      "orhan",
+      "kagit_katli",
+      [
+       0,
+       0.0,
+       -0.05
+      ],
+      [
+       25,
+       0,
+       0
+      ],
+      1.0
+     ],
+     [
+      "reach",
+      "orhan",
+      "r",
+      [
+       -2.02,
+       1.12,
+       -2.42
+      ],
+      0.9,
+      6
+     ],
+     [
+      "olay",
+      "kagit uzatildi",
+      "el:orhan",
+      [
+       -2.02,
+       1.12,
+       -2.42
+      ],
+      0.06
+     ],
+     [
+      "act",
+      -2.05,
+      1.1,
+      -2.45,
+      "Kâğıdı al"
+     ],
+     [
+      "tut",
+      "orhan",
+      ""
+     ],
+     [
+      "pov",
+      "kagit_katli",
+      [
+       0.1,
+       -0.14,
+       -0.42
+      ],
+      [
+       50,
+       12,
+       0
+      ],
+      1.0
+     ],
+     [
+      "unreach",
+      "orhan",
+      0.5
      ],
      [
       "say",
       "Orhan",
       "Gitmeden bir kez daha bileğine bak."
+     ],
+     [
+      "pov",
+      ""
+     ],
+     [
+      "place",
+      "alp_bilek",
+      "k2",
+      -2.9,
+      -2.9,
+      -60
+     ],
+     [
+      "vis",
+      "alp_bilek",
+      1
+     ],
+     [
+      "reach",
+      "alp_bilek",
+      "r",
+      [
+       -2.5,
+       1.1,
+       -3.02
+      ],
+      0.7
+     ],
+     [
+      "bilek",
+      "alp_bilek",
+      "r",
+      "△",
+      3.2
+     ],
+     [
+      "vis",
+      "alp_bilek",
+      0
+     ],
+     [
+      "camoff"
      ],
      [
       "say",
@@ -6017,6 +6719,22 @@
     "loc": "giris",
     "beats": [
      [
+      "attach",
+      "aysel_cikis",
+      "palto",
+      1.1,
+      -0.24,
+      1.0,
+      180
+     ],
+     [
+      "reach",
+      "aysel_cikis",
+      "l",
+      "kol:aysel_cikis",
+      0.3
+     ],
+     [
       "say",
       "Doktor",
       "Sizi hastaneye götürmemiz gerek."
@@ -6032,19 +6750,144 @@
       "Bu halde olamaz."
      ],
      [
+      "walkw",
+      "aysel_cikis",
+      [
+       [
+        1.55,
+        -2.15
+       ]
+      ],
+      0.9
+     ],
+     [
+      "face",
+      "aysel_cikis",
+      "player"
+     ],
+     [
       "say",
       "Aysel",
       "(öne çıkar) Bırakın. Bir kez. Bir saat."
      ],
      [
-      "text",
-      "Aysel, Alp'a kendi paltosunu verir; cebinden kartpostalı çıkarır.",
-      5.2
+      "olay",
+      "palto uzatildi",
+      "el:aysel_cikis:l",
+      "kol:aysel_cikis",
+      0.1
+     ],
+     [
+      "act",
+      1.5,
+      1.12,
+      -1.8,
+      "Paltoyu giy"
+     ],
+     [
+      "fade",
+      1,
+      0.3
+     ],
+     [
+      "detach",
+      "aysel_cikis"
+     ],
+     [
+      "unreach",
+      "aysel_cikis",
+      0.1
+     ],
+     [
+      "fade",
+      0,
+      0.5
+     ],
+     [
+      "reach",
+      "aysel_cikis",
+      "r",
+      "cep:aysel_cikis",
+      0.7
+     ],
+     [
+      "tut",
+      "aysel_cikis",
+      "kartpostal",
+      [
+       0.0,
+       0.03,
+       -0.02
+      ],
+      [
+       90,
+       180,
+       0
+      ],
+      1.0
+     ],
+     [
+      "reach2",
+      "aysel_cikis",
+      "r",
+      [
+       1.48,
+       1.2,
+       -1.78
+      ],
+      0.9
+     ],
+     [
+      "olay",
+      "kart uzatildi",
+      "el:aysel_cikis",
+      [
+       1.48,
+       1.2,
+       -1.78
+      ],
+      0.06
      ],
      [
       "say",
       "Aysel",
       "Sıla bunu bana verdi. Son akşam. \"Çıkınca gelip alacağım\" dedi."
+     ],
+     [
+      "act",
+      1.46,
+      1.18,
+      -1.72,
+      "Kartpostalı al"
+     ],
+     [
+      "tut",
+      "aysel_cikis",
+      ""
+     ],
+     [
+      "unreach",
+      "aysel_cikis",
+      0.5
+     ],
+     [
+      "pov",
+      "kartpostal",
+      [
+       0.0,
+       0.045,
+       -0.28
+      ],
+      [
+       88,
+       0,
+       0
+      ],
+      1.0
+     ],
+     [
+      "wait",
+      2.0
      ],
      [
       "say",
@@ -6057,9 +6900,121 @@
       "Gitmenizi biliyorum. Ben… arka kapıyı açık bıraktım."
      ],
      [
-      "text",
-      "Alp bahçeye yürür. Bahçe kapısı, çeşme, ankesörlü telefonun gölgesi. Arka kapı gıcırdar. Önünde mezarlık yolu.",
-      7.5
+      "pov",
+      "kartpostal",
+      [
+       0.0,
+       0.045,
+       -0.28
+      ],
+      [
+       88,
+       180,
+       0
+      ],
+      1.0
+     ],
+     [
+      "wait",
+      2.0,
+      1
+     ],
+     [
+      "pov",
+      ""
+     ],
+     [
+      "fade",
+      1,
+      0.6
+     ],
+     [
+      "goto",
+      "bahce",
+      0.0,
+      2.6,
+      8
+     ],
+     [
+      "night",
+      1
+     ],
+     [
+      "fade",
+      0,
+      0.8
+     ],
+     [
+      "near",
+      -2.2,
+      -5.0,
+      1.3,
+      "Çeşmeye doğru yürü"
+     ],
+     [
+      "near",
+      5.9,
+      -8.2,
+      0.9,
+      "Arka kapıya git"
+     ],
+     [
+      "hold",
+      1
+     ],
+     [
+      "look",
+      6.1,
+      1.1,
+      -10.0,
+      0.6
+     ],
+     [
+      "snd",
+      "creak"
+     ],
+     [
+      "door",
+      "arka",
+      1
+     ],
+     [
+      "wait",
+      1.2
+     ],
+     [
+      "hold",
+      0
+     ],
+     [
+      "near",
+      6.15,
+      -11.6,
+      0.8,
+      "Arka kapıdan çık: mezarlık yolu"
+     ],
+     [
+      "hold",
+      1
+     ],
+     [
+      "fade",
+      1,
+      1.2
+     ],
+     [
+      "night",
+      0
+     ],
+     [
+      "door",
+      "arka",
+      0
+     ],
+     [
+      "fade",
+      0,
+      0.4
      ]
     ],
     "mark": "cikis"
@@ -6113,9 +7068,89 @@
       "Sen de."
      ],
      [
-      "text",
-      "Sıla, Nehir'in omzuna elini koyar; ekranda ikisinin elleri, kamera yavaş.",
-      5.7
+      "place",
+      "sila_el",
+      "r214",
+      1.16,
+      -0.01,
+      -120
+     ],
+     [
+      "vis",
+      "sila_el",
+      1
+     ],
+     [
+      "reach",
+      "sila_el",
+      "r",
+      "omuz:nehir:l",
+      1.2,
+      4
+     ],
+     [
+      "cam",
+      [
+       1.02,
+       1.62,
+       0.98
+      ],
+      [
+       1.52,
+       1.3,
+       0.3
+      ],
+      1.0,
+      1
+     ],
+     [
+      "olay",
+      "omuz Nehir",
+      "el:sila_el",
+      "omuz:nehir:l",
+      0.05
+     ],
+     [
+      "reach",
+      "nehir",
+      "r",
+      "el:sila_el",
+      1.2
+     ],
+     [
+      "cam",
+      [
+       0.96,
+       1.6,
+       0.92
+      ],
+      [
+       1.52,
+       1.32,
+       0.3
+      ],
+      3.6,
+      1
+     ],
+     [
+      "olay",
+      "iki el",
+      "el:nehir",
+      "el:sila_el",
+      0.06
+     ],
+     [
+      "vis",
+      "sila_el",
+      0
+     ],
+     [
+      "unreach",
+      "nehir",
+      0.4
+     ],
+     [
+      "camoff"
      ]
     ],
     "mark": "nehir"
@@ -6149,9 +7184,38 @@
       "Bileğime bak."
      ],
      [
-      "text",
-      "Orhan'ın bileğinde yalnızca bir halka işareti: ○. Orhan hep ○ olarak kalmış; çünkü kimse onu dinlemiyor.",
-      7.2
+      "reach",
+      "orhan_orhan",
+      "l",
+      [
+       2.28,
+       0.98,
+       -3.92
+      ],
+      0.9,
+      6
+     ],
+     [
+      "act",
+      2.3,
+      1.0,
+      -3.95,
+      "Orhan'ın bileğine bak"
+     ],
+     [
+      "bilek",
+      "orhan_orhan",
+      "l",
+      "○",
+      3.5
+     ],
+     [
+      "camoff"
+     ],
+     [
+      "unreach",
+      "orhan_orhan",
+      0.6
      ],
      [
       "say",
@@ -6178,6 +7242,21 @@
       "say",
       "Aysel",
       "Efendim?"
+     ],
+     [
+      "pov",
+      "kartpostal",
+      [
+       0.19,
+       -0.03,
+       -0.48
+      ],
+      [
+       74,
+       0,
+       -6
+      ],
+      1.0
      ],
      [
       "say",
@@ -6210,6 +7289,63 @@
       "(kısa) …Saklarım."
      ],
      [
+      "reach",
+      "aysel_aysel19",
+      "r",
+      [
+       -0.42,
+       1.14,
+       -2.92
+      ],
+      0.9,
+      4
+     ],
+     [
+      "act",
+      -0.42,
+      1.1,
+      -2.86,
+      "Kartpostalı ver"
+     ],
+     [
+      "pov",
+      ""
+     ],
+     [
+      "tut",
+      "aysel_aysel19",
+      "kartpostal",
+      [
+       0.0,
+       0.03,
+       -0.02
+      ],
+      [
+       90,
+       180,
+       0
+      ],
+      1.0
+     ],
+     [
+      "olay",
+      "kart Aysel'de",
+      "el:aysel_aysel19",
+      [
+       -0.42,
+       1.14,
+       -2.92
+      ],
+      0.06
+     ],
+     [
+      "reach2",
+      "aysel_aysel19",
+      "r",
+      "kol:aysel_aysel19",
+      0.8
+     ],
+     [
       "say",
       "Sıla",
       "Çıkınca gelip alacağım."
@@ -6220,9 +7356,46 @@
       "(sessiz) Peki, kızım."
      ],
      [
-      "text",
-      "Aysel kartpostalı önlüğünün cebine koyar.",
-      4.1
+      "reach2",
+      "aysel_aysel19",
+      "r",
+      "cep:aysel_aysel19",
+      1.2
+     ],
+     [
+      "cam",
+      [
+       -1.05,
+       1.45,
+       -2.25
+      ],
+      [
+       -0.45,
+       1.0,
+       -3.3
+      ],
+      1.6,
+      1
+     ],
+     [
+      "olay",
+      "kart cepte",
+      "el:aysel_aysel19",
+      "cep:aysel_aysel19",
+      0.05
+     ],
+     [
+      "tut",
+      "aysel_aysel19",
+      ""
+     ],
+     [
+      "unreach",
+      "aysel_aysel19",
+      0.6
+     ],
+     [
+      "camoff"
      ]
     ],
     "mark": "aysel19"
@@ -6231,9 +7404,20 @@
     "loc": "r214",
     "beats": [
      [
-      "text",
-      "Sıla pencereye yaklaşır; ağaç siyah, su deposu uzakta.",
-      4.7
+      "night",
+      1
+     ],
+     [
+      "look",
+      0.0,
+      1.6,
+      -5.0,
+      0.8
+     ],
+     [
+      "wait",
+      2.0,
+      1
      ],
      [
       "say",
@@ -6241,8 +7425,19 @@
       "(ağaca) Yarın görüşürüz."
      ],
      [
-      "night",
-      1
+      "wait",
+      0.8
+     ],
+     [
+      "snd",
+      "tik"
+     ],
+     [
+      "dark"
+     ],
+     [
+      "wait",
+      2.2
      ]
     ],
     "mark": "pencere19"
@@ -6284,8 +7479,8 @@
      ],
      [
       "hhodasi",
-      0.5,
-      -2.8,
+      1.05,
+      -3.3,
       150,
       "idle",
       [
@@ -6411,9 +7606,9 @@
      [
       "hhodasi",
       -1.0,
-      -2.0,
+      -4.3,
       180,
-      "idle",
+      "sit",
       [
        "!s:haluk19"
       ]
@@ -6428,9 +7623,9 @@
     "posts": [
      [
       "hhodasi",
-      1.4,
-      -3.0,
-      150,
+      2.0,
+      -2.7,
+      140,
       "idle",
       [
        "!s:haluk19"
@@ -6447,8 +7642,8 @@
      [
       "hhodasi",
       1.3,
-      0.9,
-      60,
+      2.3,
+      20,
       "idle",
       [
        "!s:haluk19"
@@ -6651,6 +7846,20 @@
     "ph": "any",
     "posts": [],
     "c": "tuna"
+   },
+   {
+    "id": "alp_bilek",
+    "role": 1,
+    "ph": "any",
+    "posts": [],
+    "c": "alp"
+   },
+   {
+    "id": "sila_el",
+    "role": 0,
+    "ph": "any",
+    "posts": [],
+    "c": "sila"
    }
   ],
   "autos": [],
@@ -6792,6 +8001,17 @@
       1
      ],
      [
+      "olay",
+      "telefon yerinde caliyor",
+      "zil",
+      [
+       1.05,
+       1.45,
+       -6.6
+      ],
+      0.6
+     ],
+     [
       "say",
       "Sıla",
       "(durur) Telefon…"
@@ -6930,12 +8150,30 @@
      ],
      [
       "prop",
+      "*kart",
       "kartpostal",
-      "kagit_sembol",
       2.85,
-      0.56,
-      -4.42,
-      8,
+      0.712,
+      -4.49,
+      6,
+      1.0
+     ],
+     [
+      "olay",
+      "kart tasta",
+      "kept",
+      [
+       2.85,
+       0.712,
+       -4.49
+      ],
+      0.02
+     ],
+     [
+      "look",
+      2.85,
+      0.72,
+      -4.49,
       0.5
      ],
      [
@@ -6962,12 +8200,35 @@
       2.5
      ],
      [
+      "place",
+      "sila",
+      "koridor",
+      0.72,
+      -6.55,
+      -90
+     ],
+     [
+      "cam",
+      [
+       -0.75,
+       1.62,
+       -7.35
+      ],
+      [
+       0.45,
+       1.32,
+       -6.2
+      ],
+      0.3,
+      1
+     ],
+     [
       "walkw",
       "nuray",
       [
        [
-        0.15,
-        -5.9
+        0.4,
+        -6.02
        ]
       ],
       0.9
@@ -6975,16 +8236,62 @@
      [
       "face",
       "nuray",
-      "player"
+      "sila"
      ],
      [
-      "wait",
-      0.8
+      "reach",
+      "nuray",
+      "r",
+      "omuz:sila:r",
+      1.1,
+      4
+     ],
+     [
+      "cam",
+      [
+       -0.75,
+       1.62,
+       -7.35
+      ],
+      [
+       0.55,
+       1.34,
+       -6.3
+      ],
+      1.6,
+      1
+     ],
+     [
+      "olay",
+      "omuz Sila",
+      "el:nuray",
+      "omuz:sila:r",
+      0.05
      ],
      [
       "say",
       "Nuray",
       "Gel."
+     ],
+     [
+      "unreach",
+      "nuray",
+      0.7
+     ],
+     [
+      "vis",
+      "sila",
+      0
+     ],
+     [
+      "goto",
+      "koridor",
+      0.55,
+      -6.5,
+      90
+     ],
+     [
+      "camoff"
      ],
      [
       "glow",
@@ -7107,6 +8414,13 @@
       ]
      ]
     ]
+   },
+   {
+    "id": "sila",
+    "role": 0,
+    "ph": "any",
+    "posts": [],
+    "c": "sila"
    }
   ],
   "autos": [

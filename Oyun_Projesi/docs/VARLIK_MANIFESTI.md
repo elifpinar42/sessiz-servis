@@ -3,7 +3,7 @@
 `tools/make_manifest.py` tarafından üretilir; elle düzenlemeyin. Makinece okunur hali: `varlik_manifesti.json`.
 
 - **Karakter:** 14 referans, **14** modeli oyunda.
-- **Obje:** 80 referans, **9** modeli oyunda. 40 objenin referans görseli yok (yalnızca `object.md`).
+- **Obje:** 80 referans, **20** modeli oyunda. 40 objenin referans görseli yok (yalnızca `object.md`).
 - "Model: YOK" olan hiçbir varlık üretilmedi. Hedef yol, model yapıldığında konacağı yerdir.
 - Referans görselleri 3B model değildir ve depoya kopyalanmadı.
 
@@ -25,15 +25,15 @@ Referans klasörleri eski adları taşır. Klasör kimliği korunur, oyunda ve d
 | Kimlik | Nerede | Üçgen | Boyut | Animasyon | Referanstan sapma |
 |---|---|---|---|---|---|
 | `CHR_ALP` | Açılış planı, Hat planı, çağrı portresi, Final (oturan) | 86.612 | 5.65 MB | idle, walk, phone, sit | Yüz ifadesi/göz kırpma yok; ceketin alt cepleri referansta yok |
-| `CHR_AYSEL` | Bölüm 2, 3, 4, 8, 14, 16, 18, 19, 20 | 101.280 | 6.21 MB | idle, walk, talk, sit | Yüz, saç ve kıyafet üretim tercihidir; referans görsellerle karşılaştırılmadı. Yüz ifadesi/göz kırpma yok |
-| `CHR_CEMAL` | Bölüm 3, 17, 19 | 88.562 | 6.09 MB | idle, walk, talk, sit | Yüz, saç ve kıyafet üretim tercihidir; referans görsellerle karşılaştırılmadı. Yüz ifadesi/göz kırpma yok |
-| `CHR_DEFNE` | Bölüm 1 | 95.884 | 6.27 MB | idle, walk, talk, sit | Yüz, saç ve kıyafet üretim tercihidir; referans görsellerle karşılaştırılmadı. Yüz ifadesi/göz kırpma yok |
-| `CHR_ECE_KARAMAN` | Bölüm 1, 3, 10, 16, 19 | 96.878 | 6.22 MB | idle, walk, talk, sit | Yüz, saç ve kıyafet üretim tercihidir; referans görsellerle karşılaştırılmadı. Yüz ifadesi/göz kırpma yok |
-| `CHR_GUL` | Bölüm 7 | 96.752 | 6.18 MB | idle, walk, talk, sit | Yüz, saç ve kıyafet üretim tercihidir; referans görsellerle karşılaştırılmadı. Yüz ifadesi/göz kırpma yok |
-| `CHR_HALUK_ERENSOY` | Bölüm 8, 14, 17, 19 | 89.464 | 6.14 MB | idle, walk, talk, sit | Yüz, saç ve kıyafet üretim tercihidir; referans görsellerle karşılaştırılmadı. Yüz ifadesi/göz kırpma yok |
-| `CHR_NEHIR` | Bölüm 1, 2, 3, 4, 19 | 96.724 | 6.20 MB | idle, walk, talk, sit | Yüz, saç ve kıyafet üretim tercihidir; referans görsellerle karşılaştırılmadı. Yüz ifadesi/göz kırpma yok |
-| `CHR_ORHAN` | Bölüm 1, 2, 4, 5, 8, 19 | 88.174 | 6.26 MB | idle, walk, talk, sit | Yüz, saç ve kıyafet üretim tercihidir; referans görsellerle karşılaştırılmadı. Yüz ifadesi/göz kırpma yok |
-| `CHR_RIFAT` | Bölüm 7, 16, 19 | 92.065 | 5.68 MB | idle, walk, talk, sit | Yüz, saç ve kıyafet üretim tercihidir; referans görsellerle karşılaştırılmadı. Yüz ifadesi/göz kırpma yok |
+| `CHR_AYSEL` | Bölüm 2, 3, 4, 8, 14, 16, 18, 19, 20 | 99.854 | 6.17 MB | idle, walk, talk, sit | Referansla karşılaştırıldı: önlük ve pantolon rengi uyuyor. Kalan: lacivert hırka yok, saç at kuyruğu yerine topuz. Yüz ifadesi/göz kırpma yok |
+| `CHR_CEMAL` | Bölüm 3, 17, 19 | 88.932 | 6.05 MB | idle, walk, talk, sit | Referansla karşılaştırıldı: renkler uyuyor, kilo arttı. Kalan: takım ceketi, kravat ve bıyık yok; referanstan zayıf ve genç duruyor. Yüz ifadesi/göz kırpma yok |
+| `CHR_DEFNE` | Bölüm 1 | 95.884 | 6.10 MB | idle, walk, talk, sit | Referansla karşılaştırıldı: saç ve hırka rengi uyuyor. Kalan: uzun etek yerine pantolon, küt saç yerine uzun dalgalı saç. Yüz ifadesi/göz kırpma yok |
+| `CHR_ECE_KARAMAN` | Bölüm 1, 3, 10, 16, 19 | 96.878 | 6.05 MB | idle, walk, talk, sit | Referansla karşılaştırıldı: renkler uyuyor. Kalan: blazer yerine hırka, boğazlı kazak yerine gömlek, küt saç ve gözlük yok, yaka kartı yok. Yüz ifadesi/göz kırpma yok |
+| `CHR_GUL` | Bölüm 7 | 96.752 | 6.22 MB | idle, walk, talk, sit | Referansla karşılaştırıldı: renkler uyuyor. Kalan: saç at kuyruğu değil, yaka kartı yok, ayakkabı babet değil. Yüz ifadesi/göz kırpma yok |
+| `CHR_HALUK_ERENSOY` | Bölüm 8, 14, 17, 19 | 89.464 | 6.11 MB | idle, walk, talk, sit | Referansla karşılaştırıldı: lacivert-mavi renkler, kır saç ve gözlük uyuyor. Kalan: beyaz önlük, ceket ve kravat yok. Yüz ifadesi/göz kırpma yok |
+| `CHR_NEHIR` | Bölüm 1, 2, 3, 4, 19 | 96.724 | 6.17 MB | idle, walk, talk, sit | Referansla karşılaştırıldı: renkler uyuyor. Kalan: kot ceket yerine örgü hırka, saç toplu değil, ayakkabı beyaz spor değil. Yüz ifadesi/göz kırpma yok |
+| `CHR_ORHAN` | Bölüm 1, 2, 4, 5, 8, 19 | 88.174 | 6.20 MB | idle, walk, talk, sit | Referansla karşılaştırıldı: renkler ve kır saç uyuyor. Kalan: uzun kollu hırka yerine yelek, ekose yerine çizgili gömlek, sakal daha kısa, terlik yok. Yüz ifadesi/göz kırpma yok |
+| `CHR_RIFAT` | Bölüm 7, 16, 19 | 91.505 | 5.61 MB | idle, walk, talk, sit | Referansla karşılaştırıldı: renkler ve yaka kartı uyuyor, kilo arttı. Kalan: saç daha uzun, ayakkabı beyaz (referans siyah), telsiz yok, referanstan zayıf. Yüz ifadesi/göz kırpma yok |
 | `CHR_SILA` | Açılış planı, Hat planı, çağrı portresi (tüm bölümler) | 96.746 | 6.41 MB | idle, walk, phone, sit | Yüz ifadesi/göz kırpma yok; birinci şahıs bedeni yok |
 | `OBJ_DOLAP_PLAKA_3DUGME` | 9A dolabı: gövde, menteşeli kapak, 3 ayrı düğme; Yıl 1'de △ ve — aşınmış | 11.508 | 1.14 MB | – | – |
 | `OBJ_DUVAR_TELEFONU_KOSE` | Arşivdeki Hat noktası (tüm Hat sahneleri) + eldeki ahize | 13.558 | 0.68 MB | – | Referans hemşire köşesi telefonudur; aynı model arşivde kullanılıyor |
@@ -47,6 +47,26 @@ Referans klasörleri eski adları taşır. Klasör kimliği korunur, oyunda ve d
 | `OBJ_DUVAR_SAATI_HEMSIRE` | 9B, hemşire istasyonu duvarı (Yıl 0); kayınca kanca ve anahtar görünür. Yıl 0 koridorunda 9A ve 9C'de de asılı | 5.692 | 0.46 MB | – | Akrep/yelkovan sabit (çalışmaz) |
 | `OBJ_INDEKS_SS0417` | 9C, arşiv indeks çekmecesi (Yıl 1); SS-0417 ve çeldirici SS-0471 ayrı kartlar, seçilince döner | 2.124 | 0.73 MB | – | Ön yüzde yalnızca numara var: ayrıntı, bulmaca önceden çözülmesin diye arka yüzde |
 | `OBJ_YANGIN_TALIMAT_PANOSU` | 9B, aynı kanca (Yıl 1); kayınca bant izi ve ok görünür | 1.920 | 0.92 MB | – | OYUN İÇİN YAZILMIŞ METİN: kaynak belgede madde metni yok. Boyut 40×60 cm dikey; referans önerisi 60×40 cm yatay tahliye planı. Dikey bırakıldı: C2 9B 'talimat panosu' diyor ve 60 cm boy kancayı, bant izini, oku ve gizli karonun yarısından fazlasını örtüyor |
+| `OBJ_AMPUL_SAFAK` | Bölüm 18: kasa çekmecesi, eldeki ampul, K2 hastaları | 2.444 | 0.13 MB | – | – |
+| `OBJ_ANAHTARLIK_NURAY` | Bölüm 16 (Aysel uzatır), Bölüm 18 (masada) | 3.074 | 0.34 MB | – | – |
+| `OBJ_KARTPOSTAL` | Bölüm 19 (Sıla → Aysel → Alp), Bölüm 20 ve Final (K-17 taşı) | 864 | 0.31 MB | – | Yazılar oyunun metninden; referanstaki İngilizce tabela ve adres kullanılmadı |
+| `OBJ_KASA_6HANE` | Başhekim odası (Bölüm 4, 8, 14, 17–19), bonsainin arkasında; kapı ve çekmece açılır | 5.982 | 0.68 MB | – | Boya düz gri; çizik ve aşınma yok denecek kadar az |
+| `OBJ_KAYIT_CIHAZI` | Başhekim masası (Bölüm 14, 17, 19); Ece eline alır | 2.500 | 0.17 MB | – | – |
+| `OBJ_ONAY_DEFTERI` | Bölüm 18: çekmece açılınca masada | 1.560 | 0.44 MB | – | Referans görseli yok; biçim üretim tercihidir |
+| `OBJ_BONSAI` | Başhekim odası | 12.600 | 1.31 MB | – | – |
+| `OBJ_FOTO_ILK_GRUP` | Bölüm 18: masada, arka yüzü üstte | 280 | 0.09 MB | – | Yalnızca arka yüz ("İlk grup.") görünür; kişilerin olduğu ön yüz yapılmadı |
+| `OBJ_MONITOR_K2` | K2, yatak başları ve Bölüm 18 masası | 3.556 | 0.29 MB | – | Referans görseli yok; biçim üretim tercihidir |
+| `OBJ_YATAK_K2` | K2, beş yatak (Bölüm 11, 12, 15, 16, 18, 19) | 12.868 | 1.34 MB | – | Referans görseli yok; biçim üretim tercihidir |
+| `OBJ_FINCAN_IKI` | Bölüm 19: Haluk içer | 1.628 | 0.10 MB | – | Tek fincan; Bölüm 5'teki iki fincanlık sahnede kullanılmıyor |
+
+## Referans klasörü olmayan nesneler
+
+Biçimleri üretim tercihidir.
+
+| Dosya | Nerede | Üçgen | Boyut |
+|---|---|---|---|
+| `assets/models/sedye/sedye.glb` | Bölüm 19: üç sedye | 7.536 | 0.73 MB |
+| `assets/models/palto/palto.glb` | Bölüm 19: Haluk'un kolunda, Aysel'in Alp'a verdiği palto | 17.264 | 1.06 MB |
 
 ## Referans klasörü olmayan karakter modelleri
 
@@ -104,18 +124,18 @@ Görünüşleri üretim tercihidir.
 | Kimlik | Ad | Sahne / kaynak | Öncelik | Yöntem | Ref. görsel | Model | Hedef yol |
 |---|---|---|---|---|---|---|---|
 | `OBJ_ALP_TELEFON` | Alp'in Telefonu | C2 5.3; C3 12.1, 14.1 | hero | simple_mesh | 1 | YOK | `assets/models/alp_telefon/alp_telefon.glb` |
-| `OBJ_AMPUL_SAFAK` | Şafak Ampulü (x4) | C4 18.2-18.4; H2 SCN_18_02 | hero | simple_mesh | 2 | YOK | `assets/models/ampul_safak/ampul_safak.glb` |
-| `OBJ_ANAHTARLIK_NURAY` | Nuray'ın Üçgen Plaketli Anahtarlığı | C1 1.2; C4 16.4, 17.3, 18.2; H1 SCN_01_02; H2 SCN_16_04 | hero | 3d_model | 2 | YOK | `assets/models/anahtarlik_nuray/anahtarlik_nuray.glb` |
+| `OBJ_AMPUL_SAFAK` | Şafak Ampulü (x4) | C4 18.2-18.4; H2 SCN_18_02 | hero | simple_mesh | 2 | **oyunda** | `assets/models/ampul_safak/ampul_safak.glb` |
+| `OBJ_ANAHTARLIK_NURAY` | Nuray'ın Üçgen Plaketli Anahtarlığı | C1 1.2; C4 16.4, 17.3, 18.2; H1 SCN_01_02; H2 SCN_16_04 | hero | 3d_model | 2 | **oyunda** | `assets/models/anahtarlik_nuray/anahtarlik_nuray.glb` |
 | `OBJ_BARIS_GUNLUK` | Barış'ın Günlüğü | C3 11.3; H2 SCN_11_03 | hero | simple_mesh | 1 | YOK | `assets/models/baris_gunluk/baris_gunluk.glb` |
 | `OBJ_BILEKLIK_FINAL` | Final Odası Bilekliği | C4 Final; H2 SCN_F_01 | hero | simple_mesh | 1 | YOK | `assets/models/bileklik_final/bileklik_final.glb` |
 | `OBJ_CERCEVE_SUKUN_2009` | Sükûn Protokolü Çerçevesi (12 Mart 2009) | C4 17.2-17.3, 18.2; H2 SCN_17_02 | hero | simple_mesh | 1 | YOK | `assets/models/cerceve_sukun_2009/cerceve_sukun_2009.glb` |
 | `OBJ_DOLAP_S` | 'Ş—' Kilitli İnce Dolap | C3 11.3, 15.3; H2 SCN_15_03 | hero | simple_mesh | 1 | YOK | `assets/models/dolap_s/dolap_s.glb` |
 | `OBJ_HOCAM_DEFTERI` | 'Hocam' Defteri | C4 16.4; H2 SCN_16_04 | hero | simple_mesh | 1 | YOK | `assets/models/hocam_defteri/hocam_defteri.glb` |
-| `OBJ_KARTPOSTAL` | Kartpostal (Mavi Sayfa) | C1 1.1, 1.5, 4.3; C4 19.4, 20.1; H1 SCN_01_05 | hero | simple_mesh | 1 | YOK | `assets/models/kartpostal/kartpostal.glb` |
-| `OBJ_KASA_6HANE` | Kasa (6 haneli) | C4 17.2-17.3, 18.2; H2 SCN_17_02 | hero | 3d_model | 1 | YOK | `assets/models/kasa_6hane/kasa_6hane.glb` |
-| `OBJ_KAYIT_CIHAZI` | Haluk'un Kayıt Cihazı (yeşil ışık) | C4 14.1, 17.4, 19.2; H2 SCN_14_01 | hero | simple_mesh | 1 | YOK | `assets/models/kayit_cihazi/kayit_cihazi.glb` |
+| `OBJ_KARTPOSTAL` | Kartpostal (Mavi Sayfa) | C1 1.1, 1.5, 4.3; C4 19.4, 20.1; H1 SCN_01_05 | hero | simple_mesh | 1 | **oyunda** | `assets/models/kartpostal/kartpostal.glb` |
+| `OBJ_KASA_6HANE` | Kasa (6 haneli) | C4 17.2-17.3, 18.2; H2 SCN_17_02 | hero | 3d_model | 1 | **oyunda** | `assets/models/kasa_6hane/kasa_6hane.glb` |
+| `OBJ_KAYIT_CIHAZI` | Haluk'un Kayıt Cihazı (yeşil ışık) | C4 14.1, 17.4, 19.2; H2 SCN_14_01 | hero | simple_mesh | 1 | **oyunda** | `assets/models/kayit_cihazi/kayit_cihazi.glb` |
 | `OBJ_MANDAL_VIDA` | Balkon Mandalı ve Vida | C4 16.1-16.2; H2 SCN_16_02 | hero | simple_mesh | yok | YOK | `assets/models/mandal_vida/mandal_vida.glb` |
-| `OBJ_ONAY_DEFTERI` | Onay Defteri (H.E.) | C4 18.2; H2 SCN_18_02 | hero | simple_mesh | yok | YOK | `assets/models/onay_defteri/onay_defteri.glb` |
+| `OBJ_ONAY_DEFTERI` | Onay Defteri (H.E.) | C4 18.2; H2 SCN_18_02 | hero | simple_mesh | yok | **oyunda** | `assets/models/onay_defteri/onay_defteri.glb` |
 | `OBJ_PANO_KAPI_YENI` | Elektrik Panosu Kapısı | C2 10.5; C3 11.2; H1 SCN_10_05 | hero | 3d_model | yok | YOK | `assets/models/pano_kapi_yeni/pano_kapi_yeni.glb` |
 | `OBJ_POSTIT_SUCLAMAK` | 'Başhemşireyi suçlamak kolay…' Notu | C4 16.4-16.5; H2 SCN_16_04 | hero | texture_only | yok | YOK | `assets/models/postit_suclamak/postit_suclamak.glb` |
 | `OBJ_SAKSI_ILAC` | Saksı (ilaç saklama) | C2 10.1; C3 13.1; H1 SCN_10_01 | hero | simple_mesh | yok | YOK | `assets/models/saksi_ilac/saksi_ilac.glb` |
@@ -129,12 +149,12 @@ Görünüşleri üretim tercihidir.
 
 | Kimlik | Ad | Sahne / kaynak | Öncelik | Yöntem | Ref. görsel | Model | Hedef yol |
 |---|---|---|---|---|---|---|---|
-| `OBJ_BONSAI` | Bonsai (Başhekim Odası) | C2 8.1; C4 18.2, 19.2 | normal | simple_mesh | 1 | YOK | `assets/models/bonsai/bonsai.glb` |
+| `OBJ_BONSAI` | Bonsai (Başhekim Odası) | C2 8.1; C4 18.2, 19.2 | normal | simple_mesh | 1 | **oyunda** | `assets/models/bonsai/bonsai.glb` |
 | `OBJ_BOZUK_PARA` | Bozuk Para | C4 16.2; H2 SCN_16_02 | normal | simple_mesh | 1 | YOK | `assets/models/bozuk_para/bozuk_para.glb` |
 | `OBJ_BUTCE_SK` | SK Bütçe Sayfaları | C1 3.7; C4 17.1; H1 SCN_03_07 | normal | texture_only | 1 | YOK | `assets/models/butce_sk/butce_sk.glb` |
 | `OBJ_EFSANE_KAGIDI` | Renk Efsanesi Kâğıdı | C3 15.1; H2 SCN_15_01 | normal | texture_only | 1 | YOK | `assets/models/efsane_kagidi/efsane_kagidi.glb` |
 | `OBJ_ETIKET_SAFAK` | ŞAFAK Etiketi | C3 15.3, 18.2 | normal | texture_only | 1 | YOK | `assets/models/etiket_safak/etiket_safak.glb` |
-| `OBJ_FOTO_ILK_GRUP` | İlk Grup Fotoğrafı | C4 18.2; H2 | normal | texture_only | 1 | YOK | `assets/models/foto_ilk_grup/foto_ilk_grup.glb` |
+| `OBJ_FOTO_ILK_GRUP` | İlk Grup Fotoğrafı | C4 18.2; H2 | normal | texture_only | 1 | **oyunda** | `assets/models/foto_ilk_grup/foto_ilk_grup.glb` |
 | `OBJ_KAPAK_V2144` | Boş Dosya Kapağı V-2144/K | C2 10.4; H1 SCN_10_04 | normal | simple_mesh | 1 | YOK | `assets/models/kapak_v2144/kapak_v2144.glb` |
 | `OBJ_KLASOR_MAVI_ETIKETLI` | Mavi Etiketli Klasörler | C3 11.3 | normal | simple_mesh | 1 | YOK | `assets/models/klasor_mavi_etiketli/klasor_mavi_etiketli.glb` |
 | `OBJ_KOPRU_KAZIMA` | Duvara Kazınmış Köprü | C1 2.1; C3 15.2; H1 SCN_02_01 | normal | texture_only | 1 | YOK | `assets/models/kopru_kazima/kopru_kazima.glb` |
@@ -142,14 +162,14 @@ Görünüşleri üretim tercihidir.
 | `OBJ_MEZARLIK_KAYIT` | Mezarlık Kayıt Listesi (K-14…K-17) | C3 12.2; D 2 | normal | texture_only | yok | YOK | `assets/models/mezarlik_kayit/mezarlik_kayit.glb` |
 | `OBJ_MINE_INDEKS` | Mine İndeks Kartı (17 Eylül) | C2 10.2; H1 SCN_10_02 | normal | texture_only | yok | YOK | `assets/models/mine_indeks/mine_indeks.glb` |
 | `OBJ_MINE_TABURCU` | Mine'nin Sahte Taburcu Formu | C2 10.2; H1 SCN_10_02 | normal | texture_only | yok | YOK | `assets/models/mine_taburcu/mine_taburcu.glb` |
-| `OBJ_MONITOR_K2` | K2 Hasta Monitörleri | C3 11.3; C4 18.3-18.4 | normal | simple_mesh | yok | YOK | `assets/models/monitor_k2/monitor_k2.glb` |
+| `OBJ_MONITOR_K2` | K2 Hasta Monitörleri | C3 11.3; C4 18.3-18.4 | normal | simple_mesh | yok | **oyunda** | `assets/models/monitor_k2/monitor_k2.glb` |
 | `OBJ_MUTFAK_DEFTER` | Mutfak Defteri | C3 15.1; H2 SCN_15_01 | normal | texture_only | yok | YOK | `assets/models/mutfak_defter/mutfak_defter.glb` |
 | `OBJ_NOT_NDEMIRTAS` | 'Odanız temizlenmiştir' Notu | C3 13.1; H2 SCN_13_01 | normal | texture_only | yok | YOK | `assets/models/not_ndemirtas/not_ndemirtas.glb` |
 | `OBJ_PLASTIK_BARDAK_FINAL` | Final Odası Plastik Bardakları | H2 SCN_F_01 | normal | simple_mesh | yok | YOK | `assets/models/plastik_bardak_final/plastik_bardak_final.glb` |
 | `OBJ_SS0231` | SS-0231 (Mine) Dosyası | C3 12.2 | normal | simple_mesh | yok | YOK | `assets/models/ss0231/ss0231.glb` |
 | `OBJ_SS0303` | SS-0303 (Defne) Dosyası | C3 12.2 | normal | simple_mesh | yok | YOK | `assets/models/ss0303/ss0303.glb` |
 | `OBJ_TEMIZLIK_DOLABI` | Temizlik Dolabı (Y0) | H2 SCN_11_02 | normal | simple_mesh | yok | YOK | `assets/models/temizlik_dolabi/temizlik_dolabi.glb` |
-| `OBJ_YATAK_K2` | K2 Hasta Yatağı | C3 11.3 | normal | simple_mesh | yok | YOK | `assets/models/yatak_k2/yatak_k2.glb` |
+| `OBJ_YATAK_K2` | K2 Hasta Yatağı | C3 11.3 | normal | simple_mesh | yok | **oyunda** | `assets/models/yatak_k2/yatak_k2.glb` |
 | `OBJ_YEDEK_ANAHTAR_BASHEKIM` | Başhekim Odası Yedek Anahtarı | C4 17.1; H2 SCN_17_01 | normal | simple_mesh | yok | YOK | `assets/models/yedek_anahtar_bashekim/yedek_anahtar_bashekim.glb` |
 
 ## Dalga 4 — Yalnızca Bölüm 0–8'de geçenler
@@ -163,7 +183,7 @@ Görünüşleri üretim tercihidir.
 | `OBJ_DOSYA_SILA` | Sıla'nın Hasta Dosyası | C1 2.7; H1 SCN_02_07 | hero | simple_mesh | 1 | YOK | `assets/models/dosya_sila/dosya_sila.glb` |
 | `OBJ_LEVHA_FIZIK_TEDAVI_KAPALI` | 3-B 'Fizik Tedavi — Kapalı' Levhası | C1 2.5, 3.3; D 4 | hero | simple_mesh | yok | YOK | `assets/models/levha_fizik_tedavi_kapali/levha_fizik_tedavi_kapali.glb` |
 | `OBJ_COP_SEPETI_BOS` | Boş Çöp Sepeti (216) | C1 2.1, 2.3 | normal | simple_mesh | 1 | YOK | `assets/models/cop_sepeti_bos/cop_sepeti_bos.glb` |
-| `OBJ_FINCAN_IKI` | İki Fincan (biri kuru) | C2 5.1; D 7(10); H1 SCN_05_01 | normal | simple_mesh | 1 | YOK | `assets/models/fincan_iki/fincan_iki.glb` |
+| `OBJ_FINCAN_IKI` | İki Fincan (biri kuru) | C2 5.1; D 7(10); H1 SCN_05_01 | normal | simple_mesh | 1 | **oyunda** | `assets/models/fincan/fincan.glb` |
 | `OBJ_HARITA_ALP` | Alp'in Masa Haritası | C1 1.5 | normal | texture_only | 1 | YOK | `assets/models/harita_alp/harita_alp.glb` |
 | `OBJ_KART_ZK3` | Zeki'nin Arşiv Kartı (ZK-3) | C1 2.4; H1 SCN_02_04 | normal | simple_mesh | 1 | YOK | `assets/models/kart_zk3/kart_zk3.glb` |
 | `OBJ_KOLI_MAVI` | Mavi Etiketli Koli | C1 2.5; H1 SCN_02_05 | normal | simple_mesh | 1 | YOK | `assets/models/koli_mavi/koli_mavi.glb` |

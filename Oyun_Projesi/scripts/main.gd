@@ -17,7 +17,7 @@ const PLATE := ["tri", "ring", "bar"]
 const SOLUTION := ["ring", "bar", "tri"]
 const POEM := "Halka bekler, çizgi izler, üçgen gider."
 const NAMES := ["Sıla", "Alp"]
-const EV_ALLOWED := ["ev_dflag", "ev_start", "ev_chk", "ev_hat_go", "ev_vdesc", "ev_flag", "ev_finish", "ev_pick", "ev_call_say", "ev_chat", "ev_beat"]
+const EV_ALLOWED := ["ev_dflag", "ev_start", "ev_chk", "ev_hat_go", "ev_vdesc", "ev_flag", "ev_finish", "ev_pick", "ev_call_say", "ev_chat", "ev_beat", "ev_static", "ev_try"]
 const FLAG_ALLOWED := ["door_open", "doc_read", "attempts", "first_try_ok", "describe_correct", "key_found", "room_open", "letter_read", "card_open"]
 const LevelScript := preload("res://scripts/level.gd")
 const Tr := preload("res://scripts/tr_text.gd")
@@ -25,6 +25,7 @@ const CharScript := preload("res://scripts/character.gd")      # rigli karakterl
 const DynScript := preload("res://scripts/dyn.gd")
 const SceneScript := preload("res://scripts/scene.gd")
 const NetScript := preload("res://scripts/netrel.gd")
+const Arsiv9A := preload("res://scripts/arsiv9a.gd")
 
 # F_Diyalog H4 (Uc Dugme) — kaynak metin. "s": konusan (0 Sıla, 1 Alp). "gate": gerekli bayrak. "sp": ozel metin.
 const CALL_A := [
@@ -37,14 +38,14 @@ const CALL_A := [
 	{"s": 0, "sp": "infer", "t": "O zaman sol, sağ."},
 	{"s": 1, "t": "Orhan'ın şiiri… \"Halka bekler, çizgi izler, üçgen gider.\""},
 	{"s": 0, "t": "Halka, çizgi, üçgen."},
-	{"s": 1, "t": "Orta. Sağ. Sol."},
-	{"s": 1, "t": "…Açıldı.", "gate": "door_open"},
+	{"s": 1, "t": "Orta. Sağ. Sol.", "gate": "door_open"},      # once oyuncu bulur ve basar; cevap yazida onceden gorunmez
+	{"s": 1, "t": "…Açıldı."},
 	{"s": 0, "t": "İçinde ne var?"},
 	{"s": 1, "t": "Çizelgeler. Sıla, perşembe ve pazartesi geceleri dikkatli ol. Servis o gün çalışıyor.", "gate": "doc_read"},
 	{"s": 0, "t": "Nereden biliyorsun?"},
 	{"s": 1, "t": "Okudum."},
-	{"s": 0, "t": "…Teşekkür ederim.", "noise": true},
-	{"s": 0, "t": "Alp? Sesin düştü."},
+	{"s": 0, "t": "…Teşekkür ederim."},
+	{"s": 0, "t": "Alp? Sesin düştü.", "gate": "tried"},      # F H4: Alp soylemek ister (uc deneme), hat keser
 	{"s": 1, "t": "İyiyim."},
 ]
 
@@ -99,16 +100,16 @@ const STAGES_BASE := [
 	{
 		"id": "9A", "title": "Bölüm 9A — \"Üç Düğme\"", "day": "19.00", "hat": "02.15",
 		"tasks": [
-			[["label", "Dolabın etiketini incele"], ["plate", "Düğme plakasını incele"]],
+			[["label", "Dolabın etiketini oku"], ["plate", "Düğme plakasını ezberle"], ["out", "Zeki dönmeden çık (ya da saklan)"]],
 			[["label", "Dolabın etiketini incele"], ["plate", "Düğme plakasını incele"], ["note", "Bir ipucu bul (arşivdeki masa)"]],
 		],
-		"intro": ["Faz 1'de iletişim yok: koridordan arşive yürü, dolabı incele.", "Faz 1'de iletişim yok: koridordan arşive yürü, dolabı ve masayı incele."],
-		"gates": {10: "Dolabın düğmelerine sırayla bas (E).", 12: "Dolaptaki çizelgeyi oku (E)."},
+		"intro": ["19.00. Yemek arabası arşiv kapısını açık bıraktı. İçeri girince 40 saniyen var.", "Faz 1'de iletişim yok: koridordan arşive yürü, dolabı ve masayı incele."],
+		"gates": {9: "Dolabın düğmelerine sırayla bas (E).", 12: "Dolaptaki çizelgeyi oku (E).", 16: "Çizelgenin son satırını Sıla'ya söylemeye çalış (G: basılı tut)."},
 		"defter": "Perşembe ve pazartesi geceleri servis çalışıyor.",
 		"defter_log": "19 Kasım — Perşembe ve pazartesi geceleri servis çalışıyor. Mine — 17 Eylül — △. Defne — 29 Ekim (Perşembe) — △.",
 		"end": "Alp dolabı açtı ve çizelgeyi okudu. Sıla'nın Defter'ine yeni bir satır girdi: perşembe ve pazartesi geceleri servis çalışıyor.\nAlp son satırı da gördü ama söyleyemedi. Artık bir sırrı taşıyor.",
-		"auto_faz1": [["label", "btn_1"], ["label", "btn_1", "note"]],
-		"auto_gate": {"door_open": ["btn_1", "btn_2", "btn_0"], "doc_read": ["doc"]},
+		"auto_faz1": [["label", "btn_1", "out"], ["label", "btn_1", "note"]],
+		"auto_gate": {"door_open": ["btn_1", "btn_2", "btn_0"], "doc_read": ["doc"], "tried": ["try"]},
 	},
 	{
 		"id": "9B", "title": "Bölüm 9B — \"Saatin Arkası\"", "day": "GÜNDÜZ", "hat": "02.20",
@@ -171,6 +172,10 @@ var key_found: bool = false
 var room_open: bool = false
 var letter_read: bool = false
 var card_open: bool = false
+var tried: bool = false            # 9A: Alp son satiri soylemeyi denedi
+var tries: int = 0
+var try_t: float = -1.0            # G basili: gecen sure
+var arsiv: Node
 var revealed: Array = [false, false]
 var defter: Array = []
 var next_btn: Button
@@ -273,6 +278,7 @@ var ORDER: Array = []
 var scn: Node
 var inv: Dictionary = {}          # bolumler arasi tasinan esyalar
 var clock_txt: String = ""
+var ring3: AudioStreamPlayer3D
 var ringer: AudioStreamPlayer
 var ringing_on: bool = false
 
@@ -337,6 +343,9 @@ func _ready() -> void:
 	scn.m = self
 	scn.dyn = dyn
 	add_child(scn)
+	arsiv = Arsiv9A.new()
+	arsiv.m = self
+	add_child(arsiv)
 	cam_ext = Camera3D.new()
 	cam_ext.fov = 55.0
 	level.add_child(cam_ext)
@@ -354,6 +363,10 @@ func _ready() -> void:
 	ringer = AudioStreamPlayer.new()
 	ringer.volume_db = -8.0
 	add_child(ringer)
+	ring3 = AudioStreamPlayer3D.new()                  # telefon odadaysa zil oradan duyulur
+	ring3.unit_size = 6.0
+	ring3.volume_db = -2.0
+	add_child(ring3)
 	stepper = AudioStreamPlayer.new()
 	stepper.volume_db = -10.0
 	add_child(stepper)
@@ -425,6 +438,8 @@ func _unhandled_input(event: InputEvent) -> void:
 			_toast("Önce bu sahne bitsin.", 2.0)
 		elif k == KEY_F:
 			_press_f()
+		elif k == KEY_G:
+			_try_begin()
 		elif k == KEY_P:
 			_open_phone()
 		elif k == KEY_T and net:
@@ -758,6 +773,9 @@ func _on_paired(r: int, creator: bool) -> void:
 
 
 func _on_partner_left() -> void:
+	if _in_final():
+		partner = false
+		return
 	partner = false
 	net = false
 	in_room = false
@@ -774,6 +792,8 @@ func _on_peer_connected(_id: int) -> void:
 
 
 func _on_peer_lost(_id: int) -> void:
+	if _in_final():
+		return
 	link_gone = true
 	_toast("Eş oyuncunun bağlantısı koptu.", 6.0)
 
@@ -783,7 +803,15 @@ func _on_conn_failed() -> void:
 	net = false
 
 
+## Final'de ortak is yok: esi once bitirip ayrilan oyuncu kendi Final'ini sonuna kadar izler.
+func _in_final() -> bool:
+	return stage == FINAL_IDX and phase == Phase.END
+
+
 func _on_server_lost() -> void:
+	if _in_final():
+		_close_net.call_deferred()
+		return
 	_to_menu("Sunucu ile bağlantı koptu. Ana menüye dönüldü.")
 
 
@@ -847,6 +875,7 @@ func _make_audio() -> void:
 	tones["step"] = _noise(0.09, 14000.0)
 	tones["radio"] = _noise(0.45, 5000.0)
 	tones["wheel"] = _clicks(6, 0.17)
+	tones["creak"] = _creak()
 	tones["car"] = _clicks(26, 0.17)
 	tones["tik"] = _tone(1500.0, 0.05)
 	tones["pen"] = _noise(1.0, 2600.0)
@@ -902,6 +931,7 @@ func _ring(v: bool) -> void:
 	ringing_on = v
 	if not v and ringer != null:
 		ringer.stop()
+		ring3.stop()
 
 
 func _amb(key: String) -> void:
@@ -922,6 +952,22 @@ func _tone(freq: float, dur: float) -> AudioStreamWAV:
 	for i in range(n):
 		var e := 1.0 - float(i) / float(n)
 		data.encode_s16(i * 2, int(sin(TAU * freq * float(i) / float(rate)) * 8000.0 * e))
+	return _wav(data, rate)
+
+
+## 19.5: arka kapinin gicirtisi (testere disi, kayan perde, takilmali).
+func _creak() -> AudioStreamWAV:
+	var rate := 22050
+	var n := int(rate * 1.3)
+	var data := PackedByteArray()
+	data.resize(n * 2)
+	var ph := 0.0
+	var lp := 0.0
+	for i in range(n):
+		var t := float(i) / float(n)
+		ph += (210.0 + 190.0 * sin(t * 4.2) + 45.0 * sin(t * 61.0)) / float(rate)
+		lp = lp * 0.72 + (fmod(ph, 1.0) * 2.0 - 1.0) * 0.28
+		data.encode_s16(i * 2, int(lp * 5200.0 * sin(PI * t) * (0.55 + 0.45 * sin(t * 88.0))))
 	return _wav(data, rate)
 
 
@@ -988,6 +1034,7 @@ func _beep(key: String) -> void:
 
 func _on_step() -> void:
 	stepper.stream = tones["step"]
+	stepper.volume_db = -10.0          # 9A'da Zeki'nin adimlari ayni calari kisar
 	stepper.pitch_scale = randf_range(0.85, 1.15)
 	stepper.play()
 
@@ -1529,6 +1576,9 @@ func _start(st: int = 0) -> void:
 	room_open = false
 	letter_read = false
 	card_open = false
+	tried = false
+	tries = 0
+	try_t = -1.0
 	revealed = [false, false]
 	if _is_dyn():
 		dyn.load_stage(Array(STAGES[stage].get("spots", [])))
@@ -1586,6 +1636,9 @@ func _enter_role() -> void:
 	if _is_dyn() and (phase == Phase.HAT or STAGES[stage].has("phone_day")):
 		var gone: bool = role == 1 and _year(1) == "YIL 1"
 		dyn.show_phone(STAGES[stage].get("hatloc", ["kose", "kose"]), true, 1 if gone else 0, STAGES[stage])
+	level.set_archive_door(stage == 0 and role == 0 and (phase == Phase.HAT or bool(chk[0].get("out", false))))
+	if stage == 0 and phase == Phase.HAT:            # Sila gece dinlenme kosesindeki telefonda: plakayi bir daha goremez
+		dyn.show_phone(["kose"], role == 0)
 	_dyn_refresh()
 	_set_ambience()
 	if portrait_man != null:
@@ -1708,6 +1761,8 @@ func _start_hat() -> void:
 	if _is_dyn():
 		var hl: Array = STAGES[stage].get("hatloc", ["kose", "kose"])
 		saved_pos = [dyn.spawn(hl[0]), dyn.spawn(hl[1])]
+	elif stage == 0:
+		saved_pos[0] = dyn.spawn("kose")
 	saved_yaw = [-0.35, -0.35]
 	saved_pitch = [0.0, 0.0]
 	_enter_role()
@@ -1744,7 +1799,7 @@ func _mark(key: String) -> void:
 
 
 func ev_chk(a: Array) -> void:
-	chk[int(a[0])][String(a[1])] = true
+	chk[int(a[0])][String(a[1])] = a.size() < 3 or bool(a[2])
 	_update_hud()
 	if STAGES[stage].get("seamless", false) and phase == Phase.FAZ1 and _ready_role(0) and _ready_role(1):
 		_start_hat()
@@ -1880,6 +1935,10 @@ func _interact(id: String) -> void:
 					_flag("attempts", attempts + 1)
 					_beep("no")
 					_toast("SS-0471: kart başka bir dosyaya ait. V-2144/K bu kartta yok. (Deneme: %d)" % (attempts + 1), 5.0)
+		"out":                                   # yalnizca motor denetimleri; oyunda arsiv9a.gd isaretler
+			_mark("out")
+		"try":
+			_try_say()
 		"label":
 			_mark("label")
 			if role == 0:
@@ -1895,14 +1954,14 @@ func _interact(id: String) -> void:
 					_press_button(i)
 			elif role == 0:
 				_mark("plate")
-				_toast("Plaka: solda üçgen, ortada halka, sağda çizgi. Düğmeler yerinden oynamıyor (bu zamanda etkisiz).", 6.0)
+				_toast("Üç düğme, üstlerinde üç kabartma. Hangisi nerede, aklında tut.", 5.0)
 			else:
 				_mark("plate")
 				_toast("Orta düğmede halka net. İki yanda kabartma aşınmış, hangisi hangisi okunmuyor. Bir ipucu ve Sıla'nın tarifi lazım.", 7.0)
 		"note":
 			if role == 1:
 				_mark("note")
-				_show_doc("Eski kâğıt", "Masanın üstünde unutulmuş bir kâğıt. Orhan'ın dizesi:\n\n\"%s\"\n\n(Sıra ipucu: halka → çizgi → üçgen.)" % POEM)
+				_show_doc("Eski kâğıt", "Masanın üstünde unutulmuş bir kâğıt. Orhan'ın dizesi:\n\n\"%s\"" % POEM)
 		"binder":
 			if stage == 2 and role == 1:
 				_mark("num")
@@ -1939,6 +1998,52 @@ func _show_doc(title: String, body: String) -> void:
 	doc_title.text = title
 	doc_body.text = body
 	_set_modal("doc")
+
+
+## 9A, "Soylemeye Calis" (H1 Ortak kurallar; F H4): G basili tutulurken Alp'in sesi karsiya kum sesi olarak gider. En cok uc kez.
+func _can_try() -> bool:
+	return stage == 0 and call_state == "connected" and call_idx < CALL.size() and String(CALL[call_idx].get("gate", "")) == "tried" and tries < 3 and (role == 1 or not net)
+
+
+func _try_begin() -> void:
+	if _can_try() and try_t < 0.0:
+		try_t = 0.0
+		_net_do("ev_static", [3.0])
+
+
+func _try_tick(dt: float) -> void:
+	if try_t < 0.0:
+		return
+	try_t += dt
+	if try_t >= 3.0 or not Input.is_physical_key_pressed(KEY_G):
+		if try_t >= 0.6:                         # dokunup birakmak deneme sayilmaz
+			_try_say()
+		else:
+			_net_do("ev_static", [0.0])
+		try_t = -1.0
+
+
+func _try_say() -> void:
+	if _can_try():
+		_net_do("ev_try", [])
+
+
+func ev_static(a: Array) -> void:
+	noise_until = Time.get_ticks_msec() / 1000.0 + float(a[0])
+	if float(a[0]) > 0.0:
+		sfx.stream = tones["static"]
+		sfx.play()
+	else:
+		sfx.stop()
+
+
+func ev_try(_a: Array) -> void:
+	tries += 1
+	tried = true
+	noise_until = Time.get_ticks_msec() / 1000.0 + 0.8
+	if role == 1 or not net:
+		_toast("Hat kesti; söyleyemedin. (%d / 3)" % tries, 4.0)
+	_update_hud()
 
 
 func _press_button(i: int) -> void:
@@ -2187,6 +2292,8 @@ func _objective() -> String:
 		s = "%s\n%s%s\n" % [STAGES[stage]["title"], "" if _is_dyn() and ORDER.find(stage) < 8 else "FAZ 1 · İletişim kapalı · ", _role_name()]
 		for t in STAGES[stage]["tasks"][role]:
 			s += "%s %s\n" % [_check(c[t[0]]), t[1]]
+		if stage == 0 and role == 0:
+			s += arsiv.text()
 		if STAGES[stage].get("seamless", false):
 			return s + ("" if _ready_role(1 - role) or net or not _ready_role(role) else "\nR: diğer role geç.")
 		if net:
@@ -2265,9 +2372,17 @@ func _process(_delta: float) -> void:
 	if sub_label != null and sub_until > 0.0 and now > sub_until:
 		sub_label.text = ""
 		sub_until = 0.0
-	if ringing_on and not ringer.playing:
-		ringer.stream = tones["ringing"]
-		ringer.play()
+	if ringing_on and not ringer.playing and not ring3.playing:
+		var near: Array = dyn.phone_nodes.filter(func(b): return b.global_position.distance_to(player.global_position) < 25.0) if _is_dyn() else []
+		if near.is_empty():
+			ringer.stream = tones["ringing"]
+			ringer.play()
+		else:
+			ring3.stream = tones["ringing"]
+			ring3.global_position = (near[0] as Node3D).global_position + Vector3(0, 0.15, 0)
+			ring3.play()
+	player.cam.far = 31.0 if dyn.outside(player.position) else 400.0
+	_try_tick(_delta)
 	if phase != Phase.FAZ1 and phase != Phase.HAT:
 		return
 	if player.no_move != scn.hold:
@@ -2342,6 +2457,8 @@ func _f_prompt() -> String:
 			return "[hat parazit]"
 		if _gate_ok(i) and (not net or int(CALL[i]["s"]) == role):
 			return "F — %s: «%s»" % [NAMES[int(CALL[i]["s"])], _call_text(i)]
+	if _can_try():
+		return "G (basılı tut) — Son satırı söylemeye çalış (%d / 3)" % tries
 	elif call_state == "ended" and role == 0 and not STAGES[stage].get("seamless", false) and not post:
 		return "F — Defter'e işle: \"%s\"" % STAGES[stage]["defter"]
 	return ""
@@ -2457,7 +2574,7 @@ func _cine_open() -> void:
 
 
 func _cine_call() -> void:
-	if _is_dyn():
+	if _is_dyn() or (stage == 0 and role == 0):
 		if not STAGES[stage].get("seamless", false):
 			_beep("ring")
 			_flash()
@@ -2563,6 +2680,7 @@ func _dyn_refresh() -> void:
 		dyn.set_visible_spot(i, scn.running == "" and _spot_visible(spots[i]) and phase != Phase.MENU and phase != Phase.END)
 		var m := String(spots[i].get("mark", ""))
 		dyn.set_done(i, m != "" and bool(chk[role].get(m, false)))
+	dyn.set_safe(_cond("f_kasa") or STAGES[stage]["id"] == "19", _cond("f_cekmece"))
 	if scn.running == "":
 		for id in dyn.actors:
 			var post_at: Array = []
@@ -2609,6 +2727,7 @@ func _goto_loc(loc: String) -> void:
 		_toast(_loc_locked(loc), 4.0)
 		return
 	_teleport(dyn.spawn(loc), 0.0)
+	_toast(dyn.loc_name(loc), 2.5)          # yer adi odada asili durmaz, varista gorunur
 
 
 func _dyn_done(i: int) -> void:
@@ -2977,10 +3096,13 @@ func _play_final() -> void:
 	var mo: Vector3 = dyn.origin_of("mezarlik")
 	var fo: Vector3 = dyn.origin_of("final")
 	var gx: float = dyn.stone_x(17)
+	var kart: Node3D = dyn.model("kartpostal")       # 20.1'de birakilan kart tasin ustunde durur
+	dyn.add_child(kart)
+	kart.position = mo + Vector3(gx, 0.712, -4.49)
 	var alp := _fm("alp_hasta")
 	var staff := _fm("gorevli")
 	var nurse := _fm("hemsire")
-	var all := [alp, staff, nurse]
+	var all := [alp, staff, nurse, kart]
 	final_men = {"Görevli": staff, "Hemşire": nurse, "Alp": alp}
 	dyn.set_door("final", false, 0.0)
 	var cup: Node3D = dyn.rooms["final"].get_node("Bardak_dolu")
@@ -3032,11 +3154,11 @@ func _play_final() -> void:
 	final_log.append("kapi")
 	dyn.set_door("final", true, 2.0)
 	await get_tree().create_timer(1.3).timeout
-	staff.position = fo + Vector3(-3.15, 0.0, 1.12)
+	staff.position = fo + Vector3(-4.9, 0.0, 1.12)          # koridorda; kapidan yuruyerek girer
 	staff.rotation_degrees.y = -90.0
 	staff.visible = true
 	final_log.append("gorevli_girer")
-	await _fwalk(staff, [fo + Vector3(-1.6, 0, 1.0), fo + Vector3(-1.25, 0, -1.4), fo + Vector3(-0.95, 0, -2.75)], 0.85)
+	await _fwalk(staff, [fo + Vector3(-2.4, 0, 1.10), fo + Vector3(-1.6, 0, 1.0), fo + Vector3(-1.25, 0, -1.4), fo + Vector3(-0.95, 0, -2.75)], 0.85)
 	if _final_end(my, all):
 		return
 	await _fturn(staff, alp.position, 0.5)
@@ -3066,11 +3188,11 @@ func _play_final() -> void:
 		return
 	_fturn(staff, alp.position, 0.8)
 	# Hemsire yaklasir, egilir, Alp'in goz hizasina gelir
-	nurse.position = fo + Vector3(-3.15, 0.0, 1.12)
+	nurse.position = fo + Vector3(-4.9, 0.0, 1.12)
 	nurse.rotation_degrees.y = -90.0
 	nurse.visible = true
 	final_log.append("hemsire_girer")
-	await _fwalk(nurse, [fo + Vector3(-1.6, 0, 0.9), fo + Vector3(-1.2, 0, -1.6), fo + Vector3(-0.68, 0, -2.75)], 0.85)
+	await _fwalk(nurse, [fo + Vector3(-2.4, 0, 1.10), fo + Vector3(-1.6, 0, 0.9), fo + Vector3(-1.2, 0, -1.6), fo + Vector3(-0.68, 0, -2.75)], 0.85)
 	if _final_end(my, all):
 		return
 	await _fturn(nurse, alp.position + Vector3(0.05, 0, 0.1), 0.5)
@@ -3225,7 +3347,7 @@ func _auto_call_turn(is_host: bool) -> void:
 				_net_do("ev_call_say", [i, _call_text(i)])
 			await get_tree().create_timer(0.5).timeout
 			continue
-		if mine and not _gate_ok(i):
+		if (mine or (stage == 0 and role == 1)) and not _gate_ok(i):      # 9A: eylemler hep Alp'in, replik Sila'nin olabilir
 			for gid in STAGES[stage]["auto_gate"].get(CALL[i]["gate"], []):
 				_interact(gid)
 				_set_modal("")
@@ -3264,6 +3386,7 @@ func _autotest() -> void:
 	await get_tree().process_frame
 	_interact("label")
 	_interact("btn_1")
+	_interact("out")
 	_stand(0, Vector3(-1.0, 0.02, -5.0), 0.5, -0.05)
 	_enter_role()
 	await _shot("03_sila_arsiv_raflar")
@@ -3294,7 +3417,7 @@ func _autotest() -> void:
 		guard += 1
 		var i := call_idx
 		if not _gate_ok(i):
-			if i == 10:
+			if i == 9:
 				role = 1
 				_enter_role()
 				_stand(1, Vector3(0, 0.02, -9.4), 0.0, -0.1)
@@ -3308,6 +3431,11 @@ func _autotest() -> void:
 				_interact("doc")
 				await _shot("07_belge")
 				_set_modal("")
+			elif i == 16:
+				role = 1
+				_enter_role()
+				_interact("try")
+				await get_tree().create_timer(1.0).timeout
 			continue
 		if CALL[i].get("sp", "") == "describe":
 			_sila_describe(["tri", "ring", "bar"])
@@ -3496,6 +3624,20 @@ func _autotest_shots2() -> void:
 		_set_modal("")
 		await get_tree().create_timer(0.4).timeout
 		await _shot(v[5])
+	if not views.is_empty():                                # kasa ve masa, cekmece acikken (yalnizca goruntu)
+		_start_local(11)
+		await get_tree().create_timer(0.3).timeout
+		for v in [[Vector3(0.50, 0, -2.75), 0.0, -0.60, false, "d18_kasa"], [Vector3(0.50, 0, -2.75), 0.0, -0.60, true, "d18_kasa_acik"], [Vector3(-1.05, 0, -2.35), 0.0, -0.62, true, "d18_masa"]]:
+			_stand(1, dyn.origin_of("hhodasi") + v[0], v[1], v[2])
+			role = 1
+			_enter_role()
+			_set_modal("")
+			dflags["f_kasa"] = v[3]
+			dflags["f_cekmece"] = v[3]
+			_dyn_refresh()
+			await get_tree().create_timer(1.0).timeout
+			await get_tree().create_timer(0.4).timeout
+			await _shot(v[4])
 	_start_local(5)
 	await get_tree().create_timer(0.3).timeout
 	_open_locs()
@@ -3654,6 +3796,8 @@ func _autotest_net(is_host: bool) -> void:
 	await get_tree().process_frame
 	_interact("label")
 	_interact("btn_1")
+	if role == 0:
+		_interact("out")
 	if role == 1:
 		_interact("note")
 		_set_modal("")
@@ -4012,11 +4156,22 @@ func _p_begin(st: int) -> void:
 	_chk(await _wait_for(func(): return stage == st and phase in [Phase.FAZ1, Phase.HAT], 300.0), "%s: iki tarafta basladi" % STAGES[st]["id"])
 
 
+const EVENTS := {
+	"16": {1: ["anahtarlik uzatildi"]},
+	"18": {1: ["Alp oturdu", "Alp icti", "cizgi degismedi", "ampul R", "ritim R", "uyandi R", "ampul B", "ritim B", "uyandi B", "ampul M", "ritim M", "uyandi M", "Alp yatakta"]},
+	"19": {0: ["omuz Nehir", "iki el", "bilek halka", "kart Aysel'de", "kart cepte", "isik sondu"],
+		1: ["Haluk cay icti", "Ece kaydi aldi", "sedyede R", "sedyede B", "sedyede M", "cikti M", "cikti B", "cikti R", "kagit uzatildi", "bilek ucgen", "palto uzatildi", "kart uzatildi"]},
+	"20": {0: ["telefon yerinde caliyor", "omuz Sila"], 1: ["kart tasta"]},
+}
+
+
 func _play_stage(st: int, late: bool) -> void:
 	var sid := String(STAGES[st]["id"])
 	await _p_begin(st)
 	scn.bot_fail = 1 if late else 0
 	scn.said = []
+	scn.events = []
+	var evs: Array = scn.events
 	var said: Array = scn.said                       # Final ve menu listeleri sifirlar; bolumunki burada kalir
 	var call: Array = CALL
 	var my := run_id
@@ -4076,10 +4231,15 @@ func _play_stage(st: int, late: bool) -> void:
 	_chk(fin, "%s bastan sona oynandi: %.0f m yuruyerek, %d sahne, %d sirasiz deneme reddedildi, %d kez geri dondu" % [sid, scn.bot_metres - m0, scn.tested.size(), probes, scn.fails])
 	if sid == "18" and role == 1:
 		_chk(dyn.patients.filter(func(p): return p is CharScript and p.eyes_open() > 0.99).size() == 3, "18: uc hastanin gozleri acik")
-		_chk(scn.events == ["ampul R", "ritim R", "uyandi R", "ampul B", "ritim B", "uyandi B", "ampul M", "ritim M", "uyandi M", "Alp oturdu"], "18.4: olaylar sahnede ve sirasinda: %s" % [scn.events])
+	if sid == "18" and role == 1:
+		_chk(dyn.safe_open(), "18.2: kasanin kapagi ve cekmecesi sahnede acildi")
 	if sid == "19" and role == 1:
-		_chk(scn.events == ["sedyede R", "sedyede B", "sedyede M", "cikti M", "cikti B", "cikti R"], "19.3: olaylar sahnede ve sirasinda: %s" % [scn.events])
 		_chk(dyn.patients.all(func(p): return not p.is_visible_in_tree()) and dyn.stretchers.all(func(s): return not s.visible), "19.3: K2 bosaldi, yatakta ve sedyede kimse yok")
+	for r in EVENTS.get(sid, {}):                        # olaylar sahnedeki durumdan olculur; her rolun kendi sirasi
+		if net and r != role:
+			continue
+		var want: Array = EVENTS[sid][r]
+		_chk(evs.filter(func(e): return e in want) == want and not evs.any(func(e): return String(e).begins_with("OLMADI")), "%s %s: olaylar sahnede ve sirasinda: %s" % [sid, NAMES[r], evs])
 	_ack()
 	if late:
 		_chk(scn.fails > 0, sid + ": gec kalan/gorunen oyuncu sahneyi gecemedi, bastan aldi")
@@ -4089,6 +4249,12 @@ func _play_stage(st: int, late: bool) -> void:
 ## 9A-9C ayri bir haritada (level.gd): ayni bot ayni isinla, yuruyerek.
 func _p_level(id: String) -> void:
 	await get_tree().physics_frame
+	if id == "out":
+		await _p_out()
+		return
+	if id == "try":
+		await _p_try()
+		return
 	var at := Vector3.INF
 	for b in level.find_children("*", "StaticBody3D", true, false):
 		if String(b.get_meta("id", "")) == id and b.is_visible_in_tree() and b.collision_layer & 2 != 0:
@@ -4112,6 +4278,48 @@ func _p_level(id: String) -> void:
 		_on_escape()
 
 
+func _p_go(at: Vector3) -> void:
+	scn.retried = 0
+	scn.aim = Vector3.INF
+	scn.nav = scn.path_to(at)
+	await _wait_for(func(): return scn.nav.is_empty() or scn.dead, 40.0)
+
+
+## 9A, Sila: (tek bilgisayarda) once acikta bekler ve yakalanir, sonra raflarin arkasina saklanip cikar; agda sure dolmadan cikar.
+func _p_out() -> void:
+	_chk(chk[0]["label"] and chk[0]["plate"] and not chk[0]["out"], "9A: etiket ve plaka okundu, iceride oldugu icin is bitmedi")
+	if not net:
+		await _p_go(Vector3(0.6, 0, -4.6))
+		_chk(await _wait_for(func(): return arsiv.caught == 1, 60.0), "9A: acikta bekleyeni Zeki gordu")
+		_chk(not chk[0]["label"] and not chk[0]["plate"] and player.position.z > 0.0, "9A: yakalaninca ezber silindi, koridordan yeniden")
+		await _p_level("label")
+		await _p_level("btn_1")
+		await _p_go(arsiv.HIDE)
+		_chk(await _wait_for(func(): return arsiv.hid, 90.0) and arsiv.caught == 1, "9A: raf arkasinda Zeki gormeden gecti (yakalanma %d)" % arsiv.caught)
+		_chk(absf(arsiv.door_at - 40.0) < 1.0, "9A: Zeki kapiya %.1f sn'de vardi" % arsiv.door_at)
+	await _p_go(Vector3(0, 0, 0.5))
+	_chk(await _wait_for(func(): return chk[0]["out"], 5.0) and arsiv.left < 0.0, "9A: cikinca gorev bitti, sayac durdu")
+	_chk(level.archive_door.visible, "9A: arsiv kapisi kapandi, plakaya yeniden bakilamaz")
+
+
+## Gercek G tusu. Kisa dokunus sayilmaz; uc denemeden sonra hat bir daha acilmaz; son satir hic soylenmez.
+func _p_try() -> void:
+	_chk(level.is_ancestor_of(player) and tries == 0 and not tried, "9A: deneme oncesi")
+	_t_key(KEY_G, true)
+	await get_tree().create_timer(0.3).timeout
+	_t_key(KEY_G, false)
+	await get_tree().create_timer(0.3).timeout
+	_chk(tries == 0, "9A: kisa dokunus deneme sayilmadi")
+	for k in 4:
+		_t_key(KEY_G, true)
+		await get_tree().create_timer(1.2).timeout
+		_chk(net or k == 3 or Time.get_ticks_msec() / 1000.0 < noise_until, "9A: %d. denemede hat kum sesi" % (k + 1))
+		_t_key(KEY_G, false)
+		await get_tree().create_timer(1.0).timeout
+	_chk(tries == 3 and tried, "9A: uc deneme, dorduncusu yok (%d)" % tries)
+	_chk(not call_log.any(func(c): return String(c["t"]).contains("14 Aralık")), "9A: son satir Sila'ya soylenmedi")
+
+
 func _chk_found(at: Vector3, id: String) -> bool:
 	if at == Vector3.INF:
 		_chk(false, "%s: '%s' gorunur degil" % [STAGES[stage]["id"], id])
@@ -4130,6 +4338,10 @@ func _play_level(st: int) -> void:
 			_switch_role()
 		_try_start_hat()
 		_chk(phase == Phase.FAZ1, "%s: gorevler bitmeden Hat acilmadi" % sid)
+		if st == 0 and r == 1 and not scn.dead:            # erken dugmeler: Hat'tan once hicbir sey acilmaz
+			for id in ["btn_1", "btn_2", "btn_0"]:
+				await _p_level(id)
+			_chk(not door_open and attempts == 0, "9A: Hat'tan once dugmeler dolabi acmiyor, deneme sayilmiyor")
 		for id in STAGES[st]["auto_faz1"][r]:
 			if not scn.dead:
 				await _p_level(id)
@@ -4156,6 +4368,10 @@ func _play_level(st: int) -> void:
 				if net:
 					continue
 				_switch_role()
+			if st == 0 and CALL[call_idx]["gate"] == "door_open" and not net:
+				for id in ["btn_0", "btn_1", "btn_2"]:
+					await _p_level(id)
+				_chk(not door_open and attempts == 1, "9A: yanlis sira dolabi acmadi, bulmaca bozulmadi")
 			for id in STAGES[st]["auto_gate"][CALL[call_idx]["gate"]]:
 				if not scn.dead:
 					await _p_level(id)

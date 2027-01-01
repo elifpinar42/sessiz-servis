@@ -41,6 +41,8 @@ var reach: Dictionary = {}         # "r" / "l" -> Callable() -> Vector3
 var reach_w: float = 0.0
 var lean: float = 0.0              # derece
 var held: Node3D                   # parmak ucunda tasinan nesne (sag el)
+var held_off: Variant = null       # Vector3: nesne kisinin yonune gore tutulur; null: ampul tutusu
+var held_rot: Vector3 = Vector3.ZERO
 var _ik: Dictionary = {}           # kemik -> [klipten gelen donus, bizim yazdigimiz]
 
 
@@ -64,6 +66,23 @@ func _turn(b: int, by: Quaternion, clip: Quaternion) -> void:      # iskelet uza
 
 func tip(side: String = "r") -> Vector3:
 	return skel.global_transform * skel.get_bone_global_pose(skel.find_bone("index_02_" + side)).origin
+
+
+var _tips: Dictionary = {}         # bu karede uzanma bittikten sonraki el yerleri
+
+
+## Baska bir kisinin eline uzanirken: o kisi bu karede henuz islenmemis olabilir, son bitmis konum okunur.
+func tip_now(side: String = "r") -> Vector3:
+	return _tips.get(side, tip(side))
+
+
+func bone(n: String) -> Vector3:
+	return skel.global_transform * skel.get_bone_global_pose(skel.find_bone(n)).origin
+
+
+## Onluk cebi (govdeye gore): 19.4c ve 19.5'te kartpostalin girdigi / ciktigi yer.
+func pocket() -> Vector3:
+	return global_transform * Vector3(0.13, 0.94, -0.17)
 
 
 ## Agiz (bas kemigine gore): K2'de ampulun goturuldugu nokta.
@@ -233,7 +252,11 @@ func _process(_d: float) -> void:
 		ap.speed_scale = ground_speed / walk_ms if walking else 1.0
 		_apply_wake()                                  # AnimationPlayer'dan sonra calisir
 		_apply_reach()
-		if held != null:
+		_tips = {"r": tip("r"), "l": tip("l")}
+		if held != null and held_off != null:
+			held.global_basis = global_basis.orthonormalized() * Basis.from_euler(held_rot * (PI / 180.0))
+			held.global_position = tip("r") + global_basis * (held_off as Vector3)
+		elif held != null:
 			held.global_position = tip("r") + Vector3(0.0, 0.03, 0.0)      # boynu asagi, dudaga bakar
 			held.global_basis = Basis(Vector3.BACK, PI - 0.5)
 	shown = vis
