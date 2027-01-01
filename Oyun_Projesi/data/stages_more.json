@@ -75,16 +75,27 @@
     "loc": "r214",
     "t": "DEFTER (Sıla)",
     "p": [
-     -1.2,
-     1.1,
-     -1.4
+     2.95,
+     0.72,
+     -4.4
     ],
     "role": 0,
     "ph": "any",
     "kind": "doc",
     "mark": "defter",
     "title": "Defter — Mine",
-    "doc": "• 16 Eylül, 19.00 — Mine çorbasını bitirmedi. Elleri üşüyordu.\n• 17 Eylül sabah — yatağı boş. Çarşaf yeni.\n• Mine — 17 Eylül — △\n\nMine'yi 16 Eylül akşamı yemekhanede son kez gördüm. 17 Eylül Perşembe sabahı yatağı boştu."
+    "doc": "• 16 Eylül, 19.00 — Mine çorbasını bitirmedi. Elleri üşüyordu.\n• 17 Eylül sabah — yatağı boş. Çarşaf yeni.\n• Mine — 17 Eylül — △\n\nMine'yi 16 Eylül akşamı yemekhanede son kez gördüm. 17 Eylül Perşembe sabahı yatağı boştu.",
+    "obj": [
+     "defter_sila",
+     0,
+     0,
+     1.0
+    ],
+    "size": [
+     0.5,
+     0.25,
+     0.4
+    ]
    },
    {
     "loc": "r212",
@@ -109,8 +120,8 @@
     "loc": "arsiv",
     "t": "MİNE — TABURCU FORMU",
     "p": [
-     -4.3,
-     1.15,
+     -4.55,
+     1.115,
      -8.0
     ],
     "role": 1,
@@ -123,15 +134,26 @@
     "need": [
      "m:ilac"
     ],
-    "needm": "Önce listedeki bir önceki adımı tamamla."
+    "needm": "Önce listedeki bir önceki adımı tamamla.",
+    "obj": [
+     "mine_taburcu",
+     0,
+     0,
+     1.0
+    ],
+    "size": [
+     0.5,
+     0.3,
+     0.45
+    ]
    },
    {
     "loc": "arsiv",
     "t": "MİNE — İNDEKS FİŞİ",
     "p": [
-     -4.3,
-     1.15,
-     -9.2
+     -4.55,
+     1.115,
+     -10.0
     ],
     "role": 1,
     "ph": "any",
@@ -143,15 +165,26 @@
     "need": [
      "m:taburcu"
     ],
-    "needm": "Önce listedeki bir önceki adımı tamamla."
+    "needm": "Önce listedeki bir önceki adımı tamamla.",
+    "obj": [
+     "mine_indeks",
+     0,
+     0,
+     1.0
+    ],
+    "size": [
+     0.5,
+     0.3,
+     0.45
+    ]
    },
    {
     "loc": "arsiv",
     "t": "İKİ BELGE: HANGİSİ DOĞRU?",
     "p": [
-     -4.3,
-     1.15,
-     -10.4
+     -4.5,
+     1.0,
+     -9.0
     ],
     "role": 1,
     "ph": "any",
@@ -162,7 +195,12 @@
     "need": [
      "m:fis"
     ],
-    "needm": "Önce listedeki bir önceki adımı tamamla."
+    "needm": "Önce listedeki bir önceki adımı tamamla.",
+    "size": [
+     0.9,
+     0.3,
+     0.45
+    ]
    },
    {
     "loc": "arsiv",
@@ -177,9 +215,10 @@
     "kind": "scene",
     "mark": "zeki",
     "need": [
-     "m:karsilastir"
+     "m:karsilastir",
+     "s:ece10"
     ],
-    "needm": "Önce listedeki bir önceki adımı tamamla.",
+    "needm": "Önce belgeleri karşılaştır ve arşivin öbür ucundaki Dr. Ece'ye bak.",
     "head": true,
     "size": [
      0.9,
@@ -218,7 +257,7 @@
     "loc": "arsiv",
     "t": "DR. ECE (uzaktan)",
     "p": [
-     3.6,
+     3.85,
      1.1,
      -6.5
     ],
@@ -316,6 +355,21 @@
     "loc": "r212",
     "beats": [
      [
+      "pov",
+      "kagit_bardak",
+      [
+       0.07,
+       -0.07,
+       -0.26
+      ],
+      [
+       30,
+       0,
+       0
+      ],
+      1.0
+     ],
+     [
       "act",
       1.2,
       0.95,
@@ -325,6 +379,10 @@
      [
       "snd",
       "tik"
+     ],
+     [
+      "pov",
+      ""
      ],
      [
       "say",
@@ -339,9 +397,125 @@
     "loc": "arsiv",
     "beats": [
      [
-      "text",
-      "Zeki, Alp çıkarken bir klasörü yere düşürür; içinden \"V-2144/K\" yazan boş bir dosya kapağı çıkar.",
-      6.9
+      "tut",
+      "zeki",
+      "klasor_mavi_etiketli",
+      [
+       0.0,
+       -0.2,
+       -0.06
+      ],
+      [
+       0,
+       0,
+       0
+      ],
+      1.0
+     ],
+     [
+      "reach",
+      "zeki",
+      "r",
+      [
+       -2.72,
+       1.05,
+       -3.95
+      ],
+      0.6
+     ],
+     [
+      "near",
+      -0.9,
+      -1.5,
+      0.7,
+      "Arşivden çık"
+     ],
+     [
+      "face",
+      "zeki",
+      "player"
+     ],
+     [
+      "look",
+      -2.7,
+      1.0,
+      -3.9,
+      0.5
+     ],
+     [
+      "dus",
+      "klasor",
+      "klasor_mavi_etiketli",
+      "el:zeki",
+      [
+       -2.35,
+       0.036,
+       -3.45
+      ],
+      [
+       0,
+       30,
+       90
+      ],
+      0.5
+     ],
+     [
+      "snd",
+      "m"
+     ],
+     [
+      "prop",
+      "kapak",
+      "kapak_v2144",
+      -2.3,
+      0.03,
+      -3.4,
+      35,
+      1.0
+     ],
+     [
+      "kay",
+      "prop:kapak",
+      [
+       0.42,
+       -0.027,
+       0.4
+      ],
+      0.5
+     ],
+     [
+      "unreach",
+      "zeki",
+      0.4
+     ],
+     [
+      "look",
+      -2.0,
+      0.05,
+      -3.1,
+      0.4
+     ],
+     [
+      "olay",
+      "klasor yerde",
+      "prop:klasor",
+      [
+       -2.35,
+       0.036,
+       -3.45
+      ],
+      0.03
+     ],
+     [
+      "olay",
+      "kapak yerde",
+      "prop:kapak",
+      [
+       -1.88,
+       0.003,
+       -3.0
+      ],
+      0.03
      ],
      [
       "say",
@@ -359,9 +533,55 @@
       "…Kapağı bir yıldır saklıyorum. Kimseye göstermedim."
      ],
      [
+      "act",
+      -1.88,
+      0.25,
+      -3.0,
+      "Dosya kapağını yerden al"
+     ],
+     [
+      "unprop",
+      "kapak"
+     ],
+     [
+      "pov",
+      "kapak_v2144",
+      [
+       0,
+       -0.04,
+       -0.46
+      ],
+      [
+       62,
+       0,
+       0
+      ],
+      1.0
+     ],
+     [
+      "wait",
+      0.7
+     ],
+     [
+      "olay",
+      "kapak elde",
+      "pov",
+      "goz",
+      0.6
+     ],
+     [
       "say",
       "Alp",
       "Neden bana veriyorsunuz?"
+     ],
+     [
+      "pov",
+      ""
+     ],
+     [
+      "face",
+      "zeki",
+      "player"
      ],
      [
       "say",
@@ -375,6 +595,42 @@
     "loc": "koridor",
     "beats": [
      [
+      "near",
+      -0.75,
+      2.3,
+      0.45,
+      "Yeni metal kapıya yaklaş"
+     ],
+     [
+      "look",
+      -1.47,
+      1.45,
+      2.3,
+      0.5
+     ],
+     [
+      "olay",
+      "kapiya yakin",
+      "goz",
+      [
+       -1.45,
+       1.5,
+       2.3
+      ],
+      1.3
+     ],
+     [
+      "act",
+      -1.4,
+      1.45,
+      2.3,
+      "Kapıya kulağını daya"
+     ],
+     [
+      "amb",
+      "vent"
+     ],
+     [
       "doc",
       "On metre",
       "Alp, Sıla'nın \"on metre\" tarifini Not-1'de bulmuştur ve karoları sayar: aynı fark.\n\"Fizik Tedavi — Kapalı\" levhası yok; yerinde \"Elektrik Panosu — Yetkili Personel\" plakalı yeni bir metal kapı ve yeni bir kilit.\nAlp kapıya kulak verir: havalandırma uğultusu, çok yumuşak."
@@ -383,6 +639,10 @@
       "say",
       "Alp",
       "(kendi kendine) K2."
+     ],
+     [
+      "amb",
+      "oda"
      ]
     ],
     "mark": "pano"
@@ -391,9 +651,117 @@
     "loc": "arsiv",
     "beats": [
      [
+      "tut",
+      "ece",
+      "klasor_mavi_etiketli",
+      [
+       0.0,
+       -0.1,
+       -0.05
+      ],
+      [
+       0,
+       0,
+       0
+      ],
+      1.0
+     ],
+     [
+      "kay",
+      "fotokopi/Kapak",
+      [
+       0,
+       0,
+       0
+      ],
+      0.5,
+      [
+       -62,
+       0,
+       0
+      ]
+     ],
+     [
+      "cam",
+      [
+       2.75,
+       1.62,
+       -5.25
+      ],
+      [
+       4.35,
+       0.98,
+       -6.5
+      ],
+      0.4,
+      1
+     ],
+     [
+      "reach",
+      "ece",
+      "r",
+      [
+       4.5,
+       1.08,
+       -6.4
+      ],
+      0.7,
+      12
+     ],
+     [
+      "kay",
+      "fotokopi/Isik",
+      [
+       0.42,
+       0,
+       0
+      ],
+      1.3
+     ],
+     [
+      "olay",
+      "Ece kopyaliyor",
+      "el:ece",
+      "esya:fotokopi",
+      1.15
+     ],
+     [
+      "kay",
+      "fotokopi/Isik",
+      [
+       -0.42,
+       0,
+       0
+      ],
+      0.3
+     ],
+     [
+      "kay",
+      "fotokopi/Isik",
+      [
+       0.42,
+       0,
+       0
+      ],
+      1.3
+     ],
+     [
+      "gormedi",
+      "ece",
+      "Ece fark etmedi"
+     ],
+     [
       "text",
-      "Alp, arşivde Ece'yi bir klasörü fotokopi çekerken görür (Başhekim'in \"özel görüş\" dosyaları). Ece onu fark etmez.",
-      7.7
+      "Başhekim'in \"özel görüş\" dosyaları.",
+      2.5
+     ],
+     [
+      "camoff"
+     ],
+     [
+      "unreach",
+      "ece",
+      0.4
      ],
      [
       "say",
@@ -460,9 +828,9 @@
     "posts": [
      [
       "arsiv",
-      3.6,
+      3.85,
       -6.5,
-      -60,
+      -90,
       "idle",
       [
        "!s:ece10"
@@ -638,8 +1006,8 @@
     "t": "TUŞ TAKIMI: İNCELE",
     "p": [
      -1.45,
-     1.4,
-     1.7
+     1.62,
+     3.15
     ],
     "role": 1,
     "ph": "any",
@@ -651,15 +1019,21 @@
     "need": [
      "m:hazirlik"
     ],
-    "needm": "Önce listedeki bir önceki adımı tamamla."
+    "needm": "Önce listedeki bir önceki adımı tamamla.",
+    "size": [
+     0.28,
+     0.14,
+     0.08
+    ],
+    "small": true
    },
    {
     "loc": "koridor",
     "t": "SARI",
     "p": [
-     -1.45,
-     1.4,
-     2.2
+     -1.4,
+     1.474,
+     3.207
     ],
     "role": 1,
     "ph": "hat",
@@ -670,15 +1044,21 @@
      0.85,
      0.2
     ],
-    "ry": 90
+    "ry": 90,
+    "size": [
+     0.1,
+     0.11,
+     0.06
+    ],
+    "nolab": true
    },
    {
     "loc": "koridor",
     "t": "YEŞİL",
     "p": [
-     -1.45,
-     1.4,
-     2.6
+     -1.4,
+     1.474,
+     3.093
     ],
     "role": 1,
     "ph": "hat",
@@ -689,15 +1069,21 @@
      0.85,
      0.35
     ],
-    "ry": 90
+    "ry": 90,
+    "size": [
+     0.1,
+     0.11,
+     0.06
+    ],
+    "nolab": true
    },
    {
     "loc": "koridor",
     "t": "MAVİ",
     "p": [
-     -1.45,
-     1.4,
-     3.0
+     -1.4,
+     1.348,
+     3.207
     ],
     "role": 1,
     "ph": "hat",
@@ -708,15 +1094,21 @@
      0.5,
      1.0
     ],
-    "ry": 90
+    "ry": 90,
+    "size": [
+     0.1,
+     0.11,
+     0.06
+    ],
+    "nolab": true
    },
    {
     "loc": "koridor",
     "t": "KIRMIZI",
     "p": [
-     -1.45,
-     1.4,
-     3.4
+     -1.4,
+     1.348,
+     3.093
     ],
     "role": 1,
     "ph": "hat",
@@ -727,7 +1119,13 @@
      0.3,
      0.3
     ],
-    "ry": 90
+    "ry": 90,
+    "size": [
+     0.1,
+     0.11,
+     0.06
+    ],
+    "nolab": true
    }
   ],
   "call": [
@@ -1731,9 +2129,9 @@
     "loc": "mutfak",
     "t": "MAVİ ETİKETLİ TEPSİ",
     "p": [
-     -0.5,
-     1.1,
-     -1.8
+     0.0,
+     1.02,
+     -4.05
     ],
     "role": 1,
     "ph": "any",
@@ -1743,16 +2141,16 @@
      "m:ses"
     ],
     "needm": "Önce listedeki bir önceki adımı tamamla.",
-    "head": true,
     "size": [
-     0.9,
-     1.7,
-     0.9
+     0.5,
+     0.28,
+     0.45
     ],
     "ref": "tepsi",
     "if": [
      "!s:tepsi"
-    ]
+    ],
+    "small": true
    },
    {
     "loc": "r212",
@@ -1934,6 +2332,18 @@
     "loc": "mutfak",
     "beats": [
      [
+      "act",
+      0.0,
+      1.08,
+      -4.0,
+      "Mavi etiketli tepsiye bak"
+     ],
+     [
+      "face",
+      "hatice",
+      "player"
+     ],
+     [
       "text",
       "Alp'ın tepsisi bu kez mavi etiketli özel bir tepsi: \"Diyet — K.\"",
       5.2
@@ -1975,9 +2385,9 @@
     "posts": [
      [
       "mutfak",
-      0.5,
-      -2.5,
-      150,
+      0.75,
+      -3.3,
+      120,
       "idle",
       [
        "!s:tepsi"
@@ -2032,56 +2442,6 @@
   "end": "Haluk, Alp'ın \"Hat\" dediği şeyi ilk kez duyduğunu söyledi; arama kaydı boştu, elinde telefon yoktu. Bunu kimse doğrulayamazdı.\nSıla ona: \"O zaman birlikte buluruz.\" Aysel'in düşürdüğü pirinç anahtar (216) bir sonraki kapıyı açacak.",
   "choices": {},
   "spots": [
-   {
-    "loc": "koridor",
-    "t": "KORİDOR BANKI",
-    "p": [
-     1.45,
-     0.9,
-     7.0
-    ],
-    "role": 1,
-    "ph": "any",
-    "kind": "scene",
-    "mark": "bank",
-    "ry": -90,
-    "need": [
-     "m:haluk"
-    ],
-    "needm": "Önce listedeki bir önceki adımı tamamla.",
-    "small": true,
-    "ref": "bank",
-    "if": [
-     "!s:bank"
-    ]
-   },
-   {
-    "loc": "koridor",
-    "t": "AYSEL",
-    "p": [
-     0.9,
-     1.1,
-     5.2
-    ],
-    "role": 1,
-    "ph": "any",
-    "kind": "scene",
-    "mark": "aysel",
-    "need": [
-     "m:bank"
-    ],
-    "needm": "Önce listedeki bir önceki adımı tamamla.",
-    "head": true,
-    "size": [
-     0.9,
-     1.7,
-     0.9
-    ],
-    "ref": "aysel",
-    "if": [
-     "!s:aysel"
-    ]
-   },
    {
     "loc": "hhodasi",
     "t": "BAŞHEKİM HALUK",
@@ -2297,12 +2657,46 @@
     "mark": "haluk"
    },
    "bank": {
-    "loc": "koridor",
     "beats": [
      [
-      "text",
-      "Görüşmeden çıkınca Alp koridorda kendini 20 dakika sonra bulur: bir bankta oturuyor, kimin getirdiğini hatırlamıyor. Ekran kısa bir kararma ve ses bulanıklığı.",
-      9.9
+      "hold",
+      1
+     ],
+     [
+      "fade",
+      1,
+      0.6
+     ],
+     [
+      "otur_ben",
+      1.18,
+      7.25,
+      90,
+      1.22
+     ],
+     [
+      "clock",
+      "11.05"
+     ],
+     [
+      "wait",
+      0.6
+     ],
+     [
+      "fade",
+      0,
+      2.2
+     ],
+     [
+      "olay",
+      "Alp bankta",
+      "goz",
+      [
+       1.18,
+       1.24,
+       7.25
+      ],
+      0.25
      ],
      [
       "text",
@@ -2310,26 +2704,55 @@
       6.3
      ],
      [
-      "fade",
-      1,
-      1.2
-     ],
-     [
-      "fade",
-      0,
-      2.0
-     ],
-     [
       "say",
       "Alp",
       "(kendi kendine) Neden hatırlamıyorum?"
-     ]
-    ],
-    "mark": "bank"
-   },
-   "aysel": {
-    "loc": "koridor",
-    "beats": [
+     ],
+     [
+      "mark",
+      "bank"
+     ],
+     [
+      "place",
+      "aysel",
+      "koridor",
+      0.2,
+      0.5,
+      180
+     ],
+     [
+      "look",
+      0.3,
+      1.35,
+      3.0,
+      0.6
+     ],
+     [
+      "walkw",
+      "aysel",
+      [
+       [
+        0.55,
+        6.3
+       ]
+      ],
+      1.2
+     ],
+     [
+      "sit",
+      "aysel",
+      1.2,
+      0.0,
+      6.35,
+      90
+     ],
+     [
+      "look",
+      1.1,
+      1.18,
+      6.35,
+      0.5
+     ],
      [
       "say",
       "Aysel",
@@ -2366,15 +2789,103 @@
       "…Biliyorum."
      ],
      [
+      "clip",
+      "aysel",
+      "idle"
+     ],
+     [
+      "place",
+      "aysel",
+      "koridor",
+      0.62,
+      6.3,
+      0
+     ],
+     [
       "walkw",
       "aysel",
       [
        [
-        0.5,
-        1.5
+        0.45,
+        5.2
        ]
       ],
-      1.2
+      1.0
+     ],
+     [
+      "dus",
+      "anahtar",
+      "anahtar_216",
+      "cep:aysel",
+      [
+       0.52,
+       0.004,
+       5.15
+      ],
+      [
+       0,
+       35,
+       0
+      ],
+      0.45
+     ],
+     [
+      "snd",
+      "tik"
+     ],
+     [
+      "walk",
+      "aysel",
+      [
+       [
+        0.2,
+        -8.3
+       ]
+      ],
+      1.5
+     ],
+     [
+      "look",
+      0.52,
+      0.02,
+      5.15,
+      0.5
+     ],
+     [
+      "olay",
+      "anahtar yerde",
+      "prop:anahtar",
+      [
+       0.52,
+       0.004,
+       5.15
+      ],
+      0.03
+     ],
+     [
+      "wait",
+      2.5,
+      1
+     ],
+     [
+      "clock",
+      ""
+     ],
+     [
+      "kalk_ben",
+      0.55,
+      7.2
+     ],
+     [
+      "act",
+      0.52,
+      0.22,
+      5.15,
+      "Yere düşen anahtarı al"
+     ],
+     [
+      "unprop",
+      "anahtar"
      ],
      [
       "vis",
@@ -2382,15 +2893,46 @@
       0
      ],
      [
-      "snd",
-      "tik"
+      "pov",
+      "anahtar_216",
+      [
+       0.0,
+       -0.03,
+       -0.22
+      ],
+      [
+       62,
+       0,
+       0
+      ],
+      1.0
+     ],
+     [
+      "wait",
+      0.7
+     ],
+     [
+      "olay",
+      "anahtar elde",
+      "pov",
+      "goz",
+      0.5
      ],
      [
       "text",
-      "Aysel gider. Cebinden bir şey düşürür: eski bir pirinç anahtar — 216.",
-      5.5
+      "Eski bir pirinç anahtar — 216.",
+      2.6
+     ],
+     [
+      "pov",
+      ""
+     ],
+     [
+      "give",
+      "anahtar216"
      ]
     ],
+    "loc": "koridor",
     "mark": "aysel",
     "flag": "f_216"
    }
@@ -2417,20 +2959,33 @@
     "posts": [
      [
       "koridor",
-      0.9,
-      5.2,
-      90,
+      0,
+      0,
+      0,
       "idle",
       [
-       "!s:aysel"
+       "s:-"
       ]
      ]
     ],
     "c": "aysel"
    }
   ],
-  "autos": [],
-  "lock": {}
+  "autos": [
+   {
+    "loc": "koridor",
+    "ref": "bank",
+    "role": 1,
+    "ph": "any",
+    "if": [
+     "m:haluk"
+    ]
+   }
+  ],
+  "lock": {},
+  "gives": [
+   "anahtar216"
+  ]
  },
  {
   "id": "15",
@@ -2479,7 +3034,7 @@
   "locs": [
    "koridor",
    "mutfak",
-   "r216",
+   "kat2",
    "k2"
   ],
   "gates": {},
@@ -2506,24 +3061,32 @@
     "loc": "mutfak",
     "t": "EFSANE KÂĞIDI (Sıla)",
     "p": [
-     1.2,
-     1.1,
-     -1.8
+     2.3,
+     1.25,
+     -4.4
     ],
     "role": 0,
     "ph": "any",
-    "kind": "doc",
+    "kind": "scene",
     "mark": "efsane",
-    "title": "Mutfak kapağının arkası",
-    "doc": "Sıla mutfak temizliğine yardım ederken kapağın arkasında bir yıl önce yapıştırılmış bir kâğıt görür:\n\n\"Mavi — SS; Sarı — gözlem; Yeşil — kontrol.\""
+    "ref": "efsane",
+    "small": true,
+    "size": [
+     0.7,
+     0.9,
+     0.14
+    ],
+    "if": [
+     "!s:efsane"
+    ]
    },
    {
     "loc": "mutfak",
     "t": "MUTFAK DEFTERİ",
     "p": [
-     -1.2,
+     -0.75,
      1.1,
-     -1.8
+     -3.3
     ],
     "role": 1,
     "ph": "any",
@@ -2544,9 +3107,9 @@
     "loc": "mutfak",
     "t": "MAVİ ETİKETLİ TEPSİLER",
     "p": [
-     0.4,
-     1.1,
-     -1.8
+     0.48,
+     1.02,
+     -4.15
     ],
     "role": 1,
     "ph": "any",
@@ -2556,37 +3119,50 @@
     "need": [
      "m:mdefter"
     ],
-    "needm": "Önce listedeki bir önceki adımı tamamla."
+    "needm": "Önce listedeki bir önceki adımı tamamla.",
+    "size": [
+     1.3,
+     0.28,
+     0.45
+    ],
+    "small": true
    },
    {
-    "loc": "r216",
-    "t": "ODA 216 — DOLAP ARKASI",
+    "loc": "kat2",
+    "t": "ODA 216 — KAPI",
     "p": [
-     0.0,
+     1.45,
      1.1,
-     -1.8
+     -11.5
     ],
     "role": 1,
     "ph": "any",
     "kind": "scene",
     "mark": "o216",
     "need": [
-     "m:mavi"
+     "m:mavi",
+     "inv:anahtar216"
     ],
     "needm": "Önce listedeki bir önceki adımı tamamla.",
     "small": true,
     "ref": "o216",
     "if": [
      "!s:o216"
+    ],
+    "ry": -90,
+    "size": [
+     0.9,
+     1.2,
+     0.3
     ]
    },
    {
     "loc": "k2",
     "t": "SS-0534 (ALP)",
     "p": [
-     -3.0,
-     1.1,
-     -3.3
+     5.5,
+     0.775,
+     -2.58
     ],
     "role": 1,
     "ph": "any",
@@ -2597,15 +3173,26 @@
     "need": [
      "m:o216"
     ],
-    "needm": "Önce listedeki bir önceki adımı tamamla."
+    "needm": "Önce listedeki bir önceki adımı tamamla.",
+    "obj": [
+     "ss0534",
+     0,
+     0,
+     1.0
+    ],
+    "size": [
+     0.5,
+     0.2,
+     0.4
+    ]
    },
    {
     "loc": "k2",
-    "t": "\"Ş—\" DOLABI",
+    "t": "DEPO — \"Ş—\" DOLABI",
     "p": [
-     1.5,
+     3.55,
      1.1,
-     -3.3
+     -4.88
     ],
     "role": 1,
     "ph": "any",
@@ -2619,6 +3206,11 @@
     "ref": "safak",
     "if": [
      "!s:safak"
+    ],
+    "size": [
+     0.9,
+     1.4,
+     0.2
     ]
    }
   ],
@@ -2737,25 +3329,220 @@
       "(uzun bir sessizlikten sonra) …Tamam."
      ],
      [
+      "face",
+      "hatice",
+      0
+     ],
+     [
+      "reach",
+      "hatice",
+      "r",
+      [
+       -0.6,
+       0.95,
+       -4.05
+      ],
+      0.7,
+      18
+     ],
+     [
+      "reach2",
+      "hatice",
+      "r",
+      [
+       -0.6,
+       0.95,
+       -3.95
+      ],
+      0.1
+     ],
+     [
+      "kay",
+      "mdefter",
+      [
+       0,
+       0,
+       0.14
+      ],
+      0.7,
+      [
+       0,
+       0,
+       0
+      ],
+      "defter uzatildi"
+     ],
+     [
+      "unreach",
+      "hatice",
+      0.4
+     ],
+     [
+      "walkw",
+      "hatice",
+      [
+       [
+        -1.75,
+        -3.25
+       ]
+      ],
+      1.0
+     ],
+     [
+      "face",
+      "hatice",
+      "player"
+     ],
+     [
+      "act",
+      -0.75,
+      1.02,
+      -4.05,
+      "Teslim defterini incele"
+     ],
+     [
+      "cam",
+      [
+       -0.75,
+       1.42,
+       -3.72
+      ],
+      [
+       -0.75,
+       0.9,
+       -4.1
+      ],
+      2.5,
+      1
+     ],
+     [
       "text",
-      "Defterde her gün için etiket renkleri ve numaralar. Efsane çıkarılmış; yalnızca renkler duruyor. (Sıla'nın gördüğü efsane lazım.)",
-      8.4
+      "Her gün için etiket renkleri ve numaralar. Efsane çıkarılmış; yalnızca renkler duruyor.",
+      5.0
+     ],
+     [
+      "camoff"
      ]
     ],
     "mark": "mdefter"
    },
    "o216": {
-    "loc": "r216",
+    "loc": "kat2",
     "beats": [
      [
-      "text",
-      "Defne'nin eski odası (Yıl 1'de depo gibi). Aysel'in düşürdüğü anahtarla içeri girersin.",
-      6.4
+      "pov",
+      "anahtar_216",
+      [
+       0.05,
+       -0.05,
+       -0.24
+      ],
+      [
+       40,
+       0,
+       0
+      ],
+      1.0
+     ],
+     [
+      "act",
+      1.48,
+      1.05,
+      -11.2,
+      "216'yı Aysel'in anahtarıyla aç"
+     ],
+     [
+      "snd",
+      "tik"
+     ],
+     [
+      "pov",
+      ""
+     ],
+     [
+      "fade",
+      1,
+      0.5
+     ],
+     [
+      "goto",
+      "r216",
+      0.0,
+      1.8,
+      0
+     ],
+     [
+      "fade",
+      0,
+      0.8
+     ],
+     [
+      "act",
+      2.42,
+      1.2,
+      -1.4,
+      "Dolabı duvardan çek"
+     ],
+     [
+      "snd",
+      "wheel"
+     ],
+     [
+      "kay",
+      "dolap216",
+      [
+       0,
+       0,
+       1.15
+      ],
+      1.5,
+      [
+       0,
+       0,
+       0
+      ],
+      "dolap cekildi"
+     ],
+     [
+      "act",
+      2.86,
+      1.2,
+      -1.4,
+      "Duvardaki kazımayı oku"
+     ],
+     [
+      "cam",
+      [
+       2.15,
+       1.25,
+       -1.4
+      ],
+      [
+       2.98,
+       1.22,
+       -1.4
+      ],
+      3.0,
+      1
+     ],
+     [
+      "olay",
+      "kopru goruldu",
+      "esya:kopru",
+      [
+       2.99,
+       1.25,
+       -1.4
+      ],
+      0.03
      ],
      [
       "text",
-      "Dolap arkasında, Defne'nin imzasıyla kazınmış küçük bir köprü çizimi ve altında kalemle:\n\"Beni bulan, Sıla'ya söylesin: köprü hâlâ duruyor.\"",
-      9.0
+      "\"Beni bulan, Sıla'ya söylesin: köprü hâlâ duruyor.\" — Defne",
+      5.0
+     ],
+     [
+      "camoff"
      ],
      [
       "say",
@@ -2768,6 +3555,54 @@
    "safak": {
     "loc": "k2",
     "beats": [
+     [
+      "door",
+      "depo",
+      1
+     ],
+     [
+      "near",
+      4.3,
+      -10.2,
+      0.5,
+      "Kilitli ince dolaba yaklaş"
+     ],
+     [
+      "olay",
+      "dolap S onunde",
+      "goz",
+      [
+       4.3,
+       1.6,
+       -10.9
+      ],
+      1.3
+     ],
+     [
+      "act",
+      4.28,
+      1.4,
+      -11.38,
+      "Etiketi ve notu oku"
+     ],
+     [
+      "cam",
+      [
+       4.28,
+       1.42,
+       -10.85
+      ],
+      [
+       4.28,
+       1.39,
+       -11.45
+      ],
+      3.0,
+      1
+     ],
+     [
+      "camoff"
+     ],
      [
       "doc",
       "ŞAFAK",
@@ -2795,9 +3630,73 @@
     "loc": "mutfak",
     "beats": [
      [
-      "text",
-      "Üç mavi tepsi: Alp, R. ve B.",
-      3.4
+      "act",
+      0.0,
+      1.06,
+      -4.1,
+      "Mavi etiketli tepsiyi ayır: Alp"
+     ],
+     [
+      "kay",
+      "tepsi1",
+      [
+       0,
+       0,
+       0.13
+      ],
+      0.5,
+      [
+       0,
+       0,
+       0
+      ],
+      "tepsi Alp"
+     ],
+     [
+      "act",
+      0.48,
+      1.06,
+      -4.1,
+      "Mavi etiketli tepsiyi ayır: R."
+     ],
+     [
+      "kay",
+      "tepsi2",
+      [
+       0,
+       0,
+       0.13
+      ],
+      0.5,
+      [
+       0,
+       0,
+       0
+      ],
+      "tepsi R"
+     ],
+     [
+      "act",
+      0.96,
+      1.06,
+      -4.1,
+      "Mavi etiketli tepsiyi ayır: B."
+     ],
+     [
+      "kay",
+      "tepsi3",
+      [
+       0,
+       0,
+       0.13
+      ],
+      0.5,
+      [
+       0,
+       0,
+       0
+      ],
+      "tepsi B"
      ],
      [
       "say",
@@ -2815,6 +3714,58 @@
       "(yaş) Ben ifade veririm. Çocuklarım var, Alp Bey. Ama ifade veririm."
      ]
     ]
+   },
+   "efsane": {
+    "beats": [
+     [
+      "door",
+      "mdolap",
+      1
+     ],
+     [
+      "act",
+      2.95,
+      1.45,
+      -4.05,
+      "Kapağın arkasındaki kâğıdı oku"
+     ],
+     [
+      "cam",
+      [
+       2.2,
+       1.48,
+       -3.95
+      ],
+      [
+       2.9,
+       1.45,
+       -4.17
+      ],
+      3.0,
+      1
+     ],
+     [
+      "olay",
+      "efsane okundu",
+      "esya:efsane",
+      [
+       2.85,
+       1.45,
+       -4.15
+      ],
+      0.25
+     ],
+     [
+      "camoff"
+     ],
+     [
+      "doc",
+      "Mutfak kapağının arkası",
+      "Sıla mutfak temizliğine yardım ederken kapağın arkasında bir yıl önce yapıştırılmış bir kâğıt görür:\n\n\"Mavi — SS; Sarı — gözlem; Yeşil — kontrol.\""
+     ]
+    ],
+    "loc": "mutfak",
+    "mark": "efsane"
    }
   },
   "actors": [
@@ -2825,9 +3776,20 @@
     "posts": [
      [
       "mutfak",
-      -2.4,
-      -2.2,
-      160,
+      -1.75,
+      -3.25,
+      180,
+      "idle",
+      [
+       "s:mdefter",
+       "!s:mavi2"
+      ]
+     ],
+     [
+      "mutfak",
+      -0.75,
+      -3.3,
+      180,
       "idle",
       [
        "!s:mavi2"
@@ -2911,9 +3873,9 @@
     "loc": "terapi",
     "t": "BOZUK PARA (Sıla)",
     "p": [
-     -2.0,
-     1.1,
-     -1.8
+     -1.1,
+     0.405,
+     -3.8
     ],
     "role": 0,
     "ph": "any",
@@ -2921,52 +3883,77 @@
     "mark": "para",
     "flag": "f_para",
     "title": "Bozuk para",
-    "doc": "12 Aralık, 10.00, terapi. Dr. Ece ile görüşme sırasında Ece odadan çıktığı 90 saniyede, balkon penceresinin mandalındaki vidayı bozuk para ile gevşeteceksin. Önce parayı al."
+    "doc": "12 Aralık, 10.00, terapi. Dr. Ece ile görüşme sırasında Ece odadan çıktığı 90 saniyede, balkon penceresinin mandalındaki vidayı bozuk para ile gevşeteceksin. Önce parayı al.",
+    "obj": [
+     "bozuk_para",
+     0,
+     0,
+     1.0
+    ],
+    "size": [
+     0.3,
+     0.25,
+     0.3
+    ]
    },
    {
     "loc": "terapi",
     "t": "BALKON PENCERESİ (Alp)",
     "p": [
-     1.4,
+     2.74,
      1.3,
-     -4.7
+     -4.78
     ],
     "role": 1,
     "ph": "any",
-    "kind": "doc",
+    "kind": "scene",
     "mark": "pencere",
-    "title": "Pencere",
-    "doc": "Sıla eylemi tamamlayınca pencere \"tık\" diye aralanır. Alp balkona çıkar.",
     "need": [
      "m:ece",
      "f_latch"
     ],
     "needm": "Mandal sıkı, açılmıyor. Sıla eylemi tamamlayana kadar Ece ile konuş.",
-    "small": true
+    "small": true,
+    "size": [
+     0.4,
+     0.5,
+     0.2
+    ],
+    "ref": "pencere",
+    "if": [
+     "!s:pencere"
+    ]
    },
    {
     "loc": "nuray",
     "t": "ÜST ÇEKMECE",
     "p": [
-     -1.9,
-     0.95,
-     -3.7
+     1.3,
+     0.53,
+     -4.4
     ],
     "role": 1,
     "ph": "any",
-    "kind": "doc",
+    "kind": "scene",
     "mark": "cek1",
-    "title": "Üst çekmece",
-    "doc": "Taburcu formlarının boş şablonları; \"18 Eylül\" tarihli, sonradan basılmış kâğıtlar.",
-    "small": true
+    "small": true,
+    "size": [
+     0.46,
+     0.26,
+     0.12
+    ],
+    "ref": "cek1",
+    "if": [
+     "!s:cek1"
+    ]
    },
    {
     "loc": "nuray",
     "t": "ALT ÇEKMECE — \"HOCAM\" DEFTERİ",
     "p": [
-     -0.6,
-     0.6,
-     -3.6
+     1.3,
+     0.225,
+     -4.4
     ],
     "role": 1,
     "ph": "any",
@@ -2980,15 +3967,20 @@
     "ref": "cek2",
     "if": [
      "!s:cek2"
+    ],
+    "size": [
+     0.46,
+     0.26,
+     0.12
     ]
    },
    {
     "loc": "terapi",
     "t": "BALKON MANDALI",
     "p": [
-     1.4,
+     2.74,
      1.3,
-     -4.7
+     -4.78
     ],
     "role": 0,
     "ph": "any",
@@ -3002,6 +3994,11 @@
     "needm": "Önce bozuk parayı al.",
     "if": [
      "!s:mandal"
+    ],
+    "size": [
+     0.4,
+     0.5,
+     0.2
     ]
    },
    {
@@ -3034,19 +4031,68 @@
     "loc": "terapi",
     "beats": [
      [
+      "pov",
+      "bozuk_para",
+      [
+       0.06,
+       -0.05,
+       -0.2
+      ],
+      [
+       62,
+       0,
+       0
+      ],
+      1.0
+     ],
+     [
       "act",
-      1.4,
-      1.3,
-      -4.75,
+      2.74,
+      1.32,
+      -4.8,
       "Vidayı bozuk parayla gevşet"
+     ],
+     [
+      "cam",
+      [
+       2.45,
+       1.45,
+       -4.45
+      ],
+      [
+       2.76,
+       1.33,
+       -4.92
+      ],
+      0.5,
+      1
+     ],
+     [
+      "kay",
+      "balkon/Vida",
+      [
+       0,
+       0,
+       0.012
+      ],
+      1.6,
+      [
+       0,
+       0,
+       540
+      ],
+      "vida gevsedi"
      ],
      [
       "snd",
       "tik"
      ],
      [
-      "wait",
-      1.0
+      "camoff"
+     ],
+     [
+      "pov",
+      ""
      ],
      [
       "place",
@@ -3481,8 +4527,137 @@
       "(kısa) Bu da bir cevap."
      ],
      [
-      "toast",
-      "Rıfat, anahtarlığı Nuray'dan alıp Aysel'e veriyor."
+      "wait",
+      0.8
+     ],
+     [
+      "fade",
+      1,
+      0.8
+     ],
+     [
+      "hold",
+      1
+     ],
+     [
+      "goto",
+      "nuray",
+      0.9,
+      0.5,
+      25
+     ],
+     [
+      "door",
+      "nuray",
+      1
+     ],
+     [
+      "place",
+      "nuray",
+      "nuray",
+      -2.3,
+      -2.7,
+      200
+     ],
+     [
+      "place",
+      "rifat",
+      "nuray",
+      -0.5,
+      -3.22,
+      0
+     ],
+     [
+      "place",
+      "aysel",
+      "nuray",
+      0.3,
+      -2.5,
+      50
+     ],
+     [
+      "vis",
+      "baris",
+      0
+     ],
+     [
+      "look",
+      -0.4,
+      1.1,
+      -3.5,
+      0.2
+     ],
+     [
+      "fade",
+      0,
+      1.0
+     ],
+     [
+      "cam",
+      [
+       0.75,
+       1.62,
+       -2.95
+      ],
+      [
+       -0.45,
+       0.86,
+       -3.75
+      ],
+      1.0,
+      1
+     ],
+     [
+      "reach",
+      "rifat",
+      "r",
+      [
+       -0.5,
+       0.85,
+       -3.8
+      ],
+      1.0,
+      30
+     ],
+     [
+      "olay",
+      "anahtarlik Rifat'ta",
+      "el:rifat",
+      [
+       -0.5,
+       0.85,
+       -3.8
+      ],
+      0.08
+     ],
+     [
+      "ofis",
+      "kutu_anahtar",
+      0
+     ],
+     [
+      "tut",
+      "rifat",
+      "anahtarlik_nuray",
+      [
+       0,
+       0.005,
+       -0.03
+      ],
+      [
+       20,
+       0,
+       0
+      ],
+      1.0
+     ],
+     [
+      "unreach",
+      "rifat",
+      0.7
+     ],
+     [
+      "camoff"
      ],
      [
       "face",
@@ -3490,49 +4665,56 @@
       "aysel"
      ],
      [
-      "walkw",
-      "rifat",
-      [
-       [
-        0.3,
-        -26.9
-       ]
-      ],
-      0.9
-     ],
-     [
       "face",
       "aysel",
       "rifat"
      ],
      [
-      "wait",
-      0.8
-     ],
-     [
-      "walkw",
-      "aysel",
+      "cam",
       [
-       [
-        0.75,
-        -26.1
-       ]
+       0.85,
+       1.55,
+       -3.45
       ],
-      0.8
+      [
+       -0.05,
+       1.12,
+       -2.8
+      ],
+      0.4,
+      1
      ],
      [
-      "face",
+      "reach",
+      "rifat",
+      "r",
+      [
+       0.0,
+       1.1,
+       -2.82
+      ],
+      0.9,
+      6
+     ],
+     [
+      "reach",
       "aysel",
-      "player"
+      "r",
+      "el:rifat",
+      0.9,
+      6
      ],
      [
-      "say",
-      "Aysel",
-      "Bunu siz saklayın. Üçgen, bir plaket değil. Bir anahtar."
+      "olay",
+      "anahtarlik Aysel'de",
+      "el:aysel",
+      "el:rifat",
+      0.08
      ],
      [
-      "hold",
-      0
+      "tut",
+      "rifat",
+      ""
      ],
      [
       "tut",
@@ -3551,22 +4733,71 @@
       1.0
      ],
      [
+      "wait",
+      0.6
+     ],
+     [
+      "unreach",
+      "rifat",
+      0.5
+     ],
+     [
+      "unreach",
+      "aysel",
+      0.5
+     ],
+     [
+      "camoff"
+     ],
+     [
+      "walkw",
+      "aysel",
+      [
+       [
+        0.75,
+        -0.75
+       ]
+      ],
+      0.9
+     ],
+     [
+      "face",
+      "aysel",
+      "player"
+     ],
+     [
+      "look",
+      0.75,
+      1.35,
+      -0.75,
+      0.4
+     ],
+     [
+      "say",
+      "Aysel",
+      "Bunu siz saklayın. Üçgen, bir plaket değil. Bir anahtar."
+     ],
+     [
       "reach",
       "aysel",
       "r",
       [
-       0.58,
+       0.8,
        1.14,
-       -25.8
+       -0.28
       ],
       0.7,
       4
      ],
      [
+      "hold",
+      0
+     ],
+     [
       "act",
-      0.55,
+      0.8,
       1.15,
-      -25.75,
+      -0.25,
       "Anahtarlığı Aysel'den al"
      ],
      [
@@ -3574,9 +4805,9 @@
       "anahtarlik uzatildi",
       "el:aysel",
       [
-       0.58,
+       0.8,
        1.14,
-       -25.8
+       -0.28
       ],
       0.08
      ],
@@ -3618,55 +4849,41 @@
       "anahtarlik"
      ],
      [
-      "fade",
-      1,
-      0.8
-     ],
-     [
-      "goto",
-      "nuray",
-      0.7,
-      2.1,
-      20
-     ],
-     [
-      "door",
-      "nuray",
-      1
-     ],
-     [
-      "place",
-      "nuray",
-      "nuray",
-      -1.2,
-      -2.6,
-      180
-     ],
-     [
-      "place",
+      "walk",
       "aysel",
-      "nuray",
-      0.2,
-      -1.3,
-      40
+      [
+       [
+        0.1,
+        -1.9
+       ]
+      ],
+      0.9
      ],
      [
-      "place",
+      "walkw",
       "rifat",
+      [
+       [
+        0.9,
+        -3.1
+       ]
+      ],
+      0.9
+     ],
+     [
+      "face",
+      "aysel",
+      "nuray"
+     ],
+     [
+      "face",
+      "rifat",
+      "nuray"
+     ],
+     [
+      "face",
       "nuray",
-      2.2,
-      0.6,
-      60
-     ],
-     [
-      "vis",
-      "baris",
-      0
-     ],
-     [
-      "fade",
-      0,
-      1.2
+      215
      ],
      [
       "hold",
@@ -3674,9 +4891,9 @@
      ],
      [
       "look",
-      -1.2,
+      -2.3,
       1.4,
-      -2.6,
+      -2.7,
       0.6
      ],
      [
@@ -3714,9 +4931,88 @@
     "loc": "nuray",
     "beats": [
      [
+      "kay",
+      "cekmece/Alt",
+      [
+       0,
+       0,
+       0.31
+      ],
+      0.8,
+      [
+       0,
+       0,
+       0
+      ],
+      "alt cekmece acildi"
+     ],
+     [
+      "act",
+      1.25,
+      0.36,
+      -4.38,
+      "\"Hocam\" defterini al"
+     ],
+     [
+      "pov",
+      "hocam_defteri",
+      [
+       0,
+       -0.04,
+       -0.34
+      ],
+      [
+       62,
+       0,
+       0
+      ],
+      1.0
+     ],
+     [
+      "wait",
+      0.7
+     ],
+     [
+      "olay",
+      "defter elde",
+      "pov",
+      "goz",
+      0.6
+     ],
+     [
       "text",
       "El yazması: \"3 Eyl: H. onayladı, grup 1 (4 kişi). 17 Eyl: grup 1 — M. sonlandırıldı. Kayıtları düzenle. 29 Eki: D. sonlandırıldı. Hocam: 'kimse sormayacak.'\"",
       9.9
+     ],
+     [
+      "act",
+      1.25,
+      0.36,
+      -4.38,
+      "Defteri fotoğrafla"
+     ],
+     [
+      "snd",
+      "tik"
+     ],
+     [
+      "pov",
+      ""
+     ],
+     [
+      "cam",
+      [
+       1.46,
+       0.62,
+       -4.08
+      ],
+      [
+       1.46,
+       0.15,
+       -4.38
+      ],
+      2.2,
+      1
      ],
      [
       "text",
@@ -3724,9 +5020,38 @@
       5.5
      ],
      [
+      "olay",
+      "not yerinde",
+      "esya:cekmece/Postit",
+      [
+       1.465,
+       0.146,
+       -4.37
+      ],
+      0.03
+     ],
+     [
+      "cam",
+      [
+       -0.1,
+       1.25,
+       -3.25
+      ],
+      [
+       -0.5,
+       0.8,
+       -3.85
+      ],
+      2.2,
+      1
+     ],
+     [
       "text",
       "Kutu: üçgen plaketli anahtarlık.",
       3.6
+     ],
+     [
+      "camoff"
      ],
      [
       "say",
@@ -3736,6 +5061,145 @@
     ],
     "mark": "cek2",
     "flag": "f_anahtarlik"
+   },
+   "pencere": {
+    "beats": [
+     [
+      "snd",
+      "tik"
+     ],
+     [
+      "kay",
+      "balkon/Kol",
+      [
+       0,
+       0,
+       0
+      ],
+      0.4,
+      [
+       0,
+       0,
+       45
+      ]
+     ],
+     [
+      "kay",
+      "balkon",
+      [
+       0,
+       0,
+       0
+      ],
+      1.0,
+      [
+       0,
+       -34,
+       0
+      ],
+      "pencere aralandi"
+     ],
+     [
+      "near",
+      2.2,
+      -3.6,
+      0.6,
+      "Balkona çık"
+     ],
+     [
+      "fade",
+      1,
+      0.7
+     ],
+     [
+      "goto",
+      "nuray",
+      2.9,
+      -2.6,
+      60
+     ],
+     [
+      "fade",
+      0,
+      0.9
+     ]
+    ],
+    "loc": "terapi",
+    "mark": "pencere"
+   },
+   "cek1": {
+    "beats": [
+     [
+      "kay",
+      "cekmece/Ust",
+      [
+       0,
+       0,
+       0.29
+      ],
+      0.8,
+      [
+       0,
+       0,
+       0
+      ],
+      "ust cekmece acildi"
+     ],
+     [
+      "act",
+      1.25,
+      0.68,
+      -4.42,
+      "Kâğıtları çıkar"
+     ],
+     [
+      "pov",
+      "taburcu_bos",
+      [
+       0,
+       -0.05,
+       -0.42
+      ],
+      [
+       62,
+       0,
+       0
+      ],
+      1.0
+     ],
+     [
+      "wait",
+      0.7
+     ],
+     [
+      "olay",
+      "formlar elde",
+      "pov",
+      "goz",
+      0.6
+     ],
+     [
+      "doc",
+      "Üst çekmece",
+      "Taburcu formlarının boş şablonları; \"18 Eylül\" tarihli, sonradan basılmış kâğıtlar."
+     ],
+     [
+      "pov",
+      ""
+     ],
+     [
+      "kay",
+      "cekmece/Ust",
+      [
+       0,
+       0,
+       -0.29
+      ],
+      0.5
+     ]
+    ],
+    "loc": "nuray",
+    "mark": "cek1"
    }
   },
   "actors": [
@@ -3932,7 +5396,7 @@
     "p": [
      -0.8,
      1.1,
-     -2.4
+     -4.62
     ],
     "role": 1,
     "ph": "any",
@@ -3970,7 +5434,11 @@
     "ref": "haluk17",
     "if": [
      "!s:haluk17"
-    ]
+    ],
+    "need": [
+     "s:gel17"
+    ],
+    "needm": "Önce içeri gir."
    },
    {
     "loc": "hhodasi",
@@ -4248,14 +5716,108 @@
     "loc": "cemal",
     "beats": [
      [
-      "text",
-      "Alp, Nuray'ın defterinden \"SK\" bütçe kalemini ve H.E. onaylı ödeme emirlerini gösterir.",
-      6.4
+      "pov",
+      "butce_sk",
+      [
+       0,
+       -0.05,
+       -0.42
+      ],
+      [
+       62,
+       0,
+       0
+      ],
+      1.0
+     ],
+     [
+      "act",
+      -0.8,
+      0.95,
+      -3.8,
+      "\"SK\" kalemini ve ödeme emirlerini masaya koy"
+     ],
+     [
+      "pov",
+      ""
+     ],
+     [
+      "prop",
+      "butce",
+      "butce_sk",
+      -0.92,
+      0.79,
+      -3.96,
+      186,
+      1.0
+     ],
+     [
+      "prop",
+      "emir",
+      "odeme_emri",
+      -0.62,
+      0.79,
+      -3.96,
+      172,
+      1.0
+     ],
+     [
+      "reach",
+      "cemal",
+      "r",
+      [
+       -0.88,
+       0.82,
+       -4.02
+      ],
+      0.8,
+      24
+     ],
+     [
+      "cam",
+      [
+       0.15,
+       1.45,
+       -3.05
+      ],
+      [
+       -0.8,
+       0.85,
+       -3.95
+      ],
+      1.2,
+      1
+     ],
+     [
+      "olay",
+      "belgeler masada",
+      "prop:butce",
+      [
+       -0.92,
+       0.79,
+       -3.96
+      ],
+      0.03
+     ],
+     [
+      "olay",
+      "Cemal bakti",
+      "el:cemal",
+      "prop:butce",
+      0.15
+     ],
+     [
+      "camoff"
      ],
      [
       "say",
       "Cemal",
       "Bu imzalar benim. Ama bu kalemin ne olduğunu hiç sormadım."
+     ],
+     [
+      "unreach",
+      "cemal",
+      0.6
      ],
      [
       "say",
@@ -4288,9 +5850,99 @@
       "(uzun sessizlik) Hayır. Ama bu, masum olmak da değil."
      ],
      [
+      "tut",
+      "cemal",
+      "yedek_anahtar_bashekim",
+      [
+       0,
+       0.0,
+       -0.03
+      ],
+      [
+       20,
+       0,
+       0
+      ],
+      1.0
+     ],
+     [
+      "reach",
+      "cemal",
+      "r",
+      [
+       -0.66,
+       1.06,
+       -4.05
+      ],
+      0.8,
+      8
+     ],
+     [
+      "hold",
+      0
+     ],
+     [
+      "act",
+      -0.66,
+      1.08,
+      -4.0,
+      "Yedek anahtarı al"
+     ],
+     [
+      "olay",
+      "yedek anahtar uzatildi",
+      "el:cemal",
+      [
+       -0.66,
+       1.06,
+       -4.05
+      ],
+      0.08
+     ],
+     [
+      "tut",
+      "cemal",
+      ""
+     ],
+     [
+      "unreach",
+      "cemal",
+      0.4
+     ],
+     [
+      "pov",
+      "yedek_anahtar_bashekim",
+      [
+       0.0,
+       -0.03,
+       -0.24
+      ],
+      [
+       62,
+       0,
+       0
+      ],
+      1.0
+     ],
+     [
+      "wait",
+      0.7
+     ],
+     [
+      "olay",
+      "yedek anahtar elde",
+      "pov",
+      "goz",
+      0.5
+     ],
+     [
       "text",
-      "Cemal ifade vermeyi kabul eder ve Başhekim odasının yedek anahtarını verir: \"Ama kasanın şifresini bilmem.\"",
-      7.4
+      "Başhekim odasının yedek anahtarı. Cemal ifade vermeyi kabul eder: \"Ama kasanın şifresini bilmem.\"",
+      5.5
+     ],
+     [
+      "pov",
+      ""
      ]
     ],
     "mark": "cemal",
@@ -4299,11 +5951,6 @@
    "haluk17": {
     "loc": "hhodasi",
     "beats": [
-     [
-      "text",
-      "Sıla, Aysel'in refakatiyle çağrılır: \"haftalık görüşme.\"",
-      4.8
-     ],
      [
       "say",
       "Haluk",
@@ -4376,9 +6023,22 @@
     "loc": "hhodasi",
     "beats": [
      [
-      "text",
-      "Büyük, ahşap bir çerçeve; içinde bir onay belgesi:",
-      4.5
+      "cam",
+      [
+       1.95,
+       1.68,
+       -3.75
+      ],
+      [
+       2.0,
+       1.7,
+       -5.0
+      ],
+      2.2,
+      1
+     ],
+     [
+      "camoff"
      ],
      [
       "doc",
@@ -4402,6 +6062,81 @@
      ]
     ],
     "mark": "cerceve"
+   },
+   "gel17": {
+    "beats": [
+     [
+      "goto",
+      "hhodasi",
+      -1.35,
+      2.1,
+      0
+     ],
+     [
+      "place",
+      "aysel0",
+      "hhodasi",
+      -0.55,
+      2.3,
+      0
+     ],
+     [
+      "text",
+      "\"Haftalık görüşme.\"",
+      2.2
+     ],
+     [
+      "walk",
+      "aysel0",
+      [
+       [
+        -0.15,
+        0.1
+       ]
+      ],
+      0.95
+     ],
+     [
+      "near",
+      -1.05,
+      -0.1,
+      0.6,
+      "Aysel'le birlikte içeri gir"
+     ],
+     [
+      "olay",
+      "Aysel getirdi",
+      "kisi:aysel0",
+      "goz",
+      2.6
+     ],
+     [
+      "wait",
+      0.6,
+      1
+     ],
+     [
+      "walkw",
+      "aysel0",
+      [
+       [
+        -0.5,
+        1.6
+       ],
+       [
+        -1.3,
+        2.5
+       ]
+      ],
+      1.2
+     ],
+     [
+      "vis",
+      "aysel0",
+      0
+     ]
+    ],
+    "loc": "hhodasi"
    }
   },
   "actors": [
@@ -4427,7 +6162,7 @@
      [
       "cemal",
       -0.8,
-      -2.4,
+      -4.62,
       180,
       "idle",
       [
@@ -4451,9 +6186,34 @@
      ]
     ],
     "c": "haluk"
+   },
+   {
+    "id": "aysel0",
+    "c": "aysel",
+    "role": 0,
+    "ph": "any",
+    "posts": [
+     [
+      "hhodasi",
+      0,
+      0,
+      0,
+      "idle",
+      [
+       "s:-"
+      ]
+     ]
+    ]
    }
   ],
-  "autos": [],
+  "autos": [
+   {
+    "loc": "hhodasi",
+    "ref": "gel17",
+    "role": 0,
+    "ph": "any"
+   }
+  ],
   "lock": {},
   "post": [
    [],
@@ -4529,34 +6289,6 @@
    }
   },
   "spots": [
-   {
-    "loc": "r212",
-    "t": "ODA 212 — KALKMAN GEREK",
-    "p": [
-     0.0,
-     1.1,
-     -1.8
-    ],
-    "role": 1,
-    "ph": "any",
-    "kind": "scene",
-    "mark": "uyan",
-    "col": [
-     1.0,
-     0.95,
-     0.5
-    ],
-    "head": true,
-    "size": [
-     0.9,
-     1.7,
-     0.9
-    ],
-    "ref": "uyan",
-    "if": [
-     "!s:uyan"
-    ]
-   },
    {
     "loc": "hhodasi",
     "t": "KASA (altı haneli)",
@@ -4685,9 +6417,82 @@
     "loc": "r212",
     "beats": [
      [
-      "text",
-      "Alp uyanamıyor; sesler uzaktan. Aysel odaya girer, kolundan tutar.",
-      5.3
+      "hold",
+      1
+     ],
+     [
+      "fade",
+      1,
+      0.2
+     ],
+     [
+      "otur_ben",
+      -3.25,
+      -4.35,
+      180,
+      0.85
+     ],
+     [
+      "fade",
+      0,
+      2.2
+     ],
+     [
+      "place",
+      "aysel",
+      "r212",
+      0.3,
+      2.3,
+      0
+     ],
+     [
+      "look",
+      -1.0,
+      1.3,
+      0.5,
+      0.8
+     ],
+     [
+      "walkw",
+      "aysel",
+      [
+       [
+        -2.0,
+        -2.2
+       ],
+       [
+        -2.5,
+        -3.9
+       ]
+      ],
+      1.2
+     ],
+     [
+      "face",
+      "aysel",
+      "player"
+     ],
+     [
+      "look",
+      -2.5,
+      1.25,
+      -3.55,
+      0.5
+     ],
+     [
+      "reach",
+      "aysel",
+      "r",
+      "kolum",
+      0.8,
+      30
+     ],
+     [
+      "olay",
+      "Aysel kolundan tuttu",
+      "el:aysel",
+      "kolum",
+      0.12
      ],
      [
       "say",
@@ -4705,14 +6510,29 @@
       "On bir. Başhekim komite toplantısında. Şimdi."
      ],
      [
-      "wait",
-      0.5,
-      1
+      "unreach",
+      "aysel",
+      0.5
      ],
      [
-      "text",
-      "Kamera çok salınır; ses filtresi ağır; hareket yavaş; etkileşim noktaları parlıyor; Defter her adımı otomatik yazıyor.",
-      7.9
+      "walkw",
+      "aysel",
+      [
+       [
+        -1.0,
+        -2.6
+       ]
+      ],
+      0.9
+     ],
+     [
+      "kalk_ben",
+      -2.3,
+      -3.3
+     ],
+     [
+      "hold",
+      0
      ]
     ],
     "mark": "uyan"
@@ -5293,12 +7113,12 @@
     "posts": [
      [
       "r212",
-      0.0,
-      -1.8,
-      180,
+      0,
+      0,
+      0,
       "idle",
       [
-       "!s:uyan"
+       "s:-"
       ]
      ]
     ],
@@ -5355,7 +7175,14 @@
     "c": "alp"
    }
   ],
-  "autos": [],
+  "autos": [
+   {
+    "loc": "r212",
+    "ref": "uyan",
+    "role": 1,
+    "ph": "any"
+   }
+  ],
   "lock": {
    "hhodasi": [
     [
@@ -6156,11 +7983,6 @@
       0.9,
       -10.4,
       0.8
-     ],
-     [
-      "text",
-      "Sağlık ekibi üç hastayı sedyelere alır; hepsi uyanık ve sakin. Barış yanlarında.",
-      3.5
      ],
      [
       "look",

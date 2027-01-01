@@ -62,6 +62,28 @@ Kanonik kaynak `Belgeler/C1–C4`; `H1–H2` yalnızca uygulama ayrıntısı iç
 | 11'deki melodi tarifi (H8) | C3 melodiyi anlatır ama cümleleri vermez; yedi satır F belgesinden alınmış. Korundu |
 | Yeni telefon sahneleri T2/T3 | Yalnızca F belgesinde [YENİ] işaretli; C1–C4'te olmadığı için eklenmedi |
 
+## Bölüm durumu
+
+"Tam": kaynaktaki konuşmaların hepsi söylenir, olaylar sahnede oynanır. "Kısmen": konuşmalar tamdır, yazılan an sahnede gösterilmez. Odaların basit geometri olması ve yüz ifadesi olmaması bütün bölümlerde geçerlidir, tek tek yazılmadı.
+
+| Bölüm | Durum | Kalan |
+|---|---|---|
+| 1, 2, 4, 5, 6, 7 | Tam | Bazı nesneler yalnızca belge penceresi ya da işaret (`KARARLAR_VE_PLAN.md` listesi) |
+| 3 | Kısmen | 3.6 Ece'nin sakladığı klasör, 3.7 Cemal'in elindeki SK sayfaları yalnızca yazı |
+| 8 | Tam | Kaynak Sıla'ya görev vermez; uydurulmadı |
+| 9 (9A, 9B, 9C) | Tam | 9C'de Nuray ile Barış'ın görünmesi karar bekler |
+| 10 | Tam | – |
+| 11 | Kısmen | 11.2 Sıla'nın temizlik dolabında saklanması yalnızca yazı |
+| 12 | Tam | – |
+| 13 | Kısmen | 13.1 saksıdaki hap, akşam uykuya yenilme yalnızca yazı |
+| 14, 15 | Tam | – |
+| 16 | Kısmen | 16.4 kaktüs ve gençlik fotoğrafı yok. 16.6 aktarımı sahnede: kutu → Rıfat → Aysel → Alp |
+| 17 | Kısmen | Kasaya çerçeveye bakıyormuş gibi bakma yalnızca yazı |
+| 18 | Tam | 18.3 içme ve 18.4 uyanma sahnede; acı belirtisi oynatılmaz |
+| 19 | Tam | Çay, kayıt cihazı, sedyeler, palto, kartpostal, bahçe sahnede; Orhan'ın kâğıdının içi kaynakta yok |
+| 20 | Tam | 20.3 omuz dokunuşu sahnede; isteğe bağlı "…Üç." karar bekler |
+| Final | Tam | – |
+
 ## Bilinen eksikler
 
 - Denetçi Tuna'nın, Doktor Görevli'nin modelini kullanır. 
@@ -74,7 +96,15 @@ Kanonik kaynak `Belgeler/C1–C4`; `H1–H2` yalnızca uygulama ayrıntısı iç
 - **19.4 sahnede:** Sıla'nın eli Nehir'in omzunda, Nehir'in eli onun üstünde; Orhan'ın bileğinde ○; kartpostal Aysel'in önlük cebine girer; pencerede ışık söner.
 - **19.5 sahnede:** Aysel paltoyu, sonra cebinden kartpostalı verir; oyuncu gece bahçesinde çeşmenin yanından arka kapıya ve mezarlık yoluna yürür.
 - **20:** zil, telefonun asılı olduğu yerden gelir ve aynı telefon açılır; Nuray elini Sıla'nın omzuna koyar; kartpostal K-17'nin üstünde kalır. **Final:** batı duvarında gerçek kapı ve arkasında koridor var; Görevli ve Hemşire oradan yürüyerek girer.
-- **Hâlâ yalnızca yazı olan anlar** (konuşmalar sahnededir, eylem yazıyla anlatılır): 10 Zeki'nin klasörü düşürmesi, Ece'nin fotokopisi · 14 bankta uyanma, Aysel'in anahtarı düşürmesi · 15 köprü kazıması, tepsiler · 16.4 çekmecedeki yazılar · 16.6 Rıfat'ın anahtarlığı Nuray'dan alıp Aysel'e vermesi · 17.1 Cemal'e defterin gösterilmesi · 18.1 Aysel'in Alp'ı kaldırması.
+- **10 sahnede:** Ece, Başhekim'in "özel görüş" dosyalarını fotokopiden geçirir, Alp köşeden izler; Zeki dosyayı düşürür, boş "V-2144/K" kapağı yerde kalır, oyuncu kapağı alır; Mine'nin formu ve fişi arşiv masasındadır; pano kapısı yenidir.
+- **13 sahnede:** "Diyet — K." tepsisi tezgâhtadır; oyuncu önce ona bakar.
+- **14 sahnede:** Alp bankta uyanır, Aysel yanında oturur, kalkarken anahtarı düşürür; anahtar yerdeyken alınır. Oda 216 anahtarsız açılmaz.
+- **15 sahnede:** Yıl 0'da dolap kapağının içinde renk kâğıdı asılıdır, Yıl 1'de yoktur; mutfak defteri, üç mavi etiketli tepsi, 216'daki dolap yana çekilince köprü kazıması ve altındaki not, kayıt odasında SS-0534, ŞAFAK etiketli dolap görünür.
+- **16 sahnede:** Sıla vidayı bozuk parayla söker, pencere aralanır; Nuray'ın iki çekmecesi açılır: boş taburcu formları, "Hocam" defteri, yapışkan not. **16.6:** Rıfat anahtarlığı kutudan alır, Aysel'e verir, Aysel Alp'a uzatır. Anahtarlık devirden önce alınamaz ve K2 kapısı açılmaz; bölüm sonunda Alp'tadır, 18'de kullanılır.
+- **17 sahnede:** Aysel Sıla'yı odaya getirir ve çıkar; çerçeve yakından okunur; Alp SK bütçe sayfalarını Cemal'in masasına koyar, Cemal yedek anahtarı verir.
+- **18.1 sahnede:** Aysel eğilir, Alp'ın koluna uzanır, oyuncu ayağa kalkar.
+- **Kaynakta belirtilmeyen tercihler** (kaynak olayı söyler, ayrıntısını söylemez): kutunun masada durması ve Rıfat'ın anahtarlığı oradan alması · Zeki'nin dosyasının türü, kapağı Alp'ın yerden alması · fotokopi makinesinin görünüşü · bankın yeri · 216'daki dolabın yana kayması · mutfak dolabının ve çekmeceli dolabın yeri · iki tepsinin etiketinin boş olması · balkon penceresinin ve mandalın yeri · Cemal'in masanın arkasında durması, anahtarın kırmızı künyesi · Aysel'in Sıla'yı getirip çıkması · 18.1'de tuttuğu kol ve durduğu taraf.
+- **Hâlâ yalnızca yazı ya da belge penceresi olan anlar:** 3.6 Ece'nin ceketine sakladığı klasör · 3.7 Cemal'in elindeki SK sayfaları · 11.2 Sıla'nın temizlik dolabında saklanması · 13.1 saksıda kalan hap · 13 akşamı uykuya yenilmesi · 16.4 odadaki kaktüs ve gençlik fotoğrafı · 17.2 kasaya çerçeveye bakıyormuş gibi bakması.
 - Alp, 19.5'te aldığı paltoyu mezarlıkta üstünde taşımaz (model yok). Oyuncunun kendi eli yoktur: elindeki kart ve ampul görüşün önünde durur.
 - Yüz ifadesi, dudak hareketi ve "yüzünü elleriyle kapatma" gibi özel hareketler yok.
 - Odalar basit geometridir; görev işaretleri küçültüldü ama duruyor.

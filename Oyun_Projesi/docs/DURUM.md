@@ -252,3 +252,13 @@ Sahne ayrıntısı ve **hâlâ yalnızca yazı olan anlar**: `SENARYO_ESLEME.md`
 - 16, 18, 19 ve 20'de sahne olayları sırasıyla beklenir. Her olay sahneden ölçülür: el hedefe yeterince yakın mı, ampul dudakta mı, ritim aynı mı kaldı, zil telefonun yerinden mi geliyor, kasa açık mı.
 - `play`, `late`, `skip`, `netplay`, `keys`: bot yürür ve E ile oynar. `parts` ve `9a` motor denetimidir, işaretleri doğrudan verir. `shots`, `shots2` oyuncuyu ışınlayıp görüntü alır; oynanış kanıtı değildir.
 - **Test edilmedi:** gerçek LAN/internet, dışa aktarılmış `.exe`, düşük donanım (başarım ölçülmedi), bir insanın baştan sona oynaması.
+
+---
+
+## GÜNCELLEME — 10–18 sahneleri, 16.6 devri, yeni giysi ve nesneler (`feature/realistic-3d-assets`, Godot 4.8)
+
+- **Oyun:** 16.6'da anahtarlık Rıfat → Aysel → Alp yoluyla geçer; devirden önce alınamaz. 10, 14, 15, 16.4, 17.1 ve 18.1'de yazıyla geçen eylemler sahnede; 11'in tuş takımı ve 13'ün tepsisi gerçek nesne. Ayrıntı, kaynakta belirtilmeyen tercihler ve kalanlar: `SENARYO_ESLEME.md`.
+- **Görsel:** dokuz karakterin giysi ve saç kesimi referansa göre yeniden yapıldı; 30 yeni nesne modeli. **80 objeden 34'ünün modeli yok.** Karşılaştırma: `REFERANS_KARSILASTIRMA.md`.
+- **Test betiği, sertifika uyarısı:** "Failed to read the root certificate store" iletisini Godot'nun `get_system_ca_certificates` işlevi yazar; Windows kök sertifika deposunu (`CertOpenSystemStore "ROOT"`) vermeyince çıkar. Oyun TLS bağlantısı açmaz. Betik yalnızca bu iletiyi "ORTAM UYARISI" olarak ayrı yazar; öteki bütün içe aktarma hataları testi düşürür. Uyarı bu bilgisayarda yeniden oluşmadı; ayrım, örnek bir günlükle sınandı.
+- **Test betiği, kapanış:** alt süreçler artık `Get-CimInstance` (yetki ister) yerine Windows süreç listesinden bulunur. Yalnızca betiğin başlattığı süreçler kapatılır; biri kalırsa "TEMIZLIK BASARISIZ" yazılır ve test düşer.
+- **Test edilmedi:** gerçek LAN/internet, dışa aktarılmış `.exe`, düşük donanım (başarım ölçülmedi), bir insanın baştan sona oynaması.

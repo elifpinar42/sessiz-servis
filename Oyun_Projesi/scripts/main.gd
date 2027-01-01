@@ -2680,6 +2680,8 @@ func _dyn_refresh() -> void:
 		dyn.set_visible_spot(i, scn.running == "" and _spot_visible(spots[i]) and phase != Phase.MENU and phase != Phase.END)
 		var m := String(spots[i].get("mark", ""))
 		dyn.set_done(i, m != "" and bool(chk[role].get(m, false)))
+	dyn.refresh_set(STAGES[stage]["id"], role, _all)
+	dyn.set_nodes["efsane"].visible = _year(role) == "YIL 0"       # Yil 1'de cikarilmis (C3 15.1)
 	dyn.set_safe(_cond("f_kasa") or STAGES[stage]["id"] == "19", _cond("f_cekmece"))
 	if scn.running == "":
 		for id in dyn.actors:
@@ -4157,12 +4159,21 @@ func _p_begin(st: int) -> void:
 
 
 const EVENTS := {
-	"16": {1: ["anahtarlik uzatildi"]},
-	"18": {1: ["Alp oturdu", "Alp icti", "cizgi degismedi", "ampul R", "ritim R", "uyandi R", "ampul B", "ritim B", "uyandi B", "ampul M", "ritim M", "uyandi M", "Alp yatakta"]},
+	"10": {1: ["Ece kopyaliyor", "Ece fark etmedi", "klasor yerde", "kapak yerde", "kapak elde", "kapiya yakin"]},
+	"14": {1: ["Alp bankta", "Aysel oturdu", "anahtar yerde", "anahtar elde"]},
+	"15": {0: ["efsane okundu"], 1: ["defter uzatildi", "tepsi Alp", "tepsi R", "tepsi B", "dolap cekildi", "kopru goruldu", "dolap S onunde"]},
+	"17": {0: ["Aysel getirdi"], 1: ["belgeler masada", "Cemal bakti", "yedek anahtar uzatildi", "yedek anahtar elde"]},
+	"16": {0: ["vida gevsedi"], 1: ["pencere aralandi", "ust cekmece acildi", "formlar elde", "alt cekmece acildi", "defter elde", "not yerinde", "anahtarlik Rifat'ta", "anahtarlik Aysel'de", "anahtarlik uzatildi"]},
+	"18": {1: ["Aysel kolundan tuttu", "Alp oturdu", "Alp icti", "cizgi degismedi", "ampul R", "ritim R", "uyandi R", "ampul B", "ritim B", "uyandi B", "ampul M", "ritim M", "uyandi M", "Alp yatakta"]},
 	"19": {0: ["omuz Nehir", "iki el", "bilek halka", "kart Aysel'de", "kart cepte", "isik sondu"],
 		1: ["Haluk cay icti", "Ece kaydi aldi", "sedyede R", "sedyede B", "sedyede M", "cikti M", "cikti B", "cikti R", "kagit uzatildi", "bilek ucgen", "palto uzatildi", "kart uzatildi"]},
 	"20": {0: ["telefon yerinde caliyor", "omuz Sila"], 1: ["kart tasta"]},
 }
+
+
+## 18.2'deki cekmece anahtarlik olmadan acilir miydi?
+func _dyn_need_ok_without_key() -> bool:
+	return not STAGES.any(func(s): return s["id"] == "18" and s["spots"].any(func(p): return p.get("mark", "") == "cekmece" and "inv:anahtarlik" in p["need"]))
 
 
 func _play_stage(st: int, late: bool) -> void:
@@ -4183,6 +4194,8 @@ func _play_stage(st: int, late: bool) -> void:
 	var tr := t0
 	var cut := -1                                    # arama, sahne repliklerinin neresinde gecti
 	scn.dead = false
+	var keyring_at := -1                             # 16.6: anahtarlik kac sahne olayindan sonra Alp'a gecti
+	var early := false
 	while run_id == my and (phase == Phase.FAZ1 or phase == Phase.HAT):
 		await get_tree().physics_frame
 		if net and Time.get_ticks_msec() - tr > 15000:
@@ -4195,6 +4208,11 @@ func _play_stage(st: int, late: bool) -> void:
 			break
 		if cut < 0 and call_state == "connected":
 			cut = said.size()
+		if sid == "16" and keyring_at < 0:
+			if _cond("inv:anahtarlik"):
+				keyring_at = evs.filter(func(e): return String(e).begins_with("anahtarlik")).size()
+			else:
+				early = early or _ready_role(1)
 		if in_cine and scn.running == "":
 			in_cine = false
 			continue
@@ -4231,6 +4249,8 @@ func _play_stage(st: int, late: bool) -> void:
 	_chk(fin, "%s bastan sona oynandi: %.0f m yuruyerek, %d sahne, %d sirasiz deneme reddedildi, %d kez geri dondu" % [sid, scn.bot_metres - m0, scn.tested.size(), probes, scn.fails])
 	if sid == "18" and role == 1:
 		_chk(dyn.patients.filter(func(p): return p is CharScript and p.eyes_open() > 0.99).size() == 3, "18: uc hastanin gozleri acik")
+	if sid == "16" and (not net or role == 1):
+		_chk(_cond("inv:anahtarlik") and keyring_at == 3 and not early and not _dyn_need_ok_without_key(), "16.6: anahtarlik ancak elden ele gecince Alp'ta (%d olaydan sonra)" % keyring_at)
 	if sid == "18" and role == 1:
 		_chk(dyn.safe_open(), "18.2: kasanin kapagi ve cekmecesi sahnede acildi")
 	if sid == "19" and role == 1:

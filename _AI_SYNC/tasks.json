@@ -151,6 +151,15 @@
             "status": "done",
             "locks": [],
             "result": "9A timer/Zeki/hide/3 tries, 18.3, 19.2-19.5, 20.3 touch and a real Final door staged with measured events; 13 new props, 9 characters recoloured towards references (cut differences remain: docs/REFERANS_KARSILASTIRMA.md); 60 objects still without a model; decisions still open. Not tested: real LAN/internet, exported exe, low-end hardware, full human play."
+        },
+        {
+            "id": "T5.10",
+            "title": "Keyring handover 16.6, text-only actions 10-20 staged, character/prop gaps, test script environment notes",
+            "phase": 5,
+            "owner": "claude",
+            "status": "done",
+            "locks": [],
+            "result": "16.6 handover and narrated actions of 10, 13-18 staged with measured events; 9 characters rebuilt, 30 new props; manifest/licences updated; 34 objects still without a model; partial chapters 3, 11, 13, 16, 17 (docs/SENARYO_ESLEME.md); 5 story decisions open. Not tested: real LAN/internet, exported exe, low-end hardware, full human play."
         }
     ]
 }

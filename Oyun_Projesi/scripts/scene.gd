@@ -16,6 +16,9 @@ extends Node
 ##   otur_ben x z yon goz | kalk_ben x z | bilek kisi r|l isaret sn | drink kisi [kamera] [bakis] | silence monitor sn1 sn2 [kamera] [bakis] | ofis esya 0/1 | detach kisi | egil kisi derece sn | dark oda
 ##   reach2 kisi r|l nokta sn: eli birakmadan yeni noktaya
 ##   nokta: [x,y,z] | "el:kisi" | "omuz:kisi:r" | "dudak:kisi" | "cep:kisi" | "kol:kisi" | "prop:ad"
+##   kay esya [dx,dy,dz] sn [[rx,ry,rz]] [olay]: esyayi kendi ekseninde kaydirir / dondurur; esya "ad", "ad/parca" ya da "prop:ad" (dyn.gd SET)
+##   dus ad model nokta [x,y,z] [rx,ry,rz] sn: nesne o noktadan yere duser | gormedi kisi ad: kisi oyuncuya bakmiyor
+##   ek noktalar: "esya:ad/parca" | "goz" (oyuncunun gozu) | "pov" (elindeki) | "kolum" | "kisi:ad"
 ##   attach kisi model|"@kisi" y z olcek | link soru [kart] dogru yanit yanlis
 
 const CharScript := preload("res://scripts/character.gd")
@@ -236,7 +239,7 @@ func _beat(b: Array) -> void:
 			sm.snap_pose()
 			_vis(b[1], true)
 			await _tick()
-			_event("Alp yatakta" if b[1] == "alp_uc" else "Alp oturdu", sm.is_visible_in_tree() and sm.ap.current_animation == "sit")
+			_event({"alp_uc": "Alp yatakta", "alp_masa": "Alp oturdu"}.get(b[1], String(b[1]).capitalize() + " oturdu"), sm.is_visible_in_tree() and sm.ap.current_animation == "sit")
 		"transfer":
 			await _transfer(int(b[1]), String(b[2]), float(b[3]))
 		"tow":
@@ -408,8 +411,7 @@ func _beat(b: Array) -> void:
 			if oa.distance_to(ob2) > float(b[4]):
 				print("  uzaklik %s: %.3f m" % [b[1], oa.distance_to(ob2)])
 			_event(String(b[1]), oa.distance_to(ob2) <= float(b[4]))
-			if not m.in_cine:
-				await _pic("olay")
+			await _pic("olay")
 		"otur_ben":
 			m._teleport(w(b[1], b[2], 0.02), deg_to_rad(float(b[3])))
 			m.player.head.position.y = float(b[4])
@@ -430,6 +432,44 @@ func _beat(b: Array) -> void:
 			_event("cizgi degismedi", s0 > 0.3 and is_equal_approx(s0, dyn.rhythm_spread(int(b[1]))) and dyn.desk_mon.is_visible_in_tree())
 		"ofis":
 			dyn.office[b[1]].visible = bool(b[2])
+		"kay":
+			var kn: Node3D = _piece(String(b[1]))
+			dyn.remember(kn)
+			var p0: Vector3 = kn.position
+			var b0: Basis = kn.basis
+			var dp := Vector3(b[2][0], b[2][1], b[2][2])
+			var dr: Vector3 = Vector3(b[4][0], b[4][1], b[4][2]) * (PI / 180.0) if b.size() > 4 else Vector3.ZERO
+			var kq := {"t": 0.0}
+			var kt := _tween(kq, "t", 1.0, float(b[3]))
+			while kt.is_valid() and kt.is_running() and m.run_id == my:
+				await _tick()
+				var ke := smoothstep(0.0, 1.0, float(kq["t"]))
+				kn.position = p0 + dp * ke
+				kn.basis = b0 * Basis.from_euler(dr * ke)
+			if m.run_id == my and b.size() > 5:
+				_event(String(b[5]), kn.is_visible_in_tree() and kn.position.distance_to(p0 + dp) < 0.005 and float(kq["t"]) >= 1.0)
+				await _pic("olay")
+		"dus":
+			var df: Vector3 = _pt(b[3]).call()
+			if String(b[3]).begins_with("el:"):
+				await _beat(["tut", String(b[3]).split(":")[1], ""])
+			var dn: Node3D = dyn.model(String(b[2]))
+			dyn.add_child(dn)
+			props[String(b[1])] = dn
+			var de: Vector3 = w(b[4][0], b[4][2], b[4][1])
+			var dq := {"t": 0.0}
+			var dt := _tween(dq, "t", 1.0, float(b[6]))
+			dn.global_position = df
+			while dt.is_valid() and dt.is_running() and m.run_id == my:
+				await _tick()
+				var de_t: float = dq["t"]
+				dn.global_position = Vector3(lerpf(df.x, de.x, de_t), lerpf(df.y, de.y, de_t * de_t), lerpf(df.z, de.z, de_t))
+				dn.rotation_degrees = Vector3(b[5][0], b[5][1], b[5][2]) * de_t
+		"gormedi":
+			var gn: Node3D = dyn.actors[b[1]]["node"]
+			var gd: Vector3 = m.player.position - gn.global_position
+			gd.y = 0.0
+			_event(String(b[2]), gn.is_visible_in_tree() and (-gn.global_basis.z).dot(gd.normalized()) < 0.5)
 		"detach":
 			for c in carried.duplicate():
 				if c.get_parent() == dyn.actors[b[1]]["node"]:
@@ -495,6 +535,15 @@ func _pov(id: String, pos: Array = [], rot: Array = [], scl: float = 1.0) -> voi
 	pov_n.create_tween().set_trans(Tween.TRANS_SINE).tween_property(pov_n, "position:y", float(pos[1]), 0.5)
 
 
+## "ad" | "ad/parca" (dyn.gd SET) | "prop:ad"
+func _piece(path: String) -> Node3D:
+	if path.begins_with("prop:"):
+		return props[path.substr(5)]
+	var q := path.split("/")
+	var n: Node3D = dyn.set_nodes[q[0]]
+	return n if q.size() == 1 else n.find_child(q[1], true, false)
+
+
 func _pt(t: Variant) -> Callable:
 	if t is Array:
 		var p := w(t[0], t[2], t[1])
@@ -504,6 +553,17 @@ func _pt(t: Variant) -> Callable:
 		return func() -> Vector3: return m.ring3.global_position if m.ring3.playing else Vector3.INF
 	if q[0] == "prop":
 		return func() -> Vector3: return props[q[1]].global_position
+	match q[0]:
+		"esya":
+			return func() -> Vector3: return _piece(q[1]).global_position
+		"goz":
+			return func() -> Vector3: return m.player.cam.global_position
+		"pov":
+			return func() -> Vector3: return pov_n.global_position if pov_n != null else Vector3.INF
+		"kolum":
+			return func() -> Vector3: return m.player.cam.global_transform * Vector3(-0.27, -0.30, -0.34)
+		"kisi":
+			return func() -> Vector3: return pos_of(q[1]) + Vector3(0, 1.3, 0)
 	if q[0] == "kept":
 		return func() -> Vector3: return kept[-1].global_position
 	var man: Node3D = dyn.actors[q[1]]["node"]

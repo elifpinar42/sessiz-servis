@@ -54,11 +54,11 @@
     "assets/characters/aysel.glb"
    ],
    "used_in_game": "Bölüm 2, 3, 4, 8, 14, 16, 18, 19, 20",
-   "deviations": "Referansla karşılaştırıldı: önlük ve pantolon rengi uyuyor. Kalan: lacivert hırka yok, saç at kuyruğu yerine topuz. Yüz ifadesi/göz kırpma yok",
+   "deviations": "Lacivert hırka, at kuyruğu, yaka kartı eklendi. Kalan: hırka kolu referansta dirsek altına kıvrılmış, oyunda düz kesik. Yüz ifadesi/göz kırpma yok",
    "facts": {
     "assets/characters/aysel.glb": {
-     "tris": 99854,
-     "mb": 6.17,
+     "tris": 115736,
+     "mb": 7.16,
      "clips": [
       "idle",
       "walk",
@@ -84,11 +84,11 @@
     "assets/characters/cemal.glb"
    ],
    "used_in_game": "Bölüm 3, 17, 19",
-   "deviations": "Referansla karşılaştırıldı: renkler uyuyor, kilo arttı. Kalan: takım ceketi, kravat ve bıyık yok; referanstan zayıf ve genç duruyor. Yüz ifadesi/göz kırpma yok",
+   "deviations": "Koyu gri takım, beyaz gömlek, bordo kravat ve bıyık eklendi; kilo arttı. Kalan: ceketi düğmeli (referansta açık), kemer görünmez; yüz referanstan genç. Yüz ifadesi/göz kırpma yok",
    "facts": {
     "assets/characters/cemal.glb": {
-     "tris": 88932,
-     "mb": 6.05,
+     "tris": 65332,
+     "mb": 4.48,
      "clips": [
       "idle",
       "walk",
@@ -114,11 +114,11 @@
     "assets/characters/defne.glb"
    ],
    "used_in_game": "Bölüm 1",
-   "deviations": "Referansla karşılaştırıldı: saç ve hırka rengi uyuyor. Kalan: uzun etek yerine pantolon, küt saç yerine uzun dalgalı saç. Yüz ifadesi/göz kırpma yok",
+   "deviations": "Uzun gri etek, koyu çorap ve küt saç eklendi. Kalan: saç ortadan ayrık ve daha düz, üst yakalı gömlek (referansta yuvarlak yaka). Yüz ifadesi/göz kırpma yok",
    "facts": {
     "assets/characters/defne.glb": {
-     "tris": 95884,
-     "mb": 6.1,
+     "tris": 85690,
+     "mb": 5.67,
      "clips": [
       "idle",
       "walk",
@@ -144,11 +144,11 @@
     "assets/characters/ece.glb"
    ],
    "used_in_game": "Bölüm 1, 3, 10, 16, 19",
-   "deviations": "Referansla karşılaştırıldı: renkler uyuyor. Kalan: blazer yerine hırka, boğazlı kazak yerine gömlek, küt saç ve gözlük yok, yaka kartı yok. Yüz ifadesi/göz kırpma yok",
+   "deviations": "Petrol yeşili blazer, gri boğazlı kazak, siyah pantolon, küt saç, gözlük ve boyun askılı kart eklendi. Kalan: blazer düğmeli (referansta açık), saç daha düz. Yüz ifadesi/göz kırpma yok",
    "facts": {
     "assets/characters/ece.glb": {
-     "tris": 96878,
-     "mb": 6.05,
+     "tris": 70762,
+     "mb": 4.51,
      "clips": [
       "idle",
       "walk",
@@ -174,11 +174,11 @@
     "assets/characters/gul.glb"
    ],
    "used_in_game": "Bölüm 7",
-   "deviations": "Referansla karşılaştırıldı: renkler uyuyor. Kalan: saç at kuyruğu değil, yaka kartı yok, ayakkabı babet değil. Yüz ifadesi/göz kırpma yok",
+   "deviations": "At kuyruğu, yaka kartı ve siyah ayakkabı eklendi. Kalan: ayakkabı babet değil, kol biraz kısa. Yüz ifadesi/göz kırpma yok",
    "facts": {
     "assets/characters/gul.glb": {
-     "tris": 96752,
-     "mb": 6.22,
+     "tris": 112980,
+     "mb": 7.03,
      "clips": [
       "idle",
       "walk",
@@ -204,11 +204,11 @@
     "assets/characters/haluk.glb"
    ],
    "used_in_game": "Bölüm 8, 14, 17, 19",
-   "deviations": "Referansla karşılaştırıldı: lacivert-mavi renkler, kır saç ve gözlük uyuyor. Kalan: beyaz önlük, ceket ve kravat yok. Yüz ifadesi/göz kırpma yok",
+   "deviations": "Dize inen beyaz önlük (yaka, klapa, cepler), lacivert takım ve kravat eklendi. Kalan: cepte kalem yok; otururken önlük eteği dizde kıvrılmaz. Yüz ifadesi/göz kırpma yok",
    "facts": {
     "assets/characters/haluk.glb": {
-     "tris": 89464,
-     "mb": 6.11,
+     "tris": 99928,
+     "mb": 5.86,
      "clips": [
       "idle",
       "walk",
@@ -234,11 +234,11 @@
     "assets/characters/nehir.glb"
    ],
    "used_in_game": "Bölüm 1, 2, 3, 4, 19",
-   "deviations": "Referansla karşılaştırıldı: renkler uyuyor. Kalan: kot ceket yerine örgü hırka, saç toplu değil, ayakkabı beyaz spor değil. Yüz ifadesi/göz kırpma yok",
+   "deviations": "Kot mavisi ceket, hardal üst, koyu pantolon, kıvırcık at kuyruğu, beyaz spor ayakkabı eklendi. Kalan: kot dokusu ve dikişi yok, yakası koyu, yüze düşen bukleler yok. Yüz ifadesi/göz kırpma yok",
    "facts": {
     "assets/characters/nehir.glb": {
-     "tris": 96724,
-     "mb": 6.17,
+     "tris": 113282,
+     "mb": 7.27,
      "clips": [
       "idle",
       "walk",
@@ -264,11 +264,11 @@
     "assets/characters/orhan.glb"
    ],
    "used_in_game": "Bölüm 1, 2, 4, 5, 8, 19",
-   "deviations": "Referansla karşılaştırıldı: renkler ve kır saç uyuyor. Kalan: uzun kollu hırka yerine yelek, ekose yerine çizgili gömlek, sakal daha kısa, terlik yok. Yüz ifadesi/göz kırpma yok",
+   "deviations": "Uzun kollu kahverengi hırka, ekose gömlek, dolgun kır sakal ve kahverengi ayakkabı eklendi. Kalan: terlik değil bağcıksız ayakkabı. Yüz ifadesi/göz kırpma yok",
    "facts": {
     "assets/characters/orhan.glb": {
-     "tris": 88174,
-     "mb": 6.2,
+     "tris": 117598,
+     "mb": 7.52,
      "clips": [
       "idle",
       "walk",
@@ -294,11 +294,11 @@
     "assets/characters/rifat.glb"
    ],
    "used_in_game": "Bölüm 7, 16, 19",
-   "deviations": "Referansla karşılaştırıldı: renkler ve yaka kartı uyuyor, kilo arttı. Kalan: saç daha uzun, ayakkabı beyaz (referans siyah), telsiz yok, referanstan zayıf. Yüz ifadesi/göz kırpma yok",
+   "deviations": "Çok kısa saç, siyah ayakkabı, ceket yakası ve sağ kalçada telsiz eklendi. Kalan: üst V yaka (referansta düğmeli polo), fermuar görünmez, referanstan zayıf. Yüz ifadesi/göz kırpma yok",
    "facts": {
     "assets/characters/rifat.glb": {
-     "tris": 91505,
-     "mb": 5.61,
+     "tris": 108737,
+     "mb": 6.76,
      "clips": [
       "idle",
       "walk",
@@ -568,13 +568,20 @@
    "method": "simple_mesh",
    "wave": 1,
    "ref_images": 1,
-   "model": "missing",
+   "model": "in_game",
    "target": [
     "assets/models/dolap_arka_tahta/dolap_arka_tahta.glb"
    ],
-   "used_in_game": "",
-   "deviations": "",
-   "facts": {}
+   "used_in_game": "Bölüm 15: Oda 216, Alp yana çeker",
+   "deviations": "9B'deki dolap bundan ayrıdır, hâlâ kutu geometridir",
+   "facts": {
+    "assets/models/dolap_arka_tahta/dolap_arka_tahta.glb": {
+     "tris": 840,
+     "mb": 0.69,
+     "clips": [],
+     "bones": 0
+    }
+   }
   },
   {
    "id": "OBJ_NOT1",
@@ -790,13 +797,20 @@
    "method": "simple_mesh",
    "wave": 2,
    "ref_images": 1,
-   "model": "missing",
+   "model": "in_game",
    "target": [
     "assets/models/baris_gunluk/baris_gunluk.glb"
    ],
-   "used_in_game": "",
-   "deviations": "",
-   "facts": {}
+   "used_in_game": "K2 masası",
+   "deviations": "Yazılar okunmayan çizgilerdir: kaynak defterin metnini vermez",
+   "facts": {
+    "assets/models/baris_gunluk/baris_gunluk.glb": {
+     "tris": 4800,
+     "mb": 0.57,
+     "clips": [],
+     "bones": 0
+    }
+   }
   },
   {
    "id": "OBJ_BILEKLIK_FINAL",
@@ -826,13 +840,20 @@
    "method": "simple_mesh",
    "wave": 2,
    "ref_images": 1,
-   "model": "missing",
+   "model": "in_game",
    "target": [
     "assets/models/cerceve_sukun_2009/cerceve_sukun_2009.glb"
    ],
-   "used_in_game": "",
-   "deviations": "",
-   "facts": {}
+   "used_in_game": "Başhekim odası duvarı; Bölüm 17'de yakından okunur",
+   "deviations": "Oyunda 1,7 kat büyük; kaynakta metni olmayan maddeler okunmaz çizgidir, süsleme daha sade",
+   "facts": {
+    "assets/models/cerceve_sukun_2009/cerceve_sukun_2009.glb": {
+     "tris": 102,
+     "mb": 0.42,
+     "clips": [],
+     "bones": 0
+    }
+   }
   },
   {
    "id": "OBJ_DOLAP_S",
@@ -844,13 +865,20 @@
    "method": "simple_mesh",
    "wave": 2,
    "ref_images": 1,
-   "model": "missing",
+   "model": "in_game",
    "target": [
     "assets/models/dolap_s/dolap_s.glb"
    ],
-   "used_in_game": "",
-   "deviations": "",
-   "facts": {}
+   "used_in_game": "K2; Bölüm 15'te ŞAFAK etiketiyle",
+   "deviations": "Referanstan dar; boyası daha yıpranmış, üstte havalandırma yarığı var",
+   "facts": {
+    "assets/models/dolap_s/dolap_s.glb": {
+     "tris": 2056,
+     "mb": 0.58,
+     "clips": [],
+     "bones": 0
+    }
+   }
   },
   {
    "id": "OBJ_HOCAM_DEFTERI",
@@ -862,13 +890,20 @@
    "method": "simple_mesh",
    "wave": 2,
    "ref_images": 1,
-   "model": "missing",
+   "model": "in_game",
    "target": [
     "assets/models/hocam_defteri/hocam_defteri.glb"
    ],
-   "used_in_game": "",
-   "deviations": "",
-   "facts": {}
+   "used_in_game": "Bölüm 16: Nuray'ın masasının alt çekmecesi",
+   "deviations": "İngilizce metin alınmadı",
+   "facts": {
+    "assets/models/hocam_defteri/hocam_defteri.glb": {
+     "tris": 1548,
+     "mb": 0.36,
+     "clips": [],
+     "bones": 0
+    }
+   }
   },
   {
    "id": "OBJ_KARTPOSTAL",
@@ -955,13 +990,20 @@
    "method": "simple_mesh",
    "wave": 2,
    "ref_images": 0,
-   "model": "missing",
+   "model": "in_game",
    "target": [
     "assets/models/mandal_vida/mandal_vida.glb"
    ],
-   "used_in_game": "",
-   "deviations": "",
-   "facts": {}
+   "used_in_game": "Bölüm 16: terapi odasının balkon penceresi",
+   "deviations": "Referans görseli yok; biçim üretim tercihidir",
+   "facts": {
+    "assets/models/mandal_vida/mandal_vida.glb": {
+     "tris": 654,
+     "mb": 0.07,
+     "clips": [],
+     "bones": 0
+    }
+   }
   },
   {
    "id": "OBJ_ONAY_DEFTERI",
@@ -998,13 +1040,20 @@
    "method": "3d_model",
    "wave": 2,
    "ref_images": 0,
-   "model": "missing",
+   "model": "in_game",
    "target": [
     "assets/models/pano_kapi_yeni/pano_kapi_yeni.glb"
    ],
-   "used_in_game": "",
-   "deviations": "",
-   "facts": {}
+   "used_in_game": "Zemin kat koridoru (Bölüm 10, 11)",
+   "deviations": "Referans görseli yok; biçim üretim tercihidir",
+   "facts": {
+    "assets/models/pano_kapi_yeni/pano_kapi_yeni.glb": {
+     "tris": 4468,
+     "mb": 0.46,
+     "clips": [],
+     "bones": 0
+    }
+   }
   },
   {
    "id": "OBJ_POSTIT_SUCLAMAK",
@@ -1016,13 +1065,20 @@
    "method": "texture_only",
    "wave": 2,
    "ref_images": 0,
-   "model": "missing",
+   "model": "in_game",
    "target": [
     "assets/models/postit_suclamak/postit_suclamak.glb"
    ],
-   "used_in_game": "",
-   "deviations": "",
-   "facts": {}
+   "used_in_game": "Bölüm 16: alt çekmece",
+   "deviations": "Referans görseli yok; biçim üretim tercihidir",
+   "facts": {
+    "assets/models/postit_suclamak/postit_suclamak.glb": {
+     "tris": 288,
+     "mb": 0.07,
+     "clips": [],
+     "bones": 0
+    }
+   }
   },
   {
    "id": "OBJ_SAKSI_ILAC",
@@ -1052,13 +1108,20 @@
    "method": "3d_model",
    "wave": 2,
    "ref_images": 0,
-   "model": "missing",
+   "model": "in_game",
    "target": [
     "assets/models/sogutucu_sk9/sogutucu_sk9.glb"
    ],
-   "used_in_game": "",
-   "deviations": "",
-   "facts": {}
+   "used_in_game": "K2 deposu (Bölüm 11, 15)",
+   "deviations": "Referans görseli yok; biçim üretim tercihidir",
+   "facts": {
+    "assets/models/sogutucu_sk9/sogutucu_sk9.glb": {
+     "tris": 1948,
+     "mb": 0.2,
+     "clips": [],
+     "bones": 0
+    }
+   }
   },
   {
    "id": "OBJ_SS0417",
@@ -1088,13 +1151,20 @@
    "method": "simple_mesh",
    "wave": 2,
    "ref_images": 0,
-   "model": "missing",
+   "model": "in_game",
    "target": [
     "assets/models/ss0534/ss0534.glb"
    ],
-   "used_in_game": "",
-   "deviations": "",
-   "facts": {}
+   "used_in_game": "Bölüm 15: K2 kayıt odası masası",
+   "deviations": "Referans görseli yok; biçim üretim tercihidir",
+   "facts": {
+    "assets/models/ss0534/ss0534.glb": {
+     "tris": 1760,
+     "mb": 0.27,
+     "clips": [],
+     "bones": 0
+    }
+   }
   },
   {
    "id": "OBJ_TEPSI_MAVI",
@@ -1106,13 +1176,20 @@
    "method": "simple_mesh",
    "wave": 2,
    "ref_images": 0,
-   "model": "missing",
+   "model": "in_game",
    "target": [
     "assets/models/tepsi_mavi/tepsi_mavi.glb"
    ],
-   "used_in_game": "",
-   "deviations": "",
-   "facts": {}
+   "used_in_game": "Bölüm 13 ve 15: mutfak tezgâhı (13'te boş mavi etiketli tepsi_duz)",
+   "deviations": "Referans görseli yok; biçim üretim tercihidir",
+   "facts": {
+    "assets/models/tepsi_mavi/tepsi_mavi.glb": {
+     "tris": 2342,
+     "mb": 0.21,
+     "clips": [],
+     "bones": 0
+    }
+   }
   },
   {
    "id": "OBJ_TUSTAKIM_4RENK",
@@ -1124,13 +1201,20 @@
    "method": "3d_model",
    "wave": 2,
    "ref_images": 0,
-   "model": "missing",
+   "model": "in_game",
    "target": [
     "assets/models/tustakim_4renk/tustakim_4renk.glb"
    ],
-   "used_in_game": "",
-   "deviations": "",
-   "facts": {}
+   "used_in_game": "Bölüm 11: pano kapısının yanı; düğmelere basılır",
+   "deviations": "Referans görseli yok; biçim üretim tercihidir. Oyunda 3 kat büyük: düğmeler rahat seçilsin diye",
+   "facts": {
+    "assets/models/tustakim_4renk/tustakim_4renk.glb": {
+     "tris": 1048,
+     "mb": 0.03,
+     "clips": [],
+     "bones": 0
+    }
+   }
   },
   {
    "id": "OBJ_BONSAI",
@@ -1167,13 +1251,20 @@
    "method": "simple_mesh",
    "wave": 3,
    "ref_images": 1,
-   "model": "missing",
+   "model": "in_game",
    "target": [
     "assets/models/bozuk_para/bozuk_para.glb"
    ],
-   "used_in_game": "",
-   "deviations": "",
-   "facts": {}
+   "used_in_game": "Bölüm 16: Sıla vidayı bununla söker",
+   "deviations": "Referans Amerikan dolarıdır; kaynak para birimini yazmaz, oyunda yalnızca \"1\" yazar",
+   "facts": {
+    "assets/models/bozuk_para/bozuk_para.glb": {
+     "tris": 1684,
+     "mb": 0.12,
+     "clips": [],
+     "bones": 0
+    }
+   }
   },
   {
    "id": "OBJ_BUTCE_SK",
@@ -1185,13 +1276,20 @@
    "method": "texture_only",
    "wave": 3,
    "ref_images": 1,
-   "model": "missing",
+   "model": "in_game",
    "target": [
     "assets/models/butce_sk/butce_sk.glb"
    ],
-   "used_in_game": "",
-   "deviations": "",
-   "facts": {}
+   "used_in_game": "Bölüm 17: Cemal'in masası; bir satırı sarı işaretli",
+   "deviations": "Tablo sadeleştirildi, İngilizce metin alınmadı",
+   "facts": {
+    "assets/models/butce_sk/butce_sk.glb": {
+     "tris": 1556,
+     "mb": 0.32,
+     "clips": [],
+     "bones": 0
+    }
+   }
   },
   {
    "id": "OBJ_EFSANE_KAGIDI",
@@ -1203,13 +1301,20 @@
    "method": "texture_only",
    "wave": 3,
    "ref_images": 1,
-   "model": "missing",
+   "model": "in_game",
    "target": [
     "assets/models/efsane_kagidi/efsane_kagidi.glb"
    ],
-   "used_in_game": "",
-   "deviations": "",
-   "facts": {}
+   "used_in_game": "Bölüm 15: mutfak dolabı kapağının içi; yalnızca Yıl 0",
+   "deviations": "Kumaş değil kâğıt",
+   "facts": {
+    "assets/models/efsane_kagidi/efsane_kagidi.glb": {
+     "tris": 552,
+     "mb": 0.1,
+     "clips": [],
+     "bones": 0
+    }
+   }
   },
   {
    "id": "OBJ_ETIKET_SAFAK",
@@ -1264,13 +1369,20 @@
    "method": "simple_mesh",
    "wave": 3,
    "ref_images": 1,
-   "model": "missing",
+   "model": "in_game",
    "target": [
     "assets/models/kapak_v2144/kapak_v2144.glb"
    ],
-   "used_in_game": "",
-   "deviations": "",
-   "facts": {}
+   "used_in_game": "Bölüm 10: Zeki düşürür",
+   "deviations": "Kenar yıpranması az",
+   "facts": {
+    "assets/models/kapak_v2144/kapak_v2144.glb": {
+     "tris": 2884,
+     "mb": 0.21,
+     "clips": [],
+     "bones": 0
+    }
+   }
   },
   {
    "id": "OBJ_KLASOR_MAVI_ETIKETLI",
@@ -1282,13 +1394,20 @@
    "method": "simple_mesh",
    "wave": 3,
    "ref_images": 1,
-   "model": "missing",
+   "model": "in_game",
    "target": [
     "assets/models/klasor_mavi_etiketli/klasor_mavi_etiketli.glb"
    ],
-   "used_in_game": "",
-   "deviations": "",
-   "facts": {}
+   "used_in_game": "K2 kayıt odası: 22 klasör",
+   "deviations": "Hepsi aynı kalınlıkta; etiketlerde okunur yazı yok",
+   "facts": {
+    "assets/models/klasor_mavi_etiketli/klasor_mavi_etiketli.glb": {
+     "tris": 254,
+     "mb": 0.12,
+     "clips": [],
+     "bones": 0
+    }
+   }
   },
   {
    "id": "OBJ_KOPRU_KAZIMA",
@@ -1300,13 +1419,20 @@
    "method": "texture_only",
    "wave": 3,
    "ref_images": 1,
-   "model": "missing",
+   "model": "in_game",
    "target": [
     "assets/models/kopru_kazima/kopru_kazima.glb"
    ],
-   "used_in_game": "",
-   "deviations": "",
-   "facts": {}
+   "used_in_game": "Bölüm 15: Oda 216, dolabın arkasındaki duvar",
+   "deviations": "Referanstan sade; altında kaynağın notu yazılı",
+   "facts": {
+    "assets/models/kopru_kazima/kopru_kazima.glb": {
+     "tris": 2,
+     "mb": 0.12,
+     "clips": [],
+     "bones": 0
+    }
+   }
   },
   {
    "id": "OBJ_KOPRU_NOT",
@@ -1318,13 +1444,20 @@
    "method": "texture_only",
    "wave": 3,
    "ref_images": 0,
-   "model": "missing",
+   "model": "in_game",
    "target": [
-    "assets/models/kopru_not/kopru_not.glb"
+    "assets/models/kopru_kazima/kopru_kazima.glb"
    ],
-   "used_in_game": "",
-   "deviations": "",
-   "facts": {}
+   "used_in_game": "Kazımanın altında, aynı model",
+   "deviations": "Ayrı kâğıt değildir; duvara kurşun kalemle yazılı üretildi",
+   "facts": {
+    "assets/models/kopru_kazima/kopru_kazima.glb": {
+     "tris": 2,
+     "mb": 0.12,
+     "clips": [],
+     "bones": 0
+    }
+   }
   },
   {
    "id": "OBJ_MEZARLIK_KAYIT",
@@ -1354,13 +1487,20 @@
    "method": "texture_only",
    "wave": 3,
    "ref_images": 0,
-   "model": "missing",
+   "model": "in_game",
    "target": [
     "assets/models/mine_indeks/mine_indeks.glb"
    ],
-   "used_in_game": "",
-   "deviations": "",
-   "facts": {}
+   "used_in_game": "Bölüm 10: arşiv masası",
+   "deviations": "Referans görseli yok; biçim üretim tercihidir",
+   "facts": {
+    "assets/models/mine_indeks/mine_indeks.glb": {
+     "tris": 516,
+     "mb": 0.1,
+     "clips": [],
+     "bones": 0
+    }
+   }
   },
   {
    "id": "OBJ_MINE_TABURCU",
@@ -1372,13 +1512,20 @@
    "method": "texture_only",
    "wave": 3,
    "ref_images": 0,
-   "model": "missing",
+   "model": "in_game",
    "target": [
     "assets/models/mine_taburcu/mine_taburcu.glb"
    ],
-   "used_in_game": "",
-   "deviations": "",
-   "facts": {}
+   "used_in_game": "Bölüm 10: arşiv masası",
+   "deviations": "Referans görseli yok; biçim üretim tercihidir",
+   "facts": {
+    "assets/models/mine_taburcu/mine_taburcu.glb": {
+     "tris": 240,
+     "mb": 0.14,
+     "clips": [],
+     "bones": 0
+    }
+   }
   },
   {
    "id": "OBJ_MONITOR_K2",
@@ -1415,13 +1562,20 @@
    "method": "texture_only",
    "wave": 3,
    "ref_images": 0,
-   "model": "missing",
+   "model": "in_game",
    "target": [
     "assets/models/mutfak_defter/mutfak_defter.glb"
    ],
-   "used_in_game": "",
-   "deviations": "",
-   "facts": {}
+   "used_in_game": "Bölüm 15: mutfak tezgâhı",
+   "deviations": "Referans görseli yok; biçim üretim tercihidir",
+   "facts": {
+    "assets/models/mutfak_defter/mutfak_defter.glb": {
+     "tris": 1548,
+     "mb": 0.56,
+     "clips": [],
+     "bones": 0
+    }
+   }
   },
   {
    "id": "OBJ_NOT_NDEMIRTAS",
@@ -1451,13 +1605,20 @@
    "method": "simple_mesh",
    "wave": 3,
    "ref_images": 0,
-   "model": "missing",
+   "model": "in_game",
    "target": [
     "assets/models/plastik_bardak_final/plastik_bardak_final.glb"
    ],
-   "used_in_game": "",
-   "deviations": "",
-   "facts": {}
+   "used_in_game": "Final: biri dolu biri boş iki bardak",
+   "deviations": "Referans görseli yok; biçim üretim tercihidir",
+   "facts": {
+    "assets/models/plastik_bardak_final/plastik_bardak_final.glb": {
+     "tris": 944,
+     "mb": 0.03,
+     "clips": [],
+     "bones": 0
+    }
+   }
   },
   {
    "id": "OBJ_SS0231",
@@ -1548,13 +1709,20 @@
    "method": "simple_mesh",
    "wave": 3,
    "ref_images": 0,
-   "model": "missing",
+   "model": "in_game",
    "target": [
     "assets/models/yedek_anahtar_bashekim/yedek_anahtar_bashekim.glb"
    ],
-   "used_in_game": "",
-   "deviations": "",
-   "facts": {}
+   "used_in_game": "Bölüm 17: Cemal uzatır",
+   "deviations": "Referans görseli yok; biçim üretim tercihidir",
+   "facts": {
+    "assets/models/yedek_anahtar_bashekim/yedek_anahtar_bashekim.glb": {
+     "tris": 1124,
+     "mb": 0.09,
+     "clips": [],
+     "bones": 0
+    }
+   }
   },
   {
    "id": "OBJ_ANKESORLU_TELEFON_BAHCE",
@@ -1620,13 +1788,20 @@
    "method": "simple_mesh",
    "wave": 4,
    "ref_images": 1,
-   "model": "missing",
+   "model": "in_game",
    "target": [
     "assets/models/defter_sila/defter_sila.glb"
    ],
-   "used_in_game": "",
-   "deviations": "",
-   "facts": {}
+   "used_in_game": "Bölüm 10: Sıla'nın yatağında",
+   "deviations": "Yazılar okunmayan çizgidir; öteki bölümlerde defter yalnızca arayüzdedir",
+   "facts": {
+    "assets/models/defter_sila/defter_sila.glb": {
+     "tris": 1592,
+     "mb": 0.34,
+     "clips": [],
+     "bones": 0
+    }
+   }
   },
   {
    "id": "OBJ_DOSYA_SILA",
@@ -1987,13 +2162,20 @@
    "method": "simple_mesh",
    "wave": 4,
    "ref_images": 1,
-   "model": "missing",
+   "model": "in_game",
    "target": [
     "assets/models/kagit_bardak/kagit_bardak.glb"
    ],
-   "used_in_game": "",
+   "used_in_game": "Bölüm 10: Sıla'nın ilacı",
    "deviations": "",
-   "facts": {}
+   "facts": {
+    "assets/models/kagit_bardak/kagit_bardak.glb": {
+     "tris": 1248,
+     "mb": 0.06,
+     "clips": [],
+     "bones": 0
+    }
+   }
   },
   {
    "id": "OBJ_RUHSAT",

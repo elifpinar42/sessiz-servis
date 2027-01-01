@@ -653,4 +653,5 @@ def build_palto():
 ALL = {"ampul": build_ampul, "kasa": build_kasa, "defter": build_defter, "yatak": build_yatak, "monitor": build_monitor, "sedye": build_sedye, "kartpostal": build_kartpostal,
        "kayit": build_kayit, "bonsai": build_bonsai, "anahtarlik": build_anahtarlik, "foto": build_foto, "fincan": build_fincan, "palto": build_palto}
 for n in (_a[2].split(",") if len(_a) > 2 else ALL):
-    ALL[n]()
+    if n in ALL:                       # build_props3.py imports the helpers with "-"
+        ALL[n]()
