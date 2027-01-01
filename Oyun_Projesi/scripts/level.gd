@@ -33,6 +33,10 @@ var stage_nodes: Array = []   # [node, stage (-1 = hep), variant ("", "y0", "y1"
 var clock_node: Node3D
 var staff_door: Node3D
 var staff_people: Array = []
+var staff_talk: bool = false     # 9C: Nuray ile Baris yalnizca gunduz (Faz 1) konusur; gece Hat'inda oda bos, kapi kapali
+var listen_body: StaticBody3D
+var staff_room: Node3D
+var back_board: Node3D           # Oda 214: dolabin gevsek arka tahtasi (alt kenarindan one devrilir)
 var pano_node: Node3D
 var letter_node: Node3D     # Not-1 (9B)
 var card_node: Node3D       # SS-0417 karti (9C)
@@ -476,16 +480,16 @@ func _build_nurse_wall() -> void:
 	var tile_mat := _mk(Color(0.6, 0.72, 0.68))
 	tile_mat.roughness = 0.35
 	var back := _box(self, Vector3(0.003, rows * cell, cols * cell), Vector3(1.5985, 3.0 - rows * cell / 2.0, z0 - cols * cell / 2.0), tile_mat, false)
-	_sreg(back, 1)
+	_sreg(back, -1)        # karo duvar her bolumde ayni; yalnizca sayi etiketleri 9B'ye ozel
 	# gizli bosluk (plakanin arkasi)
 	var hole := _box(self, Vector3(0.002, cell - 0.04, cell - 0.04), Vector3(1.596, HOOK_Y - cell, HOOK_Z), _mk(Color(0.03, 0.03, 0.03)), false)
 	_sreg(hole, 1)
 	for c in range(cols + 1):
 		var v := _box(self, Vector3(0.003, rows * cell, 0.008), Vector3(1.5915, 3.0 - rows * cell / 2.0, z0 - c * cell), dark, false)
-		_sreg(v, 1)
+		_sreg(v, -1)
 	for r in range(rows + 1):
 		var h := _box(self, Vector3(0.003, 0.008, cols * cell), Vector3(1.5915, 3.0 - r * cell, z0 - cols * cell / 2.0), dark, false)
-		_sreg(h, 1)
+		_sreg(h, -1)
 	for n in range(1, cols + 1):
 		var t := _label3d(self, str(n), Vector3(1.589, 2.9, z0 - (n - 0.5) * cell), 0.0016, Color(0.05, 0.05, 0.05))
 		t.rotation_degrees.y = -90.0
@@ -579,11 +583,21 @@ func _build_room214() -> void:
 	if cab != null:
 		var bp := _inter(self, "back_panel", Vector3(0.5, 1.4, 1.8), c + Vector3(1.35, 0.9, -0.6))
 		bp.name = "ArkaTahta"
-	# OBJ_NOT1: arka tahtadan cikan mektup ve fotokopiler; Alp bulunca dolabin tezgahinda durur (yalnizca Yil 1)
+	# Gevsek arka tahta: tezgah nisinin arkasini kapatir; "cek" deyince alt kenarindan one devrilir, ardi acilir.
+	back_board = Node3D.new()
+	back_board.position = c + Vector3(1.585, 0.914, -0.6)
+	add_child(back_board)
+	var plank := _mk(Color(0.34, 0.22, 0.15))
+	_pbr(plank, "old_wooden_floor_01", 0.9)
+	_box(back_board, Vector3(0.012, 0.345, 1.74), Vector3(0, 0.1725, 0), plank, false)
+	for bz in [-0.62, 0.62]:
+		_box(back_board, Vector3(0.010, 0.30, 0.05), Vector3(0.011, 0.17, bz), mat_dark_cached(), false)      # arka citalar
+	_sreg(back_board, 1)
+	# OBJ_NOT1: arka tahtanin ardindaki mektup ve fotokopiler (yalnizca Yil 1)
 	var let := Node3D.new()
 	add_child(let)
 	_sreg(let, 1, "y1")
-	letter_node = prop("not1_mektup", c + Vector3(1.415, 0.912, -0.35), -90.0, 1.0, false)
+	letter_node = prop("not1_mektup", c + Vector3(1.735, 0.912, -0.45), -90.0, 1.0, false)
 	letter_node.reparent(let)
 	letter_node.visible = false
 	# isik + cikis kapisi
@@ -605,7 +619,7 @@ func _build_room214() -> void:
 
 
 func _build_staff_door() -> void:
-	# Kapi yalnizca 9C'de Yil 0'da aralik: icerideki Nuray ve Baris duyulur, araliktan gorunur.
+	# Kapi yalnizca 9C'de, Yil 0'da ve gunduz (staff_talk) aralik: icerideki Nuray ve Baris duyulur, araliktan gorunur.
 	staff_door = Node3D.new()
 	staff_door.name = "PersonelKapi"
 	staff_door.position = Vector3(1.61, 0.0, 1.4)
@@ -647,10 +661,12 @@ func _build_staff_door() -> void:
 		man.rotation_degrees.y = p[2]
 		staff_people.append(man)
 	_sreg(room, 2, "y0")
-	var pl := _label3d(self, "PERSONEL", Vector3(1.5, 2.05, 0.9), 0.0026, Color(0.9, 0.9, 0.85))
+	staff_room = room
+	var pl := _label3d(staff_door, "PERSONEL", Vector3(-0.035, 1.98, -0.5), 0.0026, Color(0.9, 0.9, 0.85))
 	pl.rotation_degrees.y = -90.0
 	var lis := _inter(self, "listen", Vector3(0.2, 2.2, 1.0), Vector3(1.5, 1.1, 0.9))
 	_sreg(lis, 2)
+	listen_body = lis
 
 
 func _build_index_cards() -> void:
@@ -674,9 +690,14 @@ func _build_index_cards() -> void:
 		_sreg(b, 2)
 
 
-## 9B: mektup bulunduktan sonra gorunur.
-func show_letter(on: bool) -> void:
+## 9B: arka tahta cekilince one devrilir, ardindaki mektup gorunur.
+func show_letter(on: bool, anim: bool = false) -> void:
 	letter_node.visible = on
+	var a := PI / 2.0 if on else 0.0
+	if anim:
+		create_tween().tween_property(back_board, "rotation:z", a, 0.8).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	else:
+		back_board.rotation.z = a
 
 
 ## 9C: dogru kart cevrilir, arkasindaki "V-2144/K" kaydi okunur.
@@ -728,7 +749,7 @@ func apply_variant(y1: bool, door_open: bool) -> void:
 	door_pivot.rotation.y = deg_to_rad(-100.0) if (y1 and door_open) else 0.0
 	cal_label.text = ("TAKVİM: %s\n(bir yıl sonra)" if y1 else "TAKVİM: %s") % cal_date
 	last_door_open = door_open
-	staff_door.rotation.y = deg_to_rad(-34.0) if (cur_stage == 2 and not y1) else 0.0
+	staff_door.rotation.y = deg_to_rad(-34.0) if (cur_stage == 2 and not y1 and staff_talk) else 0.0
 	for e in stage_nodes:
 		var n: Node3D = e[0]
 		var vis: bool = (int(e[1]) == -1 or int(e[1]) == cur_stage)
@@ -736,6 +757,8 @@ func apply_variant(y1: bool, door_open: bool) -> void:
 			vis = vis and y1
 		elif e[2] == "y0":
 			vis = vis and not y1
+		if n == staff_room or n == listen_body:
+			vis = vis and staff_talk
 		n.visible = vis
 		if n is CollisionObject3D:
 			(n as CollisionObject3D).collision_layer = 2 if (vis and not (n == clock_body and clock_open)) else 0

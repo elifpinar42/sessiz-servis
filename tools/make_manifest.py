@@ -20,14 +20,26 @@ SLICE = {  # game id: (files, where it is used in the playable game, known devia
     "OBJ_DUVAR_TELEFONU_KOSE": (["assets/models/duvar_telefonu/duvar_telefonu.glb", "assets/models/duvar_telefonu/ahize.glb"], "Arşivdeki Hat noktası (tüm Hat sahneleri) + eldeki ahize", "Referans hemşire köşesi telefonudur; aynı model arşivde kullanılıyor"),
     "OBJ_ANAHTAR_216": (["assets/models/anahtar_216/anahtar_216.glb"], "9B, saatin arkasındaki kanca (Yıl 0)", "Oyunda 1,5 kat ölçekli; 214/216 yazılı künye oyun metninden eklendi"),
     # second batch
-    "CHR_NURAY_DEMIRTAS": (["assets/characters/nuray.glb"], "9C personel kapısı aralığı (Yıl 0); Bölüm 16 (oda, K2 kapısı), 19 (K2), 20 (telefon başı)", "Yüz ifadesi/göz kırpma yok; şakaklardaki kırlar referanstan daha az belirgin; kimlik kartında okunur yazı yok"),
-    "CHR_ZEKI": (["assets/characters/zeki.glb"], "Bölüm 10 (arşiv), 19 (hastane girişi)", "Yüz ifadesi/göz kırpma yok; saç referanstan biraz daha gür ve gri; kemer yeleğin altında kalıyor; kimlik kartında okunur yazı yok"),
-    "CHR_BARIS": (["assets/characters/baris.glb"], "9C personel kapısı aralığı (Yıl 0); Bölüm 12, 16, 18 (K2), 19 (giriş, K2)", "Yüz ifadesi/göz kırpma yok; ayakkabı aşınması hafif; kimlik kartında okunur yazı yok"),
+    "CHR_NURAY_DEMIRTAS": (["assets/characters/nuray.glb"], "9C personel kapısı aralığı (Yıl 0); Bölüm 1–4, 7, 8, 10, 13, 16, 19, 20", "Yüz ifadesi/göz kırpma yok; şakaklardaki kırlar referanstan daha az belirgin; kimlik kartında okunur yazı yok"),
+    "CHR_ZEKI": (["assets/characters/zeki.glb"], "Bölüm 2, 10 (arşiv), 19 (hastane girişi)", "Yüz ifadesi/göz kırpma yok; saç referanstan biraz daha gür ve gri; kemer yeleğin altında kalıyor; kimlik kartında okunur yazı yok"),
+    "CHR_BARIS": (["assets/characters/baris.glb"], "9C personel kapısı aralığı (Yıl 0); Bölüm 11 (K2), 12, 16, 18 (K2), 19 (giriş, K2)", "Yüz ifadesi/göz kırpma yok; ayakkabı aşınması hafif; kimlik kartında okunur yazı yok"),
     "OBJ_DUVAR_SAATI_HEMSIRE": (["assets/models/duvar_saati/duvar_saati.glb"], "9B, hemşire istasyonu duvarı (Yıl 0); kayınca kanca ve anahtar görünür. Yıl 0 koridorunda 9A ve 9C'de de asılı", "Akrep/yelkovan sabit (çalışmaz)"),
-    "OBJ_YANGIN_TALIMAT_PANOSU": (["assets/models/yangin_panosu/yangin_panosu.glb"], "9B, aynı kanca (Yıl 1); kayınca bant izi ve ok görünür", "Talimat maddeleri oyun için yazıldı; kaynak belgede madde metni yok"),
+    "OBJ_YANGIN_TALIMAT_PANOSU": (["assets/models/yangin_panosu/yangin_panosu.glb"], "9B, aynı kanca (Yıl 1); kayınca bant izi ve ok görünür", "OYUN İÇİN YAZILMIŞ METİN: kaynak belgede madde metni yok. Boyut 40×60 cm dikey; referans önerisi 60×40 cm yatay tahliye planı. Dikey bırakıldı: C2 9B 'talimat panosu' diyor ve 60 cm boy kancayı, bant izini, oku ve gizli karonun yarısından fazlasını örtüyor"),
     "OBJ_INDEKS_SS0417": (["assets/models/indeks_kartlari/indeks_kartlari.glb"], "9C, arşiv indeks çekmecesi (Yıl 1); SS-0417 ve çeldirici SS-0471 ayrı kartlar, seçilince döner", "Ön yüzde yalnızca numara var: ayrıntı, bulmaca önceden çözülmesin diye arka yüzde"),
-    "OBJ_NOT1": (["assets/models/not1_mektup/not1_mektup.glb"], "9B, Oda 214 dolabı (Yıl 1); arka tahta açılınca belirir", "İmza oyun metnindeki gibi \"— Sıla\" (referansta V.)"),
+    "OBJ_NOT1": (["assets/models/not1_mektup/not1_mektup.glb"], "9B, Oda 214 dolabı (Yıl 1); arka tahta öne devrilince ardında görünür", "İmza \"— Sıla\": D12 kararı (Veyra → Sıla). C2:463 ve referansta eski kısaltma \"V.\" duruyor"),
+    # story batch
+    "CHR_AYSEL": (["assets/characters/aysel.glb"], "Bölüm 2, 3, 4, 8, 14, 16, 18, 19, 20", "Yüz, saç ve kıyafet üretim tercihidir; referans görsellerle karşılaştırılmadı. Yüz ifadesi/göz kırpma yok"),
+    "CHR_CEMAL": (["assets/characters/cemal.glb"], "Bölüm 3, 17, 19", "Yüz, saç ve kıyafet üretim tercihidir; referans görsellerle karşılaştırılmadı. Yüz ifadesi/göz kırpma yok"),
+    "CHR_DEFNE": (["assets/characters/defne.glb"], "Bölüm 1", "Yüz, saç ve kıyafet üretim tercihidir; referans görsellerle karşılaştırılmadı. Yüz ifadesi/göz kırpma yok"),
+    "CHR_ECE_KARAMAN": (["assets/characters/ece.glb"], "Bölüm 1, 3, 10, 16, 19", "Yüz, saç ve kıyafet üretim tercihidir; referans görsellerle karşılaştırılmadı. Yüz ifadesi/göz kırpma yok"),
+    "CHR_GUL": (["assets/characters/gul.glb"], "Bölüm 7", "Yüz, saç ve kıyafet üretim tercihidir; referans görsellerle karşılaştırılmadı. Yüz ifadesi/göz kırpma yok"),
+    "CHR_HALUK_ERENSOY": (["assets/characters/haluk.glb"], "Bölüm 8, 14, 17, 19", "Yüz, saç ve kıyafet üretim tercihidir; referans görsellerle karşılaştırılmadı. Yüz ifadesi/göz kırpma yok"),
+    "CHR_NEHIR": (["assets/characters/nehir.glb"], "Bölüm 1, 2, 3, 4, 19", "Yüz, saç ve kıyafet üretim tercihidir; referans görsellerle karşılaştırılmadı. Yüz ifadesi/göz kırpma yok"),
+    "CHR_ORHAN": (["assets/characters/orhan.glb"], "Bölüm 1, 2, 4, 5, 8, 19", "Yüz, saç ve kıyafet üretim tercihidir; referans görsellerle karşılaştırılmadı. Yüz ifadesi/göz kırpma yok"),
+    "CHR_RIFAT": (["assets/characters/rifat.glb"], "Bölüm 7, 16, 19", "Yüz, saç ve kıyafet üretim tercihidir; referans görsellerle karşılaştırılmadı. Yüz ifadesi/göz kırpma yok"),
 }
+EXTRA = [("hatice", "Hatice"), ("meltem", "Meltem"), ("tuna", "Tuna; ayrıca Bölüm 19'daki Denetçi"), ("gorevli", "Final Görevlisi; ayrıca Bölüm 19'daki Doktor"), ("hemsire", "Final Hemşiresi"),
+         ("alp_hasta", "Final: Alp, hastane kıyafeti ve bileklik"), ("hasta_k", "K2 hastası"), ("hasta_e", "K2 hastası")]  # no reference folder
 # scenes per character come from Belgeler/H1-H2 (SCN blocks that name them)
 CHR_SCN = {
     "CHR_AYSEL": "02_02 03_04 03_05 04_04 08_03 14_03 16_06 19_01 19_04 19_05 20_02 20_04", "CHR_BARIS": "02_04 09C 11_03 12_04 16_06 18_03 18_04 20_04",
@@ -38,7 +50,7 @@ CHR_SCN = {
     "CHR_SILA": "tüm bölümler", "CHR_ALP": "tüm bölümler + Final"}
 CHR_WAVE = {"CHR_NURAY_DEMIRTAS": 1, "CHR_ZEKI": 1, "CHR_BARIS": 1, "CHR_HALUK_ERENSOY": 2, "CHR_ECE_KARAMAN": 2, "CHR_AYSEL": 2}
 BATCH2 = {"CHR_NURAY_DEMIRTAS", "CHR_ZEKI", "CHR_BARIS", "OBJ_DUVAR_SAATI_HEMSIRE", "OBJ_YANGIN_TALIMAT_PANOSU", "OBJ_INDEKS_SS0417", "OBJ_NOT1"}
-WAVE = {0: "Dikey dilim", 1: "Bölüm 9 sahnelerini tamamlayanlar", 2: "Bölüm 10–20 + Final, öncelikli", 3: "Bölüm 10–20 + Final, diğer", 4: "Henüz oynanamayan Bölüm 0–8"}
+WAVE = {0: "Dikey dilim", 1: "Bölüm 9 sahnelerini tamamlayanlar", 2: "Bölüm 10–20 + Final, öncelikli", 3: "Bölüm 10–20 + Final, diğer", 4: "Yalnızca Bölüm 0–8'de geçenler"}
 
 
 def glb_info(p):
@@ -105,6 +117,10 @@ o += ["", "## Oyundaki modeller", "", "| Kimlik | Nerede | Üçgen | Boyut | Ani
 for r in done:
     f = list(r["facts"].values())
     o.append("| `%s` | %s | %s | %.2f MB | %s | %s |" % (r["id"], r["used_in_game"], format(sum(x["tris"] for x in f), ",").replace(",", "."), sum(x["mb"] for x in f), ", ".join(f[0]["clips"]) or "–", r["deviations"] or "–"))
+o += ["", "## Referans klasörü olmayan karakter modelleri", "", "Görünüşleri üretim tercihidir.", "", "| Dosya | Kim | Üçgen | Boyut |", "|---|---|---|---|"]
+for f, who in EXTRA:
+    i = glb_info(os.path.join(ROOT, "assets", "characters", f + ".glb"))
+    o.append("| `assets/characters/%s.glb` | %s | %s | %.2f MB |" % (f, who, format(i["tris"], ",").replace(",", "."), i["mb"]))
 for w in range(0, 5):
     o += ["", "## Dalga %d — %s" % (w, WAVE[w]), "", "| Kimlik | Ad | Sahne / kaynak | Öncelik | Yöntem | Ref. görsel | Model | Hedef yol |", "|---|---|---|---|---|---|---|---|"]
     for r in [r for r in rows if r["wave"] == w]:

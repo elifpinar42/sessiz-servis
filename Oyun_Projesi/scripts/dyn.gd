@@ -1,16 +1,17 @@
 extends Node3D
-## Bolum 10-20 + Final dunyasi: ilkel geometriden odalar ve veri tablosundan (data/stages_more.json)
-## uretilen etkilesim noktalari. Odalar ana hastane haritasindan uzakta, her biri kendi koordinat orijininde durur.
+## Bolum 1-8 ve 10-20 + Final dunyasi: odalar ve veri tablolarindan (data/stages_*.json)
+## uretilen etkilesim noktalari, kisiler (actors) ve kapilar. Odalar ana hastane haritasindan uzakta, her biri kendi koordinat orijininde durur.
 
 const CharScript := preload("res://scripts/character.gd")
+const Tr := preload("res://scripts/tr_text.gd")
 const ORIGIN := Vector3(300.0, 0.0, 300.0)
 const H := 3.0
 
 # hx: yari genislik; z0..z1: oda uzunlugu; ph: Hat telefonu yeri (oda koordinati)
 const LOCS := {
-	"koridor": {"n": "Arşiv koridoru", "hx": 1.5, "z0": -9.0, "z1": 9.0, "wall": Color(0.7, 0.76, 0.74), "floor": Color(0.42, 0.46, 0.45), "light": Color(0.85, 0.95, 1.0), "ph": Vector3(1.3, 1.25, -7.4)},
+	"koridor": {"n": "Arşiv koridoru", "hx": 1.5, "z0": -9.0, "z1": 9.0, "wall": Color(0.7, 0.76, 0.74), "floor": Color(0.42, 0.46, 0.45), "light": Color(0.85, 0.95, 1.0), "ph": Vector3(1.5, 1.45, -6.6), "phr": -90.0},
 	"arsiv": {"n": "Arşiv", "hx": 5.0, "z0": -12.0, "z1": 0.0, "wall": Color(0.62, 0.6, 0.52), "floor": Color(0.36, 0.34, 0.3), "light": Color(1.0, 0.9, 0.72)},
-	"kose": {"n": "Dinlenme köşesi", "hx": 3.0, "z0": -5.0, "z1": 3.0, "wall": Color(0.66, 0.7, 0.66), "floor": Color(0.4, 0.38, 0.34), "light": Color(1.0, 0.92, 0.78), "ph": Vector3(0.0, 1.25, -4.6)},
+	"kose": {"n": "Dinlenme köşesi", "hx": 3.0, "z0": -5.0, "z1": 3.0, "wall": Color(0.66, 0.7, 0.66), "floor": Color(0.4, 0.38, 0.34), "light": Color(1.0, 0.92, 0.78), "ph": Vector3(0.6, 1.45, -5.0)},
 	"r212": {"n": "Oda 212", "hx": 4.0, "z0": -5.0, "z1": 3.0, "wall": Color(0.72, 0.7, 0.62), "floor": Color(0.4, 0.34, 0.28), "light": Color(1.0, 0.9, 0.7)},
 	"r214": {"n": "Oda 214 / dinlenme köşesi (Yıl 0)", "hx": 4.0, "z0": -5.0, "z1": 3.0, "wall": Color(0.74, 0.72, 0.66), "floor": Color(0.42, 0.37, 0.3), "light": Color(1.0, 0.92, 0.75)},
 	"r216": {"n": "Oda 216", "hx": 3.0, "z0": -5.0, "z1": 3.0, "wall": Color(0.55, 0.56, 0.52), "floor": Color(0.3, 0.28, 0.26), "light": Color(0.9, 0.9, 0.85)},
@@ -20,15 +21,33 @@ const LOCS := {
 	"cemal": {"n": "İdari müdür odası", "hx": 3.0, "z0": -5.0, "z1": 3.0, "wall": Color(0.7, 0.68, 0.62), "floor": Color(0.34, 0.3, 0.28), "light": Color(1.0, 0.93, 0.8)},
 	"hhodasi": {"n": "Başhekim odası", "hx": 4.0, "z0": -5.0, "z1": 3.0, "wall": Color(0.5, 0.42, 0.36), "floor": Color(0.26, 0.2, 0.17), "light": Color(1.0, 0.82, 0.6)},
 	"giris": {"n": "Hastane girişi", "hx": 5.0, "z0": -7.0, "z1": 3.0, "wall": Color(0.78, 0.8, 0.8), "floor": Color(0.5, 0.52, 0.52), "light": Color(0.95, 0.98, 1.0)},
-	"k2": {"n": "K2 laboratuvarı (bodrum)", "hx": 5.0, "z0": -7.0, "z1": 3.0, "wall": Color(0.82, 0.88, 0.9), "floor": Color(0.55, 0.6, 0.62), "light": Color(0.8, 0.92, 1.0)},
-	"mezarlik": {"n": "Kimsesizler Mezarlığı", "hx": 6.0, "z0": -9.0, "z1": 3.0, "wall": Color(0.3, 0.3, 0.28), "floor": Color(0.12, 0.14, 0.1), "light": Color(0.5, 0.6, 0.8), "open": true, "ph": Vector3(0.0, 1.0, -1.5)},
-	"final": {"n": "Oda", "hx": 3.0, "z0": -5.0, "z1": 3.0, "wall": Color(0.78, 0.74, 0.64), "floor": Color(0.55, 0.52, 0.46), "light": Color(0.95, 0.97, 1.0)},
+	"k2": {"n": "K2 laboratuvarı (bodrum)", "hx": 7.0, "z0": -12.0, "z1": 3.0, "wall": Color(0.82, 0.88, 0.9), "floor": Color(0.55, 0.6, 0.62), "light": Color(0.8, 0.92, 1.0)},
+	"mezarlik": {"n": "Kimsesizler Mezarlığı", "hx": 6.0, "z0": -9.0, "z1": 3.0, "wall": Color(0.3, 0.3, 0.28), "floor": Color(0.12, 0.14, 0.1), "light": Color(0.5, 0.6, 0.8), "open": true, "sign": false},
+	"final": {"n": "Oda", "sign": false, "hx": 3.0, "z0": -5.0, "z1": 3.0, "wall": Color(0.78, 0.74, 0.64), "floor": Color(0.55, 0.52, 0.46), "light": Color(0.95, 0.97, 1.0)},
+	"kosu": {"n": "1. kat koridorları → K2 kapısı", "sign": false, "hx": 8.2, "z0": -30.0, "z1": 3.0, "wall": Color(0.7, 0.76, 0.74), "floor": Color(0.42, 0.46, 0.45), "light": Color(0.85, 0.95, 1.0)},
+	"istasyon": {"n": "Hemşire istasyonu (2. kat)", "hx": 4.0, "z0": -5.0, "z1": 3.0, "wall": Color(0.74, 0.78, 0.7), "floor": Color(0.46, 0.46, 0.4), "light": Color(1.0, 0.92, 0.76)},
+	"kat2": {"n": "2. kat koridoru", "hx": 1.6, "z0": -14.0, "z1": 4.0, "wall": Color(0.74, 0.78, 0.7), "floor": Color(0.46, 0.46, 0.4), "light": Color(1.0, 0.92, 0.76)},
+	"gunsalon": {"n": "Gün salonu", "hx": 5.0, "z0": -6.0, "z1": 3.0, "wall": Color(0.82, 0.76, 0.6), "floor": Color(0.5, 0.42, 0.32), "light": Color(1.0, 0.88, 0.62)},
+	"yemekhane": {"n": "Yemekhane", "hx": 5.0, "z0": -7.0, "z1": 3.0, "wall": Color(0.78, 0.78, 0.7), "floor": Color(0.5, 0.5, 0.45), "light": Color(1.0, 0.95, 0.85)},
+	"bahce": {"n": "Bahçe", "hx": 8.0, "z0": -10.0, "z1": 4.0, "wall": Color(0.45, 0.43, 0.38), "floor": Color(0.27, 0.32, 0.2), "light": Color(1.0, 0.78, 0.55), "open": true, "sky": Color(0.62, 0.5, 0.42), "ph": Vector3(-5.6, 1.25, -5.4), "phm": "box"},
+	"daire": {"n": "Alp'ın dairesi", "hx": 3.5, "z0": -4.5, "z1": 3.0, "wall": Color(0.7, 0.64, 0.55), "floor": Color(0.42, 0.3, 0.2), "light": Color(1.0, 0.84, 0.62)},
+	"ofis": {"n": "Belediye imar arşivi", "hx": 4.0, "z0": -6.0, "z1": 3.0, "wall": Color(0.68, 0.68, 0.62), "floor": Color(0.38, 0.36, 0.32), "light": Color(1.0, 0.96, 0.88)},
+	"zemin": {"n": "Zemin kat koridoru", "hx": 1.5, "z0": -33.6, "z1": 0.0, "wall": Color(0.72, 0.74, 0.68), "floor": Color(0.5, 0.52, 0.48), "light": Color(0.95, 0.97, 0.92)},
+	"merdiven": {"n": "Zemin–1. kat merdiveni", "hx": 2.5, "z0": -7.0, "z1": 3.0, "wall": Color(0.68, 0.7, 0.66), "floor": Color(0.4, 0.42, 0.4), "light": Color(0.95, 0.95, 0.88)},
+	"r209": {"n": "Oda 209", "hx": 3.0, "z0": -5.0, "z1": 3.0, "wall": Color(0.7, 0.72, 0.66), "floor": Color(0.42, 0.37, 0.3), "light": Color(1.0, 0.92, 0.75)},
+	"kapi": {"n": "Hastane kapısı", "hx": 8.0, "z0": -10.0, "z1": 4.0, "wall": Color(0.42, 0.42, 0.4), "floor": Color(0.3, 0.32, 0.26), "light": Color(0.85, 0.88, 0.95), "open": true, "sky": Color(0.55, 0.6, 0.66)},
 }
 
 var order: Array = []
 var spot_nodes: Array = []     # [{body, mesh, label}]
 var phone_nodes: Array = []
 var spots_data: Array = []
+var rooms: Dictionary = {}       # loc -> kok dugum
+var doors: Dictionary = {}       # ad -> {pivot, open, locked}
+var actors: Dictionary = {}      # ad -> {node, d (veri satiri), loc}
+var patients: Array = []         # K2'de uyuyan uc hasta (Bolum 19'a kadar yataklarda)
+var glow_door: Node3D            # koridor: 4.4 ve 20.3'teki gizli kapinin isigi
+var mats: Dictionary = {}
 
 
 func _mat(c: Color, emis: float = 0.0) -> StandardMaterial3D:
@@ -106,13 +125,15 @@ func _room(loc: String) -> void:
 	root.name = "Room_" + loc
 	root.position = o
 	add_child(root)
-	var wall_m := _mat(d["wall"])
-	var floor_m := _mat(d["floor"])
+	rooms[loc] = root
+	var wall_m := _surf(d["wall"], "painted_plaster_wall", 0.45, 1.25)
+	var wood_f: bool = loc in ["daire", "hhodasi", "gunsalon", "cemal", "ofis"]
+	var floor_m := _surf(d["floor"], "old_wooden_floor_01" if wood_f else ("concrete_floor_worn_001" if loc in ["k2", "mezarlik", "bahce", "kapi"] else "old_linoleum_flooring_01"), 0.5, 1.9)
 	_box(root, Vector3(hx * 2.0 + 0.4, 0.2, len_z + 0.4), Vector3(0, -0.1, mid), floor_m)
 	if not d.get("open", false):
 		_box(root, Vector3(hx * 2.0 + 0.4, 0.2, len_z + 0.4), Vector3(0, H + 0.1, mid), _mat(Color(0.8, 0.8, 0.78)))
 	else:
-		_box(root, Vector3(hx * 2.0 + 0.4, 0.2, len_z + 0.4), Vector3(0, H + 6.0, mid), _mat(Color(0.05, 0.06, 0.1)), false)
+		_box(root, Vector3(hx * 2.0 + 0.4, 0.2, len_z + 0.4), Vector3(0, H + 6.0, mid), _mat(d.get("sky", Color(0.05, 0.06, 0.1)), 0.9 if d.has("sky") else 0.0), false)
 	var wh: float = H if not d.get("open", false) else 1.2
 	_box(root, Vector3(0.2, wh, len_z + 0.4), Vector3(-hx - 0.1, wh * 0.5, mid), wall_m)
 	_box(root, Vector3(0.2, wh, len_z + 0.4), Vector3(hx + 0.1, wh * 0.5, mid), wall_m)
@@ -137,70 +158,514 @@ func _room(loc: String) -> void:
 		l3.light_energy = 0.9
 		l3.light_color = d["light"]
 		root.add_child(l3)
-	_text(root, String(d["n"]).to_upper(), Vector3(0, H - 0.5, z0 + 0.3), 0.006, Color(0.95, 0.9, 0.7, 0.8), false)
+	if len_z > 25.0:
+		for k in range(1, 4):
+			var l4 := OmniLight3D.new()
+			l4.position = Vector3(0, H - 0.4, lerpf(z0, z1, k / 4.0))
+			l4.omni_range = 11.0
+			l4.light_energy = 0.9
+			l4.light_color = d["light"]
+			root.add_child(l4)
+	if d.get("sign", true):      # Final ve mezarlikta hicbir yazi yok (C4, Final kural 1)
+		_text(root, Tr.upper(String(d["n"])), Vector3(0, H - 0.5, z0 + 0.3), 0.006, Color(0.95, 0.9, 0.7, 0.8), false).no_depth_test = false
 	_decor(root, loc, d)
+
+
+func _surf(c: Color, tex: String, tile: float, gain: float) -> StandardMaterial3D:
+	var key := "%s%s" % [tex, c]
+	if not mats.has(key):
+		var m := StandardMaterial3D.new()
+		m.albedo_color = Color(minf(c.r * gain, 1.0), minf(c.g * gain, 1.0), minf(c.b * gain, 1.0))
+		get_parent()._pbr(m, tex, tile)
+		mats[key] = m
+	return mats[key]
+
+
+## assets/models altindaki bir modeli carpismasiz yukler.
+func model(id: String) -> Node3D:
+	for ext in ["gltf", "glb"]:
+		var path := "res://assets/models/%s/%s.%s" % [id, id, ext]
+		if ResourceLoader.exists(path):
+			return (load(path) as PackedScene).instantiate()
+	push_error("Model yok: " + id)
+	return null
+
+
+func _prop(root: Node3D, id: String, pos: Vector3, rot: float = 0.0, scl: float = 1.0, solid: bool = true) -> Node3D:
+	return get_parent().prop(id, root.position + pos, rot, scl, solid)
+
+
+func _bed(root: Node3D, x: float, z: float, sheet: Color = Color(0.86, 0.87, 0.85)) -> void:
+	# basi -Z'de, 0.95 x 2.05 m; ust yuzu y = 0.56
+	var steel := _mat(Color(0.62, 0.64, 0.66))
+	steel.metallic = 0.6
+	steel.roughness = 0.4
+	for sx in [-0.44, 0.44]:
+		for sz in [-0.98, 0.98]:
+			_box(root, Vector3(0.05, 0.45 if sz > 0.0 else 0.95, 0.05), Vector3(x + sx, 0.225 if sz > 0.0 else 0.475, z + sz), steel, false)
+	_box(root, Vector3(0.93, 0.05, 0.03), Vector3(x, 0.92, z - 0.98), steel, false)
+	_box(root, Vector3(0.93, 0.03, 0.03), Vector3(x, 0.74, z - 0.98), steel, false)
+	_box(root, Vector3(0.95, 0.08, 2.02), Vector3(x, 0.38, z), steel, false)
+	_box(root, Vector3(0.92, 0.15, 1.98), Vector3(x, 0.485, z), _surf(sheet, "painted_plaster_wall", 1.6, 1.15))
+	_box(root, Vector3(0.62, 0.09, 0.36), Vector3(x, 0.60, z - 0.74), _mat(Color(0.93, 0.93, 0.91)), false)
+
+
+func _window(root: Node3D, x: float, z: float, night: bool = false) -> void:
+	# agac + uzakta su deposu: 214, 212 ve Final'de ayni manzara (C1 0.1, C4 F kural 3)
+	_box(root, Vector3(1.8, 1.3, 0.05), Vector3(x, 1.6, z + 0.03), _mat(Color(0.06, 0.08, 0.13) if night else Color(0.55, 0.7, 0.85), 0.9), false)
+	_box(root, Vector3(0.10, 0.75, 0.02), Vector3(x - 0.40, 1.32, z + 0.07), _mat(Color(0.12, 0.1, 0.08)), false)
+	for q in [[-0.40, 1.88, 0.34], [-0.62, 1.74, 0.24], [-0.17, 1.76, 0.25], [-0.42, 1.66, 0.28]]:
+		var mi := MeshInstance3D.new()
+		var sm := SphereMesh.new()
+		sm.radius = q[2]
+		sm.height = q[2] * 1.7
+		mi.mesh = sm
+		mi.scale = Vector3(1, 1, 0.05)
+		mi.position = Vector3(x + q[0], q[1], z + 0.075)
+		mi.material_override = _mat(Color(0.10, 0.17, 0.10))
+		root.add_child(mi)
+	_box(root, Vector3(0.05, 0.30, 0.02), Vector3(x + 0.56, 1.16, z + 0.07), _mat(Color(0.33, 0.35, 0.38)), false)
+	_box(root, Vector3(0.05, 0.30, 0.02), Vector3(x + 0.70, 1.16, z + 0.07), _mat(Color(0.33, 0.35, 0.38)), false)
+	_box(root, Vector3(0.26, 0.17, 0.03), Vector3(x + 0.63, 1.39, z + 0.07), _mat(Color(0.38, 0.4, 0.43)), false)
+	var fr := _mat(Color(0.82, 0.8, 0.75))
+	for sx in [-0.92, 0.0, 0.92]:
+		_box(root, Vector3(0.05, 1.4, 0.05), Vector3(x + sx, 1.6, z + 0.10), fr, false)
+	for sy in [0.94, 2.26]:
+		_box(root, Vector3(1.9, 0.05, 0.08), Vector3(x, sy, z + 0.10), fr, false)
+
+
+func _clock(root: Node3D, pos: Vector3, h: int, mn: int) -> void:
+	# yazisiz duvar saati; akrep ve yelkovan gercekten bu saati gosterir
+	var rim := MeshInstance3D.new()
+	var cm := CylinderMesh.new()
+	cm.top_radius = 0.16
+	cm.bottom_radius = 0.16
+	cm.height = 0.04
+	rim.mesh = cm
+	rim.rotation_degrees.x = 90.0
+	rim.position = pos
+	rim.material_override = _mat(Color(0.93, 0.92, 0.88))
+	root.add_child(rim)
+	for q in [[0.09, 0.016, (h % 12) * 30.0 + mn * 0.5], [0.135, 0.010, mn * 6.0]]:
+		var piv := Node3D.new()
+		piv.position = pos + Vector3(0, 0, 0.025)
+		piv.rotation_degrees.z = -float(q[2])
+		root.add_child(piv)
+		_box(piv, Vector3(q[1], q[0], 0.004), Vector3(0, float(q[0]) * 0.5, 0), _mat(Color(0.05, 0.05, 0.05)), false)
+	for k in 12:
+		var a := TAU * k / 12.0
+		_box(root, Vector3(0.008, 0.02, 0.004), pos + Vector3(sin(a) * 0.14, cos(a) * 0.14, 0.022), _mat(Color(0.2, 0.2, 0.2)), false).rotation.z = -a
+
+
+func _glass(root: Node3D, size: Vector3, pos: Vector3) -> void:
+	# goruntu ve bakis gecer, oyuncu gecemez (katman 16)
+	var m := _mat(Color(0.7, 0.88, 0.95, 0.16))
+	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	m.roughness = 0.05
+	var mi := _box(root, size, pos, m, true)
+	(mi.get_child(0) as StaticBody3D).collision_layer = 16
+
+
+func _door(root: Node3D, id: String, hinge: Vector3, width: float, yaw: float, col: Color, open_deg: float = -95.0) -> void:
+	# mentese noktasi + kapali yon; kanat mentese ekseninde doner, carpismasi birlikte gelir
+	var piv := Node3D.new()
+	piv.position = hinge
+	piv.rotation_degrees.y = yaw
+	root.add_child(piv)
+	_box(piv, Vector3(width, 2.15, 0.06), Vector3(width * 0.5, 1.075, 0), _surf(col, "metal_plate", 0.7, 1.6))
+	_box(piv, Vector3(0.12, 0.03, 0.12), Vector3(width - 0.1, 1.02, 0), _mat(Color(0.75, 0.75, 0.72)), false)
+	doors[id] = {"pivot": piv, "yaw": yaw, "open_deg": open_deg, "open": false}
+
+
+func set_door(id: String, open: bool, secs: float = 0.7) -> void:
+	var d: Dictionary = doors[id]
+	d["open"] = open
+	var to: float = deg_to_rad(float(d["yaw"]) + (float(d["open_deg"]) if open else 0.0))
+	if secs <= 0.0 or not is_inside_tree():
+		(d["pivot"] as Node3D).rotation.y = to
+		return
+	create_tween().set_trans(Tween.TRANS_SINE).tween_property(d["pivot"], "rotation:y", to, secs)
+
+
+func reset_doors() -> void:
+	for id in doors:
+		set_door(id, false, 0.0)
+	if glow_door != null:
+		glow_door.visible = false
+
+
+func _tulle() -> StandardMaterial3D:
+	var m := _mat(Color(0.86, 0.83, 0.74, 0.5))
+	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	return m
 
 
 func _decor(root: Node3D, loc: String, d: Dictionary) -> void:
 	var z0: float = d["z0"]
 	var z1: float = d["z1"]
 	var hx: float = d["hx"]
-	var wood := _mat(Color(0.35, 0.24, 0.16))
-	var white := _mat(Color(0.85, 0.85, 0.82))
+	var wall_m := _surf(d["wall"], "painted_plaster_wall", 0.45, 1.25)
+	var wood := _surf(Color(0.35, 0.24, 0.16), "old_wooden_floor_01", 1.2, 1.6)
 	match loc:
-		"r212", "r214", "r216", "final":
-			_box(root, Vector3(1.0, 0.5, 2.0), Vector3(-hx + 0.7, 0.25, z0 + 1.3), white)       # yatak
-			_box(root, Vector3(0.6, 0.08, 0.6), Vector3(-hx + 0.4, 0.5, z0 + 0.5), _mat(Color(0.9, 0.9, 0.9)), false)   # yastik
+		"r212", "r214", "r216", "r209", "final":
+			_bed(root, -hx + 0.75, z0 + 1.2)
 			_box(root, Vector3(1.0, 0.7, 0.5), Vector3(hx - 0.8, 0.35, z0 + 0.6), wood)          # masa/komodin
-			# pencere (agac siluet + su deposu), arka duvar
-			_box(root, Vector3(1.8, 1.3, 0.05), Vector3(0.0, 1.6, z0 + 0.03), _mat(Color(0.55, 0.7, 0.85), 0.9), false)
-			_box(root, Vector3(0.18, 1.2, 0.04), Vector3(-0.35, 1.5, z0 + 0.07), _mat(Color(0.1, 0.1, 0.08)), false)
-			_box(root, Vector3(0.9, 0.5, 0.04), Vector3(-0.35, 1.95, z0 + 0.07), _mat(Color(0.12, 0.2, 0.12)), false)
-			_box(root, Vector3(0.18, 0.5, 0.04), Vector3(0.6, 1.35, z0 + 0.07), _mat(Color(0.25, 0.27, 0.3)), false)
-			_box(root, Vector3(0.4, 0.22, 0.04), Vector3(0.6, 1.65, z0 + 0.07), _mat(Color(0.25, 0.27, 0.3)), false)
+			_window(root, 0.0, z0)
+			if loc == "r214":            # iki kisilik oda: ikinci yatak Nehir'in
+				_bed(root, hx - 0.75, 0.6, Color(0.8, 0.8, 0.74))
+				_prop(root, "vintage_cabinet_01", Vector3(hx - 0.45, 0, -2.1), -90.0, 0.8)
 			if loc == "final":
-				_box(root, Vector3(0.5, 0.45, 0.5), Vector3(0.3, 0.225, -2.2), _mat(Color(0.3, 0.3, 0.32)))      # sandalye
-				_box(root, Vector3(0.14, 0.12, 0.14), Vector3(hx - 0.9, 0.76, z0 + 0.55), _mat(Color(0.95, 0.95, 0.95)), false)  # bardak (dolu)
-				_box(root, Vector3(0.14, 0.12, 0.14), Vector3(hx - 0.6, 0.76, z0 + 0.55), _mat(Color(0.9, 0.9, 0.92)), false)   # bardak (bos)
-				_text(root, "16.40", Vector3(-1.5, 2.2, z0 + 0.1), 0.004, Color(0.9, 0.9, 0.85), false)
+				_prop(root, "painted_wooden_chair_01", Vector3(0.3, 0, -2.12), 0.0, 1.0, false)
+				for q in [[-0.9, true], [-0.6, false]]:       # iki plastik bardak: biri dolu, biri bos
+					var cup := MeshInstance3D.new()
+					var cm := CylinderMesh.new()
+					cm.top_radius = 0.036
+					cm.bottom_radius = 0.026
+					cm.height = 0.10
+					cm.cap_top = q[1]
+					cup.mesh = cm
+					cup.name = "Bardak_dolu" if q[1] else "Bardak_bos"
+					var cmat := _mat(Color(0.93, 0.93, 0.92))
+					cmat.cull_mode = BaseMaterial3D.CULL_DISABLED
+					cup.material_override = cmat
+					cup.position = Vector3(hx + q[0], 0.75, z0 + 0.6)
+					root.add_child(cup)
+				_box(root, Vector3(0.95, 1.5, 0.05), Vector3(0.52, 1.62, z0 + 0.2), _tulle(), false)    # yarim perde: ardinda su deposu secilir
+				_clock(root, Vector3(-1.55, 2.2, z0 + 0.03), 16, 40)
+				_door(root, "final", Vector3(-hx + 0.02, 0, 1.6), 0.95, 90.0, Color(0.7, 0.66, 0.56), -88.0)
+				_box(root, Vector3(0.02, 2.2, 0.99), Vector3(-hx + 0.005, 1.1, 1.12), _mat(Color(0.16, 0.15, 0.13)), false)      # acilinca gorunen koridor karanligi
 			if loc == "r212":
-				_box(root, Vector3(0.3, 0.3, 0.3), Vector3(hx - 0.5, 0.15, z0 + 1.6), _mat(Color(0.5, 0.25, 0.15)))  # saksi
+				_prop(root, "potted_plant_02", Vector3(1.2, 0, z0 + 0.45), 0.0, 0.7, false)
 		"hhodasi":
-			_box(root, Vector3(2.2, 0.8, 1.0), Vector3(-1.0, 0.4, z0 + 1.6), wood)                    # masa
-			_box(root, Vector3(0.4, 0.4, 0.4), Vector3(-1.0, 1.0, z0 + 1.6), _mat(Color(0.12, 0.3, 0.12)), false) # bonsai
+			_prop(root, "metal_office_desk", Vector3(-1.0, 0, z0 + 1.6))
+			_prop(root, "painted_wooden_chair_01", Vector3(-1.0, 0, z0 + 0.75), 0.0, 1.0, false)
+			_prop(root, "potted_plant_02", Vector3(-0.2, 0.75, z0 + 1.5), 0.0, 0.35, false)      # bonsai (yer tutucu bitki)
+			_prop(root, "steel_frame_shelves_01", Vector3(-hx + 0.4, 0, -1.5), 90.0, 0.1)
 			_box(root, Vector3(1.4, 0.9, 0.04), Vector3(2.0, 1.7, z0 + 0.05), wood, false)             # cerceve
+			_box(root, Vector3(1.2, 0.7, 0.05), Vector3(2.0, 1.7, z0 + 0.06), _mat(Color(0.86, 0.82, 0.7)), false)
 		"k2":
-			for i in range(5):
-				_box(root, Vector3(0.9, 0.5, 1.9), Vector3(-hx + 1.0 + i * 1.9, 0.25, z1 - 1.6 if false else z0 + 1.2), _mat(Color(0.8, 0.86, 0.9)))
-				_box(root, Vector3(0.5, 0.35, 0.05), Vector3(-hx + 1.0 + i * 1.9, 1.4, z0 + 0.35), _mat(Color(0.1, 0.9, 0.5), 1.2), false)
+			_build_k2(root, d, wall_m)
+		"kosu":
+			_build_kosu(root, wall_m)
 		"mutfak":
-			_box(root, Vector3(2.4, 0.9, 0.8), Vector3(0, 0.45, z0 + 0.8), _mat(Color(0.7, 0.72, 0.72)))
+			_box(root, Vector3(2.4, 0.9, 0.8), Vector3(0, 0.45, z0 + 0.8), _surf(Color(0.7, 0.72, 0.72), "metal_plate", 0.6, 1.3))
+			_prop(root, "steel_frame_shelves_02", Vector3(-hx + 0.4, 0, -2.5), 90.0)
+			_prop(root, "industrial_storage_cart", Vector3(2.6, 0, -2.6), 20.0)
 		"terapi":
-			_box(root, Vector3(1.6, 0.4, 0.8), Vector3(-1.5, 0.2, z0 + 1.0), _mat(Color(0.4, 0.45, 0.5)))
+			_box(root, Vector3(1.6, 0.4, 0.8), Vector3(-1.5, 0.2, z0 + 1.0), _surf(Color(0.4, 0.45, 0.5), "painted_plaster_wall", 1.5, 1.2))
 			_box(root, Vector3(1.6, 1.6, 0.05), Vector3(2.0, 1.4, z0 + 0.05), _mat(Color(0.55, 0.7, 0.85), 0.8), false)  # balkon camı
+			_prop(root, "potted_plant_02", Vector3(3.3, 0, z0 + 0.6), 0.0, 0.7, false)
+			_prop(root, "painted_wooden_chair_01", Vector3(-0.2, 0, -2.6), 20.0, 1.0, false)
 		"nuray":
-			_box(root, Vector3(1.8, 0.8, 0.8), Vector3(-1.2, 0.4, z0 + 0.8), wood)
-			_box(root, Vector3(0.25, 0.4, 0.25), Vector3(2.5, 0.2, z0 + 0.6), _mat(Color(0.15, 0.4, 0.15)))  # kaktus
+			_prop(root, "metal_office_desk", Vector3(-1.2, 0, z0 + 0.9))
+			_prop(root, "potted_plant_02", Vector3(2.5, 0, z0 + 0.6), 0.0, 0.5, false)
+			_door(root, "nuray", Vector3(0.5, 0, z1 - 0.02), 1.0, 180.0, Color(0.5, 0.42, 0.36), -75.0)
 		"koridor":
 			for z in [-6.0, -2.0, 2.0, 6.0]:
 				_box(root, Vector3(0.9, 0.12, 0.3), Vector3(0, H - 0.1, z), _mat(Color(1, 1, 0.95), 1.0), false)
+			# boyasi farkli duvar ve icindeki gizli kapi (C1 3.3, 4.4; C3 11.2; C4 20.3)
+			_box(root, Vector3(0.03, 2.6, 5.0), Vector3(-1.49, 1.3, -6.0), _surf(Color(0.64, 0.68, 0.72), "painted_plaster_wall", 0.45, 1.3), false)
+			glow_door = Node3D.new()
+			root.add_child(glow_door)
+			_box(glow_door, Vector3(0.05, 2.15, 1.0), Vector3(-1.46, 1.075, -7.7), _mat(Color(0.94, 0.97, 1.0), 2.6), false)
+			var gl := OmniLight3D.new()
+			gl.position = Vector3(-1.0, 1.3, -7.7)
+			gl.omni_range = 6.0
+			gl.light_energy = 2.2
+			gl.light_color = Color(0.9, 0.95, 1.0)
+			glow_door.add_child(gl)
+			glow_door.visible = false
 		"giris":
-			_box(root, Vector3(4.0, 1.0, 0.8), Vector3(0, 0.5, z0 + 1.0), _mat(Color(0.6, 0.62, 0.64)))  # resepsiyon
-			_box(root, Vector3(1.6, 1.4, 3.0), Vector3(3.5, 0.7, z0 + 2.0), _mat(Color(0.9, 0.9, 0.9)))   # ambulans (ilkel)
+			_box(root, Vector3(4.0, 1.0, 0.8), Vector3(0, 0.5, z0 + 1.0), _surf(Color(0.5, 0.42, 0.34), "old_wooden_floor_01", 1.0, 1.7))  # resepsiyon
+			for x in [-4.2, -3.4]:
+				_prop(root, "painted_wooden_chair_01", Vector3(x, 0, -1.0), 90.0, 1.0, false)
 		"mezarlik":
-			var stone := _mat(Color(0.5, 0.5, 0.48))
+			for q in [Vector3(-2.5, 4.5, -2.0), Vector3(3.0, 4.5, -2.0)]:          # ay isigi: tas numaralari okunur
+				var ml := OmniLight3D.new()
+				ml.position = q
+				ml.omni_range = 9.0
+				ml.light_energy = 2.4
+				ml.light_color = Color(0.62, 0.72, 0.95)
+				root.add_child(ml)
+			# K-10..K-15 ve K-18..K-19 dekor; K-16 ile K-17 yan yana, tek tek (etkilesim noktalari da burada)
+			for i in range(10):
+				_stone(root, Vector3(-5.2 + i * 1.15, 0, -4.5 if i < 8 else -4.5), 10 + i)
 			for i in range(8):
-				var x := -4.5 + i * 1.3
-				if absf(x + 1.5) < 0.4 or absf(x - 1.5) < 0.4:
-					continue
-				_box(root, Vector3(0.4, 0.5, 0.12), Vector3(x, 0.25, -4.5), stone, false)
-				_text(root, "K-%d" % (10 + i), Vector3(x, 0.7, -4.5), 0.004, Color(0.8, 0.8, 0.75, 0.8))
-			_box(root, Vector3(0.5, 0.9, 0.5), Vector3(-hx + 0.6, 0.45, z1 - 1.0), _mat(Color(0.35, 0.4, 0.45)))  # ceşme
+				_stone(root, Vector3(-4.6 + i * 1.3, 0, -7.0), i + 2)
+			_prop(root, "potted_plant_02", Vector3(4.9, 0, -8.2), 0.0, 1.0, false)
+			_box(root, Vector3(0.6, 0.8, 0.6), Vector3(-5.3, 0.4, z1 - 1.0), _surf(Color(0.5, 0.52, 0.5), "concrete_floor_worn_001", 0.8, 1.4))  # cesme
+			_box(root, Vector3(0.05, 0.25, 0.05), Vector3(-5.3, 0.92, z1 - 1.0), _mat(Color(0.45, 0.45, 0.42)), false)
 		"kose":
-			_box(root, Vector3(2.0, 0.45, 0.7), Vector3(-1.5, 0.22, z0 + 1.0), _mat(Color(0.35, 0.3, 0.28)))  # bank
+			_box(root, Vector3(2.0, 0.45, 0.7), Vector3(-1.7, 0.22, z0 + 0.7), _surf(Color(0.35, 0.3, 0.28), "painted_plaster_wall", 1.5, 1.3))  # koltuk
+			_box(root, Vector3(2.0, 0.5, 0.15), Vector3(-1.7, 0.7, z0 + 0.42), _surf(Color(0.35, 0.3, 0.28), "painted_plaster_wall", 1.5, 1.3), false)
+			_prop(root, "metal_stool_01", Vector3(1.6, 0, z0 + 1.0), 0.0, 1.0, false)
 		"arsiv":
 			for i in range(5):
-				_box(root, Vector3(0.5, 2.2, 1.6), Vector3(-hx + 0.4, 1.1, -2.0 - i * 2.0), _mat(Color(0.28, 0.26, 0.22)), false)
+				_prop(root, "steel_frame_shelves_02", Vector3(-hx + 0.4, 0, -2.0 - i * 2.0), 90.0)
+		"cemal":
+			_prop(root, "metal_office_desk", Vector3(-0.8, 0, z0 + 1.2))
+		"istasyon":
+			_box(root, Vector3(3.2, 1.05, 0.6), Vector3(-1.0, 0.525, -2.4), _surf(Color(0.6, 0.62, 0.55), "painted_plaster_wall", 0.8, 1.3))     # banko
+			_prop(root, "medical_box", Vector3(2.8, 1.0, z0 + 0.35), 0.0, 1.0, false)
+			_box(root, Vector3(1.4, 1.0, 0.5), Vector3(2.8, 0.5, z0 + 0.35), _surf(Color(0.7, 0.72, 0.7), "metal_plate", 0.6, 1.3))
+			_prop(root, "painted_wooden_chair_01", Vector3(-1.0, 0, -3.5), 0.0, 1.0, false)
+			_clock(root, Vector3(0.6, 2.2, z0 + 0.03), 8, 0)
+		"kat2":
+			for q in [["209", -1.0, 1], ["212", -4.5, -1], ["214", -8.0, 1], ["216", -11.5, 1]]:
+				var sx: float = float(q[2]) * 1.58
+				_box(root, Vector3(0.05, 2.15, 0.95), Vector3(sx, 1.075, q[1]), _surf(Color(0.4, 0.34, 0.26), "old_wooden_floor_01", 0.9, 1.6), false)
+				var nl := _text(root, String(q[0]), Vector3(sx * 0.97, 1.75, q[1]), 0.004, Color(0.95, 0.93, 0.85), false)
+				nl.rotation_degrees.y = -90.0 * float(q[2])
+				nl.no_depth_test = false
+		"gunsalon":
+			for q in [[-2.2, -2.6], [2.3, -3.6]]:
+				_box(root, Vector3(1.4, 0.06, 0.9), Vector3(q[0], 0.72, q[1]), wood)
+				for lx in [-0.6, 0.6]:
+					for lz in [-0.35, 0.35]:
+						_box(root, Vector3(0.06, 0.7, 0.06), Vector3(q[0] + lx, 0.35, q[1] + lz), wood, false)
+			_prop(root, "painted_wooden_chair_01", Vector3(-2.2, 0, -3.5), 0.0, 1.0, false)
+			_prop(root, "painted_wooden_chair_01", Vector3(2.3, 0, -4.5), 0.0, 1.0, false)
+			_prop(root, "painted_wooden_chair_01", Vector3(-0.6, 0, -2.4), 90.0, 1.0, false)
+			_window(root, 2.3, z0)
+			_window(root, -2.2, z0)
+			_clock(root, Vector3(0.0, 2.2, z0 + 0.03), 9, 33)       # uc dakika ileri (C1 1.4)
+			_prop(root, "potted_plant_02", Vector3(4.4, 0, z0 + 0.6), 0.0, 0.8, false)
+		"yemekhane":
+			for tx in [-2.4, 2.4]:
+				_box(root, Vector3(2.6, 0.06, 0.9), Vector3(tx, 0.74, -2.5), _surf(Color(0.75, 0.72, 0.62), "metal_plate", 0.6, 1.3))
+				for lx in [-1.1, 1.1]:
+					_box(root, Vector3(0.07, 0.72, 0.6), Vector3(tx + lx, 0.36, -2.5), _mat(Color(0.35, 0.35, 0.35)), false)
+				for cx in [-0.8, 0.0, 0.8]:
+					_prop(root, "painted_wooden_chair_01", Vector3(tx + cx, 0, -3.3), 0.0, 1.0, false)
+			_box(root, Vector3(5.0, 1.0, 0.6), Vector3(0, 0.5, z0 + 0.7), _surf(Color(0.7, 0.72, 0.72), "metal_plate", 0.6, 1.3))
+			_prop(root, "industrial_storage_cart", Vector3(4.0, 0, -5.6), 90.0)
+		"bahce", "kapi":
+			var bark := _surf(Color(0.28, 0.22, 0.16), "old_wooden_floor_01", 0.8, 1.4)
+			_box(root, Vector3(0.45, 3.4, 0.45), Vector3(3.6, 1.7, -7.0), bark)
+			for q in [[3.6, 4.2, -7.0, 1.5], [2.7, 3.7, -6.6, 1.0], [4.5, 3.8, -7.3, 1.1], [3.7, 3.5, -6.0, 0.9]]:
+				var lf := MeshInstance3D.new()
+				var sm := SphereMesh.new()
+				sm.radius = q[3]
+				sm.height = q[3] * 1.6
+				lf.mesh = sm
+				lf.position = Vector3(q[0], q[1], q[2])
+				lf.material_override = _surf(Color(0.2, 0.26, 0.14), "worn_plaster_wall", 1.2, 1.3)
+				root.add_child(lf)
+			for lx in [-3.4, -2.6]:       # uzakta su deposu
+				_box(root, Vector3(0.12, 3.4, 0.12), Vector3(lx, 1.7, z0 - 6.0), _mat(Color(0.4, 0.42, 0.45)), false)
+			_box(root, Vector3(1.7, 1.0, 1.0), Vector3(-3.0, 3.9, z0 - 6.0), _mat(Color(0.45, 0.47, 0.5)), false)
+			_box(root, Vector3(0.8, 0.8, 0.8), Vector3(-1.5, 0.4, -7.5), _surf(Color(0.55, 0.55, 0.52), "concrete_floor_worn_001", 0.8, 1.4))   # cesme
+			_box(root, Vector3(2.0, 0.08, 0.5), Vector3(0.8, 0.45, -5.6), bark)      # bank
+			for lx in [0.0, 1.6]:
+				_box(root, Vector3(0.1, 0.42, 0.4), Vector3(lx, 0.21, -5.6), bark, false)
+			_prop(root, "korean_public_payphone_01", Vector3(-5.6, 0.95, -5.6), 0.0)
+			_box(root, Vector3(0.6, 0.95, 0.4), Vector3(-5.6, 0.475, -5.7), _surf(Color(0.4, 0.42, 0.42), "metal_plate", 0.6, 1.3))
+			if loc == "kapi":
+				for k in 15:
+					_box(root, Vector3(0.05, 2.4, 0.05), Vector3(-2.1 + k * 0.3, 1.2, z0 + 0.5), _mat(Color(0.12, 0.12, 0.13)), false)
+				_box(root, Vector3(4.6, 0.07, 0.07), Vector3(0, 2.35, z0 + 0.5), _mat(Color(0.12, 0.12, 0.13)), false)
+		"daire":
+			_prop(root, "metal_office_desk", Vector3(-1.2, 0, z0 + 0.8))
+			_prop(root, "painted_wooden_chair_01", Vector3(-1.2, 0, z0 + 1.7), 180.0, 1.0, false)
+			_box(root, Vector3(1.5, 1.2, 0.05), Vector3(1.6, 1.6, z0 + 0.04), _mat(Color(0.35, 0.42, 0.55), 0.7), false)     # sehir penceresi
+			for k in 9:
+				_box(root, Vector3(0.14, 0.2 + 0.13 * ((k * 5) % 4), 0.02), Vector3(1.0 + k * 0.15, 1.1 + 0.065 * ((k * 5) % 4), z0 + 0.08), _mat(Color(0.12, 0.13, 0.17)), false)
+			_bed(root, 2.7, 1.2, Color(0.45, 0.5, 0.56))
+			_box(root, Vector3(1.6, 0.9, 0.55), Vector3(-2.6, 0.45, 0.4), wood)      # mutfak tezgahi
+			_prop(root, "vintage_wooden_drawer_01", Vector3(3.0, 0, -2.2), -90.0, 1.0)
+		"ofis":
+			for i in range(3):
+				_prop(root, "steel_frame_shelves_01", Vector3(-hx + 0.4, 0, -1.0 - i * 2.0), 90.0, 0.1)
+			_prop(root, "metal_office_desk", Vector3(0.6, 0, -3.4))
+			_prop(root, "metal_office_desk", Vector3(2.8, 0, -1.2), 90.0)
+			_prop(root, "desk_lamp_arm_01", Vector3(1.1, 0.76, -3.5), 0.0, 1.0, false)
+		"zemin":
+			# 60 cm karolar: yemekhane kapisi (z=0) -> bahce kapisi (z=-33.6) tam 56 karo (C1 3.3)
+			var ln := _mat(Color(0.2, 0.21, 0.2))
+			for i in range(1, 56):
+				_box(root, Vector3(3.0, 0.004, 0.018), Vector3(0, 0.002, -0.6 * i), ln, false)
+			for x in [-0.9, -0.3, 0.3, 0.9]:
+				_box(root, Vector3(0.018, 0.004, 33.6), Vector3(x, 0.002, -16.8), ln, false)
+			_box(root, Vector3(0.03, 2.8, 9.6), Vector3(1.49, 1.4, -19.2), _surf(Color(0.62, 0.68, 0.74), "painted_plaster_wall", 0.45, 1.3), false)
+			for q in [["YEMEKHANE", 0.0, 180.0], ["BAHÇE KAPISI", -33.6, 0.0]]:
+				var zz: float = q[1]
+				_box(root, Vector3(1.0, 2.15, 0.05), Vector3(0, 1.075, zz + (0.02 if zz < -1.0 else -0.02)), wood, false)
+				var t := _text(root, q[0], Vector3(0, 2.35, zz + (0.05 if zz < -1.0 else -0.05)), 0.005, Color(0.95, 0.93, 0.85), false)
+				t.rotation_degrees.y = q[2]
+				t.no_depth_test = false
+			for q in [["ARŞİV", -12.6], ["DEPO", -26.0]]:
+				_box(root, Vector3(0.05, 2.15, 1.0), Vector3(1.48, 1.075, q[1]), wood, false)
+				var t2 := _text(root, q[0], Vector3(1.44, 2.35, q[1]), 0.005, Color(0.95, 0.93, 0.85), false)
+				t2.rotation_degrees.y = -90.0
+				t2.no_depth_test = false
+			_prop(root, "steel_frame_shelves_02", Vector3(-1.2, 0, -10.0), 90.0)
+			_box(root, Vector3(0.95, 2.6, 0.15), Vector3(-1.02, 1.3, -11.85), wall_m)        # dinleme sirasinda cekilinecek koseler
+		"merdiven":
+			for i in range(8):
+				_box(root, Vector3(2.0, 0.17 * (i + 1), 0.30), Vector3(1.4, 0.085 * (i + 1), -2.4 - i * 0.30), _surf(d["floor"], "concrete_floor_worn_001", 0.6, 1.9))
+			_box(root, Vector3(0.05, 2.15, 1.0), Vector3(-2.48, 1.075, -4.2), _surf(Color(0.45, 0.47, 0.42), "metal_plate", 0.7, 1.4), false)
+			var tl := _text(root, "3-B FİZİK TEDAVİ — KAPALI", Vector3(-2.44, 2.35, -4.2), 0.0035, Color(0.95, 0.93, 0.85), false)
+			tl.rotation_degrees.y = 90.0
+			tl.no_depth_test = false
+
+
+func _stone(root: Node3D, at: Vector3, n: int) -> void:
+	var m := _surf(Color(0.5, 0.5, 0.48), "concrete_floor_worn_001", 1.3, 1.5)
+	_box(root, Vector3(0.42, 0.5, 0.12), at + Vector3(0, 0.25, 0), m, false)
+	var top := MeshInstance3D.new()
+	var cm := CylinderMesh.new()
+	cm.top_radius = 0.21
+	cm.bottom_radius = 0.21
+	cm.height = 0.12
+	top.mesh = cm
+	top.rotation_degrees.x = 90.0
+	top.position = at + Vector3(0, 0.5, 0)
+	top.material_override = m
+	root.add_child(top)
+	var l := _text(root, "K-%d" % n, at + Vector3(0, 0.40, 0.064), 0.0022, Color(0.16, 0.16, 0.15), false)
+	l.no_depth_test = false
+	l.outline_size = 0
+	if n in [16, 17]:        # Defne'nin kursun kalem koprusu (C4 20.1)
+		for k in 7:
+			var a := PI * k / 6.0
+			_box(root, Vector3(0.022, 0.004, 0.002), at + Vector3(cos(a) * 0.06, 0.22 + sin(a) * 0.035, 0.062), _mat(Color(0.25, 0.25, 0.26)), false).rotation.z = a + PI * 0.5
+		_box(root, Vector3(0.17, 0.004, 0.002), at + Vector3(0, 0.255, 0.062), _mat(Color(0.25, 0.25, 0.26)), false)
+
+
+func stone_x(n: int) -> float:
+	return -5.2 + (n - 10) * 1.15
+
+
+func _build_k2(root: Node3D, d: Dictionary, wall_m: Material) -> void:
+	# C3 11.3: cam duvarli gozlem kogusu (5 yatak), kayit odasi, depo (SK-9 + kilitli "S-"), calisma masasi.
+	var steel := _surf(Color(0.62, 0.66, 0.68), "metal_plate", 0.6, 1.3)
+	var z0: float = d["z0"]
+	# kogus / depo on duvari z = -5; kogus kapisi x -0.4..0.8, depo kapisi x 3.0..4.1
+	_glass(root, Vector3(6.6, 2.2, 0.04), Vector3(-3.7, 1.55, -5.0))
+	_glass(root, Vector3(1.4, 2.2, 0.04), Vector3(1.5, 1.55, -5.0))
+	_box(root, Vector3(6.6, 0.45, 0.12), Vector3(-3.7, 0.225, -5.0), steel)
+	_box(root, Vector3(1.4, 0.45, 0.12), Vector3(1.5, 0.225, -5.0), steel)
+	_box(root, Vector3(9.2, 0.38, 0.12), Vector3(-2.4, 2.81, -5.0), steel, false)
+	for x in [-7.0, -4.8, -2.6, -0.4, 0.8, 2.2]:
+		_box(root, Vector3(0.06, 3.0, 0.1), Vector3(x, 1.5, -5.0), steel, false)
+	_box(root, Vector3(0.15, 3.0, 7.0), Vector3(2.3, 1.5, -8.5), wall_m)
+	_box(root, Vector3(0.7, 3.0, 0.15), Vector3(2.65, 1.5, -5.0), wall_m)
+	_box(root, Vector3(2.9, 3.0, 0.15), Vector3(5.55, 1.5, -5.0), wall_m)
+	_box(root, Vector3(1.1, 0.85, 0.15), Vector3(3.55, 2.575, -5.0), wall_m)
+	_door(root, "depo", Vector3(4.1, 0, -5.0), 1.08, 180.0, Color(0.55, 0.58, 0.6), -100.0)
+	# kayit odasi: hx tarafinda, kapisi z -0.6..0.6
+	_box(root, Vector3(0.15, 3.0, 2.4), Vector3(4.3, 1.5, -1.8), wall_m)
+	_box(root, Vector3(0.15, 3.0, 2.4), Vector3(4.3, 1.5, 1.8), wall_m)
+	_box(root, Vector3(0.15, 0.85, 1.2), Vector3(4.3, 2.575, 0.0), wall_m)
+	_box(root, Vector3(2.7, 3.0, 0.15), Vector3(5.65, 1.5, -3.0), wall_m)
+	for z in [-2.0, 1.6]:
+		_prop(root, "steel_frame_shelves_01", Vector3(6.5, 0, z), -90.0, 0.1)
+	for k in 10:                 # mavi etiketli klasorler
+		var kz := -2.6 + (k % 5) * 0.22
+		_box(root, Vector3(0.24, 0.3, 0.05), Vector3(6.45, 0.98 if k < 5 else 1.45, kz), _mat(Color(0.8, 0.78, 0.7)), false)
+		_box(root, Vector3(0.005, 0.07, 0.04), Vector3(6.325, 1.0 if k < 5 else 1.47, kz), _mat(Color(0.15, 0.35, 0.75)), false)
+	for i in range(5):
+		var x := -6.1 + i * 1.75
+		_bed(root, x, z0 + 1.35, Color(0.8, 0.86, 0.9))
+		_box(root, Vector3(0.46, 0.32, 0.06), Vector3(x + 0.66, 1.42, z0 + 0.4), _mat(Color(0.03, 0.05, 0.05)), false)
+		_box(root, Vector3(0.04, 1.3, 0.04), Vector3(x + 0.66, 0.65, z0 + 0.4), steel, false)
+		if i in [0, 2, 3]:
+			for k in 12:         # yesil nabiz cizgisi
+				var yy: float = 1.42 + ([0.0, 0.0, 0.02, 0.09, -0.05, 0.01][k % 6])
+				_box(root, Vector3(0.036, 0.008, 0.004), Vector3(x + 0.66 - 0.2 + k * 0.036, yy, z0 + 0.435), _mat(Color(0.2, 1.0, 0.5), 2.0), false)
+	var who := [["hasta_e", 0], ["hasta_k", 2], ["hasta_e", 3]]
+	for w in who:
+		var x := -6.1 + float(w[1]) * 1.75
+		var man := CharScript.new()
+		root.add_child(man)
+		if CharScript.has_model(CharScript.id_of(w[0])):
+			man.setup(CharScript.id_of(w[0]))
+		man.position = Vector3(x, 0.66, z0 + 2.12)
+		man.rotation = Vector3(deg_to_rad(90.0), PI, 0)
+		patients.append(man)
+		var bl := MeshInstance3D.new()       # battaniye
+		var cm := CapsuleMesh.new()
+		cm.radius = 0.42
+		cm.height = 1.55
+		bl.mesh = cm
+		bl.rotation_degrees.x = 90.0
+		bl.scale = Vector3(1.0, 1.0, 0.44)
+		bl.position = Vector3(x, 0.60, z0 + 1.72)
+		bl.material_override = _surf(Color(0.60, 0.70, 0.76), "painted_plaster_wall", 2.2, 1.2)
+		root.add_child(bl)
+		patients.append(bl)
+	# depo: sogutucu SK-9 ve kilitli S- dolabi
+	_box(root, Vector3(1.3, 2.0, 0.8), Vector3(5.9, 1.0, z0 + 0.6), _surf(Color(0.85, 0.88, 0.9), "metal_plate", 0.5, 1.2))
+	_box(root, Vector3(0.9, 1.9, 0.6), Vector3(4.3, 0.95, z0 + 0.5), _surf(Color(0.4, 0.44, 0.47), "metal_plate", 0.5, 1.3))
+	for q in [["SK-9", Vector3(5.9, 1.65, z0 + 1.02)], ["Ş—", Vector3(4.3, 1.6, z0 + 0.82)]]:
+		_text(root, q[0], q[1], 0.006, Color(0.1, 0.16, 0.3), false).no_depth_test = false
+	_prop(root, "cardboard_box_01", Vector3(3.0, 0, -9.6), 20.0, 1.0)
+	# calisma masasi
+	_prop(root, "metal_office_desk", Vector3(-5.6, 0, 0.6), 90.0)
+	_prop(root, "desk_lamp_arm_01", Vector3(-5.8, 0.76, 1.1), 90.0, 1.0, false)
+	_prop(root, "binder_notebook", Vector3(-5.45, 0.79, 0.6), 80.0, 0.6, false)          # Baris'in gunlugu
+	# giris: celik kapi
+	_box(root, Vector3(1.2, 2.2, 0.06), Vector3(0, 1.1, 2.97), steel, false)
+	var kt := _text(root, "K2 — YETKİLİ PERSONEL", Vector3(0, 2.4, 2.9), 0.0035, Color(0.9, 0.95, 1.0), false)
+	kt.rotation_degrees.y = 180.0
+	kt.no_depth_test = false
+	for q in [Vector3(-3.0, 2.6, -8.5), Vector3(4.8, 2.6, -8.5), Vector3(5.7, 2.6, 0.0)]:
+		var l := OmniLight3D.new()
+		l.position = q
+		l.omni_range = 6.0
+		l.light_energy = 0.8
+		l.light_color = d["light"]
+		root.add_child(l)
+
+
+## C4 16.6: ana koridor A (x -1.5..1.5), paralel yan koridor B (x 5..8), baglantilar z -4..-6.5, -14..-16.5, -22..-24.5.
+## Iki kanatli iki kapi acik durur, set_door(.., true) onlari KAPATIR: a (A, z -9), b (B, z -18.5). Oda 216, a kapisini dolanan kestirme (iki kapili). K2 kapisi A'nin sonunda.
+func _build_kosu(root: Node3D, wall_m: Material) -> void:
+	var w := func(x0: float, x1: float, za: float, zb: float) -> void:
+		_box(root, Vector3(absf(x1 - x0), 3.0, absf(zb - za)), Vector3((x0 + x1) * 0.5, 1.5, (za + zb) * 0.5), wall_m)
+	w.call(1.5, 5.0, 3.0, -4.0)              # A ile B arasindaki dolu bloklar
+	w.call(1.5, 5.0, -6.5, -14.0)
+	w.call(1.5, 5.0, -16.5, -22.0)
+	w.call(1.5, 5.0, -24.5, -30.0)
+	w.call(5.0, 8.2, 3.0, -4.0)
+	w.call(5.0, 8.2, -24.5, -30.0)
+	w.call(-8.2, -1.5, 3.0, -6.6)            # bati: 216'nin guneyi ve kuzeyi
+	w.call(-8.2, -1.5, -12.6, -30.0)
+	w.call(-8.2, -5.6, -6.6, -12.6)
+	w.call(-1.7, -1.5, -6.6, -7.0)           # 216 on duvari: kapilar z -7..-8 ve -11.2..-12.2
+	w.call(-1.7, -1.5, -8.0, -11.2)
+	w.call(-1.7, -1.5, -12.2, -12.6)
+	for z in [-7.5, -11.7]:
+		_box(root, Vector3(0.2, 0.85, 1.0), Vector3(-1.6, 2.575, z), wall_m)
+	_door(root, "216a", Vector3(-1.6, 0, -7.0), 1.0, 90.0, Color(0.42, 0.36, 0.28), 95.0)
+	_door(root, "216b", Vector3(-1.6, 0, -12.2), 1.0, -90.0, Color(0.42, 0.36, 0.28), -95.0)
+	_bed(root, -4.9, -11.3)
+	_box(root, Vector3(1.0, 0.7, 0.5), Vector3(-4.9, 0.35, -7.0), _surf(Color(0.35, 0.24, 0.16), "old_wooden_floor_01", 1.2, 1.6))
+	for q in [["a1", Vector3(-1.46, 0, -9.0), 90.0, 1.48, -90.0], ["a2", Vector3(1.46, 0, -9.0), 90.0, 1.48, 90.0], ["b1", Vector3(5.04, 0, -18.5), 90.0, 1.58, -90.0], ["b2", Vector3(8.16, 0, -18.5), 90.0, 1.58, 90.0]]:
+		_door(root, q[0], q[1], q[3], q[2], Color(0.5, 0.2, 0.17), q[4])
+	for q in [["216", Vector3(-1.48, 2.3, -7.5), 90.0], ["K2 — YETKİLİ PERSONEL", Vector3(0, 2.4, -29.9), 0.0]]:
+		var l := _text(root, q[0], q[1], 0.0045, Color(0.95, 0.95, 0.9), false)
+		l.rotation_degrees.y = q[2]
+		l.no_depth_test = false
+	_box(root, Vector3(1.3, 2.2, 0.08), Vector3(0, 1.1, -29.95), _surf(Color(0.62, 0.66, 0.68), "metal_plate", 0.6, 1.3), false)
+	for q in [Vector3(6.6, 2.6, -7), Vector3(6.6, 2.6, -15), Vector3(6.6, 2.6, -22), Vector3(-3.6, 2.6, -9.6)]:
+		var l2 := OmniLight3D.new()
+		l2.position = q
+		l2.omni_range = 8.0
+		l2.light_energy = 0.8
+		root.add_child(l2)
+	_prop(root, "wheelchair_01", Vector3(7.6, 0, -11.0), 40.0)
+	_prop(root, "industrial_storage_cart", Vector3(1.0, 0, -19.0), 90.0)
+
+
+func _process(_dt: float) -> void:
+	# yalnizca oyuncuya (ya da dis kameraya) yakin oda cizilir
+	var cam := get_viewport().get_camera_3d()
+	if cam == null:
+		return
+	for loc in rooms:
+		var r: Node3D = rooms[loc]
+		r.visible = absf(cam.global_position.x - r.global_position.x) < 20.0
 
 
 # ---------------------------------------------------------------- etkilesim noktalari
@@ -212,6 +677,10 @@ func load_stage(spots: Array) -> void:
 		pn.queue_free()
 	phone_nodes = []
 	spots_data = spots
+	reset_doors()
+	glow_door.visible = false
+	for loc in LOCS:
+		set_night(loc, false)
 	for i in range(spots.size()):
 		var sp: Dictionary = spots[i]
 		var loc: String = sp["loc"]
@@ -237,7 +706,26 @@ func load_stage(spots: Array) -> void:
 		mesh.mesh = bm
 		mesh.material_override = _mat(col, 0.9)
 		body.add_child(mesh)
-		var lab := _text(body, String(sp["t"]), Vector3(0, 0.55, 0), 0.0045, Color(1, 0.97, 0.85))
+		if sp.has("obj"):            # kutu yerine gercek nesne; renkli isaret kucuk kalir
+			var ob: Array = sp["obj"]
+			var on: Node3D = model(String(ob[0]))
+			if on != null:
+				on.position = Vector3(0, float(ob[1]), 0)
+				on.rotation_degrees.y = float(ob[2])
+				on.scale = Vector3.ONE * float(ob[3])
+				body.add_child(on)
+		if sp.has("obj") or sp.get("small", false) or sp.get("head", false):
+			bm.size = Vector3(0.07, 0.07, 0.07)
+			mesh.position.y = 0.34
+		if sp.has("size"):
+			var sz: Array = sp["size"]
+			bs.size = Vector3(float(sz[0]), float(sz[1]), float(sz[2]))
+		var lab := _text(body, String(sp["t"]), Vector3(0, 0.55, 0), 0.0032, Color(1, 0.97, 0.85))
+		if sp.get("head", false):    # bir kisinin ustunde: isaret bas hizasinin ustunde
+			mesh.position.y = 0.80
+			lab.position.y = 0.98
+		lab.no_depth_test = false
+		lab.visibility_range_end = 7.0
 		var solids: Array = _add_people(body, sp["who"], bs, mesh, lab) if sp.has("who") else []
 		add_child(body)
 		spot_nodes.append({"body": body, "mesh": mesh, "label": lab, "col": col, "solids": solids})
@@ -253,7 +741,7 @@ func _add_people(body: StaticBody3D, who: Array, bs: BoxShape3D, mesh: MeshInsta
 		var at: Vector3 = origin + Vector3(float(w[1]), 0.0, float(w[2])) - body.position
 		var man := CharScript.new()
 		body.add_child(man)
-		man.setup(int(w[0]))
+		man.setup(CharScript.id_of(w[0]))
 		man.talking = String(w[4]) == "talk"
 		man.position = at.rotated(Vector3.UP, -body.rotation.y)
 		man.rotation.y = deg_to_rad(float(w[3])) - body.rotation.y
@@ -293,31 +781,128 @@ func set_done(i: int, done: bool) -> void:
 	m.emission = c
 
 
-func show_phone(locs: Array, v: bool) -> void:
+func show_phone(locs: Array, v: bool, role: int = 0, spec: Dictionary = {}) -> void:
 	for pn in phone_nodes:
 		pn.queue_free()
 	phone_nodes = []
 	if not v:
 		return
-	for loc in locs:
+	var seen: Array = []
+	for r in locs.size():
+		var loc: String = locs[r]
+		if loc in seen or (r in spec.get("mobile", [])):        # cep telefonuyla konusan rolun yaninda duvar telefonu yok
+			continue
+		seen.append(loc)
 		var d: Dictionary = LOCS[loc]
-		var pp: Vector3 = d.get("ph", Vector3(0.0, 1.25, float(d["z0"]) + 0.6))
 		var body := StaticBody3D.new()
 		body.collision_layer = 2
 		body.collision_mask = 0
-		body.position = origin_of(loc) + pp
+		body.position = origin_of(loc) + d.get("ph", Vector3(0.0, 1.25, float(d["z0"]) + 0.1))
+		body.rotation_degrees.y = float(d.get("phr", 0.0))
 		body.set_meta("id", "phone")
 		var cs := CollisionShape3D.new()
 		var bs := BoxShape3D.new()
-		bs.size = Vector3(0.6, 0.6, 0.4)
+		bs.size = Vector3(0.7, 1.0, 0.6)
 		cs.shape = bs
+		cs.position.z = 0.2
 		body.add_child(cs)
-		var mesh := MeshInstance3D.new()
-		var bm := BoxMesh.new()
-		bm.size = Vector3(0.22, 0.3, 0.1)
-		mesh.mesh = bm
-		mesh.material_override = _mat(Color(0.2, 0.9, 0.7), 1.2)
-		body.add_child(mesh)
-		_text(body, "TELEFON (Hat)", Vector3(0, 0.45, 0), 0.0045, Color(0.6, 1.0, 0.85))
+		if d.get("phm", "") != "box":
+			var ph: Node3D = model("duvar_telefonu")
+			body.add_child(ph)
+			var gone: bool = role == 1 and loc != "mezarlik"      # Yil 1: telefon sokulmus, yalnizca kesik kablo ve priz (C2 8.6)
+			for c in ph.find_children("*", "MeshInstance3D", true, false):
+				if gone:
+					c.visible = c.name.contains("Kesik")
+				elif c.name.contains("Kesik"):
+					c.visible = false
+		body.set_meta("loc", loc)
 		add_child(body)
 		phone_nodes.append(body)
+
+
+## Sahne icindeki E noktasi (scene.gd "act"): isinla vurulur, kucuk isikli kup; istenirse ustunde bir nesne.
+func act_body(id: String, at: Vector3, ob: Array = []) -> StaticBody3D:
+	var body := StaticBody3D.new()
+	body.collision_layer = 2
+	body.collision_mask = 0
+	body.set_meta("id", "sact:" + id)
+	var cs := CollisionShape3D.new()
+	var bs := BoxShape3D.new()
+	bs.size = Vector3(0.45, 0.6, 0.45)
+	cs.shape = bs
+	body.add_child(cs)
+	_box(body, Vector3(0.07, 0.07, 0.07), Vector3(0, 0.12, 0), _mat(Color(0.95, 0.8, 0.35), 1.2), false)
+	if not ob.is_empty():
+		var on := model(String(ob[0]))
+		on.position.y = float(ob[1])
+		on.scale = Vector3.ONE * float(ob[2])
+		body.add_child(on)
+	add_child(body)
+	body.global_position = at
+	return body
+
+
+# ---------------------------------------------------------------- kisiler (sahne motoru)
+## "actors": [{"id": "nuray", "role": -1|0|1, "ph": .., "if": [..], "posts": [[yer, x, z, yon, "idle|talk|sit", [kosullar]], ...]}]
+## Kosulu tutan ilk "post" kisinin yeridir; hicbiri tutmuyorsa kisi gorunmez.
+func load_actors(list: Array) -> void:
+	for id in actors:
+		(actors[id]["node"] as Node3D).queue_free()
+	actors = {}
+	for a in list:
+		var man := CharScript.new()
+		add_child(man)
+		man.setup(CharScript.id_of(String(a.get("c", a["id"]))))
+		var sb := StaticBody3D.new()
+		var cs := CollisionShape3D.new()
+		var cap := CapsuleShape3D.new()
+		cap.radius = 0.22
+		cap.height = 1.7
+		cs.shape = cap
+		cs.position = Vector3(0, 0.85, 0)
+		sb.add_child(cs)
+		man.add_child(sb)
+		actors[String(a["id"])] = {"node": man, "d": a, "loc": "", "solid": sb, "post": []}
+		show_actor(String(a["id"]), false)
+
+
+func post_actor(id: String, p: Array) -> void:
+	var e: Dictionary = actors[id]
+	if e["post"] == p and e["loc"] == String(p[0]):
+		return
+	e["post"] = p
+	place_actor(id, String(p[0]), float(p[1]), float(p[2]), float(p[3]))
+	set_clip(id, String(p[4]))
+	(e["node"] as Node3D).snap_pose()
+
+
+## Gece: odanin isiklari kisilir (veri: "night" vurusu); load_stage hepsini geri acar.
+func set_night(loc: String, v: bool) -> void:
+	for l in rooms[loc].find_children("*", "OmniLight3D", true, false):
+		if not l.has_meta("e0"):
+			l.set_meta("e0", l.light_energy)
+			l.set_meta("c0", l.light_color)
+		l.light_energy = float(l.get_meta("e0")) * (0.30 if v else 1.0)
+		l.light_color = Color(0.62, 0.72, 1.0) if v else l.get_meta("c0")
+
+
+func place_actor(id: String, loc: String, x: float, z: float, yaw: float) -> void:
+	var e: Dictionary = actors[id]
+	var m: Node3D = e["node"]
+	e["loc"] = loc
+	m.position = origin_of(loc) + Vector3(x, 0, z)
+	m.rotation = Vector3(0, deg_to_rad(yaw), 0)
+	m.walking = false
+
+
+func set_clip(id: String, clip: String) -> void:
+	var m: Node3D = actors[id]["node"]
+	m.seated = clip == "sit"
+	m.talking = clip == "talk"
+	m.position.y = CharScript.SEAT_Y if m.seated else 0.0
+
+
+func show_actor(id: String, v: bool) -> void:
+	var e: Dictionary = actors[id]
+	(e["node"] as Node3D).visible = v
+	(e["solid"] as StaticBody3D).collision_layer = 1 if v and not (e["node"] as Node3D).walking else 0

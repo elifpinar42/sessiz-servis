@@ -162,10 +162,62 @@ Toplam: 14 karakterden **5**, 80 objeden **9** modellendi (`docs/VARLIK_MANIFEST
 - Yüz ifadesi, göz kırpma, dudak hareketi, saç/giysi fiziği yok. Saç kart tabanlıdır, yakında kenarlar seçilir.
 - Bölüm 10–20 odaları hâlâ ilkel geometridir; kişilerin üstündeki etiket ve renkli görev işareti duruyor.
 - Yangın talimatının maddeleri oyun için yazıldı; kaynak belgede yoktur. Nuray ve Barış'ın 9C'de aralıktan **görünmesi** de bir sahneleme kararıdır; kaynak yalnızca duyulduklarını söyler.
-- `assets/models/wall_clock` artık kullanılmıyor, depoda bırakıldı.
+- `assets/models/wall_clock` artık kullanılmıyor, depoda bırakıldı. (Sonraki güncellemede silindi.)
 
 **TEST** (Godot 4.8.stable, Windows, aynı bilgisayar)
 - İçe aktarma: hatasız. `--autotest --autotest-all` (9A → Final): geçti. Pencereli görüntü testleri: geçti.
 - İki süreçli ENet ve sunucu + iki istemcili lobi testi (9A, 127.0.0.1): geçti.
 - Göz hizasından etkileşim ışını denetimi: saat, pano, mektup dolabı, çekmece, iki kart, personel kapısı ve kişilerin bulunduğu odalardaki noktalar doğru nesneye gidiyor.
 - Denenmedi: fareyle elle oynanış, gerçek LAN/internet, dışa aktarılmış `.exe`, düşük donanımda başarım, 9B ve sonrasının iki süreçli ağ testi.
+
+---
+
+## GÜNCELLEME — Denetim düzeltmeleri (`feature/realistic-3d-assets`, Godot 4.8)
+
+**DÜZELDİ**
+- **Nuray'ın forması**: polo gömleğin etek ucu aşağı çekilince eski yırtmaçlar katlanıyor, ön ceplerin bir parçası da sırta yapışıyordu. Belden aşağısı temiz yüzey olarak yeniden kuruldu (`tools/3d/build_character.py` `new_skirt`), cepler önde.
+- **9C**: Nuray ile Barış yalnızca gündüz (Faz 1) görünür ve konuşur. Gece Hat'ında kapı kapalı, oda boş, "dinle" noktası kapalı (`level.gd` `staff_talk`).
+- **PERSONEL** yazısı kapı kanadına bağlı; kapıyla döner.
+- **Etkileşim yazıları**: Türkçe bilmeyen `capitalize()`/`to_upper()` yerine `scripts/tr_text.gd` ("Barış", "K2 Kapısı").
+- **Final**: Görevli ve Hemşire konuşurken kadrajda, yüzleri kameraya dönük. İkisi de hâlâ yüz hatları olmayan **geçici manken**.
+- **Arka tahta** (9B): "çek" deyince tahta gerçekten öne devrilir, mektup ardında görünür, sonra okunur. Tahta basit kutu geometrisidir; `OBJ_DOLAP_ARKA_TAHTA` modeli hâlâ YOK.
+- **Karo duvar** artık 9A ve 9C'de de var; sayı etiketleri yalnızca 9B'de.
+- Yangın panosu: "elektrik vanası" hatası düzeltildi ("Elektriği kesin, oksijen vanasını kapatın.").
+- Kullanılmayan `assets/models/wall_clock` silindi (`LICENSES.md` güncellendi; varlık manifestinde zaten yoktu).
+
+**BİLİNÇLİ TERCİHLER**
+- 9C'de Nuray ile Barış aralıktan **görünür**; kaynak (C2 9C) yalnızca duyulduklarını söyler. Sahneleme tercihidir.
+- Pano maddeleri **oyun için yazılmıştır**, kaynak belgede yoktur. Pano 40×60 cm dikeydir; referans önerisi 60×40 cm yatay tahliye planıdır. Kaynak "talimat panosu" dediği ve dikey boy arkadaki izleri örttüğü için dikey bırakıldı.
+- Not-1 imzası "— Sıla" (karar D12: Veyra → Sıla). `Belgeler/C2_Ana_Senaryo_Bolum_05-10.md` satır 463'te eski "— V." duruyor; `Belgeler/` salt okunur olduğu için değiştirilmedi.
+
+**TEST** — `powershell -File tools\run_tests.ps1` (geçici kopyada çalışır; depoya yazmaz)
+- Çıkış kodu: 0 = hepsi geçti, 1 = kontrol kaldı ya da betik/motor hatası, 2 = zaman aşımı. "OK" yalnızca hepsi geçince yazılır. `--autotest-fail` kasıtlı hatayla bunu sınar.
+- `--autotest --autotest-all` (9A → Final; `--autotest-part=1-4` gibi bölünebilir), `--autotest-shots`, `--autotest-shots2`, `--autotest-input` (gerçek tuş/fare olayları, pencere ister).
+- Ekransız testteki yürüme yalnızca hareket fiziğini sınar; fare kilidi koşulu atlanır. Gerçek girdi testi `--autotest-input`'tur.
+- **İki oyunculu testler (`--autotest-host/client`, `--lobby`) yalnızca 9A'yı kapsar.** 9B–20 iki oyunculu olarak denenmedi.
+- Denenmedi: bir insanın baştan sona oynaması, gerçek LAN/internet, dışa aktarılmış `.exe`, düşük donanım.
+
+---
+
+## GÜNCELLEME — Oynanabilir hikâye: Bölüm 1–20 + Final (`feature/realistic-3d-assets`, Godot 4.8)
+
+Ayrıntı ve kaynak farkları: `docs/SENARYO_ESLEME.md`. **Üstteki eski "YOK" satırlarından karakter modelleri, geçici manken, Bölüm 1–8 ve yürüyen karakterlerle ilgili olanlar artık geçersizdir.**
+
+**VAR**
+- **Bölüm 1–8** eklendi (`data/stages_early.json`, 47 sahne). Dosya `tools/make_story.py` ile kaynaktan üretilir; elle düzenlemeyin.
+- **Sahne motoru** (`scripts/scene.gd`): kişiler yürür, oyuncu yaklaşır, saklanır, bir şeye basar; kaybederse sahne yeniden başlar.
+- Bölüm 10–19 konuşmaları metin penceresi yerine sahnede geçer. 11.3, 16.6, 20.2–20.4 ve Final yeniden sahnelendi.
+- 17 yeni karakter modeli. Final'de manken yok.
+- Akış düzeltmeleri: sıra kilitleri (11, 16, 17, 19), mezar taşı numaraları ve tek telefon (20), kayıt odasını kapatan on kat büyük raf, ters duran sandalyeler, aramadan sonra ekranda kalan telefon paneli.
+
+**EKSİK**
+- 71 objenin gerçek modeli yok; odalar basit geometridir, etiketler ve renkli görev işaretleri duruyor.
+- Eş bağlantısı: 5 sn sessizlikte ekranda uyarı, 20 sn'de kopma; yaklaşık 12 sn'lik donma bağlantıyı koparmaz. Kopan eş yeniden katılabilir ama oyun Bölüm 1'den başlar.
+- 19.3'te hastaların sedyeye alınması yalnızca yazıyla anlatılır. 18.4'te hastalar görünür biçimde uyanır; ampulün içirilmesi ve monitör ritmi yazıdır. Yüz ifadesi ve dudak hareketi yok.
+
+**TEST** — `powershell -File tools\run_tests.ps1` (geçici kopyada)
+- `play`: bot bütün bölümleri yürüyerek ve E ile oynar; ışınlanmaz, ilerleme durumunu doğrudan yazmaz. Kilitli olması gereken her şeyi de dener. Ardından replikler kaynakla karşılaştırılır.
+- `late`: 2, 8, 11, 16'da kaybetme ve yeniden başlama. `keys`: Bölüm 1 ve 9A gerçek W/E tuş olaylarıyla.
+- Eski `--autotest-all` ve durum atlatan bölüm testleri kaldırıldı.
+- `netplay`: iki ayrı işlem, her biri yalnızca kendi rolünü oynar; Bölüm 1–20 + Final, aynı bilgisayarda (127.0.0.1), doğrudan bağlantı. Lobi sunucusu üzerinden yalnızca 9A denendi.
+- Test edilmedi: gerçek LAN/internet, dışa aktarılmış `.exe`, düşük donanım, bir insanın baştan sona oynaması.

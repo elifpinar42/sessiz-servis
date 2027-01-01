@@ -2,7 +2,7 @@
 
 `tools/make_manifest.py` tarafından üretilir; elle düzenlemeyin. Makinece okunur hali: `varlik_manifesti.json`.
 
-- **Karakter:** 14 referans, **5** modeli oyunda.
+- **Karakter:** 14 referans, **14** modeli oyunda.
 - **Obje:** 80 referans, **9** modeli oyunda. 40 objenin referans görseli yok (yalnızca `object.md`).
 - "Model: YOK" olan hiçbir varlık üretilmedi. Hedef yol, model yapıldığında konacağı yerdir.
 - Referans görselleri 3B model değildir ve depoya kopyalanmadı.
@@ -25,25 +25,58 @@ Referans klasörleri eski adları taşır. Klasör kimliği korunur, oyunda ve d
 | Kimlik | Nerede | Üçgen | Boyut | Animasyon | Referanstan sapma |
 |---|---|---|---|---|---|
 | `CHR_ALP` | Açılış planı, Hat planı, çağrı portresi, Final (oturan) | 86.612 | 5.65 MB | idle, walk, phone, sit | Yüz ifadesi/göz kırpma yok; ceketin alt cepleri referansta yok |
+| `CHR_AYSEL` | Bölüm 2, 3, 4, 8, 14, 16, 18, 19, 20 | 101.280 | 6.21 MB | idle, walk, talk, sit | Yüz, saç ve kıyafet üretim tercihidir; referans görsellerle karşılaştırılmadı. Yüz ifadesi/göz kırpma yok |
+| `CHR_CEMAL` | Bölüm 3, 17, 19 | 88.562 | 6.09 MB | idle, walk, talk, sit | Yüz, saç ve kıyafet üretim tercihidir; referans görsellerle karşılaştırılmadı. Yüz ifadesi/göz kırpma yok |
+| `CHR_DEFNE` | Bölüm 1 | 95.884 | 6.27 MB | idle, walk, talk, sit | Yüz, saç ve kıyafet üretim tercihidir; referans görsellerle karşılaştırılmadı. Yüz ifadesi/göz kırpma yok |
+| `CHR_ECE_KARAMAN` | Bölüm 1, 3, 10, 16, 19 | 96.878 | 6.22 MB | idle, walk, talk, sit | Yüz, saç ve kıyafet üretim tercihidir; referans görsellerle karşılaştırılmadı. Yüz ifadesi/göz kırpma yok |
+| `CHR_GUL` | Bölüm 7 | 96.752 | 6.18 MB | idle, walk, talk, sit | Yüz, saç ve kıyafet üretim tercihidir; referans görsellerle karşılaştırılmadı. Yüz ifadesi/göz kırpma yok |
+| `CHR_HALUK_ERENSOY` | Bölüm 8, 14, 17, 19 | 89.464 | 6.14 MB | idle, walk, talk, sit | Yüz, saç ve kıyafet üretim tercihidir; referans görsellerle karşılaştırılmadı. Yüz ifadesi/göz kırpma yok |
+| `CHR_NEHIR` | Bölüm 1, 2, 3, 4, 19 | 96.724 | 6.20 MB | idle, walk, talk, sit | Yüz, saç ve kıyafet üretim tercihidir; referans görsellerle karşılaştırılmadı. Yüz ifadesi/göz kırpma yok |
+| `CHR_ORHAN` | Bölüm 1, 2, 4, 5, 8, 19 | 88.174 | 6.26 MB | idle, walk, talk, sit | Yüz, saç ve kıyafet üretim tercihidir; referans görsellerle karşılaştırılmadı. Yüz ifadesi/göz kırpma yok |
+| `CHR_RIFAT` | Bölüm 7, 16, 19 | 92.065 | 5.68 MB | idle, walk, talk, sit | Yüz, saç ve kıyafet üretim tercihidir; referans görsellerle karşılaştırılmadı. Yüz ifadesi/göz kırpma yok |
 | `CHR_SILA` | Açılış planı, Hat planı, çağrı portresi (tüm bölümler) | 96.746 | 6.41 MB | idle, walk, phone, sit | Yüz ifadesi/göz kırpma yok; birinci şahıs bedeni yok |
 | `OBJ_DOLAP_PLAKA_3DUGME` | 9A dolabı: gövde, menteşeli kapak, 3 ayrı düğme; Yıl 1'de △ ve — aşınmış | 11.508 | 1.14 MB | – | – |
 | `OBJ_DUVAR_TELEFONU_KOSE` | Arşivdeki Hat noktası (tüm Hat sahneleri) + eldeki ahize | 13.558 | 0.68 MB | – | Referans hemşire köşesi telefonudur; aynı model arşivde kullanılıyor |
 | `OBJ_KAGIT_SEMBOL` | 9A ipucu, arşiv masası (Yıl 1) | 504 | 0.24 MB | – | Referans kâğıda oyundaki şiir satırları eklendi |
 | `OBJ_SERVIS_CIZELGE` | 9A ödülü, dolap rafı (Yıl 1) | 1.116 | 0.47 MB | – | – |
 | `OBJ_ANAHTAR_216` | 9B, saatin arkasındaki kanca (Yıl 0) | 3.180 | 0.26 MB | – | Oyunda 1,5 kat ölçekli; 214/216 yazılı künye oyun metninden eklendi |
-| `CHR_BARIS` | 9C personel kapısı aralığı (Yıl 0); Bölüm 12, 16, 18 (K2), 19 (giriş, K2) | 113.649 | 7.04 MB | idle, walk, talk | Yüz ifadesi/göz kırpma yok; ayakkabı aşınması hafif; kimlik kartında okunur yazı yok |
-| `CHR_NURAY_DEMIRTAS` | 9C personel kapısı aralığı (Yıl 0); Bölüm 16 (oda, K2 kapısı), 19 (K2), 20 (telefon başı) | 103.730 | 6.53 MB | idle, walk, talk | Yüz ifadesi/göz kırpma yok; şakaklardaki kırlar referanstan daha az belirgin; kimlik kartında okunur yazı yok |
-| `CHR_ZEKI` | Bölüm 10 (arşiv), 19 (hastane girişi) | 90.024 | 6.70 MB | idle, walk, talk | Yüz ifadesi/göz kırpma yok; saç referanstan biraz daha gür ve gri; kemer yeleğin altında kalıyor; kimlik kartında okunur yazı yok |
-| `OBJ_NOT1` | 9B, Oda 214 dolabı (Yıl 1); arka tahta açılınca belirir | 1.728 | 0.60 MB | – | İmza oyun metnindeki gibi "— Sıla" (referansta V.) |
+| `CHR_BARIS` | 9C personel kapısı aralığı (Yıl 0); Bölüm 11 (K2), 12, 16, 18 (K2), 19 (giriş, K2) | 113.649 | 7.04 MB | idle, walk, talk | Yüz ifadesi/göz kırpma yok; ayakkabı aşınması hafif; kimlik kartında okunur yazı yok |
+| `CHR_NURAY_DEMIRTAS` | 9C personel kapısı aralığı (Yıl 0); Bölüm 1–4, 7, 8, 10, 13, 16, 19, 20 | 102.646 | 6.49 MB | idle, walk, talk | Yüz ifadesi/göz kırpma yok; şakaklardaki kırlar referanstan daha az belirgin; kimlik kartında okunur yazı yok |
+| `CHR_ZEKI` | Bölüm 2, 10 (arşiv), 19 (hastane girişi) | 90.024 | 6.70 MB | idle, walk, talk | Yüz ifadesi/göz kırpma yok; saç referanstan biraz daha gür ve gri; kemer yeleğin altında kalıyor; kimlik kartında okunur yazı yok |
+| `OBJ_NOT1` | 9B, Oda 214 dolabı (Yıl 1); arka tahta öne devrilince ardında görünür | 1.728 | 0.60 MB | – | İmza "— Sıla": D12 kararı (Veyra → Sıla). C2:463 ve referansta eski kısaltma "V." duruyor |
 | `OBJ_DUVAR_SAATI_HEMSIRE` | 9B, hemşire istasyonu duvarı (Yıl 0); kayınca kanca ve anahtar görünür. Yıl 0 koridorunda 9A ve 9C'de de asılı | 5.692 | 0.46 MB | – | Akrep/yelkovan sabit (çalışmaz) |
 | `OBJ_INDEKS_SS0417` | 9C, arşiv indeks çekmecesi (Yıl 1); SS-0417 ve çeldirici SS-0471 ayrı kartlar, seçilince döner | 2.124 | 0.73 MB | – | Ön yüzde yalnızca numara var: ayrıntı, bulmaca önceden çözülmesin diye arka yüzde |
-| `OBJ_YANGIN_TALIMAT_PANOSU` | 9B, aynı kanca (Yıl 1); kayınca bant izi ve ok görünür | 1.920 | 0.92 MB | – | Talimat maddeleri oyun için yazıldı; kaynak belgede madde metni yok |
+| `OBJ_YANGIN_TALIMAT_PANOSU` | 9B, aynı kanca (Yıl 1); kayınca bant izi ve ok görünür | 1.920 | 0.92 MB | – | OYUN İÇİN YAZILMIŞ METİN: kaynak belgede madde metni yok. Boyut 40×60 cm dikey; referans önerisi 60×40 cm yatay tahliye planı. Dikey bırakıldı: C2 9B 'talimat panosu' diyor ve 60 cm boy kancayı, bant izini, oku ve gizli karonun yarısından fazlasını örtüyor |
+
+## Referans klasörü olmayan karakter modelleri
+
+Görünüşleri üretim tercihidir.
+
+| Dosya | Kim | Üçgen | Boyut |
+|---|---|---|---|
+| `assets/characters/hatice.glb` | Hatice | 100.104 | 6.17 MB |
+| `assets/characters/meltem.glb` | Meltem | 101.112 | 6.24 MB |
+| `assets/characters/tuna.glb` | Tuna; ayrıca Bölüm 19'daki Denetçi | 94.157 | 6.01 MB |
+| `assets/characters/gorevli.glb` | Final Görevlisi; ayrıca Bölüm 19'daki Doktor | 89.981 | 5.84 MB |
+| `assets/characters/hemsire.glb` | Final Hemşiresi | 103.370 | 6.43 MB |
+| `assets/characters/alp_hasta.glb` | Final: Alp, hastane kıyafeti ve bileklik | 93.529 | 6.25 MB |
+| `assets/characters/hasta_k.glb` | K2 hastası | 100.402 | 6.47 MB |
+| `assets/characters/hasta_e.glb` | K2 hastası | 93.247 | 6.30 MB |
 
 ## Dalga 0 — Dikey dilim
 
 | Kimlik | Ad | Sahne / kaynak | Öncelik | Yöntem | Ref. görsel | Model | Hedef yol |
 |---|---|---|---|---|---|---|---|
 | `CHR_ALP` | Alp | tüm bölümler + Final | hero | 3d_model + rig | 1 | **oyunda** | `assets/characters/alp.glb` |
+| `CHR_AYSEL` | Aysel | 02_02 03_04 03_05 04_04 08_03 14_03 16_06 19_01 19_04 19_05 20_02 20_04 | hero | 3d_model + rig | 1 | **oyunda** | `assets/characters/aysel.glb` |
+| `CHR_CEMAL` | Cemal Bey | 03_07 17_01 20_04 | hero | 3d_model + rig | 1 | **oyunda** | `assets/characters/cemal.glb` |
+| `CHR_DEFNE` | Defne | 01_03 02_01 02_02 12_02 15_02 20_01 20_04 | hero | 3d_model + rig | 1 | **oyunda** | `assets/characters/defne.glb` |
+| `CHR_ECE_KARAMAN` | Dr. Ece Karaman | 01_04 03_06 10_03 16_02 16_03 20_04 | hero | 3d_model + rig | 1 | **oyunda** | `assets/characters/ece.glb` |
+| `CHR_GUL` | Gül | 07_02 20_04 | hero | 3d_model + rig | 1 | **oyunda** | `assets/characters/gul.glb` |
+| `CHR_HALUK_ERENSOY` | Prof. Dr. Haluk Erensoy | 08_01 13_02 17_02 17_04 19_02 20_04 | hero | 3d_model + rig | 1 | **oyunda** | `assets/characters/haluk.glb` |
+| `CHR_NEHIR` | Nehir | 01_01 01_03 02_01 03_02 03_04 04_05 19_04 20_04 | hero | 3d_model + rig | 1 | **oyunda** | `assets/characters/nehir.glb` |
+| `CHR_ORHAN` | Orhan | 01_03 02_03 04_02 08_04 19_03 19_04 20_04 | hero | 3d_model + rig | 1 | **oyunda** | `assets/characters/orhan.glb` |
+| `CHR_RIFAT` | Rıfat | 07_03 16_06 19_01 20_04 | hero | 3d_model + rig | 1 | **oyunda** | `assets/characters/rifat.glb` |
 | `CHR_SILA` | Sıla | tüm bölümler | hero | 3d_model + rig | 1 | **oyunda** | `assets/characters/sila.glb` |
 | `OBJ_DOLAP_PLAKA_3DUGME` | Üç Düğmeli Dolap Plakası | C2 9A; H1 SCN_09A | hero | 3d_model | 1 | **oyunda** | `assets/models/dolap_plaka_3dugme/dolap_plaka_3dugme.glb` |
 | `OBJ_DUVAR_TELEFONU_KOSE` | Hemşire Dinlenme Köşesi Duvar Telefonu | C1 1.5; C2 8.6; H2 EK1 | hero | 3d_model | 1 | **oyunda** | `assets/models/duvar_telefonu/duvar_telefonu.glb`<br>`assets/models/duvar_telefonu/ahize.glb` |
@@ -70,9 +103,6 @@ Referans klasörleri eski adları taşır. Klasör kimliği korunur, oyunda ve d
 
 | Kimlik | Ad | Sahne / kaynak | Öncelik | Yöntem | Ref. görsel | Model | Hedef yol |
 |---|---|---|---|---|---|---|---|
-| `CHR_AYSEL` | Aysel | 02_02 03_04 03_05 04_04 08_03 14_03 16_06 19_01 19_04 19_05 20_02 20_04 | hero | 3d_model + rig | 1 | YOK | `assets/characters/aysel.glb` |
-| `CHR_ECE_KARAMAN` | Dr. Ece Karaman | 01_04 03_06 10_03 16_02 16_03 20_04 | hero | 3d_model + rig | 1 | YOK | `assets/characters/ece_karaman.glb` |
-| `CHR_HALUK_ERENSOY` | Prof. Dr. Haluk Erensoy | 08_01 13_02 17_02 17_04 19_02 20_04 | hero | 3d_model + rig | 1 | YOK | `assets/characters/haluk_erensoy.glb` |
 | `OBJ_ALP_TELEFON` | Alp'in Telefonu | C2 5.3; C3 12.1, 14.1 | hero | simple_mesh | 1 | YOK | `assets/models/alp_telefon/alp_telefon.glb` |
 | `OBJ_AMPUL_SAFAK` | Şafak Ampulü (x4) | C4 18.2-18.4; H2 SCN_18_02 | hero | simple_mesh | 2 | YOK | `assets/models/ampul_safak/ampul_safak.glb` |
 | `OBJ_ANAHTARLIK_NURAY` | Nuray'ın Üçgen Plaketli Anahtarlığı | C1 1.2; C4 16.4, 17.3, 18.2; H1 SCN_01_02; H2 SCN_16_04 | hero | 3d_model | 2 | YOK | `assets/models/anahtarlik_nuray/anahtarlik_nuray.glb` |
@@ -99,12 +129,6 @@ Referans klasörleri eski adları taşır. Klasör kimliği korunur, oyunda ve d
 
 | Kimlik | Ad | Sahne / kaynak | Öncelik | Yöntem | Ref. görsel | Model | Hedef yol |
 |---|---|---|---|---|---|---|---|
-| `CHR_CEMAL` | Cemal Bey | 03_07 17_01 20_04 | normal | 3d_model + rig | 1 | YOK | `assets/characters/cemal.glb` |
-| `CHR_DEFNE` | Defne | 01_03 02_01 02_02 12_02 15_02 20_01 20_04 | normal | 3d_model + rig | 1 | YOK | `assets/characters/defne.glb` |
-| `CHR_GUL` | Gül | 07_02 20_04 | normal | 3d_model + rig | 1 | YOK | `assets/characters/gul.glb` |
-| `CHR_NEHIR` | Nehir | 01_01 01_03 02_01 03_02 03_04 04_05 19_04 20_04 | normal | 3d_model + rig | 1 | YOK | `assets/characters/nehir.glb` |
-| `CHR_ORHAN` | Orhan | 01_03 02_03 04_02 08_04 19_03 19_04 20_04 | normal | 3d_model + rig | 1 | YOK | `assets/characters/orhan.glb` |
-| `CHR_RIFAT` | Rıfat | 07_03 16_06 19_01 20_04 | normal | 3d_model + rig | 1 | YOK | `assets/characters/rifat.glb` |
 | `OBJ_BONSAI` | Bonsai (Başhekim Odası) | C2 8.1; C4 18.2, 19.2 | normal | simple_mesh | 1 | YOK | `assets/models/bonsai/bonsai.glb` |
 | `OBJ_BOZUK_PARA` | Bozuk Para | C4 16.2; H2 SCN_16_02 | normal | simple_mesh | 1 | YOK | `assets/models/bozuk_para/bozuk_para.glb` |
 | `OBJ_BUTCE_SK` | SK Bütçe Sayfaları | C1 3.7; C4 17.1; H1 SCN_03_07 | normal | texture_only | 1 | YOK | `assets/models/butce_sk/butce_sk.glb` |
@@ -128,7 +152,7 @@ Referans klasörleri eski adları taşır. Klasör kimliği korunur, oyunda ve d
 | `OBJ_YATAK_K2` | K2 Hasta Yatağı | C3 11.3 | normal | simple_mesh | yok | YOK | `assets/models/yatak_k2/yatak_k2.glb` |
 | `OBJ_YEDEK_ANAHTAR_BASHEKIM` | Başhekim Odası Yedek Anahtarı | C4 17.1; H2 SCN_17_01 | normal | simple_mesh | yok | YOK | `assets/models/yedek_anahtar_bashekim/yedek_anahtar_bashekim.glb` |
 
-## Dalga 4 — Henüz oynanamayan Bölüm 0–8
+## Dalga 4 — Yalnızca Bölüm 0–8'de geçenler
 
 | Kimlik | Ad | Sahne / kaynak | Öncelik | Yöntem | Ref. görsel | Model | Hedef yol |
 |---|---|---|---|---|---|---|---|

@@ -8,12 +8,16 @@ var step_acc: float = 0.0
 var yaw: float = 0.0
 var pitch: float = 0.0
 var active: bool = false
+var no_capture: bool = false     # yalnizca ekransiz test: fare yakalanamadigi icin yurume kilitli kalmasin
+var no_move: bool = false        # sahne oyuncuyu yerinde tutar; bakis serbest
+var slow: float = 1.0            # 20.4: ayaklar yurumez
 var head: Node3D
 var cam: Camera3D
 var ray: RayCast3D
 
 
 func _ready() -> void:
+	collision_mask = 17                 # 1: duvar/kisi, 16: K2 cami (isin camdan gecer)
 	var cs := CollisionShape3D.new()
 	var cap := CapsuleShape3D.new()
 	cap.radius = 0.3
@@ -52,14 +56,14 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _physics_process(_delta: float) -> void:
-	if not active or Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
+	if not active or no_move or (Input.mouse_mode != Input.MOUSE_MODE_CAPTURED and not no_capture):
 		velocity = Vector3.ZERO
 		return
 	var dir := Input.get_vector("move_left", "move_right", "move_forward", "move_back")
 	var d: Vector3 = global_transform.basis * Vector3(dir.x, 0.0, dir.y)
 	d.y = 0.0
 	d = d.normalized()
-	velocity = Vector3(d.x * SPEED, -2.0, d.z * SPEED)
+	velocity = Vector3(d.x * SPEED * slow, -2.0, d.z * SPEED * slow)
 	move_and_slide()
 	if d.length() > 0.1:
 		step_acc += _delta

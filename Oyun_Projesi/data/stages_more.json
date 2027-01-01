@@ -56,7 +56,7 @@
   "gates": {},
   "defter": "Mine'nin taburcu formu sahte; 17 Eylül sabahı zaten yoktu.",
   "defter_log": "3 Aralık — Mine: 17 Eylül sabahı yatağı boş. Taburcu formu (18 Eylül) sahte: kâğıdın baskı yılı bu yıl. Ben de bazen yazdığımı hatırlamıyorum; Alp hatırlayacak. Söz.",
-  "end": "Taburcu formu bu yıl basılmıştı: kâğıtlar gerçeği saklıyordu. Alp Başhemşire imzasını karşılaştırma fikrine vardı; Zeki'nin kapağı ve Elektrik Panosu kapısı bir sonraki adımı gösterdi.\nBölüm sonunda Nuray, saksıya baktı. \"Bugün ilacınızı aldınız mı, Alp Bey?\" — \"Aldım.\" Nuray'ın bakışı saksıdan ayrılmadı.",
+  "end": "Taburcu formu bu yıl basılmıştı: kâğıtlar gerçeği saklıyordu. Alp Başhemşire imzasını karşılaştırma fikrine vardı; Zeki'nin kapağı ve Elektrik Panosu kapısı bir sonraki adımı gösterdi.",
   "choices": {
    "mine": {
     "q": "Mine'nin iki belgesi çelişiyor. Sıla'nın Defter'i: 17 Eylül sabahı yatağı zaten boştu. Hangisi gerçek kayıt?",
@@ -90,17 +90,20 @@
     "loc": "r212",
     "t": "SAKSI",
     "p": [
-     -1.2,
-     1.1,
-     -1.8
+     1.2,
+     1.0,
+     -4.3
     ],
     "role": 1,
     "ph": "any",
-    "kind": "doc",
+    "kind": "scene",
     "mark": "ilac",
-    "flag": "f_saksi",
     "title": "Oda 212 — İlaç",
-    "doc": "Alp ilacı içmeyi bırakır ve saksının toprağına gizler. (Ceza yoktur; gizlenme ve gözlem.)\n\n\"Bunu içersem unutacağım. Unutursam Sıla'ya ulaşamam.\""
+    "small": true,
+    "ref": "ilac",
+    "if": [
+     "!s:ilac"
+    ]
    },
    {
     "loc": "arsiv",
@@ -116,7 +119,11 @@
     "mark": "taburcu",
     "title": "Taburcu formu",
     "doc": "\"18 Eylül — taburcu — yakını yok — Nuray Demirtaş imzalı.\"\n\nKâğıt yeni görünüyor. Alt kenarda küçük bir baskı yılı: bu yıl.",
-    "ry": 90
+    "ry": 90,
+    "need": [
+     "m:ilac"
+    ],
+    "needm": "Önce listedeki bir önceki adımı tamamla."
    },
    {
     "loc": "arsiv",
@@ -132,7 +139,11 @@
     "mark": "fis",
     "title": "Gizli indeks fişi",
     "doc": "\"17 Eylül — SS-0231 — kayıt dışı — Sessiz Servis — △.\"",
-    "ry": 90
+    "ry": 90,
+    "need": [
+     "m:taburcu"
+    ],
+    "needm": "Önce listedeki bir önceki adımı tamamla."
    },
    {
     "loc": "arsiv",
@@ -147,12 +158,15 @@
     "kind": "choice",
     "mark": "karsilastir",
     "ref": "mine",
-    "ry": 90
+    "ry": 90,
+    "need": [
+     "m:fis"
+    ],
+    "needm": "Önce listedeki bir önceki adımı tamamla."
    },
    {
     "loc": "arsiv",
     "t": "ZEKİ",
-    "who": [[5, -3.0, -4.2, -137, "idle"]],
     "p": [
      -3.0,
      1.1,
@@ -160,10 +174,22 @@
     ],
     "role": 1,
     "ph": "any",
-    "kind": "doc",
+    "kind": "scene",
     "mark": "zeki",
-    "title": "Zeki'nin dosya kapağı",
-    "doc": "Zeki, Alp çıkarken bir klasörü yere düşürür; içinden \"V-2144/K\" yazan boş bir dosya kapağı çıkar.\n\nZeki: Ben bir şey bilmiyorum.\nAlp: Ben de.\nZeki: …Kapağı bir yıldır saklıyorum. Kimseye göstermedim.\nAlp: Neden bana veriyorsunuz?\nZeki: Çünkü sen onun sesini taşıyorsun."
+    "need": [
+     "m:karsilastir"
+    ],
+    "needm": "Önce listedeki bir önceki adımı tamamla.",
+    "head": true,
+    "size": [
+     0.9,
+     1.7,
+     0.9
+    ],
+    "ref": "zeki",
+    "if": [
+     "!s:zeki"
+    ]
    },
    {
     "loc": "koridor",
@@ -175,11 +201,18 @@
     ],
     "role": 1,
     "ph": "any",
-    "kind": "doc",
+    "kind": "scene",
     "mark": "pano",
-    "title": "On metre",
-    "doc": "Alp, Sıla'nın \"on metre\" tarifini Not-1'de bulmuştur ve karoları sayar: aynı fark.\n\"Fizik Tedavi — Kapalı\" levhası yok; yerinde \"Elektrik Panosu — Yetkili Personel\" plakalı yeni bir metal kapı ve yeni bir kilit.\nAlp kapıya kulak verir: havalandırma uğultusu, çok yumuşak.\n\nAlp: (kendi kendine) K2.",
-    "ry": 90
+    "ry": 90,
+    "need": [
+     "m:zeki"
+    ],
+    "needm": "Önce listedeki bir önceki adımı tamamla.",
+    "small": true,
+    "ref": "pano",
+    "if": [
+     "!s:pano"
+    ]
    },
    {
     "loc": "arsiv",
@@ -191,9 +224,40 @@
     ],
     "role": 1,
     "ph": "any",
-    "kind": "doc",
-    "title": "Dr. Ece'yi izlemek",
-    "doc": "Alp, arşivde Ece'yi bir klasörü fotokopi çekerken görür (Başhekim'in \"özel görüş\" dosyaları). Ece onu fark etmez.\n\nAlp: (kendi kendine) Siz de buradasınız, demek. Peki kimin tarafındasınız?"
+    "kind": "scene",
+    "head": true,
+    "size": [
+     0.9,
+     1.7,
+     0.9
+    ],
+    "ref": "ece10",
+    "if": [
+     "!s:ece10"
+    ]
+   },
+   {
+    "loc": "r212",
+    "t": "NURAY",
+    "p": [
+     0.6,
+     1.1,
+     -1.9
+    ],
+    "role": 1,
+    "ph": "after",
+    "kind": "scene",
+    "ref": "nuray10",
+    "mark": "nuray10",
+    "head": true,
+    "size": [
+     0.9,
+     1.7,
+     0.9
+    ],
+    "if": [
+     "!s:nuray10"
+    ]
    }
   ],
   "call": [
@@ -246,6 +310,192 @@
   "hatloc": [
    "kose",
    "kose"
+  ],
+  "scenes": {
+   "ilac": {
+    "loc": "r212",
+    "beats": [
+     [
+      "act",
+      1.2,
+      0.95,
+      -4.35,
+      "İlacı saksının toprağına göm"
+     ],
+     [
+      "snd",
+      "tik"
+     ],
+     [
+      "say",
+      "Alp",
+      "(kendi kendine) Bunu içersem unutacağım. Unutursam Sıla'ya ulaşamam."
+     ]
+    ],
+    "mark": "ilac",
+    "flag": "f_saksi"
+   },
+   "zeki": {
+    "loc": "arsiv",
+    "beats": [
+     [
+      "text",
+      "Zeki, Alp çıkarken bir klasörü yere düşürür; içinden \"V-2144/K\" yazan boş bir dosya kapağı çıkar.",
+      6.9
+     ],
+     [
+      "say",
+      "Zeki",
+      "Ben bir şey bilmiyorum."
+     ],
+     [
+      "say",
+      "Alp",
+      "Ben de."
+     ],
+     [
+      "say",
+      "Zeki",
+      "…Kapağı bir yıldır saklıyorum. Kimseye göstermedim."
+     ],
+     [
+      "say",
+      "Alp",
+      "Neden bana veriyorsunuz?"
+     ],
+     [
+      "say",
+      "Zeki",
+      "Çünkü sen onun sesini taşıyorsun."
+     ]
+    ],
+    "mark": "zeki"
+   },
+   "pano": {
+    "loc": "koridor",
+    "beats": [
+     [
+      "doc",
+      "On metre",
+      "Alp, Sıla'nın \"on metre\" tarifini Not-1'de bulmuştur ve karoları sayar: aynı fark.\n\"Fizik Tedavi — Kapalı\" levhası yok; yerinde \"Elektrik Panosu — Yetkili Personel\" plakalı yeni bir metal kapı ve yeni bir kilit.\nAlp kapıya kulak verir: havalandırma uğultusu, çok yumuşak."
+     ],
+     [
+      "say",
+      "Alp",
+      "(kendi kendine) K2."
+     ]
+    ],
+    "mark": "pano"
+   },
+   "ece10": {
+    "loc": "arsiv",
+    "beats": [
+     [
+      "text",
+      "Alp, arşivde Ece'yi bir klasörü fotokopi çekerken görür (Başhekim'in \"özel görüş\" dosyaları). Ece onu fark etmez.",
+      7.7
+     ],
+     [
+      "say",
+      "Alp",
+      "(kendi kendine) Siz de buradasınız, demek. Peki kimin tarafındasınız?"
+     ]
+    ]
+   },
+   "nuray10": {
+    "loc": "r212",
+    "beats": [
+     [
+      "say",
+      "Nuray",
+      "Bugün ilacınızı aldınız mı, Alp Bey?"
+     ],
+     [
+      "say",
+      "Alp",
+      "Aldım."
+     ],
+     [
+      "say",
+      "Nuray",
+      "(gülümser) Güzel. Çok güzel."
+     ],
+     [
+      "face",
+      "nuray",
+      -20
+     ],
+     [
+      "wait",
+      2.0,
+      1
+     ]
+    ],
+    "mark": "nuray10"
+   }
+  },
+  "actors": [
+   {
+    "id": "zeki",
+    "role": 1,
+    "ph": "any",
+    "posts": [
+     [
+      "arsiv",
+      -3.0,
+      -4.2,
+      -137,
+      "idle",
+      [
+       "!s:zeki"
+      ]
+     ]
+    ],
+    "c": "zeki"
+   },
+   {
+    "id": "ece",
+    "role": 1,
+    "ph": "any",
+    "posts": [
+     [
+      "arsiv",
+      3.6,
+      -6.5,
+      -60,
+      "idle",
+      [
+       "!s:ece10"
+      ]
+     ]
+    ],
+    "c": "ece"
+   },
+   {
+    "id": "nuray",
+    "role": 1,
+    "ph": "after",
+    "posts": [
+     [
+      "r212",
+      0.6,
+      -1.9,
+      180,
+      "idle"
+     ]
+    ]
+   }
+  ],
+  "autos": [],
+  "lock": {},
+  "post": [
+   [],
+   [
+    [
+     "nuray10",
+     "Oda 212: Nuray"
+    ]
+   ]
   ]
  },
  {
@@ -285,17 +535,23 @@
    "r212"
   ],
   "locs": [
-   "koridor",
-   "arsiv",
-   "r212",
-   "k2"
+   [
+    "koridor",
+    "arsiv"
+   ],
+   [
+    "koridor",
+    "arsiv",
+    "r212",
+    "k2"
+   ]
   ],
   "gates": {
-   "11": "Tuş takımına sırayla bas: sarı, sarı, mavi, yeşil, sarı (E)."
+   "15": "Düğmelere basıp tonları Sıla'ya dinlet; onun tarif ettiği sırayla gir (E)."
   },
   "defter": "Kapı açıldı. Ben de duydum. Dışarıda.",
   "defter_log": "6→7 Aralık — Sessiz Melodi: alçak, alçak, yüksek, orta, alçak. Alp girdi, kapı iki kez tıkırdadı; ben de duydum. Nuray ve Barış bir hastayı (△) kapıdan geçirdi: yalnızca ayak sesleri.",
-  "end": "Kapı iki kez tıkırdadı ve açıldı: iki zamanı birbirine bağlayan ilk fiziksel kanıt. Alp bodrum merdivenine indi; Hat koptu.\nK2: cam duvarlı gözlem koğuşu, üç uyuyan hasta, SK-9 ve kilitli \"Ş—\" dolabı. Alp günlükte kendi adını gördü: \"Yemek\".",
+  "end": "Kapı iki kez tıkırdadı ve açıldı: iki zamanı birbirine bağlayan ilk fiziksel kanıt.\nK2: üç uyuyan hasta, SK-9 ve kilitli \"Ş—\" dolabı. Alp, Barış'ın günlüğünde kendi adını gördü: \"Yemek\".",
   "seqs": {
    "mel": {
     "sol": [
@@ -345,15 +601,19 @@
     "p": [
      1.45,
      1.2,
-     -1.5
+     -0.4
     ],
     "role": 0,
     "ph": "any",
     "kind": "doc",
     "mark": "dinle",
     "title": "Melodi (Defter çizgi çizelgesi)",
-    "doc": "Nuray ve Barış kapıyı açarken dört düğmeli bir tuş takımına basarlar; her düğmenin farklı bir tonu var.\n\nSıla'nın Defter'inde yalnızca kısa bir çizgi çizelgesi: alçak, alçak, yüksek, orta, alçak.\n\n(A – A – C – B – A. Kulağı bulanık; kesin değil.)",
-    "ry": -90
+    "doc": "Nuray ve Barış kapıyı açarken dört düğmeli bir tuş takımına basarlar; her düğmenin farklı bir tonu var.\n\nSıla'nın Defter'inde yalnızca kısa bir çizgi çizelgesi: alçak, alçak, yüksek, orta, alçak.\n\n(Kulağı bulanık; kesin değil.)",
+    "ry": -90,
+    "need": [
+     "m:saklan"
+    ],
+    "needm": "Önce listedeki bir önceki adımı tamamla."
    },
    {
     "loc": "r212",
@@ -365,10 +625,13 @@
     ],
     "role": 1,
     "ph": "any",
-    "kind": "doc",
+    "kind": "scene",
     "mark": "hazirlik",
-    "title": "Defter — Çelişki Panosu",
-    "doc": "[10 metre] + [Elektrik Panosu] + [K2] → \"Burada bir yer var.\"\n\nAlp: (kendi kendine) Kapı yeni. Kilit yeni. Ama hastane bir şeyi hiç değiştirmemiş: adamlar.\n\nAkşam yemeğinde Hatice: \"Bu gece pek çıkma. Perşembeye yakın günler kötü olur burada.\" — Alp: \"Bugün Pazar.\" — Hatice: \"Pazartesiye bir saat var.\""
+    "small": true,
+    "ref": "hazirlik",
+    "if": [
+     "!s:hazirlik"
+    ]
    },
    {
     "loc": "koridor",
@@ -383,8 +646,12 @@
     "kind": "doc",
     "mark": "tus",
     "title": "Elektrik Panosu — tuş takımı",
-    "doc": "Kapının yanındaki yeni tuş takımında dört düğme: sarı, yeşil, mavi, kırmızı. Basınca her düğme bir ton çıkarır.\n\nHat'ta düğmelere basarak tonları Sıla'ya dinlet; Sıla \"evet bu\" ya da \"hayır, daha yüksek\" diyecek. Düğmeler tonlarına göre: sarı A, yeşil B, mavi C, kırmızı D.",
-    "ry": 90
+    "doc": "Kapının yanındaki yeni tuş takımında dört düğme: sarı, yeşil, mavi, kırmızı. Basınca her düğme bir ton çıkarır.\n\nHat'ta düğmelere basarak tonları Sıla'ya dinlet; Sıla \"evet bu\" ya da \"hayır, daha yüksek\" diyecek.",
+    "ry": 90,
+    "need": [
+     "m:hazirlik"
+    ],
+    "needm": "Önce listedeki bir önceki adımı tamamla."
    },
    {
     "loc": "koridor",
@@ -461,48 +728,6 @@
      0.3
     ],
     "ry": 90
-   },
-   {
-    "loc": "k2",
-    "t": "GÖZLEM KOĞUŞU",
-    "p": [
-     -3.5,
-     1.1,
-     -3.3
-    ],
-    "role": 1,
-    "ph": "after",
-    "kind": "doc",
-    "title": "K2 — Gözlem Koğuşu",
-    "doc": "Merdiven: 31 basamak; ışık soğuk beyaz. Çelik kapı: \"K2 — Yetkili Personel.\"\nCam duvarlı geniş bir oda; beş yatak, üçünde uyuyan hastalar (△ bileklik). Hepsi sakin; yalnızca monitörlerin yeşil çizgisi. Bileklikler: \"R.\", \"B.\", \"M.\"\n\nAlp: (kısık) Burası… gerçek.\nAlp: (fısıltıyla) Sizi buradan çıkaracağım. Söz."
-   },
-   {
-    "loc": "k2",
-    "t": "KAYIT ODASI / SK-9 / Ş—",
-    "p": [
-     -1.0,
-     1.1,
-     -3.3
-    ],
-    "role": 1,
-    "ph": "after",
-    "kind": "doc",
-    "title": "K2 — Kayıt, depo",
-    "doc": "Kayıt Odası: dosya rafları, mavi etiketli klasörler. Depo / soğutucu dolap: \"SK-9\" etiketi; yanında kilitli ayrı bir dolap: \"Ş—\"."
-   },
-   {
-    "loc": "k2",
-    "t": "BARIŞ'IN GÜNLÜĞÜ",
-    "p": [
-     1.5,
-     1.1,
-     -3.3
-    ],
-    "role": 1,
-    "ph": "after",
-    "kind": "doc",
-    "title": "K2 — Barış'ın günlüğü",
-    "doc": "Barış (kendi kendine): Dün de yanlış nabız, bu gün de… Kimse bana ne yaptığımı söylemiyor.\nBarış (monitöre): Uyan… uyan, ama uyanma.\nBarış: Lütfen bu kez kimse tepki vermesin.\n\nGünlük: \"Grup 3 — SS-0534 (Alp, yemek) — SS-0489, 0490 — kontrol: Perşembe.\"\n\nAlp: (kısık) \"Yemek\"…"
    }
   ],
   "call": [
@@ -552,12 +777,24 @@
    },
    {
     "s": 1,
-    "t": "Sonra yüksek. En yüksek değil. Sonra orta. Sonra… alçak. (Alp girer: sarı–sarı–mavi–yeşil–sarı.)",
-    "gate": "f_melodi"
+    "t": "İki kere."
    },
    {
     "s": 0,
-    "t": "Duydum. Kapıyı açtın."
+    "t": "Sonra yüksek. En yüksek değil."
+   },
+   {
+    "s": 1,
+    "t": "Bu mu?"
+   },
+   {
+    "s": 0,
+    "t": "Evet. Sonra orta. Sonra… alçak."
+   },
+   {
+    "s": 0,
+    "t": "Duydum. Kapıyı açtın.",
+    "gate": "f_melodi"
    },
    {
     "s": 1,
@@ -579,6 +816,458 @@
   "hatloc": [
    "koridor",
    "koridor"
+  ],
+  "scenes": {
+   "k2": {
+    "loc": "k2",
+    "beats": [
+     [
+      "amb",
+      "vent"
+     ],
+     [
+      "toast",
+      "Merdiven: 31 basamak. Çelik kapı: \"K2 — Yetkili Personel.\""
+     ],
+     [
+      "wait",
+      1.5,
+      1
+     ],
+     [
+      "say",
+      "Alp",
+      "(kısık) Burası… gerçek."
+     ],
+     [
+      "act",
+      -5.7,
+      0.95,
+      -9.6,
+      "Bilekliğe bak"
+     ],
+     [
+      "toast",
+      "△ \"R.\" Uyuyor. Monitörde yeşil çizgi."
+     ],
+     [
+      "act",
+      -2.2,
+      0.95,
+      -9.6,
+      "Bilekliğe bak"
+     ],
+     [
+      "toast",
+      "△ \"B.\" Uyuyor."
+     ],
+     [
+      "act",
+      -0.45,
+      0.95,
+      -9.6,
+      "Bilekliğe bak"
+     ],
+     [
+      "toast",
+      "△ \"M.\" Uyuyor."
+     ],
+     [
+      "say",
+      "Alp",
+      "(fısıltıyla) Sizi buradan çıkaracağım. Söz."
+     ],
+     [
+      "act",
+      5.75,
+      1.2,
+      -1.9,
+      "Kayıt odası: dosya raflarına bak"
+     ],
+     [
+      "toast",
+      "Mavi etiketli klasörler."
+     ],
+     [
+      "act",
+      3.5,
+      1.1,
+      -4.85,
+      "Depo kapısını aç"
+     ],
+     [
+      "door",
+      "depo",
+      1
+     ],
+     [
+      "act",
+      5.6,
+      1.3,
+      -10.85,
+      "Soğutucu dolaba bak"
+     ],
+     [
+      "toast",
+      "\"SK-9\""
+     ],
+     [
+      "act",
+      4.3,
+      1.3,
+      -11.05,
+      "Kilitli dolaba bak"
+     ],
+     [
+      "toast",
+      "\"Ş—\" Kilitli."
+     ],
+     [
+      "mark",
+      "k2gir"
+     ],
+     [
+      "snd",
+      "step"
+     ],
+     [
+      "toast",
+      "Kapının ötesinden ayak sesleri!"
+     ],
+     [
+      "hide",
+      [
+       4.35,
+       -8.2,
+       6.9,
+       -5.15
+      ],
+      "baris",
+      "Depo kapısının ardına saklan"
+     ],
+     [
+      "snd",
+      "step"
+     ],
+     [
+      "wait",
+      6.0
+     ],
+     [
+      "place",
+      "baris",
+      "k2",
+      0.0,
+      2.4,
+      0
+     ],
+     [
+      "walkw",
+      "baris",
+      [
+       [
+        0.2,
+        -3.6
+       ],
+       [
+        0.2,
+        -6.2
+       ],
+       [
+        -1.9,
+        -8.4
+       ],
+       [
+        -1.9,
+        -9.7
+       ]
+      ],
+      1.35
+     ],
+     [
+      "face",
+      "baris",
+      60
+     ],
+     [
+      "wait",
+      1.2
+     ],
+     [
+      "say",
+      "Barış",
+      "(kendi kendine) Dün de yanlış nabız, bu gün de… Kimse bana ne yaptığımı söylemiyor."
+     ],
+     [
+      "walkw",
+      "baris",
+      [
+       [
+        -1.9,
+        -9.9
+       ]
+      ],
+      0.8
+     ],
+     [
+      "face",
+      "baris",
+      0
+     ],
+     [
+      "say",
+      "Barış",
+      "(monitöre) Uyan… uyan, ama uyanma."
+     ],
+     [
+      "wait",
+      2.5
+     ],
+     [
+      "say",
+      "Barış",
+      "Lütfen bu kez kimse tepki vermesin."
+     ],
+     [
+      "walkw",
+      "baris",
+      [
+       [
+        -1.9,
+        -8.4
+       ],
+       [
+        0.2,
+        -6.2
+       ],
+       [
+        0.2,
+        -3.6
+       ],
+       [
+        0.0,
+        2.5
+       ]
+      ],
+      1.35
+     ],
+     [
+      "vis",
+      "baris",
+      0
+     ],
+     [
+      "unhide"
+     ],
+     [
+      "mark",
+      "sakla"
+     ],
+     [
+      "act",
+      -5.4,
+      0.95,
+      0.6,
+      "Barış'ın günlük defterini oku"
+     ],
+     [
+      "doc",
+      "Barış'ın günlüğü",
+      "Grup 3 — SS-0534 (Alp, yemek) — SS-0489, 0490 — kontrol: Perşembe."
+     ],
+     [
+      "say",
+      "Alp",
+      "(kısık) \"Yemek\"…"
+     ],
+     [
+      "amb",
+      "oda"
+     ]
+    ],
+    "mark": "gunluk",
+    "retry": [
+     [
+      "vis",
+      "baris",
+      0
+     ],
+     [
+      "goto",
+      "k2",
+      3.6,
+      -7.2,
+      -90
+     ]
+    ]
+   },
+   "hazirlik": {
+    "loc": "r212",
+    "beats": [
+     [
+      "link",
+      "Hangi kartı bağlarsın?\n\n[10 metre] + [Elektrik Panosu] + …",
+      [
+       "Taburcu formu",
+       "K2",
+       "Mavi tepsi"
+      ],
+      1,
+      "Burada bir yer var.",
+      "Bu kartlar bir soru doğurmuyor. Başka bir kart dene."
+     ],
+     [
+      "say",
+      "Alp",
+      "(kendi kendine) Kapı yeni. Kilit yeni. Ama hastane bir şeyi hiç değiştirmemiş: adamlar."
+     ],
+     [
+      "fade",
+      1,
+      0.6
+     ],
+     [
+      "goto",
+      "yemekhane",
+      0.0,
+      0.2,
+      0
+     ],
+     [
+      "place",
+      "hatice",
+      "yemekhane",
+      0.5,
+      -1.6,
+      180
+     ],
+     [
+      "fade",
+      0,
+      0.8
+     ],
+     [
+      "near",
+      0.4,
+      -0.6,
+      0.9,
+      "Akşam yemeği: Hatice'nin yanına git"
+     ],
+     [
+      "face",
+      "hatice",
+      "player"
+     ],
+     [
+      "say",
+      "Hatice",
+      "Bu gece pek çıkma. Perşembeye yakın günler kötü olur burada."
+     ],
+     [
+      "say",
+      "Alp",
+      "Bugün Pazar."
+     ],
+     [
+      "say",
+      "Hatice",
+      "(kısa) Pazartesiye bir saat var."
+     ],
+     [
+      "fade",
+      1,
+      0.6
+     ],
+     [
+      "vis",
+      "hatice",
+      0
+     ],
+     [
+      "goto",
+      "r212",
+      0.0,
+      1.6,
+      0
+     ],
+     [
+      "fade",
+      0,
+      0.8
+     ]
+    ],
+    "mark": "hazirlik"
+   }
+  },
+  "actors": [
+   {
+    "id": "baris",
+    "role": 1,
+    "ph": "any",
+    "posts": [
+     [
+      "k2",
+      0,
+      0,
+      0,
+      "idle",
+      [
+       "s:-"
+      ]
+     ]
+    ]
+   },
+   {
+    "id": "hatice",
+    "role": 1,
+    "ph": "any",
+    "posts": [
+     [
+      "yemekhane",
+      0,
+      0,
+      0,
+      "idle",
+      [
+       "s:-"
+      ]
+     ]
+    ]
+   }
+  ],
+  "autos": [
+   {
+    "loc": "k2",
+    "ref": "k2",
+    "role": 1,
+    "ph": "after"
+   }
+  ],
+  "lock": {
+   "k2": [
+    [
+     "f_melodi",
+     "call"
+    ],
+    "Elektrik Panosu'nun ardındaki kapı kapalı."
+   ]
+  },
+  "post": [
+   [],
+   [
+    [
+     "k2gir",
+     "K2'ye in (M: mekân): koğuş, kayıt odası, depo"
+    ],
+    [
+     "sakla",
+     "Barış gelince saklan"
+    ],
+    [
+     "gunluk",
+     "Barış'ın günlük defterini oku"
+    ]
+   ]
   ]
  },
  {
@@ -642,8 +1331,9 @@
     ],
     "ok": 1,
     "flag": "f_sayfa",
-    "okmsg": "İki gün yok. Biri iki günü almış: Başhekim kendi izini sildiğini kayıtlara bırakmış.",
-    "badmsg": "Sayfalar o tarihlerle uyuşuyor. Eksik olanı bulmak için tekrar bak."
+    "okmsg": "Alp: İki gün yok.\nSıla: Neden iki gün?\nAlp: Bilmiyorum. Ama biri iki günü almış.",
+    "badmsg": "Sayfalar o tarihlerle uyuşuyor. Eksik olanı bulmak için tekrar bak.",
+    "scene": "gun2"
    }
   },
   "spots": [
@@ -672,10 +1362,13 @@
     ],
     "role": 1,
     "ph": "any",
-    "kind": "doc",
+    "kind": "scene",
     "mark": "ss",
-    "title": "SS-0417",
-    "doc": "1. Seçim formu: \"Seçim kriterleri: ailesi yok • ziyaretçi yok • 3 ay üzeri yatış • arayan yok.\" Altında kalemle: \"Yakın: —(silindi). Not: arayan 'K.' — ankesörlü, saat 17.00 — arayan biri var; dikkat.\"\n2. Uygulama çizelgesi: \"Yol: rutin ilaç saatinde (oral) — süre: 6 hafta.\"\n3. Gözlem günlüğü: \"…Gün 31: unutkanlık. Gün 36: uykusuzluk. Gün 41: algı değişimi (telefon seslerine duyarlı). Gün 44: yoğun yorgunluk.\"\n4. Son aşama kaydı: \"14 Aralık, 02.10 — K2 — ileri değerlendirme. Sonuç: komplikasyon. Kayıt kapatıldı.\"\n5. Ek not: \"Rapor: 'aşırı ilaç / intihar'. Başhemşire düzenleyecek. — H.E.\"\n\nAlp: (sessizce) \"Arayan K.\" (kısa) Benim."
+    "small": true,
+    "ref": "ss",
+    "if": [
+     "!s:ss"
+    ]
    },
    {
     "loc": "k2",
@@ -687,10 +1380,17 @@
     ],
     "role": 1,
     "ph": "any",
-    "kind": "doc",
+    "kind": "scene",
     "mark": "mine2",
-    "title": "Kapalı dosyalar",
-    "doc": "• SS-0231 — Mine — 17 Eylül — Sonlandırıldı.\n• SS-0303 — Defne — 29 Ekim — Sonlandırıldı.\n• SS-0178 … SS-0210 (daha eski, yıllara yayılan).\n\"Mezarlık Kayıt Numaraları\": \"Kimsesizler Mezarlığı — K-sıra: 14, 15, 16…\" Sıla'nın numarası: K-17.\n\nAlp: (çok kısık) Hepsi aynı yerde."
+    "need": [
+     "m:ss"
+    ],
+    "needm": "Önce listedeki bir önceki adımı tamamla.",
+    "small": true,
+    "ref": "mine2",
+    "if": [
+     "!s:mine2"
+    ]
    },
    {
     "loc": "k2",
@@ -704,12 +1404,15 @@
     "ph": "any",
     "kind": "choice",
     "mark": "sayfa",
-    "ref": "sayfa"
+    "ref": "sayfa",
+    "need": [
+     "m:mine2"
+    ],
+    "needm": "Önce listedeki bir önceki adımı tamamla."
    },
    {
     "loc": "k2",
     "t": "BARIŞ (kapıda)",
-    "who": [[6, 3.4, -3.3, 150, "talk"]],
     "p": [
      3.4,
      1.1,
@@ -717,10 +1420,22 @@
     ],
     "role": 1,
     "ph": "any",
-    "kind": "doc",
+    "kind": "scene",
     "mark": "baris",
-    "title": "Barış ile yüzleşme",
-    "doc": "Barış: (korkuyla) Sen… sen burada ne arıyorsun?\nAlp: Aynı şeyi sana sorayım.\nBarış: Gitmen gerek. Hemen. Beni de seni de… Bunu yapmak istemedim!\nAlp: Bunu kim yaptırıyor?\nBarış: Ben… yalnızca ampulleri hazırlıyorum. Ben… (kısa) Bak, bir şey var. \"Şafak\" diye. Ama ben sana söylemedim.\nAlp: Şafak ne?\nBarış: Git. Git. Ben yarın hiç görmemiş olacağım seni."
+    "need": [
+     "m:sayfa"
+    ],
+    "needm": "Önce listedeki bir önceki adımı tamamla.",
+    "head": true,
+    "size": [
+     0.9,
+     1.7,
+     0.9
+    ],
+    "ref": "baris",
+    "if": [
+     "!s:baris"
+    ]
    }
   ],
   "call": [
@@ -763,7 +1478,124 @@
   "hatloc": [
    "koridor",
    "koridor"
-  ]
+  ],
+  "scenes": {
+   "ss": {
+    "loc": "k2",
+    "beats": [
+     [
+      "doc",
+      "SS-0417",
+      "1. Seçim formu: \"Seçim kriterleri: ailesi yok • ziyaretçi yok • 3 ay üzeri yatış • arayan yok.\" Altında kalemle: \"Yakın: —(silindi). Not: arayan 'K.' — ankesörlü, saat 17.00 — arayan biri var; dikkat.\"\n2. Uygulama çizelgesi: \"Yol: rutin ilaç saatinde (oral) — süre: 6 hafta.\"\n3. Gözlem günlüğü: \"…Gün 31: unutkanlık. Gün 36: uykusuzluk. Gün 41: algı değişimi (telefon seslerine duyarlı). Gün 44: yoğun yorgunluk.\"\n4. Son aşama kaydı: \"14 Aralık, 02.10 — K2 — ileri değerlendirme. Sonuç: komplikasyon. Kayıt kapatıldı.\"\n5. Ek not: \"Rapor: 'aşırı ilaç / intihar'. Başhemşire düzenleyecek. — H.E.\""
+     ],
+     [
+      "say",
+      "Alp",
+      "(sessizce) \"Arayan K.\" (kısa) Benim."
+     ]
+    ],
+    "mark": "ss"
+   },
+   "mine2": {
+    "loc": "k2",
+    "beats": [
+     [
+      "doc",
+      "Kapalı dosyalar",
+      "• SS-0231 — Mine — 17 Eylül — Sonlandırıldı.\n• SS-0303 — Defne — 29 Ekim — Sonlandırıldı.\n• SS-0178 … SS-0210 (daha eski, yıllara yayılan).\n\"Mezarlık Kayıt Numaraları\": \"Kimsesizler Mezarlığı — K-sıra: 14, 15, 16…\" Sıla'nın numarası: K-17."
+     ],
+     [
+      "say",
+      "Alp",
+      "(çok kısık) Hepsi aynı yerde."
+     ]
+    ],
+    "mark": "mine2"
+   },
+   "baris": {
+    "loc": "k2",
+    "beats": [
+     [
+      "say",
+      "Barış",
+      "(korkuyla) Sen… sen burada ne arıyorsun?"
+     ],
+     [
+      "say",
+      "Alp",
+      "Aynı şeyi sana sorayım."
+     ],
+     [
+      "say",
+      "Barış",
+      "Gitmen gerek. Hemen. Beni de seni de… Bunu yapmak istemedim!"
+     ],
+     [
+      "say",
+      "Alp",
+      "Bunu kim yaptırıyor?"
+     ],
+     [
+      "say",
+      "Barış",
+      "Ben… yalnızca ampulleri hazırlıyorum. Ben… (kısa) Bak, bir şey var. \"Şafak\" diye. Ama ben sana söylemedim."
+     ],
+     [
+      "say",
+      "Alp",
+      "Şafak ne?"
+     ],
+     [
+      "say",
+      "Barış",
+      "Git. Git. Ben yarın hiç görmemiş olacağım seni."
+     ]
+    ],
+    "mark": "baris"
+   },
+   "gun2": {
+    "loc": "k2",
+    "beats": [
+     [
+      "say",
+      "Alp",
+      "İki gün yok."
+     ],
+     [
+      "say",
+      "Sıla",
+      "(hatırlamaya çalışır) Neden iki gün?"
+     ],
+     [
+      "say",
+      "Alp",
+      "Bilmiyorum. Ama biri iki günü almış."
+     ]
+    ]
+   }
+  },
+  "actors": [
+   {
+    "id": "baris",
+    "role": 1,
+    "ph": "any",
+    "posts": [
+     [
+      "k2",
+      3.4,
+      -3.3,
+      150,
+      "talk",
+      [
+       "!s:baris"
+      ]
+     ]
+    ],
+    "c": "baris"
+   }
+  ],
+  "autos": [],
+  "lock": {}
  },
  {
   "id": "13",
@@ -861,10 +1693,17 @@
     ],
     "role": 1,
     "ph": "any",
-    "kind": "doc",
+    "kind": "scene",
     "mark": "not",
-    "title": "Not",
-    "doc": "\"Odanız temizlenmiştir. — N.D.\"\n\nAlp: (kendi kendine) Biliyorlar."
+    "need": [
+     "m:saksi"
+    ],
+    "needm": "Önce listedeki bir önceki adımı tamamla.",
+    "small": true,
+    "ref": "not",
+    "if": [
+     "!s:not"
+    ]
    },
    {
     "loc": "nuray",
@@ -876,10 +1715,17 @@
     ],
     "role": 1,
     "ph": "any",
-    "kind": "doc",
+    "kind": "scene",
     "mark": "ses",
-    "title": "Sahne arkası (yalnızca ses)",
-    "doc": "Nuray: Alp Bey'in ilaçlarını içmediğini fark ettim. Saksıya saklamış.\nHaluk: (kontrollü) Tahmin etmiştim. Kaç gün?\nNuray: En az on gün. Odanın içinde çalışıyor. Arşive de gitmiş.\nHaluk: Gece?\nNuray: Evet.\nHaluk: (kısa) Rıfat'a söyle, odasının önüne baksın. Ve Nuray… Alp Bey artık ilaç meselesi değil.\nNuray: Peki, Hocam.\nHaluk: \"SS-0534\"ü yarın başlat. Yemek yoluyla.\nNuray: …Hocam, o hâlâ yetişkin bir…\nHaluk: Nuray. Düzeni korumak bir duygu meselesi değildir."
+    "need": [
+     "m:not"
+    ],
+    "needm": "Önce listedeki bir önceki adımı tamamla.",
+    "small": true,
+    "ref": "ses",
+    "if": [
+     "!s:ses"
+    ]
    },
    {
     "loc": "mutfak",
@@ -891,10 +1737,22 @@
     ],
     "role": 1,
     "ph": "any",
-    "kind": "doc",
+    "kind": "scene",
     "mark": "tepsi",
-    "title": "Mavi etiket — \"Diyet — K.\"",
-    "doc": "Alp'ın tepsisi bu kez mavi etiketli özel bir tepsi: \"Diyet — K.\"\n\nHatice: Bu tepsi benden çıkmadı.\nAlp: Nasıl yani?\nHatice: Nuray Hanım hazırlıyor bazı tepsileri. Ben sadece pişiriyorum.\nAlp: Bunu yemememi mi söylüyorsunuz?\nHatice: (kısık) Ben bir şey söylemiyorum. (kısa) Ama yarın öğlen benim ocağımdan bir şey yersin."
+    "need": [
+     "m:ses"
+    ],
+    "needm": "Önce listedeki bir önceki adımı tamamla.",
+    "head": true,
+    "size": [
+     0.9,
+     1.7,
+     0.9
+    ],
+    "ref": "tepsi",
+    "if": [
+     "!s:tepsi"
+    ]
    },
    {
     "loc": "r212",
@@ -909,7 +1767,11 @@
     "kind": "doc",
     "mark": "belirti",
     "title": "Oda 212, akşam",
-    "doc": "Alp yorgun; saat 21.00'da uykuya yenilir. Uyandığında 01.45.\n\nDefter: \"Yorgunluk. Neden?\""
+    "doc": "Alp yorgun; saat 21.00'da uykuya yenilir. Uyandığında 01.45.\n\nDefter: \"Yorgunluk. Neden?\"",
+    "need": [
+     "m:tepsi"
+    ],
+    "needm": "Önce listedeki bir önceki adımı tamamla."
    }
   ],
   "call": [
@@ -990,7 +1852,143 @@
   "hatloc": [
    "kose",
    "kose"
-  ]
+  ],
+  "scenes": {
+   "not": {
+    "loc": "r212",
+    "beats": [
+     [
+      "doc",
+      "Not",
+      "\"Odanız temizlenmiştir. — N.D.\""
+     ],
+     [
+      "say",
+      "Alp",
+      "(kendi kendine) Biliyorlar."
+     ]
+    ],
+    "mark": "not"
+   },
+   "ses": {
+    "loc": "nuray",
+    "beats": [
+     [
+      "snd",
+      "step"
+     ],
+     [
+      "say",
+      "Nuray",
+      "Alp Bey'in ilaçlarını içmediğini fark ettim. Saksıya saklamış."
+     ],
+     [
+      "say",
+      "Haluk",
+      "(kontrollü) Tahmin etmiştim. Kaç gün?"
+     ],
+     [
+      "say",
+      "Nuray",
+      "En az on gün. Odanın içinde çalışıyor. Arşive de gitmiş."
+     ],
+     [
+      "say",
+      "Haluk",
+      "Gece?"
+     ],
+     [
+      "say",
+      "Nuray",
+      "Evet."
+     ],
+     [
+      "say",
+      "Haluk",
+      "(kısa) Rıfat'a söyle, odasının önüne baksın. Ve Nuray… Alp Bey artık ilaç meselesi değil."
+     ],
+     [
+      "say",
+      "Nuray",
+      "Peki, Hocam."
+     ],
+     [
+      "say",
+      "Haluk",
+      "\"SS-0534\"ü yarın başlat. Yemek yoluyla."
+     ],
+     [
+      "say",
+      "Nuray",
+      "…Hocam, o hâlâ yetişkin bir…"
+     ],
+     [
+      "say",
+      "Haluk",
+      "Nuray. Düzeni korumak bir duygu meselesi değildir."
+     ]
+    ],
+    "mark": "ses"
+   },
+   "tepsi": {
+    "loc": "mutfak",
+    "beats": [
+     [
+      "text",
+      "Alp'ın tepsisi bu kez mavi etiketli özel bir tepsi: \"Diyet — K.\"",
+      5.2
+     ],
+     [
+      "say",
+      "Hatice",
+      "Bu tepsi benden çıkmadı."
+     ],
+     [
+      "say",
+      "Alp",
+      "Nasıl yani?"
+     ],
+     [
+      "say",
+      "Hatice",
+      "Nuray Hanım hazırlıyor bazı tepsileri. Ben sadece pişiriyorum."
+     ],
+     [
+      "say",
+      "Alp",
+      "Bunu yemememi mi söylüyorsunuz?"
+     ],
+     [
+      "say",
+      "Hatice",
+      "(kısık) Ben bir şey söylemiyorum. (kısa) Ama yarın öğlen benim ocağımdan bir şey yersin."
+     ]
+    ],
+    "mark": "tepsi"
+   }
+  },
+  "actors": [
+   {
+    "id": "hatice",
+    "role": 1,
+    "ph": "any",
+    "posts": [
+     [
+      "mutfak",
+      0.5,
+      -2.5,
+      150,
+      "idle",
+      [
+       "!s:tepsi"
+      ]
+     ]
+    ],
+    "c": "hatice"
+   }
+  ],
+  "autos": [],
+  "lock": {}
  },
  {
   "id": "14",
@@ -1032,35 +2030,8 @@
   "defter": "Başhekim… Ben onu hiç tanımıyorum. Demek Nuray'ın bir üstü var.",
   "defter_log": "10→11 Aralık — Alp'a baskı yapılıyor: herkes yanıldığını söylüyor. \"Başhekim\" dedi; Nuray'ın bir üstü var. Gerçek ol, dedim. Olurum, dedi.",
   "end": "Haluk, Alp'ın \"Hat\" dediği şeyi ilk kez duyduğunu söyledi; arama kaydı boştu, elinde telefon yoktu. Bunu kimse doğrulayamazdı.\nSıla ona: \"O zaman birlikte buluruz.\" Aysel'in düşürdüğü pirinç anahtar (216) bir sonraki kapıyı açacak.",
-  "choices": {
-   "haluk": {
-    "q": "Haluk: \"Dün gece 02.30'da dinlenme köşesinde sizi gördüler. Duvara konuşuyordunuz… Elinizde telefon yoktu, Alp Bey. Arama kaydınız boş. Sıla bir yıl önce öldü. O hâlde… kim arıyor?\" Nasıl karşılık verirsin?",
-    "opts": [
-     "Direnmek: \"Biliyorum, ama yaşıyorum bunu.\"",
-     "İtiraf etmek: \"Bilmiyorum.\"",
-     "Karşı saldırı: \"Siz neden bu kadar eminsiniz?\""
-    ],
-    "ok": -1,
-    "flag": "f_haluk",
-    "okmsg": "Haluk sakin kalır: \"Sana yardım etmek istiyorum. Kendini suçlama. Bazen zihin, acıyı hafifletmek için yollar bulur. Bunda utanılacak bir şey yok.\" — Alp: \"Siz bana dinlenmemi söylüyorsunuz.\" — Haluk: \"Evet. Ve 'dinlenmek' demek, bırakmak demek değildir.\"",
-    "badmsg": ""
-   }
-  },
+  "choices": {},
   "spots": [
-   {
-    "loc": "hhodasi",
-    "t": "BAŞHEKİM — GÖRÜŞME",
-    "p": [
-     -1.5,
-     1.1,
-     -1.8
-    ],
-    "role": 1,
-    "ph": "any",
-    "kind": "choice",
-    "mark": "haluk",
-    "ref": "haluk"
-   },
    {
     "loc": "koridor",
     "t": "KORİDOR BANKI",
@@ -1071,28 +2042,68 @@
     ],
     "role": 1,
     "ph": "any",
-    "kind": "doc",
+    "kind": "scene",
     "mark": "bank",
-    "title": "Hafıza boşluğu",
-    "doc": "Görüşmeden çıkınca Alp koridorda kendini 20 dakika sonra bulur: bir bankta oturuyor, kimin getirdiğini hatırlamıyor. Ekran kısa bir kararma ve ses bulanıklığı.\n\nDefter'de bir satır kendiliğinden belirir: \"11.05 — Koridor bankı. Oraya sen oturdun.\"\n\nAlp: (kendi kendine) Neden hatırlamıyorum?",
-    "ry": -90
+    "ry": -90,
+    "need": [
+     "m:haluk"
+    ],
+    "needm": "Önce listedeki bir önceki adımı tamamla.",
+    "small": true,
+    "ref": "bank",
+    "if": [
+     "!s:bank"
+    ]
    },
    {
     "loc": "koridor",
     "t": "AYSEL",
     "p": [
-     1.45,
+     0.9,
      1.1,
      5.2
     ],
     "role": 1,
     "ph": "any",
-    "kind": "doc",
+    "kind": "scene",
     "mark": "aysel",
-    "flag": "f_216",
-    "title": "Aysel",
-    "doc": "Aysel: Çay ister misiniz?\nAlp: İçmeyeceğim.\nAysel: (yaş dolu gözlerle) Anladım.\nAlp: Siz biliyorsunuz.\nAysel: Ben bilmemek için bir yıldır savaşıyorum, Alp Bey.\nAlp: O savaşı kazanamayacaksınız.\nAysel: …Biliyorum.\n\n(Aysel gider. Cebinden bir şey düşürür: eski bir pirinç anahtar — 216.)",
-    "ry": -90
+    "need": [
+     "m:bank"
+    ],
+    "needm": "Önce listedeki bir önceki adımı tamamla.",
+    "head": true,
+    "size": [
+     0.9,
+     1.7,
+     0.9
+    ],
+    "ref": "aysel",
+    "if": [
+     "!s:aysel"
+    ]
+   },
+   {
+    "loc": "hhodasi",
+    "t": "BAŞHEKİM HALUK",
+    "p": [
+     -1.0,
+     1.1,
+     -4.3
+    ],
+    "role": 1,
+    "ph": "any",
+    "kind": "scene",
+    "ref": "haluk",
+    "mark": "haluk",
+    "head": true,
+    "size": [
+     0.9,
+     1.7,
+     0.9
+    ],
+    "if": [
+     "!s:haluk"
+    ]
    }
   ],
   "call": [
@@ -1178,7 +2189,248 @@
   "hatloc": [
    "kose",
    "kose"
-  ]
+  ],
+  "scenes": {
+   "haluk": {
+    "loc": "hhodasi",
+    "beats": [
+     [
+      "say",
+      "Haluk",
+      "Son zamanlarda kendini iyi hissetmediğini biliyorum."
+     ],
+     [
+      "say",
+      "Alp",
+      "Bazı şeyler oluyor. Ama nedenini bilmiyorum."
+     ],
+     [
+      "say",
+      "Haluk",
+      "Bazen insan kaybettiği birini unutamadığında geçmişle bugün arasındaki sınırı karıştırabilir."
+     ],
+     [
+      "say",
+      "Alp",
+      "Ben ne gördüğümü biliyorum."
+     ],
+     [
+      "say",
+      "Haluk",
+      "Bundan emin misin?"
+     ],
+     [
+      "say",
+      "Haluk",
+      "Dün gece 02.30'da dinlenme köşesinde sizi gördüler. Duvara konuşuyordunuz."
+     ],
+     [
+      "say",
+      "Alp",
+      "Telefonla konuşuyordum."
+     ],
+     [
+      "say",
+      "Haluk",
+      "(nazik) Elinizde telefon yoktu, Alp Bey. Telefonunuz da sabaha kadar odanızdaydı. Arama kaydınız boş."
+     ],
+     [
+      "say",
+      "Alp",
+      "Hat… başka bir şey."
+     ],
+     [
+      "say",
+      "Haluk",
+      "\"Hat\" diyorsunuz. (kısa) Ben bu kelimeyi ilk kez duyuyorum."
+     ],
+     [
+      "say",
+      "Alp",
+      "Sıla beni arıyor."
+     ],
+     [
+      "say",
+      "Haluk",
+      "(bir an susar) Sıla bir yıl önce öldü."
+     ],
+     [
+      "say",
+      "Alp",
+      "Biliyorum."
+     ],
+     [
+      "say",
+      "Haluk",
+      "O hâlde… kim arıyor?"
+     ],
+     [
+      "choice",
+      "O hâlde… kim arıyor?",
+      [
+       "Direnmek: \"Biliyorum, ama yaşıyorum bunu.\"",
+       "İtiraf etmek: \"Bilmiyorum.\"",
+       "Karşı saldırı: \"Siz neden bu kadar eminsiniz?\""
+      ],
+      [
+       "",
+       "",
+       ""
+      ]
+     ],
+     [
+      "say",
+      "Haluk",
+      "Sana yardım etmek istiyorum. Kendini suçlama. Bazen zihin, acıyı hafifletmek için yollar bulur. Bunda utanılacak bir şey yok."
+     ],
+     [
+      "say",
+      "Alp",
+      "(yavaş) Siz bana dinlenmemi söylüyorsunuz."
+     ],
+     [
+      "say",
+      "Haluk",
+      "Evet. Ve \"dinlenmek\" demek, bırakmak demek değildir."
+     ]
+    ],
+    "mark": "haluk"
+   },
+   "bank": {
+    "loc": "koridor",
+    "beats": [
+     [
+      "text",
+      "Görüşmeden çıkınca Alp koridorda kendini 20 dakika sonra bulur: bir bankta oturuyor, kimin getirdiğini hatırlamıyor. Ekran kısa bir kararma ve ses bulanıklığı.",
+      9.9
+     ],
+     [
+      "text",
+      "Defter'de bir satır kendiliğinden belirir: \"11.05 — Koridor bankı. Oraya sen oturdun.\"",
+      6.3
+     ],
+     [
+      "fade",
+      1,
+      1.2
+     ],
+     [
+      "fade",
+      0,
+      2.0
+     ],
+     [
+      "say",
+      "Alp",
+      "(kendi kendine) Neden hatırlamıyorum?"
+     ]
+    ],
+    "mark": "bank"
+   },
+   "aysel": {
+    "loc": "koridor",
+    "beats": [
+     [
+      "say",
+      "Aysel",
+      "Çay ister misiniz?"
+     ],
+     [
+      "say",
+      "Alp",
+      "İçmeyeceğim."
+     ],
+     [
+      "say",
+      "Aysel",
+      "(yaş dolu gözlerle) Anladım."
+     ],
+     [
+      "say",
+      "Alp",
+      "Siz biliyorsunuz."
+     ],
+     [
+      "say",
+      "Aysel",
+      "Ben bilmemek için bir yıldır savaşıyorum, Alp Bey."
+     ],
+     [
+      "say",
+      "Alp",
+      "O savaşı kazanamayacaksınız."
+     ],
+     [
+      "say",
+      "Aysel",
+      "…Biliyorum."
+     ],
+     [
+      "walkw",
+      "aysel",
+      [
+       [
+        0.5,
+        1.5
+       ]
+      ],
+      1.2
+     ],
+     [
+      "vis",
+      "aysel",
+      0
+     ],
+     [
+      "snd",
+      "tik"
+     ],
+     [
+      "text",
+      "Aysel gider. Cebinden bir şey düşürür: eski bir pirinç anahtar — 216.",
+      5.5
+     ]
+    ],
+    "mark": "aysel",
+    "flag": "f_216"
+   }
+  },
+  "actors": [
+   {
+    "id": "haluk",
+    "role": 1,
+    "ph": "any",
+    "posts": [
+     [
+      "hhodasi",
+      -1.0,
+      -4.3,
+      180,
+      "sit"
+     ]
+    ]
+   },
+   {
+    "id": "aysel",
+    "role": 1,
+    "ph": "any",
+    "posts": [
+     [
+      "koridor",
+      0.9,
+      5.2,
+      90,
+      "idle",
+      [
+       "!s:aysel"
+      ]
+     ]
+    ],
+    "c": "aysel"
+   }
+  ],
+  "autos": [],
+  "lock": {}
  },
  {
   "id": "15",
@@ -1231,7 +2483,7 @@
    "k2"
   ],
   "gates": {},
-  "defter": "Alp bir ilaç buldu: Şafak. Beni göreceğim, dedim.",
+  "defter": "Alp bir ilaç buldu: Şafak. \"Seni bulduğumda seni göreceğim.\"",
   "defter_log": "11→12 Aralık — Mutfak kapağı: Mavi — SS; Sarı — gözlem; Yeşil — kontrol. Alp bir ilaç buldu: \"Şafak\". Bir söz verdim: Seni bulduğumda seni göreceğim. İlk gün. İlk saat.",
   "end": "Bu hafta mavi etiketli üç tepsi: Alp'ınki ile gözlem koğuşundaki iki hastanın (R., B.). Alp'ın tepsisi yalnızca Nuray'ın imzasıyla çıkıyordu: \"N.D. — onay: H.E.\" — Başhemşire ile Başhekim'in ilk yazılı bağlantısı.\nŞafak vardı; ama yalnızca 72 saat. Hat'ın son dakikalarında Sıla'dan bir bozuk para ile balkon penceresinin mandalını gevşetmesi istendi.",
   "choices": {
@@ -1244,8 +2496,9 @@
     ],
     "ok": 0,
     "flag": "f_mavi",
-    "okmsg": "Üç mavi tepsi: Alp, R. ve B. Hatice: \"Ben bunu bir yıldır görüyorum. Hiç soramadım.\" — Alp: \"Şimdi sorun.\" — Hatice: \"Ben ifade veririm.\"",
-    "badmsg": "Bu eşleşme K2'nin hasta listesiyle tutmuyor. Efsaneyi ve listeyi tekrar karşılaştır."
+    "okmsg": "Üç mavi tepsi: Alp, R. ve B.\n\nHatice: Ben bunu bir yıldır görüyorum. Hiç soramadım.\nAlp: Şimdi sorun.\nHatice: (yaş) Ben ifade veririm. Çocuklarım var, Alp Bey. Ama ifade veririm.",
+    "badmsg": "Bu eşleşme K2'nin hasta listesiyle tutmuyor. Efsaneyi ve listeyi tekrar karşılaştır.",
+    "scene": "mavi2"
    }
   },
   "spots": [
@@ -1274,10 +2527,18 @@
     ],
     "role": 1,
     "ph": "any",
-    "kind": "doc",
+    "kind": "scene",
     "mark": "mdefter",
-    "title": "Teslim defteri",
-    "doc": "Hatice: Neden?\nAlp: Çünkü bir tepsinin nereden çıktığını bilmem gerek.\nHatice: (uzun bir sessizlikten sonra) …Tamam.\n\nDefterde her gün için etiket renkleri ve numaralar. Efsane çıkarılmış; yalnızca renkler duruyor. (Sıla'nın gördüğü efsane lazım.)"
+    "head": true,
+    "size": [
+     0.9,
+     1.7,
+     0.9
+    ],
+    "ref": "mdefter",
+    "if": [
+     "!s:mdefter"
+    ]
    },
    {
     "loc": "mutfak",
@@ -1291,7 +2552,11 @@
     "ph": "any",
     "kind": "choice",
     "mark": "mavi",
-    "ref": "mavi"
+    "ref": "mavi",
+    "need": [
+     "m:mdefter"
+    ],
+    "needm": "Önce listedeki bir önceki adımı tamamla."
    },
    {
     "loc": "r216",
@@ -1303,10 +2568,17 @@
     ],
     "role": 1,
     "ph": "any",
-    "kind": "doc",
+    "kind": "scene",
     "mark": "o216",
-    "title": "Oda 216",
-    "doc": "Defne'nin eski odası (Yıl 1'de depo gibi). Aysel'in düşürdüğü anahtarla içeri girersin.\n\nDolap arkasında, Defne'nin imzasıyla kazınmış küçük bir köprü çizimi ve altında kalemle:\n\"Beni bulan, Sıla'ya söylesin: köprü hâlâ duruyor.\"\n\nAlp: (kendi kendine) Defne'den Sıla'ya."
+    "need": [
+     "m:mavi"
+    ],
+    "needm": "Önce listedeki bir önceki adımı tamamla.",
+    "small": true,
+    "ref": "o216",
+    "if": [
+     "!s:o216"
+    ]
    },
    {
     "loc": "k2",
@@ -1321,7 +2593,11 @@
     "kind": "doc",
     "mark": "ss0534",
     "title": "Kayıt Odası — SS-0534",
-    "doc": "\"Yol: yemek. Başlangıç: 9 Aralık. Planlanan süre: 6 gün. Not: 'yüksek hassasiyet' — Başhekim talebi.\""
+    "doc": "\"Yol: yemek. Başlangıç: 9 Aralık. Planlanan süre: 6 gün. Not: 'yüksek hassasiyet' — Başhekim talebi.\"",
+    "need": [
+     "m:o216"
+    ],
+    "needm": "Önce listedeki bir önceki adımı tamamla."
    },
    {
     "loc": "k2",
@@ -1333,10 +2609,17 @@
     ],
     "role": 1,
     "ph": "any",
-    "kind": "doc",
+    "kind": "scene",
     "mark": "safak",
-    "title": "ŞAFAK",
-    "doc": "Soğutucu Dolap: \"SK-9\"; yanında kilitli ince dolap \"Ş—\"; etiket: \"ŞAFAK — karşıt ajan — stok: 4 ampul — Başhekim.\"\nNot: \"Ş: yalnızca erken evrede etkili. 72 saatten sonra etkisiz. — H.E.\"\n\nAlp: (kısık) Şafak. (kendi kendine) Panzehir… ama 72 saat.\nAlp'ın yemek başlangıcı 9 Aralık. 72 saat → 12 Aralık. Alp şu an 11 Aralık. Bir günü kaldı."
+    "need": [
+     "m:ss0534"
+    ],
+    "needm": "Önce listedeki bir önceki adımı tamamla.",
+    "small": true,
+    "ref": "safak",
+    "if": [
+     "!s:safak"
+    ]
    }
   ],
   "call": [
@@ -1433,7 +2716,129 @@
   "hatloc": [
    "kose",
    "kose"
-  ]
+  ],
+  "scenes": {
+   "mdefter": {
+    "loc": "mutfak",
+    "beats": [
+     [
+      "say",
+      "Hatice",
+      "Neden?"
+     ],
+     [
+      "say",
+      "Alp",
+      "Çünkü bir tepsinin nereden çıktığını bilmem gerek."
+     ],
+     [
+      "say",
+      "Hatice",
+      "(uzun bir sessizlikten sonra) …Tamam."
+     ],
+     [
+      "text",
+      "Defterde her gün için etiket renkleri ve numaralar. Efsane çıkarılmış; yalnızca renkler duruyor. (Sıla'nın gördüğü efsane lazım.)",
+      8.4
+     ]
+    ],
+    "mark": "mdefter"
+   },
+   "o216": {
+    "loc": "r216",
+    "beats": [
+     [
+      "text",
+      "Defne'nin eski odası (Yıl 1'de depo gibi). Aysel'in düşürdüğü anahtarla içeri girersin.",
+      6.4
+     ],
+     [
+      "text",
+      "Dolap arkasında, Defne'nin imzasıyla kazınmış küçük bir köprü çizimi ve altında kalemle:\n\"Beni bulan, Sıla'ya söylesin: köprü hâlâ duruyor.\"",
+      9.0
+     ],
+     [
+      "say",
+      "Alp",
+      "(kendi kendine) Defne'den Sıla'ya."
+     ]
+    ],
+    "mark": "o216"
+   },
+   "safak": {
+    "loc": "k2",
+    "beats": [
+     [
+      "doc",
+      "ŞAFAK",
+      "Soğutucu Dolap: \"SK-9\"; yanında kilitli ince dolap \"Ş—\"; etiket: \"ŞAFAK — karşıt ajan — stok: 4 ampul — Başhekim.\"\nNot: \"Ş: yalnızca erken evrede etkili. 72 saatten sonra etkisiz. — H.E.\""
+     ],
+     [
+      "say",
+      "Alp",
+      "(kısık) Şafak."
+     ],
+     [
+      "say",
+      "Alp",
+      "(kendi kendine) Panzehir… ama 72 saat."
+     ],
+     [
+      "text",
+      "Alp'ın yemek başlangıcı 9 Aralık. 72 saat → 12 Aralık. Alp şu an 11 Aralık. Bir günü kaldı.",
+      6.5
+     ]
+    ],
+    "mark": "safak"
+   },
+   "mavi2": {
+    "loc": "mutfak",
+    "beats": [
+     [
+      "text",
+      "Üç mavi tepsi: Alp, R. ve B.",
+      3.4
+     ],
+     [
+      "say",
+      "Hatice",
+      "Ben bunu bir yıldır görüyorum. Hiç soramadım."
+     ],
+     [
+      "say",
+      "Alp",
+      "Şimdi sorun."
+     ],
+     [
+      "say",
+      "Hatice",
+      "(yaş) Ben ifade veririm. Çocuklarım var, Alp Bey. Ama ifade veririm."
+     ]
+    ]
+   }
+  },
+  "actors": [
+   {
+    "id": "hatice",
+    "role": 1,
+    "ph": "any",
+    "posts": [
+     [
+      "mutfak",
+      -2.4,
+      -2.2,
+      160,
+      "idle",
+      [
+       "!s:mavi2"
+      ]
+     ]
+    ],
+    "c": "hatice"
+   }
+  ],
+  "autos": [],
+  "lock": {}
  },
  {
   "id": "16",
@@ -1489,10 +2894,13 @@
    "terapi"
   ],
   "locs": [
-   "koridor",
-   "terapi",
-   "nuray",
-   "k2"
+   [
+    "terapi"
+   ],
+   [
+    "terapi",
+    "nuray"
+   ]
   ],
   "gates": {},
   "defter": "Mandal gevşedi. Ece gördü ve sustu.",
@@ -1517,29 +2925,11 @@
    },
    {
     "loc": "terapi",
-    "t": "BALKON MANDALI (Sıla)",
-    "p": [
-     0.5,
-     1.1,
-     -1.8
-    ],
-    "role": 0,
-    "ph": "any",
-    "kind": "doc",
-    "mark": "mandal",
-    "flag": "f_latch",
-    "title": "Mandal",
-    "doc": "Vidayı bozuk parayla gevşetirsin. Ece odaya döner:\n\nEce: Pencerenin yanında ne işin var, Sıla?\nSıla: Hava almak istedim.\nEce: Bu mandal iki yıldır bozuk. Kimse tamir etmiyor.\nSıla: (avucundaki bozuk parayı gizler) Evet. Fark ettim.\nEce: …Ben de fark etmedim.",
-    "need": "f_para",
-    "needm": "Önce bozuk parayı al."
-   },
-   {
-    "loc": "terapi",
     "t": "BALKON PENCERESİ (Alp)",
     "p": [
-     0.5,
-     1.1,
-     -1.8
+     1.4,
+     1.3,
+     -4.7
     ],
     "role": 1,
     "ph": "any",
@@ -1547,91 +2937,869 @@
     "mark": "pencere",
     "title": "Pencere",
     "doc": "Sıla eylemi tamamlayınca pencere \"tık\" diye aralanır. Alp balkona çıkar.",
-    "need": "f_latch",
-    "needm": "Mandal sıkı, açılmıyor. Sıla eylemi tamamlayana kadar bekle; Ece ile konuşarak vakit geçir."
-   },
-   {
-    "loc": "terapi",
-    "t": "DR. ECE",
-    "p": [
-     -1.0,
-     1.1,
-     -1.8
+    "need": [
+     "m:ece",
+     "f_latch"
     ],
-    "role": 1,
-    "ph": "any",
-    "kind": "doc",
-    "mark": "ece",
-    "title": "Ece'nin gerçeği",
-    "doc": "Alp: Sizi arşivde gördüm. Klasör kopyalıyordunuz.\nEce: Biliyorum. Sizi de gördüm.\nEce: Ben bir yıldır bunu yapıyorum. Başkası okumasın diye değil… okuyan çıksın diye.\nAlp: Kimin için?\nEce: Sıla için. Onun ölümünden sonra bir hafta uyuyamadım. \"Yazma. Böyle şeyleri yazınca değişiyorlar.\" demişti bana. Haklıydı. Ben yazmadım. Kopyaladım.\nAlp: Elinizde ne var?\nEce: Nuray'ın imzalı yarım yüz belge. İl Sağlık Müdürlüğü'ne iletiyorum, ama hep \"yetersiz kanıt.\" Başhekim'in izi yok. K2'nin fotoğrafı yok.\nAlp: (telefonu çıkarır) K2'nin fotoğrafı bende.\nEce: (yaş dolu) …Tanrım.\nEce ayrıca Başhekim'in \"seans kayıtları\"nı ima eder: \"Haluk Bey her görüşmeyi kaydeder. 'Araştırma verisi' der.\""
+    "needm": "Mandal sıkı, açılmıyor. Sıla eylemi tamamlayana kadar Ece ile konuş.",
+    "small": true
    },
    {
     "loc": "nuray",
     "t": "ÜST ÇEKMECE",
     "p": [
-     -2.0,
-     1.1,
-     -1.8
+     -1.9,
+     0.95,
+     -3.7
     ],
     "role": 1,
     "ph": "any",
     "kind": "doc",
     "mark": "cek1",
     "title": "Üst çekmece",
-    "doc": "Taburcu formlarının boş şablonları; \"18 Eylül\" tarihli, sonradan basılmış kâğıtlar."
+    "doc": "Taburcu formlarının boş şablonları; \"18 Eylül\" tarihli, sonradan basılmış kâğıtlar.",
+    "small": true
    },
    {
     "loc": "nuray",
     "t": "ALT ÇEKMECE — \"HOCAM\" DEFTERİ",
     "p": [
-     -0.7,
-     1.1,
-     -1.8
+     -0.6,
+     0.6,
+     -3.6
     ],
     "role": 1,
     "ph": "any",
-    "kind": "doc",
+    "kind": "scene",
     "mark": "cek2",
-    "flag": "f_anahtarlik",
-    "title": "\"Hocam\" defteri",
-    "doc": "El yazması: \"3 Eyl: H. onayladı, grup 1 (4 kişi). 17 Eyl: grup 1 — M. sonlandırıldı. Kayıtları düzenle. 29 Eki: D. sonlandırıldı. Hocam: 'kimse sormayacak.'\"\n\nYapışkan not: \"Başhemşireyi suçlamak kolay. Peki emirleri kim verdi?\"\n\nKutu: üçgen plaketli anahtarlık.\n\nAlp: (kısık) \"Hocam.\" (Notu yerinde bırakır; defteri fotoğraflar.)"
+    "small": true,
+    "need": [
+     "m:cek1"
+    ],
+    "needm": "Önce üst çekmeceye bak.",
+    "ref": "cek2",
+    "if": [
+     "!s:cek2"
+    ]
+   },
+   {
+    "loc": "terapi",
+    "t": "BALKON MANDALI",
+    "p": [
+     1.4,
+     1.3,
+     -4.7
+    ],
+    "role": 0,
+    "ph": "any",
+    "kind": "scene",
+    "ref": "mandal",
+    "mark": "mandal",
+    "small": true,
+    "need": [
+     "f_para"
+    ],
+    "needm": "Önce bozuk parayı al.",
+    "if": [
+     "!s:mandal"
+    ]
+   },
+   {
+    "loc": "terapi",
+    "t": "DR. ECE",
+    "p": [
+     -0.2,
+     1.1,
+     -2.6
+    ],
+    "role": 1,
+    "ph": "any",
+    "kind": "scene",
+    "ref": "ece",
+    "mark": "ece",
+    "head": true,
+    "size": [
+     0.9,
+     1.7,
+     0.9
+    ],
+    "if": [
+     "!s:ece"
+    ]
+   }
+  ],
+  "auto_gate": {},
+  "scenes": {
+   "mandal": {
+    "loc": "terapi",
+    "beats": [
+     [
+      "act",
+      1.4,
+      1.3,
+      -4.75,
+      "Vidayı bozuk parayla gevşet"
+     ],
+     [
+      "snd",
+      "tik"
+     ],
+     [
+      "wait",
+      1.0
+     ],
+     [
+      "place",
+      "ece",
+      "terapi",
+      -1.0,
+      2.6,
+      0
+     ],
+     [
+      "walkw",
+      "ece",
+      [
+       [
+        -0.6,
+        -0.8
+       ]
+      ],
+      1.1
+     ],
+     [
+      "face",
+      "ece",
+      "player"
+     ],
+     [
+      "say",
+      "Ece",
+      "(odaya dönerken) Pencerenin yanında ne işin var, Sıla?"
+     ],
+     [
+      "say",
+      "Sıla",
+      "Hava almak istedim."
+     ],
+     [
+      "say",
+      "Ece",
+      "(bir an) Bu mandal iki yıldır bozuk. Kimse tamir etmiyor."
+     ],
+     [
+      "say",
+      "Sıla",
+      "(avucundaki bozuk parayı gizler) Evet. Fark ettim."
+     ],
+     [
+      "say",
+      "Ece",
+      "(sessiz) …Ben de fark etmedim."
+     ]
+    ],
+    "mark": "mandal",
+    "flag": "f_latch"
+   },
+   "ece": {
+    "loc": "terapi",
+    "beats": [
+     [
+      "say",
+      "Alp",
+      "Sizi arşivde gördüm. Klasör kopyalıyordunuz."
+     ],
+     [
+      "say",
+      "Ece",
+      "(sessiz) Biliyorum. Sizi de gördüm."
+     ],
+     [
+      "say",
+      "Alp",
+      "Peki?"
+     ],
+     [
+      "say",
+      "Ece",
+      "Ben bir yıldır bunu yapıyorum. Başkası okumasın diye değil… okuyan çıksın diye."
+     ],
+     [
+      "say",
+      "Alp",
+      "Kimin için?"
+     ],
+     [
+      "say",
+      "Ece",
+      "Sıla için. Onun ölümünden sonra bir hafta uyuyamadım. \"Yazma. Böyle şeyleri yazınca değişiyorlar.\" demişti bana. (kısa) Haklıydı. Ben yazmadım. Kopyaladım."
+     ],
+     [
+      "say",
+      "Alp",
+      "Elinizde ne var?"
+     ],
+     [
+      "say",
+      "Ece",
+      "Nuray'ın imzalı yarım yüz belge. İl Sağlık Müdürlüğü'ne iletiyorum, ama hep \"yetersiz kanıt.\" Başhekim'in izi yok. K2'nin fotoğrafı yok."
+     ],
+     [
+      "say",
+      "Alp",
+      "(telefonu çıkarır) K2'nin fotoğrafı bende."
+     ],
+     [
+      "say",
+      "Ece",
+      "(yaş dolu) …Tanrım."
+     ],
+     [
+      "say",
+      "Ece",
+      "Haluk Bey her görüşmeyi kaydeder. 'Araştırma verisi' der."
+     ]
+    ],
+    "mark": "ece"
+   },
+   "nuray": {
+    "loc": "nuray",
+    "beats": [
+     [
+      "snd",
+      "step"
+     ],
+     [
+      "door",
+      "nuray",
+      1
+     ],
+     [
+      "wait",
+      0.8
+     ],
+     [
+      "place",
+      "nuray",
+      "nuray",
+      0.0,
+      2.6,
+      0
+     ],
+     [
+      "walkw",
+      "nuray",
+      [
+       [
+        0.3,
+        0.4
+       ]
+      ],
+      1.0
+     ],
+     [
+      "face",
+      "nuray",
+      "player"
+     ],
+     [
+      "look",
+      0.3,
+      1.5,
+      0.4,
+      0.8
+     ],
+     [
+      "say",
+      "Nuray",
+      "Oturun, Alp Bey."
+     ],
+     [
+      "say",
+      "Alp",
+      "Hayır."
+     ],
+     [
+      "say",
+      "Nuray",
+      "Ayakta durmaya gücünüz kalmadı. Görüyorum."
+     ],
+     [
+      "say",
+      "Alp",
+      "O sizin yaptığınız."
+     ],
+     [
+      "say",
+      "Nuray",
+      "(kısa gülüş) Ben mi? Ben bir hemşireyim. Ben yalnızca… düzeni koruyorum."
+     ],
+     [
+      "say",
+      "Alp",
+      "Sıla'yı da mı?"
+     ],
+     [
+      "say",
+      "Nuray",
+      "(susar. Sonra, çok alçak) Sıla'yı… çok sevdim. Bana bir kız gibiydi."
+     ],
+     [
+      "say",
+      "Alp",
+      "O zaman neden?"
+     ],
+     [
+      "say",
+      "Nuray",
+      "Çünkü \"kimse sormayacak\" demişti."
+     ],
+     [
+      "say",
+      "Alp",
+      "Kim?"
+     ],
+     [
+      "say",
+      "Nuray",
+      "(kendini toplar) İçeri girmenizin yasadışı olduğunu biliyor musunuz?"
+     ],
+     [
+      "say",
+      "Alp",
+      "Belgeleri gördüm. Defterinizi gördüm. Yapışkan notu gördüm."
+     ],
+     [
+      "say",
+      "Nuray",
+      "O notu… ben yazdım."
+     ],
+     [
+      "say",
+      "Alp",
+      "Siz mi?"
+     ],
+     [
+      "say",
+      "Nuray",
+      "Bir gün biri okur diye. Beni suçlayacaklar, ama emri kimin verdiğini sorsunlar diye."
+     ],
+     [
+      "say",
+      "Alp",
+      "Peki kimdi?"
+     ],
+     [
+      "say",
+      "Nuray",
+      "(fısıltıyla) Bunu söylersem… bu hastanede nefes alamam."
+     ],
+     [
+      "walkw",
+      "nuray",
+      [
+       [
+        0.0,
+        2.6
+       ]
+      ],
+      1.5
+     ],
+     [
+      "vis",
+      "nuray",
+      0
+     ],
+     [
+      "toast",
+      "Nuray K2'ye gidiyor: kayıtları imha edecek."
+     ],
+     [
+      "near",
+      0.0,
+      1.7,
+      0.8,
+      "Peşinden git"
+     ],
+     [
+      "fade",
+      1,
+      0.5
+     ]
+    ],
+    "mark": "nuray"
+   },
+   "k2kapi": {
+    "loc": "nuray",
+    "beats": [
+     [
+      "goto",
+      "kosu",
+      0.3,
+      1.8,
+      0
+     ],
+     [
+      "amb",
+      "fluo"
+     ],
+     [
+      "place",
+      "baris",
+      "kosu",
+      0.35,
+      -29.0,
+      145
+     ],
+     [
+      "fade",
+      0,
+      0.6
+     ],
+     [
+      "chase"
+     ],
+     [
+      "near",
+      0.0,
+      -25.0,
+      1.5,
+      "K2 kapısına git"
+     ],
+     [
+      "face",
+      "nuray",
+      "baris"
+     ],
+     [
+      "hold",
+      1
+     ],
+     [
+      "look",
+      0.0,
+      1.5,
+      -28.6,
+      0.8
+     ],
+     [
+      "say",
+      "Nuray",
+      "Barış, çekil."
+     ],
+     [
+      "say",
+      "Barış",
+      "(titreyerek) Hayır."
+     ],
+     [
+      "say",
+      "Nuray",
+      "Barış…"
+     ],
+     [
+      "say",
+      "Barış",
+      "Yeter. Ben yeter diyorum."
+     ],
+     [
+      "say",
+      "Nuray",
+      "Neyi bitirmek istiyorsun?"
+     ],
+     [
+      "say",
+      "Barış",
+      "Hepsini."
+     ],
+     [
+      "place",
+      "aysel",
+      "kosu",
+      0.9,
+      -15.5,
+      0
+     ],
+     [
+      "place",
+      "rifat",
+      "kosu",
+      -0.9,
+      -16.5,
+      0
+     ],
+     [
+      "walk",
+      "aysel",
+      [
+       [
+        1.1,
+        -26.3
+       ]
+      ],
+      1.6
+     ],
+     [
+      "walkw",
+      "rifat",
+      [
+       [
+        -1.05,
+        -27.3
+       ]
+      ],
+      1.6
+     ],
+     [
+      "face",
+      "rifat",
+      "nuray"
+     ],
+     [
+      "face",
+      "aysel",
+      "nuray"
+     ],
+     [
+      "say",
+      "Rıfat",
+      "Nuray Hanım… benimle gelin."
+     ],
+     [
+      "say",
+      "Nuray",
+      "Rıfat. Kapıları kilitlediğin her gece hatırla kimi içeride bıraktığını."
+     ],
+     [
+      "say",
+      "Rıfat",
+      "(düşük sesle) Ben kapıları kilitlerim. Kimin neyi yaptığını sormak hiç aklıma gelmedi."
+     ],
+     [
+      "say",
+      "Nuray",
+      "(kısa) Bu da bir cevap."
+     ],
+     [
+      "toast",
+      "Rıfat, anahtarlığı Nuray'dan alıp Aysel'e veriyor."
+     ],
+     [
+      "face",
+      "rifat",
+      "aysel"
+     ],
+     [
+      "walkw",
+      "rifat",
+      [
+       [
+        0.3,
+        -26.9
+       ]
+      ],
+      0.9
+     ],
+     [
+      "face",
+      "aysel",
+      "rifat"
+     ],
+     [
+      "wait",
+      0.8
+     ],
+     [
+      "walkw",
+      "aysel",
+      [
+       [
+        0.75,
+        -26.1
+       ]
+      ],
+      0.8
+     ],
+     [
+      "face",
+      "aysel",
+      "player"
+     ],
+     [
+      "say",
+      "Aysel",
+      "Bunu siz saklayın. Üçgen, bir plaket değil. Bir anahtar."
+     ],
+     [
+      "hold",
+      0
+     ],
+     [
+      "act",
+      0.55,
+      1.15,
+      -25.75,
+      "Anahtarlığı Aysel'den al"
+     ],
+     [
+      "give",
+      "anahtarlik"
+     ],
+     [
+      "fade",
+      1,
+      0.8
+     ],
+     [
+      "goto",
+      "nuray",
+      0.7,
+      2.1,
+      20
+     ],
+     [
+      "door",
+      "nuray",
+      1
+     ],
+     [
+      "place",
+      "nuray",
+      "nuray",
+      -1.2,
+      -2.6,
+      180
+     ],
+     [
+      "place",
+      "aysel",
+      "nuray",
+      0.2,
+      -1.3,
+      40
+     ],
+     [
+      "place",
+      "rifat",
+      "nuray",
+      2.2,
+      0.6,
+      60
+     ],
+     [
+      "vis",
+      "baris",
+      0
+     ],
+     [
+      "fade",
+      0,
+      1.2
+     ],
+     [
+      "hold",
+      1
+     ],
+     [
+      "look",
+      -1.2,
+      1.4,
+      -2.6,
+      0.6
+     ],
+     [
+      "say",
+      "Nuray",
+      "Ben… çocuklara gülümsemek için hemşire oldum. Bir noktada gülümsemek, yapmak zorunda olduğum şey oldu."
+     ],
+     [
+      "say",
+      "Aysel",
+      "(yaşlı gözlerle) Biliyorum."
+     ],
+     [
+      "say",
+      "Nuray",
+      "Hocam… ona bir şey söyleme. (kısa) Söyleme ki o da bir şey söylemesin."
+     ],
+     [
+      "say",
+      "Aysel",
+      "Bunu duymadım, Nuray."
+     ],
+     [
+      "hold",
+      0
+     ],
+     [
+      "amb",
+      "oda"
+     ]
+    ],
+    "mark": "k2kapi"
+   },
+   "cek2": {
+    "loc": "nuray",
+    "beats": [
+     [
+      "text",
+      "El yazması: \"3 Eyl: H. onayladı, grup 1 (4 kişi). 17 Eyl: grup 1 — M. sonlandırıldı. Kayıtları düzenle. 29 Eki: D. sonlandırıldı. Hocam: 'kimse sormayacak.'\"",
+      9.9
+     ],
+     [
+      "text",
+      "Yapışkan not: \"Başhemşireyi suçlamak kolay. Peki emirleri kim verdi?\"",
+      5.5
+     ],
+     [
+      "text",
+      "Kutu: üçgen plaketli anahtarlık.",
+      3.6
+     ],
+     [
+      "say",
+      "Alp",
+      "(kısık) \"Hocam.\" (Notu yerinde bırakır; defteri fotoğraflar.)"
+     ]
+    ],
+    "mark": "cek2",
+    "flag": "f_anahtarlik"
+   }
+  },
+  "actors": [
+   {
+    "id": "ece",
+    "role": 0,
+    "ph": "any",
+    "posts": [
+     [
+      "terapi",
+      -0.2,
+      -2.62,
+      200,
+      "idle",
+      [
+       "s:-"
+      ]
+     ]
+    ]
+   },
+   {
+    "id": "ece1",
+    "c": "ece",
+    "role": 1,
+    "ph": "any",
+    "posts": [
+     [
+      "terapi",
+      -0.2,
+      -2.62,
+      200,
+      "sit"
+     ]
+    ]
+   },
+   {
+    "id": "nuray",
+    "role": 1,
+    "ph": "any",
+    "posts": [
+     [
+      "nuray",
+      0,
+      0,
+      0,
+      "idle",
+      [
+       "s:-"
+      ]
+     ]
+    ]
+   },
+   {
+    "id": "baris",
+    "role": 1,
+    "ph": "any",
+    "posts": [
+     [
+      "nuray",
+      0,
+      0,
+      0,
+      "idle",
+      [
+       "s:-"
+      ]
+     ]
+    ]
+   },
+   {
+    "id": "aysel",
+    "role": 1,
+    "ph": "any",
+    "posts": [
+     [
+      "nuray",
+      0,
+      0,
+      0,
+      "idle",
+      [
+       "s:-"
+      ]
+     ]
+    ]
+   },
+   {
+    "id": "rifat",
+    "role": 1,
+    "ph": "any",
+    "posts": [
+     [
+      "nuray",
+      0,
+      0,
+      0,
+      "idle",
+      [
+       "s:-"
+      ]
+     ]
+    ]
+   }
+  ],
+  "autos": [
+   {
+    "loc": "nuray",
+    "ref": "nuray",
+    "role": 1,
+    "ph": "day",
+    "if": [
+     "m:cek2"
+    ]
    },
    {
     "loc": "nuray",
-    "t": "NURAY — KARŞILAŞMA",
-    "who": [[4, 1.0, -1.8, 180, "idle"]],
-    "p": [
-     1.0,
-     1.1,
-     -1.8
-    ],
+    "ref": "k2kapi",
     "role": 1,
-    "ph": "any",
-    "kind": "doc",
-    "mark": "nuray",
-    "title": "Karşılaşma",
-    "doc": "Nuray: Oturun, Alp Bey.\nAlp: Hayır.\nNuray: Ayakta durmaya gücünüz kalmadı. Görüyorum.\nAlp: O sizin yaptığınız.\nNuray: Ben mi? Ben bir hemşireyim. Ben yalnızca… düzeni koruyorum.\nAlp: Sıla'yı da mı?\nNuray: (susar. Sonra, çok alçak) Sıla'yı… çok sevdim. Bana bir kız gibiydi.\nAlp: O zaman neden?\nNuray: Çünkü \"kimse sormayacak\" demişti.\nAlp: Kim?\nNuray: (kendini toplar) İçeri girmenizin yasadışı olduğunu biliyor musunuz?\nAlp: Belgeleri gördüm. Defterinizi gördüm. Yapışkan notu gördüm.\nNuray: O notu… ben yazdım.\nAlp: Siz mi?\nNuray: Bir gün biri okur diye. Beni suçlayacaklar, ama emri kimin verdiğini sorsunlar diye.\nAlp: Peki kimdi?\nNuray: (fısıltıyla) Bunu söylersem… bu hastanede nefes alamam."
-   },
-   {
-    "loc": "k2",
-    "t": "K2 KAPISI — NURAY YAKALANIR",
-    "who": [[4, -0.45, -3.1, -58, "talk"], [6, 0.4, -3.65, 122, "idle"]],
-    "p": [
-     0.0,
-     1.1,
-     -3.3
-    ],
-    "role": 1,
-    "ph": "any",
-    "kind": "doc",
-    "mark": "k2kapi",
-    "title": "K2'ye koşu",
-    "doc": "Nuray K2'ye gidip kayıtları imha etmeye gider (şiddetsiz takip; kimse yaralanmaz). K2 kapısı önünde Barış kapıyı kapatmış durur:\n\nNuray: Barış, çekil.\nBarış: (titreyerek) Hayır.\nBarış: Yeter. Ben yeter diyorum.\nNuray: Neyi bitirmek istiyorsun?\nBarış: Hepsini.\n\nRıfat: Nuray Hanım… benimle gelin.\nNuray: Rıfat. Kapıları kilitlediğin her gece hatırla kimi içeride bıraktığını.\nRıfat: Ben kapıları kilitlerim. Kimin neyi yaptığını sormak hiç aklıma gelmedi.\nNuray: Bu da bir cevap.\n\nNuray, Rıfat ve Aysel gözetiminde yetkililer gelene kadar alıkonur. Anahtarlık Aysel'den Alp'a geçer: \"Bunu siz saklayın. Üçgen, bir plaket değil. Bir anahtar.\"\nNuray: Ben… çocuklara gülümsemek için hemşire oldum. Bir noktada gülümsemek, yapmak zorunda olduğum şey oldu.\nNuray: Hocam… ona bir şey söyleme. Söyleme ki o da bir şey söylemesin.\nAysel: Bunu duymadım, Nuray.",
-    "need": "f_anahtarlik",
-    "needm": "Önce Nuray'ın odasındaki defteri ve anahtarlığı bul."
+    "ph": "day",
+    "if": [
+     "s:nuray"
+    ]
    }
   ],
-  "auto_gate": {}
+  "lock": {
+   "nuray": [
+    [
+     "f_latch",
+     "m:pencere"
+    ],
+    "Nuray'ın odasına tek yol terapi odasının balkonu; pencere kapalı."
+   ]
+  },
+  "gives": [
+   "anahtarlik"
+  ]
  },
  {
   "id": "17",
@@ -1670,103 +3838,132 @@
    "cemal"
   ],
   "locs": [
-   "koridor",
-   "cemal",
-   "hhodasi",
-   "k2"
+   [
+    "hhodasi",
+    "kose"
+   ],
+   [
+    "cemal",
+    "hhodasi",
+    "kose"
+   ]
   ],
   "gates": {},
   "defter": "Çerçeve: 12 Mart 2009. Kasa: altı haneli. Alp: 12-03-09.",
   "defter_log": "12→13 Aralık — Başhekim: \"Bundan emin misin?\" Çerçeve: Sükûn Protokolü, 12 Mart 2009. Kasa: altı haneli, çevirmeli. Alp: 12-03-09. Bu bir söz değil, bu bir niyet.",
   "end": "Kasa kombinasyonu iki oyuncuyla çözüldü: 120309. Üçgen anahtar deliği ise Nuray'ın anahtarlığındaki plaketle açılacak. Cemal aklandı: kasıtlı kör, deney yöneticisi değil.\nSabah 07.30'da Haluk, Alp'a \"Şafak bende\" dedi. Kayıt cihazı yeşil ışıkla çalışıyordu: Alp sonunda reddetti.",
-  "choices": {
-   "cay": {
-    "q": "Haluk: \"Sıla'nın ölümü… bir veri noktasıydı. Kimsesiz birkaç hastanın kaderi, binlerce insanın yarınıyla kıyaslanamaz… Gerçek, kendimizi ikna ettiğimiz şeydir, Alp. Duvara konuşuyorsunuz ve buna Sıla diyorsunuz.\" — Alp: \"Hat gerçek.\" — Haluk: \"Belki. Ama kimse bunu doğrulayamaz.\" Teklif: \"Şafak bende… dosyaları bırakın, ifade vermeyin. Diğerleri… düzen içinde.\" Yarın sabaha kadar düşünün.",
-    "opts": [
-     "Reddet",
-     "Düşünüyorum, de (kayıt cihazının yeşil ışığını fark edersin)",
-     "Sessiz kal"
-    ],
-    "ok": -1,
-    "flag": "f_cay",
-    "okmsg": "Alp sonunda reddeder. Haluk (kontrolünü bir an kaybeder): \"O gece bir telefon çaldı. Kimse açmadı. Ben o sesi bir yıldır duyuyorum.\" — Alp: \"Hangi gece?\" — Haluk (toparlanır): \"Önemli değil.\"",
-    "badmsg": ""
-   }
-  },
+  "choices": {},
   "spots": [
    {
     "loc": "cemal",
     "t": "CEMAL BEY",
     "p": [
-     -1.0,
+     -0.8,
      1.1,
-     -1.8
+     -2.4
     ],
     "role": 1,
     "ph": "any",
-    "kind": "doc",
+    "kind": "scene",
     "mark": "cemal",
-    "flag": "f_yedek",
-    "title": "Cemal Bey",
-    "doc": "Alp, Nuray'ın defterinden \"SK\" bütçe kalemini ve H.E. onaylı ödeme emirlerini gösterir.\n\nCemal: Bu imzalar benim. Ama bu kalemin ne olduğunu hiç sormadım.\nAlp: \"SK\" ne demek sandınız?\nCemal: (dalgın) \"Sağlık Kalitesi\" demişlerdi. Bir araştırma bütçesi.\nAlp: Ve siz sormadınız.\nCemal: (yorgun) Başhekim'in bütçesine karışılmaz, Alp Bey. Bu hastanede \"sorma\" bir meslek erdemi gibi.\nAlp: Bu bir suç ortaklığı.\nCemal: (uzun sessizlik) Hayır. Ama bu, masum olmak da değil.\n\nCemal ifade vermeyi kabul eder ve Başhekim odasının yedek anahtarını verir: \"Ama kasanın şifresini bilmem.\""
+    "head": true,
+    "size": [
+     0.9,
+     1.7,
+     0.9
+    ],
+    "ref": "cemal",
+    "if": [
+     "!s:cemal"
+    ]
    },
    {
     "loc": "hhodasi",
     "t": "HALUK — HAFTALIK GÖRÜŞME",
     "p": [
-     -2.0,
+     -1.0,
      1.1,
-     -1.8
+     -2.0
     ],
     "role": 0,
     "ph": "any",
-    "kind": "doc",
+    "kind": "scene",
     "mark": "haluk17",
-    "title": "Başhekim görüşmesi",
-    "doc": "Sıla, Aysel'in refakatiyle çağrılır: \"haftalık görüşme.\"\n\nHaluk: Sıla Hanım. Bonsai'ye bakıyorsunuz.\nSıla: Ağaçlara bakmayı severim.\nHaluk: (gülümser) Gözlemci biri olduğunuzu duydum.\nSıla: Kimden?\nHaluk: Nuray Hanım hepimize bahsediyor. Hastalarına çok bağlı.\nSıla: Evet. Çok.\nHaluk: Biri sizi arıyor galiba.\nSıla: (kısa) Arkadaşım.\nHaluk: İyi. İnsanın dışarıda birine tutunması iyidir. (kısa) Ama bazen bu tutunuşlar… geçmişle bugünü karıştırabilir.\nSıla: Ben karıştırmıyorum.\nHaluk: Bundan emin misin?\nSıla: (bir an) …Evet.\nHaluk: (hafifçe gülümser) Güzel."
+    "head": true,
+    "size": [
+     0.9,
+     1.7,
+     0.9
+    ],
+    "ref": "haluk17",
+    "if": [
+     "!s:haluk17"
+    ]
    },
    {
     "loc": "hhodasi",
     "t": "DUVARDAKİ ÇERÇEVE",
     "p": [
-     0.0,
-     1.1,
-     -1.8
+     2.0,
+     1.6,
+     -4.8
     ],
     "role": 0,
     "ph": "any",
-    "kind": "doc",
+    "kind": "scene",
     "mark": "cerceve",
-    "title": "Çerçeve",
-    "doc": "Büyük, ahşap bir çerçeve; içinde bir onay belgesi:\n\n\"SÜKÛN PROTOKOLÜ — Onay: 12 Mart 2009.\"\n\nHaluk: (gözlerini Sıla'nın baktığı yere çevirerek) Beğendiniz mi? İlk büyük çalışmam.\nSıla: (kendini toparlar) Eskiymiş.\nHaluk: Eski olan, her zaman değersiz olan değildir."
+    "small": true,
+    "need": [
+     "m:haluk17"
+    ],
+    "needm": "Önce listedeki bir önceki adımı tamamla.",
+    "ref": "cerceve",
+    "if": [
+     "!s:cerceve"
+    ]
    },
    {
     "loc": "hhodasi",
     "t": "BONSAİ'NİN ARKASINDAKİ KASA",
     "p": [
-     2.0,
-     1.1,
-     -1.8
+     0.4,
+     0.9,
+     -4.7
     ],
     "role": 0,
     "ph": "any",
     "kind": "doc",
     "mark": "kasa",
     "title": "Kasa",
-    "doc": "Gri bir kasa: çevirmeli, düğmeli bir kilit. Üç haneli değil — altı. Çerçeveye bakıyormuş gibi yaparak saymaya çalışırsın: altı.\nKüçük bir çekmece de var: üçgen şeklinde bir anahtar deliği."
+    "doc": "Gri bir kasa: çevirmeli, düğmeli bir kilit. Üç haneli değil — altı. Çerçeveye bakıyormuş gibi yaparak saymaya çalışırsın: altı.\nKüçük bir çekmece de var: üçgen şeklinde bir anahtar deliği.",
+    "small": true,
+    "need": [
+     "m:cerceve"
+    ],
+    "needm": "Önce listedeki bir önceki adımı tamamla."
    },
    {
     "loc": "hhodasi",
-    "t": "SON ÇAY — HALUK (13 Aralık, 07.30)",
+    "t": "HALUK",
     "p": [
-     1.2,
+     -1.0,
      1.1,
-     -1.8
+     -4.3
     ],
     "role": 1,
     "ph": "after",
-    "kind": "choice",
-    "ref": "cay"
+    "kind": "scene",
+    "ref": "cay",
+    "mark": "cay",
+    "head": true,
+    "size": [
+     0.9,
+     1.7,
+     0.9
+    ],
+    "if": [
+     "!s:cay"
+    ]
    }
   ],
   "call": [
@@ -1819,6 +4016,376 @@
   "hatloc": [
    "kose",
    "kose"
+  ],
+  "scenes": {
+   "cay": {
+    "loc": "hhodasi",
+    "beats": [
+     [
+      "toast",
+      "Odanın köşesinde küçük bir kayıt cihazı yeşil ışıkla çalışıyor."
+     ],
+     [
+      "say",
+      "Haluk",
+      "Oturun. Çay ister misiniz?"
+     ],
+     [
+      "say",
+      "Alp",
+      "Hayır."
+     ],
+     [
+      "say",
+      "Haluk",
+      "Nuray'ın bir hata yaptığını biliyorum. Ona gereğinden fazla güvendim."
+     ],
+     [
+      "say",
+      "Alp",
+      "Hata mı?"
+     ],
+     [
+      "say",
+      "Haluk",
+      "(sakin) Siz akıllı bir insansınız, Alp. Gelin dürüst olalım."
+     ],
+     [
+      "say",
+      "Alp",
+      "Evet."
+     ],
+     [
+      "say",
+      "Haluk",
+      "Sıla'nın ölümü… bir veri noktasıydı. Bunu söylemek sert. Ama ben kırk yıldır bu işin içindeyim. Kimsesiz birkaç hastanın kaderi, binlerce insanın yarınıyla kıyaslanamaz."
+     ],
+     [
+      "say",
+      "Alp",
+      "Sıla sizin için \"birkaç\" mıydı?"
+     ],
+     [
+      "say",
+      "Haluk",
+      "(hafif titrek) Her biri birkaç değil. Her biri bir idi. Ama bilim, \"bir\"leri toplayarak kurulur."
+     ],
+     [
+      "say",
+      "Alp",
+      "Onların yerine siz karar verdiniz."
+     ],
+     [
+      "say",
+      "Haluk",
+      "Evet. Çünkü karar vermek zorundaydı birisi. Ve ben bunu yapabilecek tek kişiydim."
+     ],
+     [
+      "say",
+      "Alp",
+      "Bu bir haklı çıkarma."
+     ],
+     [
+      "say",
+      "Haluk",
+      "Bu bir sorumluluk."
+     ],
+     [
+      "say",
+      "Alp",
+      "Bu, kendinize söylediğiniz bir hikâye."
+     ],
+     [
+      "say",
+      "Haluk",
+      "(sessiz) Gerçek, kendimizi ikna ettiğimiz şeydir, Alp. (kısa) Siz de öyle yapıyorsunuz. Duvara konuşuyorsunuz ve buna Sıla diyorsunuz."
+     ],
+     [
+      "say",
+      "Alp",
+      "(kısık) Hat gerçek."
+     ],
+     [
+      "say",
+      "Haluk",
+      "Belki. (hafifçe gülümser) Ama kimse bunu doğrulayamaz."
+     ],
+     [
+      "say",
+      "Haluk",
+      "(kısa sessizlikten sonra, ilk kez kontrolünü bir an kaybeder) O gece bir telefon çaldı. Kimse açmadı. Ben o sesi bir yıldır duyuyorum."
+     ],
+     [
+      "say",
+      "Alp",
+      "Hangi gece?"
+     ],
+     [
+      "say",
+      "Haluk",
+      "(toparlanır) Önemli değil."
+     ],
+     [
+      "say",
+      "Haluk",
+      "Şafak bende. Biliyorum, biliyorsunuz. Ama size şunu söylüyorum: dosyaları bırakın, ifade vermeyin. Şafak sizin. Ve bu hastaneden çıkarsınız."
+     ],
+     [
+      "say",
+      "Alp",
+      "Ya diğerleri?"
+     ],
+     [
+      "say",
+      "Haluk",
+      "(uzun sessizlik) Diğerleri… düzen içinde."
+     ],
+     [
+      "choice",
+      "Haluk teklifini yapıyor.",
+      [
+       "Reddet",
+       "Düşünüyorum, de",
+       "Sessiz kal"
+      ],
+      [
+       "",
+       "Kaydediyor.",
+       ""
+      ]
+     ],
+     [
+      "say",
+      "Alp",
+      "Hayır."
+     ],
+     [
+      "say",
+      "Haluk",
+      "(yumuşak) Bir gün daha düşünün. Yarın sabaha kadar. Ama unutmayın: Şafak'ın etkisi zamanla… azalır."
+     ]
+    ],
+    "mark": "cay"
+   },
+   "cemal": {
+    "loc": "cemal",
+    "beats": [
+     [
+      "text",
+      "Alp, Nuray'ın defterinden \"SK\" bütçe kalemini ve H.E. onaylı ödeme emirlerini gösterir.",
+      6.4
+     ],
+     [
+      "say",
+      "Cemal",
+      "Bu imzalar benim. Ama bu kalemin ne olduğunu hiç sormadım."
+     ],
+     [
+      "say",
+      "Alp",
+      "\"SK\" ne demek sandınız?"
+     ],
+     [
+      "say",
+      "Cemal",
+      "(dalgın) \"Sağlık Kalitesi\" demişlerdi. Bir araştırma bütçesi."
+     ],
+     [
+      "say",
+      "Alp",
+      "Ve siz sormadınız."
+     ],
+     [
+      "say",
+      "Cemal",
+      "(yorgun) Başhekim'in bütçesine karışılmaz, Alp Bey. Bu hastanede \"sorma\" bir meslek erdemi gibi."
+     ],
+     [
+      "say",
+      "Alp",
+      "Bu bir suç ortaklığı."
+     ],
+     [
+      "say",
+      "Cemal",
+      "(uzun sessizlik) Hayır. Ama bu, masum olmak da değil."
+     ],
+     [
+      "text",
+      "Cemal ifade vermeyi kabul eder ve Başhekim odasının yedek anahtarını verir: \"Ama kasanın şifresini bilmem.\"",
+      7.4
+     ]
+    ],
+    "mark": "cemal",
+    "flag": "f_yedek"
+   },
+   "haluk17": {
+    "loc": "hhodasi",
+    "beats": [
+     [
+      "text",
+      "Sıla, Aysel'in refakatiyle çağrılır: \"haftalık görüşme.\"",
+      4.8
+     ],
+     [
+      "say",
+      "Haluk",
+      "Sıla Hanım. Bonsai'ye bakıyorsunuz."
+     ],
+     [
+      "say",
+      "Sıla",
+      "Ağaçlara bakmayı severim."
+     ],
+     [
+      "say",
+      "Haluk",
+      "(gülümser) Gözlemci biri olduğunuzu duydum."
+     ],
+     [
+      "say",
+      "Sıla",
+      "Kimden?"
+     ],
+     [
+      "say",
+      "Haluk",
+      "Nuray Hanım hepimize bahsediyor. Hastalarına çok bağlı."
+     ],
+     [
+      "say",
+      "Sıla",
+      "Evet. Çok."
+     ],
+     [
+      "say",
+      "Haluk",
+      "Biri sizi arıyor galiba."
+     ],
+     [
+      "say",
+      "Sıla",
+      "(kısa) Arkadaşım."
+     ],
+     [
+      "say",
+      "Haluk",
+      "İyi. İnsanın dışarıda birine tutunması iyidir. (kısa) Ama bazen bu tutunuşlar… geçmişle bugünü karıştırabilir."
+     ],
+     [
+      "say",
+      "Sıla",
+      "Ben karıştırmıyorum."
+     ],
+     [
+      "say",
+      "Haluk",
+      "Bundan emin misin?"
+     ],
+     [
+      "say",
+      "Sıla",
+      "(bir an) …Evet."
+     ],
+     [
+      "say",
+      "Haluk",
+      "(hafifçe gülümser) Güzel."
+     ]
+    ],
+    "mark": "haluk17"
+   },
+   "cerceve": {
+    "loc": "hhodasi",
+    "beats": [
+     [
+      "text",
+      "Büyük, ahşap bir çerçeve; içinde bir onay belgesi:",
+      4.5
+     ],
+     [
+      "doc",
+      "Çerçeve",
+      "\"SÜKÛN PROTOKOLÜ — Onay: 12 Mart 2009.\""
+     ],
+     [
+      "say",
+      "Haluk",
+      "(gözlerini Sıla'nın baktığı yere çevirerek) Beğendiniz mi? İlk büyük çalışmam."
+     ],
+     [
+      "say",
+      "Sıla",
+      "(kendini toparlar) Eskiymiş."
+     ],
+     [
+      "say",
+      "Haluk",
+      "Eski olan, her zaman değersiz olan değildir."
+     ]
+    ],
+    "mark": "cerceve"
+   }
+  },
+  "actors": [
+   {
+    "id": "haluk",
+    "role": 1,
+    "ph": "after",
+    "posts": [
+     [
+      "hhodasi",
+      -1.0,
+      -4.3,
+      180,
+      "sit"
+     ]
+    ]
+   },
+   {
+    "id": "cemal",
+    "role": 1,
+    "ph": "any",
+    "posts": [
+     [
+      "cemal",
+      -0.8,
+      -2.4,
+      180,
+      "idle",
+      [
+       "!s:cemal"
+      ]
+     ]
+    ],
+    "c": "cemal"
+   },
+   {
+    "id": "haluk0",
+    "role": 0,
+    "ph": "any",
+    "posts": [
+     [
+      "hhodasi",
+      -1.0,
+      -2.0,
+      180,
+      "idle"
+     ]
+    ],
+    "c": "haluk"
+   }
+  ],
+  "autos": [],
+  "lock": {},
+  "post": [
+   [],
+   [
+    [
+     "cay",
+     "13 Aralık, 07.30: Başhekim'le son çay (Başhekim odası)"
+    ]
+   ]
   ]
  },
  {
@@ -1862,14 +4429,18 @@
    "r212"
   ],
   "locs": [
-   "koridor",
-   "r212",
-   "hhodasi",
-   "k2"
+   [
+    "r214"
+   ],
+   [
+    "r212",
+    "hhodasi",
+    "k2"
+   ]
   ],
   "gates": {},
   "defter": "",
-  "defter_log": "13 Aralık — Sakin bir gün. Alp bir yerlere gitti; sesi çok uzaktı.",
+  "defter_log": "",
   "end": "Şafak, 72 saat dolduğu için işe yaramadı. Alp kendisini kurtaramayacağını anladı — ama üç ampulle K2'deki üç hastayı uyandırdı. Sıla'yı kurtaramamıştı; başkalarını kurtarmıştı.",
   "codes": {
    "kasa": {
@@ -1891,23 +4462,31 @@
     ],
     "role": 1,
     "ph": "any",
-    "kind": "doc",
+    "kind": "scene",
     "mark": "uyan",
-    "title": "Belirtiler ağırlaşıyor",
-    "doc": "Alp uyanamıyor; sesler uzaktan. Aysel odaya girer, kolundan tutar.\n\nAysel: Alp Bey, kalkmanız gerek.\nAlp: (zorlukla) Kaç…\nAysel: On bir. Başhekim komite toplantısında. Şimdi.\n\n(Kamera çok salınır; ses filtresi ağır; hareket yavaş; etkileşim noktaları parlıyor; Defter her adımı otomatik yazıyor.)",
     "col": [
      1.0,
      0.95,
      0.5
+    ],
+    "head": true,
+    "size": [
+     0.9,
+     1.7,
+     0.9
+    ],
+    "ref": "uyan",
+    "if": [
+     "!s:uyan"
     ]
    },
    {
     "loc": "hhodasi",
     "t": "KASA (altı haneli)",
     "p": [
-     2.0,
-     1.1,
-     -1.8
+     0.4,
+     0.9,
+     -4.7
     ],
     "role": 1,
     "ph": "any",
@@ -1918,15 +4497,20 @@
      1.0,
      0.95,
      0.5
-    ]
+    ],
+    "small": true,
+    "need": [
+     "m:uyan"
+    ],
+    "needm": "Önce kalk."
    },
    {
     "loc": "hhodasi",
     "t": "KASANIN ALTINDAKİ ÇEKMECE (üçgen delik)",
     "p": [
-     0.0,
-     1.1,
-     -1.8
+     0.4,
+     0.45,
+     -4.6
     ],
     "role": 1,
     "ph": "any",
@@ -1935,18 +4519,21 @@
     "flag": "f_cekmece",
     "title": "Çekmece",
     "doc": "Nuray'ın anahtarlığındaki üçgen plaket deliğe oturur; döndürürsün. Çekmece açılır.\n\nİçinde:\n1. Dört ampul (cam, mavi etiket: \"ŞAFAK — içilir\").\n2. Onay Defteri: H.E.'nin elle yazdığı imzalı tüm onaylar: \"SS-0231, 0303, 0417, 0534 — H.E.\" Tarihler, mühürler.\n3. Bir fotoğraf: Haluk, bir grup genç doktor ile (2009). Arkasında: \"İlk grup.\"\n\nAlp fotoğrafları çeker; Wi-Fi kısa süreli açık: yedekleme Ece'ye gönderilir.",
-    "need": "f_kasa",
-    "needm": "Önce kasayı aç.",
+    "need": [
+     "f_kasa",
+     "inv:anahtarlik"
+    ],
+    "needm": "Üçgen delikli çekmece: önce kasayı aç; Nuray'ın anahtarlığı gerekli.",
     "col": [
      1.0,
      0.95,
      0.5
-    ]
+    ],
+    "small": true
    },
    {
     "loc": "k2",
     "t": "BARIŞ — ŞAFAK",
-    "who": [[6, -1.0, -3.3, 180, "idle"]],
     "p": [
      -1.0,
      1.1,
@@ -1954,44 +4541,422 @@
     ],
     "role": 1,
     "ph": "any",
-    "kind": "doc",
+    "kind": "scene",
     "mark": "safak18",
-    "flag": "f_icti",
-    "title": "K2'de Şafak",
-    "doc": "Alp zor soluyarak gelir. Barış onu masaya oturtur.\n\nAlp: Şafak. Ampul. (gösterir)\nBarış: (gözleri dolu) …Tamam.\nAlp: İçmem gerek.\nBarış: Alp, ben sana söylemek zorundayım…\nAlp: Sonra.\n\nAlp ampulü içer. (Yalnızca göğüs kafesi, monitör, dalgalı yeşil çizgi; hiç acı yok.) Sessizlik. 30 saniye. Çizgi değişmez.\n\nBarış: (kısık) Etki başlamıyor.\nAlp: Biraz sürer, değil mi?\nBarış: (sesi titrer) Alp. 72 saat geçti. Bir buçuk saat önce dolmuştu. Ben bir saat önce söyleyecektim… Başhemşire'nin tutuklanmasıyla… yetişemedim.\nAlp: (çok yavaş, gülümseyerek) Biliyordum.\nBarış: Hayır…\nAlp: Biliyordum. Ama denemem gerekiyordu.",
     "need": "f_cekmece",
     "needm": "Önce ampulleri bul (Başhekim odası).",
     "col": [
      1.0,
      0.95,
      0.5
+    ],
+    "head": true,
+    "size": [
+     0.9,
+     1.7,
+     0.9
+    ],
+    "ref": "safak18",
+    "if": [
+     "!s:safak18"
     ]
    },
    {
     "loc": "k2",
     "t": "ÜÇ AMPUL — R., B., M.",
     "p": [
-     2.5,
+     -2.6,
      1.1,
-     -3.3
+     -9.2
     ],
     "role": 1,
     "ph": "any",
-    "kind": "doc",
+    "kind": "scene",
     "mark": "uc",
-    "flag": "f_ucampul",
-    "title": "Üç ampul",
-    "doc": "Alp: Diğerleri.\nBarış: Ne diyorsun?\nAlp: Şafak'ın üç ampulü daha var. Gözlem koğuşundakilerin üçü de…\nBarış: (bakar) R., B., M. Onlar daha erken. (hızla) Hâlâ zaman var.\n\nBarış, ampulleri üç hastaya tek tek verir. (Yalnızca: bir elin dudağa götürüşü, monitörlerin yeşil çizgileri ve ritmin yavaş yavaş düzene girişi.) Üç hasta gözlerini açar; biri mırıldanır: \"Neredeyim?\"\n\nBarış: Güvendesiniz. Ben buradayım.\n\nAlp bir yatağın kenarına oturur ve uzun süre üç yüzü izler. Sıla'yı kurtaramamıştır; ama başkalarını kurtarmıştır.",
     "need": "f_icti",
     "needm": "Önce Şafak'ı dene.",
     "col": [
      1.0,
      0.95,
      0.5
+    ],
+    "head": true,
+    "size": [
+     0.9,
+     1.7,
+     0.9
+    ],
+    "ref": "uc",
+    "if": [
+     "!s:uc"
     ]
    }
   ],
-  "auto_gate": {}
+  "auto_gate": {},
+  "scenes": {
+   "uyan": {
+    "loc": "r212",
+    "beats": [
+     [
+      "text",
+      "Alp uyanamıyor; sesler uzaktan. Aysel odaya girer, kolundan tutar.",
+      5.3
+     ],
+     [
+      "say",
+      "Aysel",
+      "Alp Bey, kalkmanız gerek."
+     ],
+     [
+      "say",
+      "Alp",
+      "(zorlukla) Kaç…"
+     ],
+     [
+      "say",
+      "Aysel",
+      "On bir. Başhekim komite toplantısında. Şimdi."
+     ],
+     [
+      "wait",
+      0.5,
+      1
+     ],
+     [
+      "text",
+      "Kamera çok salınır; ses filtresi ağır; hareket yavaş; etkileşim noktaları parlıyor; Defter her adımı otomatik yazıyor.",
+      7.9
+     ]
+    ],
+    "mark": "uyan"
+   },
+   "safak18": {
+    "loc": "k2",
+    "beats": [
+     [
+      "text",
+      "Alp zor soluyarak gelir. Barış onu masaya oturtur.",
+      4.5
+     ],
+     [
+      "say",
+      "Alp",
+      "Şafak. Ampul. (gösterir)"
+     ],
+     [
+      "say",
+      "Barış",
+      "(gözleri dolu) …Tamam."
+     ],
+     [
+      "say",
+      "Alp",
+      "İçmem gerek."
+     ],
+     [
+      "say",
+      "Barış",
+      "Alp, ben sana söylemek zorundayım…"
+     ],
+     [
+      "say",
+      "Alp",
+      "Sonra."
+     ],
+     [
+      "act",
+      -0.3,
+      1.15,
+      -2.7,
+      "Ampulü iç"
+     ],
+     [
+      "text",
+      "Alp ampulü içer. (Yalnızca göğüs kafesi, monitör, dalgalı yeşil çizgi; hiç acı yok.) Sessizlik. 30 saniye. Çizgi değişmez.",
+      8.1
+     ],
+     [
+      "say",
+      "Barış",
+      "(kısık) Etki başlamıyor."
+     ],
+     [
+      "say",
+      "Alp",
+      "Biraz sürer, değil mi?"
+     ],
+     [
+      "say",
+      "Barış",
+      "(sesi titrer) Alp. 72 saat geçti. Bir buçuk saat önce dolmuştu. Ben bir saat önce söyleyecektim… Başhemşire'nin tutuklanmasıyla… yetişemedim."
+     ],
+     [
+      "say",
+      "Alp",
+      "(çok yavaş, gülümseyerek) Biliyordum."
+     ],
+     [
+      "say",
+      "Barış",
+      "Hayır…"
+     ],
+     [
+      "say",
+      "Alp",
+      "Biliyordum. Ama denemem gerekiyordu."
+     ]
+    ],
+    "mark": "safak18",
+    "flag": "f_icti"
+   },
+   "uc": {
+    "loc": "k2",
+    "beats": [
+     [
+      "say",
+      "Alp",
+      "Diğerleri."
+     ],
+     [
+      "say",
+      "Barış",
+      "Ne diyorsun?"
+     ],
+     [
+      "say",
+      "Alp",
+      "Şafak'ın üç ampulü daha var. Gözlem koğuşundakilerin üçü de…"
+     ],
+     [
+      "say",
+      "Barış",
+      "(bakar) R., B., M. Onlar daha erken. (hızla) Hâlâ zaman var."
+     ],
+     [
+      "walkw",
+      "baris_uc",
+      [
+       [
+        -1.9,
+        -9.7
+       ]
+      ],
+      1.0
+     ],
+     [
+      "wait",
+      1.2
+     ],
+     [
+      "walkw",
+      "baris_uc",
+      [
+       [
+        -1.9,
+        -8.4
+       ],
+       [
+        -3.4,
+        -8.4
+       ],
+       [
+        -3.45,
+        -9.6
+       ]
+      ],
+      1.2
+     ],
+     [
+      "wait",
+      1.2
+     ],
+     [
+      "walkw",
+      "baris_uc",
+      [
+       [
+        -3.45,
+        -8.3
+       ],
+       [
+        -5.2,
+        -8.3
+       ],
+       [
+        -5.2,
+        -9.6
+       ]
+      ],
+      1.2
+     ],
+     [
+      "wait",
+      1.2
+     ],
+     [
+      "face",
+      "baris_uc",
+      "player"
+     ],
+     [
+      "text",
+      "Barış, ampulleri üç hastaya tek tek verir. Bir elin dudağa götürüşü; monitörlerin yeşil çizgileri; ritim yavaş yavaş düzene girer.",
+      5.0
+     ],
+     [
+      "wake",
+      0,
+      3.2
+     ],
+     [
+      "cam",
+      [
+       -5.8,
+       1.42,
+       -10.9
+      ],
+      [
+       -6.1,
+       0.84,
+       -11.42
+      ],
+      3.8
+     ],
+     [
+      "wake",
+      1,
+      3.2
+     ],
+     [
+      "cam",
+      [
+       -2.3000000000000003,
+       1.42,
+       -10.9
+      ],
+      [
+       -2.6,
+       0.84,
+       -11.42
+      ],
+      3.8
+     ],
+     [
+      "wake",
+      2,
+      3.2
+     ],
+     [
+      "cam",
+      [
+       -0.55,
+       1.42,
+       -10.9
+      ],
+      [
+       -0.85,
+       0.84,
+       -11.42
+      ],
+      3.8
+     ],
+     [
+      "camoff"
+     ],
+     [
+      "awake"
+     ],
+     [
+      "text",
+      "Üç hasta gözlerini açar; biri mırıldanır: \"Neredeyim?\"",
+      4.5
+     ],
+     [
+      "say",
+      "Barış",
+      "Güvendesiniz. Ben buradayım."
+     ],
+     [
+      "text",
+      "Alp bir yatağın kenarına oturur ve uzun süre üç yüzü izler. Sıla'yı kurtaramamıştır; ama başkalarını kurtarmıştır.",
+      7.7
+     ]
+    ],
+    "mark": "uc",
+    "flag": "f_ucampul"
+   }
+  },
+  "actors": [
+   {
+    "id": "aysel",
+    "role": 1,
+    "ph": "any",
+    "posts": [
+     [
+      "r212",
+      0.0,
+      -1.8,
+      180,
+      "idle",
+      [
+       "!s:uyan"
+      ]
+     ]
+    ],
+    "c": "aysel"
+   },
+   {
+    "id": "baris",
+    "role": 1,
+    "ph": "any",
+    "posts": [
+     [
+      "k2",
+      -1.0,
+      -3.3,
+      180,
+      "idle",
+      [
+       "!s:safak18"
+      ]
+     ]
+    ],
+    "c": "baris"
+   },
+   {
+    "id": "baris_uc",
+    "role": 1,
+    "ph": "any",
+    "posts": [
+     [
+      "k2",
+      -0.9,
+      -8.9,
+      120,
+      "idle",
+      [
+       "!s:uc"
+      ]
+     ]
+    ],
+    "c": "baris"
+   }
+  ],
+  "autos": [],
+  "lock": {
+   "hhodasi": [
+    [
+     "m:uyan"
+    ],
+    "Önce kalkman gerek."
+   ],
+   "k2": [
+    [
+     "f_cekmece"
+    ],
+    "Önce ampulleri bul (Başhekim odası)."
+   ]
+  }
  },
  {
   "id": "19",
@@ -2047,11 +5012,16 @@
    "giris"
   ],
   "locs": [
-   "koridor",
-   "giris",
-   "hhodasi",
-   "k2",
-   "r214"
+   [
+    "r214",
+    "gunsalon",
+    "kose"
+   ],
+   [
+    "giris",
+    "hhodasi",
+    "k2"
+   ]
   ],
   "gates": {},
   "defter": "",
@@ -2061,18 +5031,25 @@
    {
     "loc": "giris",
     "t": "YETKİLİLER (18.40)",
-    "who": [[5, -2.45, -2.8, 170, "talk"], [6, -1.5, -3.05, 190, "idle"]],
     "p": [
-     -2.0,
+     -1.9,
      1.1,
-     -2.8
+     -2.3
     ],
     "role": 1,
     "ph": "any",
-    "kind": "doc",
+    "kind": "scene",
     "mark": "yet",
-    "title": "Hastane girişi",
-    "doc": "İl Sağlık Müdürlüğü denetim ekibi, savcılık görevlileri, bir ambulans. Ece, Alp'ın fotoğraflarını önceden iletmiştir. Aysel, Hatice, Zeki, Barış, Cemal Bey koridorda sıra olmuş.\n\nDenetçi: Burada neler oluyor?\nEce: (öne çıkar) Size her şeyi göstereceğim.\n\nZeki: \"Dosyaları bir yıldır tek tek saklıyordum. Şimdi hepsi sizde.\"\nHatice: \"Tepsileri ben pişirdim, ben ifade vereceğim.\"\nAysel: \"Bana 'bilmemek bir yetenektir' demişlerdi. Yanılmışlar.\"\nRıfat: \"Ben kapıları açmaya başlıyorum.\""
+    "head": true,
+    "size": [
+     0.9,
+     1.7,
+     0.9
+    ],
+    "ref": "yet",
+    "if": [
+     "!s:yet"
+    ]
    },
    {
     "loc": "hhodasi",
@@ -2080,30 +5057,53 @@
     "p": [
      -1.0,
      1.1,
-     -1.8
+     -2.0
     ],
     "role": 1,
     "ph": "any",
-    "kind": "doc",
+    "kind": "scene",
     "mark": "haluk19",
-    "title": "Haluk",
-    "doc": "Haluk oturmuş, çayını içiyor; kayıt cihazı hâlâ yeşil.\n\nHaluk: Sakin olun. Hastalar uyuyor.\nDenetçi: Prof. Dr. Haluk Erensoy?\nHaluk: Evet.\nDenetçi: Hakkınızda yasal işlem başlatıldı. Sizden bizimle gelmenizi rica ediyoruz.\nHaluk: (hafifçe gülümser) Siz kazandınız, Alp.\nAlp: Ben bir şey kazanmadım.\nHaluk: (kısa sessizlik) …Biliyorum.\n\nEce, kayıt cihazını eline alır: \"Bu, her şeyin kaydı.\"\nHaluk, bonsai'nin yanında bir an durur:\nHaluk: Kimse bu ağaca su vermeyecek, değil mi?\nAysel: (kapı eşiğinden) Ben veririm, Hocam.\nHaluk: (başını eğer) …Teşekkür ederim."
+    "need": [
+     "m:yet"
+    ],
+    "needm": "Önce listedeki bir önceki adımı tamamla.",
+    "head": true,
+    "size": [
+     0.9,
+     1.7,
+     0.9
+    ],
+    "ref": "haluk19",
+    "if": [
+     "!s:haluk19"
+    ]
    },
    {
     "loc": "k2",
     "t": "K2 BOŞALIYOR",
-    "who": [[4, -0.5, -3.1, 172, "idle"], [6, 0.55, -3.4, 188, "idle"]],
     "p": [
-     0.0,
+     -0.5,
      1.1,
-     -3.3
+     -2.6
     ],
     "role": 1,
     "ph": "any",
-    "kind": "doc",
+    "kind": "scene",
     "mark": "k2b",
-    "title": "K2 boşalıyor",
-    "doc": "Sağlık ekibi üç hastayı sedyelere alır; hepsi uyanık ve sakin. Barış yanlarında.\nNuray, kendi odasından bir görevlinin refakatinde geçer. Alp'a bakar:\n\nNuray: …Hocam ne dedi?\nAlp: \"Kimse bu ağaca su vermeyecek.\"\nNuray: (yaş dolu) Yani… \"Teşekkür ederim\" demedi.\nAlp: Hayır.\nNuray: (gülümser) Değişmemiş.\n\nOrhan, Alp'a bir kâğıt uzatır:\nOrhan: Gitmeden bir kez daha bileğine bak.\nAlp: (bakar: △) Üçgen.\nOrhan: Üçgen gider. (kısa) Ama telefon da çalar."
+    "need": [
+     "m:haluk19"
+    ],
+    "needm": "Önce listedeki bir önceki adımı tamamla.",
+    "head": true,
+    "size": [
+     0.9,
+     1.7,
+     0.9
+    ],
+    "ref": "k2b",
+    "if": [
+     "!s:k2b"
+    ]
    },
    {
     "loc": "giris",
@@ -2115,76 +5115,882 @@
     ],
     "role": 1,
     "ph": "any",
-    "kind": "doc",
+    "kind": "scene",
     "mark": "cikis",
-    "title": "Çıkış",
-    "doc": "Doktor (kamu): Sizi hastaneye götürmemiz gerek.\nAlp: (zorlukla) Önce bir yere gitmem lazım.\nDoktor: Bu halde olamaz.\nAysel: (öne çıkar) Bırakın. Bir kez. Bir saat.\n\nAysel, Alp'a kendi paltosunu verir; cebinden kartpostalı çıkarır.\nAysel: Sıla bunu bana verdi. Son akşam. \"Çıkınca gelip alacağım\" dedi.\nAlp: (kartpostalı elinde tutar; yüzü çözülür) Mavi Sayfa.\nAysel: Gitmenizi biliyorum. Ben… arka kapıyı açık bıraktım.\n\nAlp bahçeye yürür. Bahçe kapısı, çeşme, ankesörlü telefonun gölgesi. Arka kapı gıcırdar. Önünde mezarlık yolu.",
-    "need": "f_19",
-    "needm": "Önce yetkililerle, Haluk'la ve K2'deki hastalarla ilgilen."
+    "need": [
+     "m:yet",
+     "m:haluk19",
+     "m:k2b"
+    ],
+    "needm": "Önce yetkililerle, Haluk'la ve K2'deki hastalarla ilgilen.",
+    "head": true,
+    "size": [
+     0.9,
+     1.7,
+     0.9
+    ],
+    "ref": "cikis",
+    "if": [
+     "!s:cikis"
+    ]
    },
    {
     "loc": "r214",
     "t": "19.4a — NEHİR (18.00)",
     "p": [
-     -1.0,
+     1.7,
      1.1,
-     -1.4
+     0.3
     ],
     "role": 0,
     "ph": "any",
-    "kind": "doc",
+    "kind": "scene",
     "mark": "nehir",
-    "title": "Oda 214 — Nehir",
-    "doc": "Nehir: Telefonda neydi o, yine \"üç\" mü?\nSıla: Dediğim gibi, kapatamadık. (gülümser) Kapatamıyoruz.\nNehir: Seni seviyor.\nSıla: Biliyorum.\nNehir: Bu gece dolabın kapağını yine boyayacak mısın?\nSıla: (kısa) Hayır. Bitti.\nNehir: Neyi bitirdin?\nSıla: Bilmiyorum. Hissettim. (kısa) Sen iyi uyu.\nNehir: Sen de.\n\n(Sıla, Nehir'in omzuna elini koyar; ekranda ikisinin elleri, kamera yavaş.)"
+    "head": true,
+    "size": [
+     0.9,
+     1.7,
+     0.9
+    ],
+    "ref": "nehir",
+    "if": [
+     "!s:nehir"
+    ]
    },
    {
-    "loc": "r214",
+    "loc": "gunsalon",
     "t": "19.4b — ORHAN (19.30)",
     "p": [
-     0.6,
+     2.3,
      1.1,
-     -1.4
+     -4.55
     ],
     "role": 0,
     "ph": "any",
-    "kind": "doc",
+    "kind": "scene",
     "mark": "orhan",
-    "title": "Gün salonu — Orhan",
-    "doc": "Orhan: Üçgen gelince geç kalmış olursun, kızım.\nSıla: Henüz gelmedi.\nOrhan: Gelmeden gel. Bir kere gel.\nSıla: (gülümser) Nereye?\nOrhan: Bileğime bak.\n\n(Orhan'ın bileğinde yalnızca bir halka işareti: ○. Orhan hep ○ olarak kalmış; çünkü kimse onu dinlemiyor.)\n\nSıla: Sende hiç üçgen yok.\nOrhan: Beni kimse görmüyor. Onun için yaşıyorum."
+    "need": [
+     "m:nehir"
+    ],
+    "needm": "Önce listedeki bir önceki adımı tamamla.",
+    "head": true,
+    "size": [
+     0.9,
+     1.7,
+     0.9
+    ],
+    "ref": "orhan",
+    "if": [
+     "!s:orhan"
+    ]
    },
    {
-    "loc": "r214",
+    "loc": "kose",
     "t": "19.4c — AYSEL VE KARTPOSTAL (21.00)",
     "p": [
-     2.0,
+     -0.4,
      1.1,
-     -1.4
+     -3.4
     ],
     "role": 0,
     "ph": "any",
-    "kind": "doc",
+    "kind": "scene",
     "mark": "aysel19",
-    "title": "Dinlenme köşesi — Aysel",
-    "doc": "Sıla: Aysel Hemşire.\nAysel: Efendim?\nSıla: Bu kartpostalı bir yere saklar mısınız? (uzatır) \"Mavi Sayfa.\"\nAysel: Neden bana?\nSıla: Çünkü siz yalan söylemiyorsunuz.\nAysel: (gözleri dolar) Ben hep söylüyorum.\nSıla: Hayır. Ama söylemek istemiyorsunuz. O farklı bir şey.\nAysel: (kısa) …Saklarım.\nSıla: Çıkınca gelip alacağım.\nAysel: (sessiz) Peki, kızım.\n\n(Aysel kartpostalı önlüğünün cebine koyar.)"
+    "need": [
+     "m:orhan"
+    ],
+    "needm": "Önce listedeki bir önceki adımı tamamla.",
+    "head": true,
+    "size": [
+     0.9,
+     1.7,
+     0.9
+    ],
+    "ref": "aysel19",
+    "if": [
+     "!s:aysel19"
+    ]
    },
    {
     "loc": "r214",
     "t": "19.4d — PENCERE (22.30)",
     "p": [
-     3.3,
-     1.1,
-     -1.4
+     0.0,
+     1.45,
+     -4.7
     ],
     "role": 0,
     "ph": "any",
-    "kind": "doc",
+    "kind": "scene",
     "mark": "pencere19",
-    "flag": "f_19",
-    "title": "Pencere",
-    "doc": "Sıla pencereye yaklaşır; ağaç siyah, su deposu uzakta.\n\nSıla: (ağaca) Yarın görüşürüz.\n\nIşık söner."
+    "small": true,
+    "need": [
+     "m:aysel19"
+    ],
+    "needm": "Önce listedeki bir önceki adımı tamamla.",
+    "ref": "pencere19",
+    "if": [
+     "!s:pencere19"
+    ]
    }
   ],
-  "auto_gate": {}
+  "auto_gate": {},
+  "scenes": {
+   "yet": {
+    "loc": "giris",
+    "beats": [
+     [
+      "doc",
+      "Hastane girişi",
+      "İl Sağlık Müdürlüğü denetim ekibi, savcılık görevlileri, bir ambulans. Ece, Alp'ın fotoğraflarını önceden iletmiştir. Aysel, Hatice, Zeki, Barış, Cemal Bey koridorda sıra olmuş."
+     ],
+     [
+      "say",
+      "Denetçi",
+      "Burada neler oluyor?"
+     ],
+     [
+      "say",
+      "Ece",
+      "(öne çıkar) Size her şeyi göstereceğim."
+     ],
+     [
+      "say",
+      "Zeki",
+      "Dosyaları bir yıldır tek tek saklıyordum. Şimdi hepsi sizde."
+     ],
+     [
+      "say",
+      "Hatice",
+      "Tepsileri ben pişirdim, ben ifade vereceğim."
+     ],
+     [
+      "say",
+      "Aysel",
+      "Bana 'bilmemek bir yetenektir' demişlerdi. Yanılmışlar."
+     ],
+     [
+      "say",
+      "Rıfat",
+      "Ben kapıları açmaya başlıyorum."
+     ]
+    ],
+    "mark": "yet"
+   },
+   "haluk19": {
+    "loc": "hhodasi",
+    "beats": [
+     [
+      "text",
+      "Haluk oturmuş, çayını içiyor; kayıt cihazı hâlâ yeşil.",
+      4.7
+     ],
+     [
+      "say",
+      "Haluk",
+      "Sakin olun. Hastalar uyuyor."
+     ],
+     [
+      "say",
+      "Denetçi",
+      "Prof. Dr. Haluk Erensoy?"
+     ],
+     [
+      "say",
+      "Haluk",
+      "Evet."
+     ],
+     [
+      "say",
+      "Denetçi",
+      "Hakkınızda yasal işlem başlatıldı. Sizden bizimle gelmenizi rica ediyoruz."
+     ],
+     [
+      "say",
+      "Haluk",
+      "(hafifçe gülümser) Siz kazandınız, Alp."
+     ],
+     [
+      "say",
+      "Alp",
+      "Ben bir şey kazanmadım."
+     ],
+     [
+      "say",
+      "Haluk",
+      "(kısa sessizlik) …Biliyorum."
+     ],
+     [
+      "text",
+      "Ece, kayıt cihazını eline alır: \"Bu, her şeyin kaydı.\"\nHaluk, bonsai'nin yanında bir an durur:",
+      6.7
+     ],
+     [
+      "say",
+      "Haluk",
+      "Kimse bu ağaca su vermeyecek, değil mi?"
+     ],
+     [
+      "say",
+      "Aysel",
+      "(kapı eşiğinden) Ben veririm, Hocam."
+     ],
+     [
+      "say",
+      "Haluk",
+      "(başını eğer) …Teşekkür ederim."
+     ]
+    ],
+    "mark": "haluk19"
+   },
+   "k2b": {
+    "loc": "k2",
+    "beats": [
+     [
+      "text",
+      "Sağlık ekibi üç hastayı sedyelere alır; hepsi uyanık ve sakin. Barış yanlarında.\nNuray, kendi odasından bir görevlinin refakatinde geçer. Alp'a bakar:",
+      9.5
+     ],
+     [
+      "say",
+      "Nuray",
+      "…Hocam ne dedi?"
+     ],
+     [
+      "say",
+      "Alp",
+      "\"Kimse bu ağaca su vermeyecek.\""
+     ],
+     [
+      "say",
+      "Nuray",
+      "(yaş dolu) Yani… \"Teşekkür ederim\" demedi."
+     ],
+     [
+      "say",
+      "Alp",
+      "Hayır."
+     ],
+     [
+      "say",
+      "Nuray",
+      "(gülümser) Değişmemiş."
+     ],
+     [
+      "text",
+      "Orhan, Alp'a bir kâğıt uzatır:",
+      3.5
+     ],
+     [
+      "say",
+      "Orhan",
+      "Gitmeden bir kez daha bileğine bak."
+     ],
+     [
+      "say",
+      "Alp",
+      "(bakar: △) Üçgen."
+     ],
+     [
+      "say",
+      "Orhan",
+      "Üçgen gider. (kısa) Ama telefon da çalar."
+     ]
+    ],
+    "mark": "k2b"
+   },
+   "cikis": {
+    "loc": "giris",
+    "beats": [
+     [
+      "say",
+      "Doktor",
+      "Sizi hastaneye götürmemiz gerek."
+     ],
+     [
+      "say",
+      "Alp",
+      "(zorlukla) Önce bir yere gitmem lazım."
+     ],
+     [
+      "say",
+      "Doktor",
+      "Bu halde olamaz."
+     ],
+     [
+      "say",
+      "Aysel",
+      "(öne çıkar) Bırakın. Bir kez. Bir saat."
+     ],
+     [
+      "text",
+      "Aysel, Alp'a kendi paltosunu verir; cebinden kartpostalı çıkarır.",
+      5.2
+     ],
+     [
+      "say",
+      "Aysel",
+      "Sıla bunu bana verdi. Son akşam. \"Çıkınca gelip alacağım\" dedi."
+     ],
+     [
+      "say",
+      "Alp",
+      "(kartpostalı elinde tutar; yüzü çözülür) Mavi Sayfa."
+     ],
+     [
+      "say",
+      "Aysel",
+      "Gitmenizi biliyorum. Ben… arka kapıyı açık bıraktım."
+     ],
+     [
+      "text",
+      "Alp bahçeye yürür. Bahçe kapısı, çeşme, ankesörlü telefonun gölgesi. Arka kapı gıcırdar. Önünde mezarlık yolu.",
+      7.5
+     ]
+    ],
+    "mark": "cikis"
+   },
+   "nehir": {
+    "loc": "r214",
+    "beats": [
+     [
+      "say",
+      "Nehir",
+      "Telefonda neydi o, yine \"üç\" mü?"
+     ],
+     [
+      "say",
+      "Sıla",
+      "Dediğim gibi, kapatamadık. (gülümser) Kapatamıyoruz."
+     ],
+     [
+      "say",
+      "Nehir",
+      "Seni seviyor."
+     ],
+     [
+      "say",
+      "Sıla",
+      "Biliyorum."
+     ],
+     [
+      "say",
+      "Nehir",
+      "Bu gece dolabın kapağını yine boyayacak mısın?"
+     ],
+     [
+      "say",
+      "Sıla",
+      "(kısa) Hayır. Bitti."
+     ],
+     [
+      "say",
+      "Nehir",
+      "Neyi bitirdin?"
+     ],
+     [
+      "say",
+      "Sıla",
+      "Bilmiyorum. Hissettim. (kısa) Sen iyi uyu."
+     ],
+     [
+      "say",
+      "Nehir",
+      "Sen de."
+     ],
+     [
+      "text",
+      "Sıla, Nehir'in omzuna elini koyar; ekranda ikisinin elleri, kamera yavaş.",
+      5.7
+     ]
+    ],
+    "mark": "nehir"
+   },
+   "orhan": {
+    "loc": "gunsalon",
+    "beats": [
+     [
+      "say",
+      "Orhan",
+      "Üçgen gelince geç kalmış olursun, kızım."
+     ],
+     [
+      "say",
+      "Sıla",
+      "Henüz gelmedi."
+     ],
+     [
+      "say",
+      "Orhan",
+      "Gelmeden gel. Bir kere gel."
+     ],
+     [
+      "say",
+      "Sıla",
+      "(gülümser) Nereye?"
+     ],
+     [
+      "say",
+      "Orhan",
+      "Bileğime bak."
+     ],
+     [
+      "text",
+      "Orhan'ın bileğinde yalnızca bir halka işareti: ○. Orhan hep ○ olarak kalmış; çünkü kimse onu dinlemiyor.",
+      7.2
+     ],
+     [
+      "say",
+      "Sıla",
+      "Sende hiç üçgen yok."
+     ],
+     [
+      "say",
+      "Orhan",
+      "Beni kimse görmüyor. Onun için yaşıyorum."
+     ]
+    ],
+    "mark": "orhan"
+   },
+   "aysel19": {
+    "loc": "kose",
+    "beats": [
+     [
+      "say",
+      "Sıla",
+      "Aysel Hemşire."
+     ],
+     [
+      "say",
+      "Aysel",
+      "Efendim?"
+     ],
+     [
+      "say",
+      "Sıla",
+      "Bu kartpostalı bir yere saklar mısınız? (uzatır) \"Mavi Sayfa.\""
+     ],
+     [
+      "say",
+      "Aysel",
+      "Neden bana?"
+     ],
+     [
+      "say",
+      "Sıla",
+      "Çünkü siz yalan söylemiyorsunuz."
+     ],
+     [
+      "say",
+      "Aysel",
+      "(gözleri dolar) Ben hep söylüyorum."
+     ],
+     [
+      "say",
+      "Sıla",
+      "Hayır. Ama söylemek istemiyorsunuz. O farklı bir şey."
+     ],
+     [
+      "say",
+      "Aysel",
+      "(kısa) …Saklarım."
+     ],
+     [
+      "say",
+      "Sıla",
+      "Çıkınca gelip alacağım."
+     ],
+     [
+      "say",
+      "Aysel",
+      "(sessiz) Peki, kızım."
+     ],
+     [
+      "text",
+      "Aysel kartpostalı önlüğünün cebine koyar.",
+      4.1
+     ]
+    ],
+    "mark": "aysel19"
+   },
+   "pencere19": {
+    "loc": "r214",
+    "beats": [
+     [
+      "text",
+      "Sıla pencereye yaklaşır; ağaç siyah, su deposu uzakta.",
+      4.7
+     ],
+     [
+      "say",
+      "Sıla",
+      "(ağaca) Yarın görüşürüz."
+     ],
+     [
+      "night",
+      1
+     ]
+    ],
+    "mark": "pencere19"
+   }
+  },
+  "actors": [
+   {
+    "id": "ece",
+    "role": 1,
+    "ph": "any",
+    "posts": [
+     [
+      "giris",
+      -1.9,
+      -2.3,
+      185,
+      "idle",
+      [
+       "!s:yet"
+      ]
+     ]
+    ],
+    "c": "ece"
+   },
+   {
+    "id": "denetci",
+    "role": 1,
+    "ph": "any",
+    "posts": [
+     [
+      "giris",
+      -0.6,
+      -2.8,
+      150,
+      "idle",
+      [
+       "!s:yet"
+      ]
+     ],
+     [
+      "hhodasi",
+      0.5,
+      -2.8,
+      150,
+      "idle",
+      [
+       "!s:haluk19"
+      ]
+     ]
+    ],
+    "c": "tuna"
+   },
+   {
+    "id": "zeki",
+    "role": 1,
+    "ph": "any",
+    "posts": [
+     [
+      "giris",
+      -2.9,
+      -3.5,
+      180,
+      "idle",
+      [
+       "!s:yet"
+      ]
+     ]
+    ],
+    "c": "zeki"
+   },
+   {
+    "id": "baris",
+    "role": 1,
+    "ph": "any",
+    "posts": [
+     [
+      "giris",
+      -2.2,
+      -3.6,
+      180,
+      "idle",
+      [
+       "!s:yet"
+      ]
+     ]
+    ],
+    "c": "baris"
+   },
+   {
+    "id": "cemal",
+    "role": 1,
+    "ph": "any",
+    "posts": [
+     [
+      "giris",
+      -1.5,
+      -3.6,
+      180,
+      "idle",
+      [
+       "!s:yet"
+      ]
+     ]
+    ],
+    "c": "cemal"
+   },
+   {
+    "id": "hatice",
+    "role": 1,
+    "ph": "any",
+    "posts": [
+     [
+      "giris",
+      -0.8,
+      -3.6,
+      180,
+      "idle",
+      [
+       "!s:yet"
+      ]
+     ]
+    ],
+    "c": "hatice"
+   },
+   {
+    "id": "aysel",
+    "role": 1,
+    "ph": "any",
+    "posts": [
+     [
+      "giris",
+      -0.1,
+      -3.6,
+      180,
+      "idle",
+      [
+       "!s:yet"
+      ]
+     ]
+    ],
+    "c": "aysel"
+   },
+   {
+    "id": "rifat",
+    "role": 1,
+    "ph": "any",
+    "posts": [
+     [
+      "giris",
+      0.6,
+      -3.6,
+      180,
+      "idle",
+      [
+       "!s:yet"
+      ]
+     ]
+    ],
+    "c": "rifat"
+   },
+   {
+    "id": "haluk",
+    "role": 1,
+    "ph": "any",
+    "posts": [
+     [
+      "hhodasi",
+      -1.0,
+      -2.0,
+      180,
+      "idle",
+      [
+       "!s:haluk19"
+      ]
+     ]
+    ],
+    "c": "haluk"
+   },
+   {
+    "id": "ece_haluk19",
+    "role": 1,
+    "ph": "any",
+    "posts": [
+     [
+      "hhodasi",
+      1.4,
+      -3.0,
+      150,
+      "idle",
+      [
+       "!s:haluk19"
+      ]
+     ]
+    ],
+    "c": "ece"
+   },
+   {
+    "id": "aysel_haluk19",
+    "role": 1,
+    "ph": "any",
+    "posts": [
+     [
+      "hhodasi",
+      1.3,
+      0.9,
+      60,
+      "idle",
+      [
+       "!s:haluk19"
+      ]
+     ]
+    ],
+    "c": "aysel"
+   },
+   {
+    "id": "nuray",
+    "role": 1,
+    "ph": "any",
+    "posts": [
+     [
+      "k2",
+      -0.5,
+      -2.6,
+      172,
+      "idle",
+      [
+       "!s:k2b"
+      ]
+     ]
+    ],
+    "c": "nuray"
+   },
+   {
+    "id": "baris_k2b",
+    "role": 1,
+    "ph": "any",
+    "posts": [
+     [
+      "k2",
+      1.3,
+      -3.6,
+      188,
+      "idle",
+      [
+       "!s:k2b"
+      ]
+     ]
+    ],
+    "c": "baris"
+   },
+   {
+    "id": "orhan",
+    "role": 1,
+    "ph": "any",
+    "posts": [
+     [
+      "k2",
+      0.7,
+      -3.3,
+      190,
+      "idle",
+      [
+       "!s:k2b"
+      ]
+     ]
+    ],
+    "c": "orhan"
+   },
+   {
+    "id": "aysel_cikis",
+    "role": 1,
+    "ph": "any",
+    "posts": [
+     [
+      "giris",
+      2.0,
+      -2.8,
+      180,
+      "idle",
+      [
+       "!s:cikis"
+      ]
+     ]
+    ],
+    "c": "aysel"
+   },
+   {
+    "id": "doktor",
+    "role": 1,
+    "ph": "any",
+    "posts": [
+     [
+      "giris",
+      0.9,
+      -3.6,
+      170,
+      "idle",
+      [
+       "!s:cikis"
+      ]
+     ]
+    ],
+    "c": "gorevli"
+   },
+   {
+    "id": "nehir",
+    "role": 0,
+    "ph": "any",
+    "posts": [
+     [
+      "r214",
+      1.7,
+      0.3,
+      60,
+      "idle",
+      [
+       "!s:nehir"
+      ]
+     ]
+    ],
+    "c": "nehir"
+   },
+   {
+    "id": "orhan_orhan",
+    "role": 0,
+    "ph": "any",
+    "posts": [
+     [
+      "gunsalon",
+      2.3,
+      -4.55,
+      180,
+      "sit",
+      [
+       "!s:orhan"
+      ]
+     ]
+    ],
+    "c": "orhan"
+   },
+   {
+    "id": "aysel_aysel19",
+    "role": 0,
+    "ph": "any",
+    "posts": [
+     [
+      "kose",
+      -0.4,
+      -3.4,
+      180,
+      "idle",
+      [
+       "!s:aysel19"
+      ]
+     ]
+    ],
+    "c": "aysel"
+   }
+  ],
+  "autos": [],
+  "lock": {},
+  "k2_empty": true
  },
  {
   "id": "20",
@@ -2196,7 +6002,7 @@
    [
     [
      "tel",
-     "Çalan duvar telefonu (arşiv koridoru)"
+     "Nuray'la koridorda yürü"
     ]
    ],
    [
@@ -2208,73 +6014,25 @@
   ],
   "intro": [
    "13→14 Aralık, 02.10. Arşiv koridorunda duvar telefonu çalıyor. Nuray'ın son izni: son bir kez.",
-   "14 Aralık, 02.10. Kimsesizler Mezarlığı. Yağmur, çeşme. Numaralı taşlar arasında K-17'yi bul. (Müzik yok.)"
+   "14 Aralık, 02.10. Kimsesizler Mezarlığı. Yağmur, çeşme. Numaralı taşlar arasında K-17'yi bul."
   ],
   "spawn": [
    "koridor",
    "mezarlik"
   ],
   "locs": [
-   "koridor",
-   "mezarlik"
+   [
+    "koridor"
+   ],
+   [
+    "mezarlik"
+   ]
   ],
   "gates": {},
   "defter": "",
-  "defter_log": "14 Aralık — Son telefon.",
+  "defter_log": "",
   "end": "Telefon kapandı.",
-  "spots": [
-   {
-    "loc": "mezarlik",
-    "t": "K-16 · DEFNE",
-    "p": [
-     -1.5,
-     0.5,
-     -4.5
-    ],
-    "role": 1,
-    "ph": "any",
-    "kind": "doc",
-    "title": "K-16",
-    "doc": "Numaralı küçük taş. Üzerinde kurşun kalemle çizilmiş küçük bir köprü: Defne'nin işareti."
-   },
-   {
-    "loc": "mezarlik",
-    "t": "K-17 · SILA",
-    "p": [
-     1.5,
-     0.5,
-     -4.5
-    ],
-    "role": 1,
-    "ph": "any",
-    "kind": "doc",
-    "mark": "k17",
-    "title": "K-17",
-    "doc": "Taş, diğerleri gibi numaralı; ama ince bir el, üzerine kurşun kalemle küçük bir köprü çizmiş: Defne'nin işareti. (Defne'nin taşı K-16 yanında.)\n\nAlp: (kısık) Defne… Sen de buradasın.\n\nAlp taşın önünde durur. Konuşmaz. Yaklaşık bir dakika. Ardından kartpostalı taşın üzerine bırakır:\nAlp: Mavi Sayfa. Taşlıkoy. (kısa) Gelemedik."
-   },
-   {
-    "loc": "koridor",
-    "t": "DUVAR TELEFONU (çalıyor)",
-    "who": [[4, 0.75, -2.7, -150, "idle", "yan"]],
-    "p": [
-     1.45,
-     1.3,
-     -1.5
-    ],
-    "role": 0,
-    "ph": "any",
-    "kind": "doc",
-    "mark": "tel",
-    "title": "02.10 — telefon çalıyor",
-    "doc": "Koridorun sonunda, boyası farklı duvarın yanındaki duvar telefonu çalar.\n\nSıla: (durur) Telefon…\nNuray: (yumuşak) Çalan telefonlara cevap vermeyiz, Sıla'cığım. Gel.\nSıla: Bir dakika.\nNuray: Sıla…\nSıla: Bir dakika. (kısa) Lütfen.\nNuray bir an durur. Sıla'nın yüzüne bakar. Aysel bir adım geride.\nNuray: (çok alçak) Son bir kez.\n\nSıla telefonu kaldırır.",
-    "col": [
-     1.0,
-     0.8,
-     0.3
-    ],
-    "ry": -90
-   }
-  ],
+  "spots": [],
   "call": [
    {
     "s": 0,
@@ -2318,7 +6076,410 @@
   "hatloc": [
    "koridor",
    "mezarlik"
-  ]
+  ],
+  "scenes": {
+   "tel": {
+    "loc": "koridor",
+    "beats": [
+     [
+      "walk",
+      "nuray",
+      [
+       [
+        0.5,
+        -3.2
+       ]
+      ],
+      1.0
+     ],
+     [
+      "walk",
+      "aysel",
+      [
+       [
+        -0.7,
+        -0.6
+       ]
+      ],
+      0.9
+     ],
+     [
+      "near",
+      0.0,
+      -0.2,
+      1.0,
+      "Nuray'la yürü"
+     ],
+     [
+      "walkw",
+      "nuray",
+      [
+       [
+        0.5,
+        -3.2
+       ]
+      ],
+      1.2
+     ],
+     [
+      "ring",
+      1
+     ],
+     [
+      "say",
+      "Sıla",
+      "(durur) Telefon…"
+     ],
+     [
+      "walkw",
+      "nuray",
+      [
+       [
+        0.5,
+        -3.4
+       ]
+      ],
+      1.0
+     ],
+     [
+      "face",
+      "nuray",
+      "player"
+     ],
+     [
+      "say",
+      "Nuray",
+      "(yumuşak) Çalan telefonlara cevap vermeyiz, Sıla'cığım. Gel."
+     ],
+     [
+      "say",
+      "Sıla",
+      "Bir dakika."
+     ],
+     [
+      "say",
+      "Nuray",
+      "Sıla…"
+     ],
+     [
+      "say",
+      "Sıla",
+      "Bir dakika. (kısa) Lütfen."
+     ],
+     [
+      "say",
+      "Nuray",
+      "(çok alçak) Son bir kez."
+     ],
+     [
+      "act",
+      1.05,
+      1.45,
+      -6.6,
+      "Ahizeyi kaldır"
+     ],
+     [
+      "walkw",
+      "nuray",
+      [
+       [
+        -0.6,
+        -4.4
+       ]
+      ],
+      1.0
+     ],
+     [
+      "ring",
+      0
+     ],
+     [
+      "face",
+      "nuray",
+      -20
+     ],
+     [
+      "face",
+      "aysel",
+      -20
+     ]
+    ],
+    "mark": "tel"
+   },
+   "k17": {
+    "loc": "mezarlik",
+    "beats": [
+     [
+      "amb",
+      "rain"
+     ],
+     [
+      "act",
+      2.85,
+      0.45,
+      -4.25,
+      "K-17"
+     ],
+     [
+      "say",
+      "Alp",
+      "(kısık) Defne… Sen de buradasın."
+     ],
+     [
+      "place",
+      "alp",
+      "mezarlik",
+      2.55,
+      -3.25,
+      -12
+     ],
+     [
+      "cam",
+      [
+       4.6,
+       1.55,
+       -5.6
+      ],
+      [
+       2.6,
+       1.25,
+       -3.4
+      ],
+      60.0
+     ],
+     [
+      "camoff"
+     ],
+     [
+      "vis",
+      "alp",
+      0
+     ],
+     [
+      "act",
+      2.85,
+      0.62,
+      -4.2,
+      "Kartpostalı taşın üzerine bırak"
+     ],
+     [
+      "prop",
+      "kartpostal",
+      "kagit_sembol",
+      2.85,
+      0.56,
+      -4.42,
+      8,
+      0.5
+     ],
+     [
+      "say",
+      "Alp",
+      "Mavi Sayfa. Taşlıkoy. (kısa) Gelemedik."
+     ]
+    ],
+    "mark": "k17"
+   },
+   "gel": {
+    "loc": "koridor",
+    "beats": [
+     [
+      "hold",
+      1
+     ],
+     [
+      "snd",
+      "tik"
+     ],
+     [
+      "wait",
+      2.5
+     ],
+     [
+      "walkw",
+      "nuray",
+      [
+       [
+        0.15,
+        -5.9
+       ]
+      ],
+      0.9
+     ],
+     [
+      "face",
+      "nuray",
+      "player"
+     ],
+     [
+      "wait",
+      0.8
+     ],
+     [
+      "say",
+      "Nuray",
+      "Gel."
+     ],
+     [
+      "glow",
+      1
+     ],
+     [
+      "hold",
+      0
+     ],
+     [
+      "walk",
+      "nuray",
+      [
+       [
+        -0.7,
+        -6.4
+       ]
+      ],
+      0.9
+     ],
+     [
+      "near",
+      -0.65,
+      -7.7,
+      0.75,
+      "Nuray'la yürü"
+     ],
+     [
+      "hold",
+      1
+     ],
+     [
+      "fade",
+      1,
+      2.5
+     ],
+     [
+      "wait",
+      1.5
+     ],
+     [
+      "glow",
+      0
+     ]
+    ],
+    "mark": "gel"
+   },
+   "dusus": {
+    "loc": "mezarlik",
+    "beats": [
+     [
+      "fade",
+      0,
+      1.0
+     ],
+     [
+      "amb",
+      "rain"
+     ],
+     [
+      "look",
+      2.85,
+      0.45,
+      -4.5,
+      1.6
+     ],
+     [
+      "wait",
+      3.5
+     ],
+     [
+      "fall"
+     ]
+    ],
+    "mark": "dusus"
+   }
+  },
+  "actors": [
+   {
+    "id": "nuray",
+    "role": 0,
+    "ph": "any",
+    "posts": [
+     [
+      "koridor",
+      0.5,
+      5.6,
+      0,
+      "idle"
+     ]
+    ]
+   },
+   {
+    "id": "aysel",
+    "role": 0,
+    "ph": "any",
+    "posts": [
+     [
+      "koridor",
+      -0.6,
+      8.4,
+      0,
+      "idle"
+     ]
+    ]
+   },
+   {
+    "id": "alp",
+    "role": 1,
+    "ph": "any",
+    "posts": [
+     [
+      "mezarlik",
+      0,
+      0,
+      0,
+      "idle",
+      [
+       "s:-"
+      ]
+     ]
+    ]
+   }
+  ],
+  "autos": [
+   {
+    "loc": "koridor",
+    "ref": "tel",
+    "role": 0,
+    "ph": "any"
+   },
+   {
+    "loc": "mezarlik",
+    "ref": "k17",
+    "role": 1,
+    "ph": "any"
+   },
+   {
+    "loc": "koridor",
+    "ref": "gel",
+    "role": 0,
+    "ph": "end"
+   },
+   {
+    "loc": "mezarlik",
+    "ref": "dusus",
+    "role": 1,
+    "ph": "end"
+   }
+  ],
+  "lock": {},
+  "seamless": true,
+  "mobile": [
+   1
+  ],
+  "phone_day": true,
+  "slow": [
+   1.0,
+   0.55
+  ],
+  "k2_empty": true
  },
  {
   "id": "F",

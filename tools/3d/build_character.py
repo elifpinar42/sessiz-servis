@@ -1,6 +1,6 @@
 """Builds the rigged character GLB files.
 
-blender -b --python tools/3d/build_character.py -- <sila|alp|nuray|zeki|baris> <mh_assets_dir> <out_glb> [preview_dir]
+blender -b --python tools/3d/build_character.py -- <sila|alp|nuray|zeki|baris|a name from npc_specs.py> <mh_assets_dir> <out_glb> [preview_dir]
 
 Needs: Blender 4.5 + MPFB 2.0.18 and the extracted MakeHuman CC0 packs
 (makehuman_system_assets_cc0, pants01, shirts01). See assets/LICENSES.md.
@@ -14,13 +14,18 @@ from mathutils.bvhtree import BVHTree
 from mathutils.kdtree import KDTree
 
 argv = sys.argv[sys.argv.index("--") + 1:]
-ROLE, MH, OUT = argv[0], argv[1], argv[2]
+from npc_specs import NPCS
+NAME, MH, OUT = argv[0], argv[1], argv[2]
+NPC = NPCS.get(NAME, {})                    # supporting cast: one of the five base builds + differences
+ROLE = NPC.get("base", NAME)
+HAIR = NPC.get("hair_as", ROLE)
+DROP = tuple(NPC.get("drop", ()))
 PREV = argv[3] if len(argv) > 3 else None
-TEX = os.path.join(os.path.dirname(OUT) if not PREV else PREV, "_tex_" + ROLE)
+TEX = os.path.join(os.path.dirname(OUT) if not PREV else PREV, "_tex_" + NAME)
 SILA = ROLE == "sila"
 FEM = ROLE in ("sila", "nuray")
 PLAYER = ROLE in ("sila", "alp")
-rng = np.random.default_rng({"sila": 417, "alp": 534, "nuray": 52, "zeki": 58, "baris": 24}[ROLE])
+rng = np.random.default_rng({"sila": 417, "alp": 534, "nuray": 52, "zeki": 58, "baris": 24}[ROLE] + (0 if NAME == ROLE else sum(map(ord, NAME)) + NPC.get("seed", 0)))
 
 bpy.ops.preferences.addon_enable(module="bl_ext.user_default.mpfb")
 from bl_ext.user_default.mpfb.services.humanservice import HumanService
@@ -80,7 +85,8 @@ SPEC = {
         shoes="clothes/shoes02/shoes02.mhclo", shoe=(None, (0.74, 0.73, 0.70)),
         hair=(0.085, 0.070, 0.062), scalp=(0.080, 0.066, 0.058), brow=((0.07, 0.056, 0.05), 1.3),
         beard=(0.42, (0.13, 0.10, 0.085))),
-}[ROLE]
+}
+SPEC = {**SPEC[NPC.get("like", ROLE)], **{k: v for k, v in SPEC[HAIR].items() if k in ("hair", "scalp", "scalp_k", "brow", "beard", "silver", "silver_col")}, **NPC.get("spec", {})}
 
 # ================================================================== 1. body + rig
 reset()
@@ -361,9 +367,9 @@ print("EYE_Z", EYE_Z, "SKULL_TOP", SKULL_TOP, "HEAD_C", HEAD_C)
 
 skin_dir = os.path.join(MH, os.path.dirname(SPEC["skin"]))
 diff = [f for f in os.listdir(skin_dir) if "diffuse" in f.lower() and f.endswith(".png")][0]
-SK = 2048
+SK = 2048 if NAME == ROLE else 1024
 skin = resize(load_rgba(os.path.join(skin_dir, diff))[..., :3], SK)
-if "skin_mix" in SPEC:
+if SPEC.get("skin_mix"):
     d2 = os.path.join(MH, SPEC["skin_mix"][0])
     f2 = [f for f in os.listdir(d2) if "diffuse" in f.lower() and f.endswith(".png")][0]
     skin += (resize(load_rgba(os.path.join(d2, f2))[..., :3], SK) - skin) * SPEC["skin_mix"][1]
@@ -719,15 +725,15 @@ def to_bone(o, bone):
     o.vertex_groups.new(name=bone).add(list(range(len(o.data.vertices))), 1.0, "REPLACE")
 
 
-def pocket(o, name, c, u, v, w, h, ray, lift=0.0022, n=10):
-    """Patch pocket projected on the garment, edges sewn down."""
+def pocket(o, name, c, u, v, w, h, ray, lift=0.0022, n=10, reach=0.2):
+    """Patch pocket projected on the garment, edges sewn down. reach: how far outside of c the projection starts."""
     bvh, c, u, v, ray = tree(o), Vector(c), Vector(u), Vector(v), Vector(ray).normalized()
     ts = [0.0, 0.03] + [0.03 + 0.94 * i / n for i in range(1, n)] + [0.97, 1.0]
     m, vs, uv, fs = len(ts), [], [], []
     for j, b in enumerate(ts):
         for i, a in enumerate(ts):
             q = c + u * (a - 0.5) * w + v * (b - 0.5) * h
-            hit = bvh.ray_cast(q - ray * 0.2, ray, 0.4)
+            hit = bvh.ray_cast(q - ray * reach, ray, 2 * reach)
             edge = i in (0, m - 1) or j in (0, m - 1)
             y = hit[0] if hit[0] is not None else q
             vs.append(y - ray * (-0.003 if edge else lift + (0.0012 if b > 0.88 else 0)))
@@ -806,6 +812,102 @@ def v_edges(o, V, width, thick, mat, name):
         extra.append(bd)
 
 
+def new_skirt(o, inner, z_cut, hem, rings=24, gap=0.012):
+    """Replaces everything below z_cut by a clean lofted skirt. The source hem (side vents, folded band) cannot be stretched:
+    it ends up as torn flaps. Weights come from the original cloth, so it moves as before."""
+    src = dup(o, "tmp_src")
+    def cut(bm):
+        g = bm.verts[:] + bm.edges[:] + bm.faces[:]
+        bmesh.ops.bisect_plane(bm, geom=g, plane_co=(0, 0, z_cut), plane_no=(0, 0, 1), clear_inner=True, dist=1e-5)
+        bmesh.ops.remove_doubles(bm, verts=[v for v in bm.verts if v.co.z < z_cut + 0.001], dist=0.0015)
+        # longest boundary loop on the cut = the shell; any other piece there is a folded leftover
+        left = {e for e in bm.edges if e.is_boundary and all(v.co.z < z_cut + 0.001 for v in e.verts)}
+        loops = []
+        while left:
+            e = left.pop()
+            lp = [e.verts[0], e.verts[1]]
+            while True:
+                n = next((q for q in lp[-1].link_edges if q in left), None)
+                if n is None:
+                    break
+                left.discard(n)
+                lp.append(n.other_vert(lp[-1]))
+            loops.append(lp)
+        print("SKIRT loops", [len(q) for q in loops])
+        lp = max(loops, key=len)
+        assert lp[0] == lp[-1], "open cut loop"
+        lp = lp[:-1]
+        e0 = next(e for e in lp[0].link_edges if e.other_vert(lp[0]) is lp[1])
+        if e0.link_loops[0].vert is lp[0]:                  # keep the winding of the shell (solidify goes inwards)
+            lp.reverse()
+        ax0, ax1 = float(body_axis(None, z_cut)), float(body_axis(None, hem))      # straight centre line: no kink at the pelvis
+        ang = np.array([math.atan2(v.co.y - ax0, v.co.x) for v in lp])
+        r0 = np.array([math.hypot(v.co.y - ax0, v.co.x) for v in lp])
+        t = tree(inner)
+        order = np.argsort(ang)
+        k = np.exp(-0.5 * (np.arange(-60, 61) / 12.0) ** 2)
+        grid = np.linspace(-math.pi, math.pi, 361)[:-1]
+        prev = lp
+        r = r0.copy()
+        zs = np.linspace(z_cut, hem, rings + 1)[1:]
+        need = []
+        for z in zs:                                        # smooth outer envelope of the trousers
+            ay = ax0 + (ax1 - ax0) * (z_cut - z) / (z_cut - hem)
+            q = []
+            for a in grid:
+                d = Vector((math.cos(a), math.sin(a), 0))
+                h = t.ray_cast(Vector((0, ay, z)) + d * 0.5, -d, 0.5)[0]
+                q.append((h - Vector((0, ay, z))).length + gap if h else 0.0)
+            q = np.array(q)
+            q = np.max([np.roll(q, s) for s in range(-6, 7)], axis=0)
+            q = np.convolve(np.concatenate([q[-60:], q, q[:60]]), k / k.sum(), "valid")
+            q = np.interp(ang, grid, q, period=2 * math.pi)
+            need.append(q * (z < hem + 0.10))               # higher up the trousers are removed: hang straight
+        end = np.max(need, axis=0)
+        end = np.maximum(end, r0 * 1.03)
+        for m, z in enumerate(zs):
+            f = (m + 1) / rings
+            r = np.maximum(r0 + (end - r0) * f ** 1.15, need[m])
+            ay = ax0 + (ax1 - ax0) * (z_cut - z) / (z_cut - hem)
+            row = [bm.verts.new((math.cos(a) * q, ay + math.sin(a) * q, z)) for a, q in zip(ang, r)]
+            for i in range(len(row)):
+                j = (i + 1) % len(row)
+                fc = bm.faces.new((prev[i], prev[j], row[j], row[i]))
+                fc.smooth = True
+            prev = row
+    edit(o, cut)
+    smooth(o, 14, 0.5, mask=np.clip(1.4 - np.abs(coords(o)[:, 2] - z_cut) / 0.07, 0, 1) * (np.clip(weights(o, *ARM) * 3, 0, 1) < 0.5))
+    c = coords(o)
+    low = c[:, 2] < z_cut + 0.05
+    old = {i: [(g.group, g.weight) for g in o.data.vertices[i].groups] for i in np.nonzero(~low)[0]}
+    names = [g.name for g in o.vertex_groups]
+    copy_weights(src, o)
+    idx = {g.name: g.index for g in o.vertex_groups}
+    for i, gs in old.items():                               # untouched part keeps its exact weights
+        for g in list(o.data.vertices[i].groups):
+            o.vertex_groups[g.group].remove([int(i)])
+        for g, w in gs:
+            if names[g] in idx:
+                o.vertex_groups[names[g]].add([int(i)], w, "REPLACE")
+    bpy.data.objects.remove(src, do_unlink=True)
+
+
+def reweight_low(o, src, z):
+    """Cloth below z takes the weights of the garment under it; the part above keeps its own."""
+    c = coords(o)
+    keep = {i: [(g.group, g.weight) for g in o.data.vertices[i].groups] for i in np.nonzero(c[:, 2] >= z)[0]}
+    names = [g.name for g in o.vertex_groups]
+    copy_weights(src, o)
+    idx = {g.name: g.index for g in o.vertex_groups}
+    for i, gs in keep.items():
+        for g in list(o.data.vertices[i].groups):
+            o.vertex_groups[g.group].remove([int(i)])
+        for g, w in gs:
+            if names[g] not in idx:
+                idx[names[g]] = o.vertex_groups.new(name=names[g]).index
+            o.vertex_groups[names[g]].add([int(i)], w, "REPLACE")
+
+
 def cube_uvs(o, scale):
     """Box projection for plain cloth: even weave size on every panel."""
     me = o.data
@@ -835,12 +937,12 @@ if SILA:
     k = np.clip((waist + 0.05 - c[:, 2]) / 0.05, 0, 1)
     set_coords(g_blouse, c - vert_normals(g_blouse) * (0.010 * k)[:, None])
     delete_verts(g_blouse, c[:, 2] < waist - 0.035)
-    d, n = garment_tex("female_elegantsuit01", (0.90, 0.875, 0.83), "sila_gomlek", detail=0.0, ao=0.65)
+    d, n = garment_tex("female_elegantsuit01", SPEC.get("c1", (0.90, 0.875, 0.83)), "sila_gomlek", detail=0.0, ao=0.65)
     set_mat(g_blouse, pbr("gomlek", rough=0.85, img=d, nrm=n, spec=0.25, double=True))
     g_blouse.name = "Sila_Gomlek"
 
     straight_legs(g_pants, 0.088)
-    d, n = garment_tex("toigo_wool_pants", (0.215, 0.205, 0.21), "sila_pantolon", detail=0.5)
+    d, n = garment_tex("toigo_wool_pants", SPEC.get("c2", (0.215, 0.205, 0.21)), "sila_pantolon", detail=0.5)
     weave = normal_from_height(value_noise(1024, 256, rng, 2) * 0.6 + value_noise(1024, 6, rng, 3) * 6.0, 0.8)
     n = to_image("sila_pantolon_n", weave, TEX, quality=85, noncolor=True)
     set_mat(g_pants, pbr("pantolon", rough=0.92, img=d, nrm=n, nrm_strength=0.7, spec=0.2, double=True))
@@ -859,10 +961,10 @@ if SILA:
     zb -= 0.035
     front_opening(g_outer, XT, zt, XB, zb)
     cut_sleeves(g_outer, 0.62, cuff=0.20, flare=0.006, ripple=0.004)
-    d, n = garment_tex("toigo_fisherman_sweater", (0.30, 0.355, 0.435), "sila_hirka", detail=0.55)
+    d, n = garment_tex("toigo_fisherman_sweater", SPEC.get("c3", (0.30, 0.355, 0.435)), "sila_hirka", detail=0.55)
     M_knit = pbr("hirka", rough=0.95, img=d, nrm=n, nrm_strength=1.0, spec=0.15, double=True)
     rib = np.tile((np.sin(np.arange(256) * 2 * np.pi / 16) * 0.5 + 0.5)[None, :], (256, 1)).astype(np.float32)
-    ribc = np.array((0.27, 0.32, 0.395), np.float32) * (0.72 + 0.34 * rib + 0.12 * value_noise(256, 64, rng, 2))[..., None]
+    ribc = 0.9 * np.array(SPEC.get("c3", (0.30, 0.3556, 0.4389)), np.float32) * (0.72 + 0.34 * rib + 0.12 * value_noise(256, 64, rng, 2))[..., None]
     M_rib = pbr("hirka_lastik", rough=0.95, spec=0.15, double=True, img=to_image("sila_lastik", ribc, TEX),
                 nrm=to_image("sila_lastik_n", normal_from_height(rib, 1.2), TEX, noncolor=True))
     M_btn = pbr("dugme", (0.035, 0.028, 0.025), rough=0.35)
@@ -924,7 +1026,7 @@ elif ROLE == "alp":
     CUT = 0.55
 elif ROLE == "nuray":
     # --- pale sage nurse tunic (polo cut open to a V, lengthened to the hip) + matching straight trousers
-    SAGE = (0.495, 0.565, 0.505)
+    SAGE = SPEC.get("c1", (0.495, 0.565, 0.505))
     straight_legs(g_pants, 0.080)
     edit(g_outer, lambda bm: bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=0.0025))      # sewn seams, no gaps
     parts = split_loose(g_outer)
@@ -948,14 +1050,8 @@ elif ROLE == "nuray":
     c[:, 1] = ay + (c[:, 1] - ay) * (1 + 0.02 * k)
     set_coords(g_outer, c)
     keep_outside(g_outer, [g_pants], 0.008)
+    new_skirt(g_outer, g_pants, hem + 0.37, hem)
     delete_verts(g_pants, coords(g_pants)[:, 2] > hem + 0.075)      # hidden by the tunic
-    c = coords(g_outer)                         # straight hem
-    e = np.clip((hem + 0.035 - c[:, 2]) / 0.035, 0, 1)
-    c[:, 2] += (hem - c[:, 2]) * e
-    edge = np.zeros(len(c), bool)
-    edge[list(edit(g_outer, lambda bm: [v.index for v in bm.verts if v.is_boundary and v.co.z < hem + 0.06]))] = True
-    c[edge, 2] = hem
-    set_coords(g_outer, c)
     V = v_neck(g_outer, 0.052, 0.105)
     weave = normal_from_height(value_noise(1024, 256, rng, 2) * 0.35 + value_noise(1024, 5, rng, 3) * 7.0, 0.7)
     n = to_image("nuray_kumas_n", weave, TEX, quality=85, noncolor=True)
@@ -976,7 +1072,7 @@ elif ROLE == "nuray":
     extra.append(fly)
     hz = hem + 0.105
     for sx in (1, -1):
-        e = pocket(g_outer, "Nuray_Cep%d" % sx, (sx * 0.105, 0, hz), (1, 0, 0), (0, 0, 1), 0.115, 0.135, (0, 1, 0))
+        e = pocket(g_outer, "Nuray_Cep%d" % sx, (sx * 0.105, 0, hz), (1, 0, 0), (0, 0, 1), 0.115, 0.135, (0, 1, 0), reach=0.45)
         set_mat(e, M_sage)
         extra.append(e)
     e = pocket(g_outer, "Nuray_CepG", (0.082, 0, B["spine_03"][0].z + 0.085), (1, 0, 0), (0, 0, 1), 0.085, 0.095, (0, 1, 0))
@@ -1025,7 +1121,7 @@ elif ROLE == "zeki":
     lo = blur(L, 10)
     st = np.clip((L - lo) * 9 + 0.5, 0, 1)[..., None]
     A = resize(load_rgba(os.path.join(d0, "male_casualsuit03_ao.png"))[..., :1], 1024)
-    shirt = ((1 - st) * np.array([0.58, 0.64, 0.73], np.float32) + st * np.array([0.80, 0.83, 0.87], np.float32)) * (0.35 + 0.65 * A)
+    shirt = ((1 - st) * np.array(SPEC.get("c3", (0.58, 0.64, 0.73)), np.float32) + st * np.array(SPEC.get("c3b", (0.80, 0.83, 0.87)), np.float32)) * (0.35 + 0.65 * A)
     n = to_image("zeki_gomlek_n", resize(load_rgba(os.path.join(d0, "male_casualsuit03_normal.png"))[..., :3], 1024), TEX, quality=88, noncolor=True)
     set_mat(g_inner, pbr("gomlek_cizgili", rough=0.85, img=to_image("zeki_gomlek", shirt, TEX), nrm=n, spec=0.25, double=True))
     subdivide(g_outer)
@@ -1035,18 +1131,18 @@ elif ROLE == "zeki":
     even_edges(g_outer, 0.10)
     keep_outside(g_outer, [g_pants, g_inner], 0.0065)
     V = v_neck(g_outer, 0.066, 0.186)      # deep enough to swallow the keyhole of the source sweater
-    d, n = garment_tex("toigo_fisherman_sweater", (0.60, 0.515, 0.415), "zeki_yelek", detail=0.35)
+    d, n = garment_tex("toigo_fisherman_sweater", SPEC.get("c1", (0.60, 0.515, 0.415)), "zeki_yelek", detail=0.35)
     fine = normal_from_height(value_noise(1024, 256, rng, 2) + 0.4 * value_noise(1024, 128, rng, 2), 1.0)
     M_vest = pbr("yelek", rough=0.96, img=d, nrm=to_image("zeki_yelek_n", fine, TEX, noncolor=True), nrm_strength=0.7, spec=0.12, double=True)
     rib = np.tile((np.sin(np.arange(256) * 2 * np.pi / 16) * 0.5 + 0.5)[None, :], (256, 1)).astype(np.float32)
-    M_rib = pbr("yelek_lastik", rough=0.96, spec=0.12, double=True, img=to_image("zeki_lastik", np.array((0.565, 0.48, 0.385), np.float32) * (0.72 + 0.34 * rib)[..., None], TEX),
+    M_rib = pbr("yelek_lastik", rough=0.96, spec=0.12, double=True, img=to_image("zeki_lastik", np.array(SPEC.get("c1b", (0.565, 0.48, 0.385)), np.float32) * (0.72 + 0.34 * rib)[..., None], TEX),
                 nrm=to_image("zeki_lastik_n", normal_from_height(rib, 1.2), TEX, noncolor=True))
     v_edges(g_outer, V, 0.021, 0.0035, M_rib, "Zeki_Yaka")
     c = coords(g_inner)                         # the shirt under the vest is never seen
     delete_verts(g_inner, (c[:, 2] < V[3] + 0.004) & (np.abs(c[:, 0]) < 0.125) & (weights(g_inner, *ARM) < 0.25))
     set_mat(g_outer, M_vest)
     solidify(g_outer, 0.0045)
-    tw = np.array((0.175, 0.132, 0.110), np.float32) * (0.85 + 0.25 * value_noise(1024, 8, rng, 3) + 0.25 * (value_noise(1024, 256, rng, 2) - 0.5))[..., None]
+    tw = np.array(SPEC.get("c2", (0.175, 0.132, 0.110)), np.float32) * (0.85 + 0.25 * value_noise(1024, 8, rng, 3) + 0.25 * (value_noise(1024, 256, rng, 2) - 0.5))[..., None]
     nn = to_image("zeki_pantolon_n", normal_from_height(value_noise(1024, 256, rng, 2) * 0.6 + value_noise(1024, 6, rng, 3) * 6.0, 0.8), TEX, quality=85, noncolor=True)
     set_mat(g_pants, pbr("pantolon", rough=0.92, img=to_image("zeki_pantolon", tw, TEX), nrm=nn, nrm_strength=0.7, spec=0.2, double=True))
     # wire-frame reading glasses
@@ -1080,7 +1176,7 @@ elif ROLE == "zeki":
     CUT = 1.0
 else:
     # --- navy scrub top under a charcoal zip hoodie, dark work trousers
-    NAVY, COAL = (0.118, 0.142, 0.215), (0.205, 0.207, 0.220)
+    NAVY, COAL = SPEC.get("c1", (0.118, 0.142, 0.215)), SPEC.get("c2", (0.205, 0.207, 0.220))
     parts = split_loose(g_pants)
     c = coords(g_pants)
     top = np.zeros(len(c), bool)
@@ -1090,7 +1186,7 @@ else:
     delete_verts(g_pants, top)
     subdivide(g_pants)
     set_coords(g_pants, coords(g_pants) + vert_normals(g_pants) * 0.005)
-    d, n = garment_tex("male_casualsuit02", (0.155, 0.160, 0.185), "baris_pantolon", detail=0.45, ao=0.6)
+    d, n = garment_tex("male_casualsuit02", SPEC.get("c3", (0.155, 0.160, 0.185)), "baris_pantolon", detail=0.45, ao=0.6)
     M_work = pbr("is_pantolonu", rough=0.88, img=d, nrm=n, spec=0.2, double=True)
     set_mat(g_pants, M_work)
     M_pk = pbr("is_pantolonu_cep", (0.0195, 0.0205, 0.0275), rough=0.9, spec=0.2, double=True)      # linear value of the trousers
@@ -1099,9 +1195,11 @@ else:
     c = coords(g_inner)
     zi = float(c[:, 2].min())
     k = np.clip((B["spine_02"][0].z - c[:, 2]) / (B["spine_02"][0].z - zi), 0, 1) * (1 - np.clip(weights(g_inner, *ARM) * 2, 0, 1))
-    c[:, 2] -= k * (zi - (B["thigh_l"][0].z - 0.055))
+    c[:, 2] -= k * (zi - (B["thigh_l"][0].z - SPEC.get("etek", 0.055)))
     set_coords(g_inner, c + vert_normals(g_inner) * 0.004)
-    keep_outside(g_inner, [g_pants], 0.005)
+    keep_outside(g_inner, [g_pants], 0.005 if "etek" not in SPEC else 0.016)
+    if "etek" in SPEC:                          # the long gown follows the thighs when the figure sits
+        reweight_low(g_inner, g_pants, B["thigh_l"][0].z + 0.02)
     V = v_neck(g_inner, 0.098, 0.170)
     tone = np.array(NAVY, np.float32) * (0.88 + 0.22 * value_noise(1024, 6, rng, 3) + 0.10 * (value_noise(1024, 256, rng, 2) - 0.5))[..., None]
     nn = to_image("baris_kumas_n", normal_from_height(value_noise(1024, 256, rng, 2) * 0.35 + value_noise(1024, 5, rng, 3) * 7.0, 0.7), TEX, quality=85, noncolor=True)
@@ -1209,6 +1307,11 @@ else:
     g_inner.name, g_pants.name, g_outer.name = "Baris_Scrub", "Baris_Pantolon", "Baris_Kapsonlu"
     CUT = 0.60
 
+if DROP:                                    # parts this person does not wear (matched by object or material name)
+    for o in [o for o in extra if o.name.startswith(DROP) or (o.data.materials and o.data.materials[0].name.startswith(DROP))]:
+        extra.remove(o)
+        bpy.data.objects.remove(o, do_unlink=True)
+
 # shoes
 sd = os.path.join(MH, os.path.dirname(SPEC["shoes"]))
 sf = [f for f in os.listdir(sd) if f.endswith(".png")]
@@ -1289,12 +1392,12 @@ def grow_hair():
     st = tris[sc]
     area = np.linalg.norm(np.cross(P[st[:, 1]] - P[st[:, 0]], P[st[:, 2]] - P[st[:, 0]]), axis=1)
     obst_v, obst_f = [Vector(p) for p in P[:BODY_N]], [tuple(int(i) for i in t) for t in tris]
-    for g in ([g_outer, g_blouse] if SILA else []):
+    for g in (([g_outer] + ([g_blouse] if ROLE == "sila" else [])) if HAIR == "sila" else []):
         off = len(obst_v)
         obst_v += [v.co.copy() for v in g.data.vertices]
         obst_f += [tuple(i + off for i in p.vertices) for p in g.data.polygons]
     bvh = BVHTree.FromPolygons(obst_v, obst_f)
-    n_cards = {"sila": 950, "alp": 1500, "nuray": 1500, "zeki": 1500, "baris": 1900}[ROLE]
+    n_cards = {"sila": 950, "alp": 1500, "nuray": 1500, "zeki": 1500, "baris": 1900}[HAIR]
     pick = rng.choice(len(st), n_cards, p=area / area.sum())
     r1, r2 = rng.random(n_cards), rng.random(n_cards)
     s1 = np.sqrt(r1)
@@ -1314,7 +1417,7 @@ def grow_hair():
         up = np.clip((p[2] - (EYE_Z + 0.02)) / 0.09, 0, 1)            # 1 at the crown, 0 at the sides
         front = np.clip((HEAD_C[1] - 0.02 - p[1]) / 0.06, 0, 1)
         sgn = 1.0 if p[0] > part else -1.0
-        if SILA:
+        if (HAIR == "sila"):
             seg, steps = 0.0125, 30
             bk = np.clip((p[1] - HEAD_C[1] + 0.02) / 0.05, 0, 1)            # back of the head falls straight
             comb = np.array([sgn * (0.9 + 0.4 * front) * (1 - 0.92 * bk) + rng.normal(0, 0.18), 0.55 - 0.35 * front, -0.2 - 0.5 * bk])
@@ -1323,7 +1426,7 @@ def grow_hair():
             off = 0.004 + 0.014 * layer
             grav, amp, wl = 0.17, rng.uniform(0.005, 0.010), rng.uniform(0.055, 0.085)
             width = rng.uniform(0.013, 0.022)
-        elif ROLE == "nuray":                   # combed flat towards the bun
+        elif HAIR == "nuray":                   # combed flat towards the bun
             if p[2] < EYE_Z + 0.004 and p[1] < HEAD_C[1] + 0.030:
                 continue                            # nothing over the ears
             seg, steps, zend = 0.011, 26, -9
@@ -1332,7 +1435,7 @@ def grow_hair():
             off = 0.002 + 0.008 * layer * (0.45 + 0.55 * up)
             grav, amp, wl = 0.0, rng.uniform(0.0004, 0.0012), rng.uniform(0.06, 0.10)
             width = rng.uniform(0.011, 0.018)
-        elif ROLE == "zeki":                    # receding and thin on top, parted on his left, combed over to the right
+        elif HAIR == "zeki":                    # receding and thin on top, parted on his left, combed over to the right
             if (front > 0.45 and abs(p[0] - 0.006) > 0.040 and p[2] > EYE_Z + 0.052) or (front > 0.45 and p[2] < EYE_Z + 0.072 and abs(p[0]) < 0.055) or (up > 0.5 and rng.random() < 0.22):
                 continue
             sd = 1.0 if p[0] > 0.034 else -1.0
@@ -1342,7 +1445,7 @@ def grow_hair():
             zend, off = -9, 0.002 + 0.008 * layer * (0.55 + 0.45 * up)
             grav, amp, wl = 0.20 - 0.14 * up * front, rng.uniform(0.0008, 0.0022), rng.uniform(0.05, 0.08)
             width = rng.uniform(0.008, 0.013)
-        elif ROLE == "baris":                   # short, messy, a few locks fall on the forehead
+        elif HAIR == "baris":                   # short, messy, a few locks fall on the forehead
             ln = (0.026 + 0.034 * up + 0.018 * front * up) * rng.uniform(0.75, 1.25)
             steps = 11
             seg = ln / steps
@@ -1368,7 +1471,7 @@ def grow_hair():
             left -= 1
             if left < 0:
                 break
-            if ROLE == "nuray":
+            if HAIR == "nuray":
                 nn = np.array(bvh.find_nearest(Vector(path[-1]))[1])
                 v = BUN - path[-1]
                 if np.linalg.norm(v) < 0.022:
@@ -1381,15 +1484,15 @@ def grow_hair():
             if loc is not None:
                 sd = (Vector(q) - loc).dot(nn)
                 want = off * min(1.0, (k + 1) / 3)
-                cap = {"zeki": 0.002, "baris": 0.009}.get(ROLE)
+                cap = {"zeki": 0.002, "baris": 0.009}.get(HAIR)
                 if cap is not None and sd > want + cap:             # hair lies on the head, no spikes
                     q = np.array(loc + nn * (want + cap))
                 if sd < want and dist < 0.06:
-                    if SILA and q[2] < B["neck_01"][0].z + 0.02:
+                    if (HAIR == "sila") and q[2] < B["neck_01"][0].z + 0.02:
                         want = min(want, 0.008)                         # rests on the shoulder, then ends
                         left = min(left, 3)
                     q = np.array(loc + nn * want)
-            if SILA and q[1] < fy + 0.075 and chin_z - 0.06 < q[2] < EYE_Z + 0.055:
+            if (HAIR == "sila") and q[1] < fy + 0.075 and chin_z - 0.06 < q[2] < EYE_Z + 0.055:
                 lim = 0.066 + 0.012 * layer                             # keep the face free
                 if abs(q[0]) < lim:
                     q[0] = lim * (1 if q[0] * sgn >= 0 else -1) * sgn if abs(q[0]) > 1e-4 else lim * sgn
@@ -1421,7 +1524,7 @@ def grow_hair():
         side = wv * np.cos(tw)[:, None] + out * np.sin(tw)[:, None]
         w = width * (0.75 + 0.45 * np.sin(np.pi * np.clip(t * 0.9 + 0.1, 0, 1))) * 0.5
         s = rng.integers(0, 8)
-        if ROLE == "nuray":                     # silver strands only at the temples
+        if HAIR == "nuray":                     # silver strands only at the temples
             s = rng.integers(6, 8) if (front > 0.4 and abs(roots[i][0]) > 0.035 and rng.random() < 0.6) else rng.integers(0, 6)
         base = len(V)
         v0 = 1.0 - 0.0
@@ -1437,7 +1540,7 @@ def grow_hair():
             if k:
                 b = base + 2 * k
                 F.append((b - 2, b - 1, b + 1, b))
-    if ROLE == "nuray":
+    if HAIR == "nuray":
         add_bun(V, F, U, NR)
     o = new_mesh(ROLE.capitalize() + "_Sac", V, F, U)
     NR = np.array(NR)
@@ -1449,7 +1552,7 @@ def grow_hair():
     g2 = o.vertex_groups.new(name="neck_01")
     zc, z1 = EYE_Z - 0.10, B["neck_01"][0].z
     for vtx in o.data.vertices:
-        k = float(np.clip((zc - vtx.co.z) / max(zc - z1, 1e-3), 0, 1)) * 0.45 if SILA else 0.0
+        k = float(np.clip((zc - vtx.co.z) / max(zc - z1, 1e-3), 0, 1)) * 0.45 if (HAIR == "sila") else 0.0
         g.add([vtx.index], 1 - k, "REPLACE")
         if k > 0:
             g2.add([vtx.index], k, "REPLACE")
@@ -1530,11 +1633,11 @@ def wrist_ring(name, side, t, thick, width, seg=28):
     return o, c0, d
 
 
-if SILA:
+if SILA and "bileklik" not in DROP or NPC.get("bileklik"):
     band, _, _ = wrist_ring("Sila_Bileklik", "l", 0.90, 0.0008, 0.019)
     set_mat(band, pbr("bileklik", (0.90, 0.90, 0.87), rough=0.45, double=True))
     extra.append(band)
-elif ROLE in ("alp", "nuray"):
+elif ROLE in ("alp", "nuray") and "saat" not in DROP:
     NM = ROLE.capitalize()
     strap, c0, d = wrist_ring(NM + "_SaatKayis", "l", 0.86, 0.0022, 0.017 if ROLE == "alp" else 0.012)
     if ROLE == "alp":
@@ -1826,7 +1929,7 @@ def belly_y(z):
 
 
 CLASP_Z = B["spine_01"][0].z + 0.015
-CLASP_Y = belly_y(CLASP_Z) if not PLAYER else 0.0
+CLASP_Y = belly_y(CLASP_Z) if not PLAYER or NAME != ROLE else 0.0
 
 
 def clasp(p, dz=0.0):
@@ -1997,13 +2100,18 @@ def a_phone(t):
     return p
 
 
-def a_sit(t):
+def a_situp(t):
+    return a_sit(t, 1.0)
+
+
+def a_sit(t, up=0.0):
+    """up = 1: the same seat with the head raised (Final: he slowly looks up)."""
     p = Pose()
     br = math.sin(TAU * t * 2)
     p.rot("spine_01", q(X, 7))
-    p.rot("spine_03", q(X, 8 + 0.8 * br))
-    p.rot("neck_01", q(X, 6))
-    p.rot("head", q(X, 4), q(Z, 1.5 * math.sin(TAU * t)))
+    p.rot("spine_03", q(X, 8 - 4 * up + 0.8 * br))
+    p.rot("neck_01", q(X, 6 - 10 * up))
+    p.rot("head", q(X, 4 - 14 * up), q(Z, 1.5 * math.sin(TAU * t)))
     for s, sg in (("l", 1), ("r", -1)):
         p.aim("thigh_" + s, (sg * 0.16, -1, -0.02), "calf_" + s)
         p.aim("calf_" + s, (sg * 0.02, 0.06, -1), "foot_" + s)
@@ -2035,6 +2143,36 @@ def a_sit(t):
     return p
 
 
+def a_bend(t):
+    """Leans down to the eye level of a seated person, hands resting above the knees."""
+    p = Pose()
+    br = math.sin(TAU * t * 2)
+    p.loc = Vector((0, 0.13, -0.13))
+    p.rot("pelvis", q(X, 24))
+    p.rot("spine_01", q(X, 12))
+    p.rot("spine_02", q(X, 8))
+    p.rot("spine_03", q(X, 6 + 0.6 * br))
+    p.rot("neck_01", q(X, -14))
+    p.rot("head", q(X, -22 + 0.6 * br), q(Z, 1.5 * math.sin(TAU * t)))
+    legs_neutral(p)
+    for s, sg in (("l", 1), ("r", -1)):
+        hip, knee = p.head("thigh_" + s), p.head("calf_" + s)
+        hand_to(p, s, hip.lerp(knee, 0.62) + Vector((sg * 0.02, -0.085, 0.045)), (sg * 0.8, 0.6, 0.1), (-sg * 0.25, -0.55, -0.8), (0, 0.8, -0.6), [12, 14, 16, 18])
+    return p
+
+
+def a_reach(t):
+    """Right hand moves something on a table in front of him, then returns: one pass of the loop."""
+    p = a_idle(t)
+    k = max(0.0, math.sin(math.pi * t)) ** 1.4
+    a = p.head("hand_r")
+    p.rot("spine_01", q(X, 9 * k))
+    p.rot("spine_03", q(X, 7 * k))
+    p.rot("head", q(X, 8 * k))
+    hand_to(p, "r", a.lerp(Vector((-0.10 + 0.05 * math.sin(TAU * t), -0.56, 0.83)), k), (-0.6, 0.6, -0.6), Vector((0, 0, -1)).lerp(Vector((0.15, -1, -0.10)), k), Vector((1, 0.2, 0)), [20, 24, 28, 32])
+    return p
+
+
 # extra (non-deforming) bone: carries the handset with the right hand. BoneAttachment3D in Godot uses it as is.
 _p = a_phone(0)
 _R, _o = handset_frame(_p)
@@ -2057,6 +2195,8 @@ rig.animation_data_create()
 acts = {}
 CLIPS = [("idle", 150, a_idle, 5), ("walk", 36, a_walk, 1)]
 CLIPS += [("phone", 150, a_phone, 5), ("sit", 150, a_sit, 5)] if PLAYER else [("talk", 150, a_talk, 5)]
+if NAME != ROLE:
+    CLIPS = CLIPS[:2] + [("talk", 150, a_talk, 5), ("sit", 150, a_sit, 5)] + ([("situp", 150, a_situp, 5)] if NPC.get("situp") else []) + [(n, 150, {"bend": a_bend, "reach": a_reach}[n], 5) for n in NPC.get("clips", ())]
 for name, frames, fn, step in CLIPS:
     act = bpy.data.actions.new(name)
     act.use_fake_user = True
@@ -2083,18 +2223,24 @@ if PREV:
     studio()
     ez = EYE_Z
     show("idle", 0)
-    shot(PREV + "/%s_front.png" % ROLE, (0, 0, HEIGHT * 0.5), (0, -4.2, HEIGHT * 0.55), 62, (480, 860))
-    shot(PREV + "/%s_side.png" % ROLE, (0, 0, HEIGHT * 0.5), (4.2, 0, HEIGHT * 0.55), 62, (480, 860))
-    shot(PREV + "/%s_back.png" % ROLE, (0, 0, HEIGHT * 0.5), (0.6, 4.2, HEIGHT * 0.55), 62, (480, 860))
-    shot(PREV + "/%s_face.png" % ROLE, (0, 0, ez - 0.03), (0.22, -0.95, ez), 75, (620, 860))
+    shot(PREV + "/%s_front.png" % NAME, (0, 0, HEIGHT * 0.5), (0, -4.2, HEIGHT * 0.55), 62, (480, 860))
+    shot(PREV + "/%s_side.png" % NAME, (0, 0, HEIGHT * 0.5), (4.2, 0, HEIGHT * 0.55), 62, (480, 860))
+    shot(PREV + "/%s_back.png" % NAME, (0, 0, HEIGHT * 0.5), (0.6, 4.2, HEIGHT * 0.55), 62, (480, 860))
+    shot(PREV + "/%s_face.png" % NAME, (0, 0, ez - 0.03), (0.22, -0.95, ez), 75, (620, 860))
     show("walk", 4)
-    shot(PREV + "/%s_walk.png" % ROLE, (0, 0, HEIGHT * 0.5), (3.2, -2.7, HEIGHT * 0.55), 62, (480, 860))
+    shot(PREV + "/%s_walk.png" % NAME, (0, 0, HEIGHT * 0.5), (3.2, -2.7, HEIGHT * 0.55), 62, (480, 860))
     if not PLAYER:
-        shot(PREV + "/%s_chest.png" % ROLE, (0, 0, B["spine_03"][0].z + 0.08), (0.1, -1.0, B["spine_03"][0].z + 0.15), 60, (620, 620))
-        shot(PREV + "/%s_walk2.png" % ROLE, (0, 0, HEIGHT * 0.5), (-3.2, -2.7, HEIGHT * 0.55), 62, (480, 860))
+        shot(PREV + "/%s_chest.png" % NAME, (0, 0, B["spine_03"][0].z + 0.08), (0.1, -1.0, B["spine_03"][0].z + 0.15), 60, (620, 620))
+        shot(PREV + "/%s_walk2.png" % NAME, (0, 0, HEIGHT * 0.5), (-3.2, -2.7, HEIGHT * 0.55), 62, (480, 860))
         show("talk", 40)
-        shot(PREV + "/%s_talk.png" % ROLE, (0, 0, HEIGHT * 0.66), (-1.2, -2.6, ez), 60, (620, 860))
-if PREV and PLAYER:
+        shot(PREV + "/%s_talk.png" % NAME, (0, 0, HEIGHT * 0.66), (-1.2, -2.6, ez), 60, (620, 860))
+if PREV and NAME != ROLE:
+    show("sit", 0)
+    shot(PREV + "/%s_sit.png" % NAME, (0, -0.2, HEIGHT * 0.5), (2.2, -3.2, HEIGHT * 0.6), 58, (480, 860))
+    for n in NPC.get("clips", ()):
+        show(n, 75)
+        shot(PREV + "/%s_%s.png" % (NAME, n), (0, -0.2, HEIGHT * 0.5), (2.2, -3.2, HEIGHT * 0.6), 58, (480, 860))
+if PREV and PLAYER and NAME == ROLE:
     show("phone", 0)
     hs = os.path.join(PREV, "..", "glbp", "ahize.glb")
     if os.path.exists(hs):
@@ -2105,11 +2251,11 @@ if PREV and PLAYER:
             o.name = "prev_" + o.name
             o.parent = None
             o.matrix_world = rig.matrix_world @ rig.pose.bones["ahize_r"].matrix
-    shot(PREV + "/%s_phone.png" % ROLE, (0, 0, HEIGHT * 0.8), (-1.3, -1.7, ez), 62, (620, 860))
+    shot(PREV + "/%s_phone.png" % NAME, (0, 0, HEIGHT * 0.8), (-1.3, -1.7, ez), 62, (620, 860))
     for o in [o for o in bpy.data.objects if o.name.startswith("prev_Ahize")]:
         bpy.data.objects.remove(o, do_unlink=True)
     show("sit", 0)
-    shot(PREV + "/%s_sit.png" % ROLE, (0, -0.2, HEIGHT * 0.5), (2.2, -3.2, HEIGHT * 0.6), 58, (480, 860))
+    shot(PREV + "/%s_sit.png" % NAME, (0, -0.2, HEIGHT * 0.5), (2.2, -3.2, HEIGHT * 0.6), 58, (480, 860))
     for o in [o for o in bpy.data.objects if o.name.startswith("prev_")]:
         bpy.data.objects.remove(o, do_unlink=True)
 rig.animation_data.action = None
@@ -2123,5 +2269,5 @@ bpy.ops.export_scene.gltf(filepath=OUT, export_format="GLB", export_animations=T
                           export_skins=True, export_morph=False, export_tangents=False, export_force_sampling=True,
                           export_def_bones=False)
 print("EXPORTED", OUT, round(os.path.getsize(OUT) / 1e6, 2), "MB")
-if PREV:
+if PREV and NAME == ROLE:
     bpy.ops.wm.save_as_mainfile(filepath=os.path.join(PREV, ROLE + ".blend"))

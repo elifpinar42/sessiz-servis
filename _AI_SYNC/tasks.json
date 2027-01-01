@@ -1,5 +1,5 @@
 {
-    "rev": 9,
+    "rev": 10,
     "tasks": [
         {
             "id": "T0.1",
@@ -115,6 +115,24 @@
             "status": "done",
             "locks": [],
             "result": "assets/characters/{nuray,zeki,baris}.glb (54 bones; idle/walk/talk), models/{duvar_saati,yangin_panosu,indeks_kartlari,not1_mektup}. NPCs placed via 'who' in data/stages_more.json (ch 10,12,16,18,19,20) and ajar staff door in 9C Y0. Gorevli/Hemsire untouched. Autotest 9A..Final, 2-process ENet, 3-process lobby, ray check OK on Godot 4.8. Not modelled: 9 characters / 71 objects. Belgeler C2 Not-1 still signed 'V.' (R8, not edited)."
+        },
+        {
+            "id": "T5.6",
+            "title": "Audit fixes: Nuray tunic, 9C night state, back panel, Turkish prompts, Final framing, failing tests",
+            "phase": 5,
+            "owner": "claude",
+            "status": "done",
+            "locks": [],
+            "result": "Clean lofted tunic skirt + pockets on the front; staff door closed and NPCs/listen spot off in the night Hat; back panel really tips over; scripts/tr_text.gd replaces capitalize(); Gorevli/Hemsire in frame; tile wall in 9A/9C; tests exit 1 on failure (tools/run_tests.ps1, --autotest-input). wall_clock model removed. 2-player tests still cover 9A only."
+        },
+        {
+            "id": "T5.7",
+            "title": "Playable story: flow fixes, scene engine, 11.3/16.6/20/Final staged, chapters 1-8",
+            "phase": 5,
+            "owner": "claude",
+            "status": "done",
+            "locks": [],
+            "result": "Chapters 1-8 added (data/stages_early.json generated from Belgeler by tools/make_story.py), scene engine scripts/scene.gd, 10-20 + Final staged as live scenes, 17 new characters. Walking bot plays 1-20 + Final alone and as two processes (127.0.0.1); dialogue compared with Belgeler (tools/check_dialogue.py). Open source differences: Oyun_Projesi/docs/SENARYO_ESLEME.md. Not tested: real LAN, exported exe, low-end hardware, full human play."
         }
     ]
 }

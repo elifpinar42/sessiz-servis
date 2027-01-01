@@ -6,7 +6,7 @@ Indirme tarihi: 2026-12-20. Cozunurluk: 1k. API: https://api.polyhaven.com
 ## Modeller (assets/models)
 steel_frame_shelves_01, steel_frame_shelves_02, vintage_cabinet_01, metal_office_desk, korean_public_payphone_01,
 clipboard, binder_notebook, office_notepads, stationery_supplies, mounted_fluorescent_lights, wheelchair_01,
-industrial_storage_cart, painted_wooden_chair_01, metal_stool_01, wall_clock, fire_alarm, cardboard_box_01,
+industrial_storage_cart, painted_wooden_chair_01, metal_stool_01, fire_alarm, cardboard_box_01,
 metal_trash_can, desk_lamp_arm_01, worn_metal_rack, vintage_wooden_drawer_01, potted_plant_02, security_camera_01,
 standing_chalkboard_01, medical_box
 
@@ -25,7 +25,7 @@ Yazilar Windows yazi tipleriyle dizilip geometriye/dokuya cevrildi (Arial Bold, 
 Referans fotograflari yalnizca tasarim kaynagidir, depoda ve dokularda yer almaz.
 
 ## Karakterler (assets/characters)
-sila.glb, alp.glb, nuray.glb, zeki.glb, baris.glb: `tools/3d/build_character.py` ile, MPFB 2.0 (MakeHuman) temel insan modeli uzerine kuruldu.
+Bu klasordeki butun .glb dosyalari: `tools/3d/build_character.py` (ve `npc_specs.py`) ile, MPFB 2.0 (MakeHuman) temel insan modeli uzerine kuruldu.
 MakeHuman temel mesh, hedefler ve asagidaki varliklar **CC0**'dir (http://www.makehumancommunity.org):
 - MakeHuman sistem varliklari: young_caucasian_female/male, middleage_caucasian_female,
   old_caucasian_female/male deri, high-poly goz, eyelashes01, eyebrow001, eyebrow009,

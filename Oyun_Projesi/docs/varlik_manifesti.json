@@ -40,6 +40,276 @@
    }
   },
   {
+   "id": "CHR_AYSEL",
+   "ref_id": "CHR_AYSEL",
+   "kind": "character",
+   "name": "Aysel",
+   "scenes": "02_02 03_04 03_05 04_04 08_03 14_03 16_06 19_01 19_04 19_05 20_02 20_04",
+   "priority": "hero",
+   "method": "3d_model + rig",
+   "wave": 0,
+   "ref_images": 1,
+   "model": "in_game",
+   "target": [
+    "assets/characters/aysel.glb"
+   ],
+   "used_in_game": "Bölüm 2, 3, 4, 8, 14, 16, 18, 19, 20",
+   "deviations": "Yüz, saç ve kıyafet üretim tercihidir; referans görsellerle karşılaştırılmadı. Yüz ifadesi/göz kırpma yok",
+   "facts": {
+    "assets/characters/aysel.glb": {
+     "tris": 101280,
+     "mb": 6.21,
+     "clips": [
+      "idle",
+      "walk",
+      "talk",
+      "sit"
+     ],
+     "bones": 54
+    }
+   }
+  },
+  {
+   "id": "CHR_CEMAL",
+   "ref_id": "CHR_CEMAL",
+   "kind": "character",
+   "name": "Cemal Bey",
+   "scenes": "03_07 17_01 20_04",
+   "priority": "hero",
+   "method": "3d_model + rig",
+   "wave": 0,
+   "ref_images": 1,
+   "model": "in_game",
+   "target": [
+    "assets/characters/cemal.glb"
+   ],
+   "used_in_game": "Bölüm 3, 17, 19",
+   "deviations": "Yüz, saç ve kıyafet üretim tercihidir; referans görsellerle karşılaştırılmadı. Yüz ifadesi/göz kırpma yok",
+   "facts": {
+    "assets/characters/cemal.glb": {
+     "tris": 88562,
+     "mb": 6.09,
+     "clips": [
+      "idle",
+      "walk",
+      "talk",
+      "sit"
+     ],
+     "bones": 54
+    }
+   }
+  },
+  {
+   "id": "CHR_DEFNE",
+   "ref_id": "CHR_DEFNE",
+   "kind": "character",
+   "name": "Defne",
+   "scenes": "01_03 02_01 02_02 12_02 15_02 20_01 20_04",
+   "priority": "hero",
+   "method": "3d_model + rig",
+   "wave": 0,
+   "ref_images": 1,
+   "model": "in_game",
+   "target": [
+    "assets/characters/defne.glb"
+   ],
+   "used_in_game": "Bölüm 1",
+   "deviations": "Yüz, saç ve kıyafet üretim tercihidir; referans görsellerle karşılaştırılmadı. Yüz ifadesi/göz kırpma yok",
+   "facts": {
+    "assets/characters/defne.glb": {
+     "tris": 95884,
+     "mb": 6.27,
+     "clips": [
+      "idle",
+      "walk",
+      "talk",
+      "sit"
+     ],
+     "bones": 54
+    }
+   }
+  },
+  {
+   "id": "CHR_ECE_KARAMAN",
+   "ref_id": "CHR_ECE_KARAMAN",
+   "kind": "character",
+   "name": "Dr. Ece Karaman",
+   "scenes": "01_04 03_06 10_03 16_02 16_03 20_04",
+   "priority": "hero",
+   "method": "3d_model + rig",
+   "wave": 0,
+   "ref_images": 1,
+   "model": "in_game",
+   "target": [
+    "assets/characters/ece.glb"
+   ],
+   "used_in_game": "Bölüm 1, 3, 10, 16, 19",
+   "deviations": "Yüz, saç ve kıyafet üretim tercihidir; referans görsellerle karşılaştırılmadı. Yüz ifadesi/göz kırpma yok",
+   "facts": {
+    "assets/characters/ece.glb": {
+     "tris": 96878,
+     "mb": 6.22,
+     "clips": [
+      "idle",
+      "walk",
+      "talk",
+      "sit"
+     ],
+     "bones": 54
+    }
+   }
+  },
+  {
+   "id": "CHR_GUL",
+   "ref_id": "CHR_GUL",
+   "kind": "character",
+   "name": "Gül",
+   "scenes": "07_02 20_04",
+   "priority": "hero",
+   "method": "3d_model + rig",
+   "wave": 0,
+   "ref_images": 1,
+   "model": "in_game",
+   "target": [
+    "assets/characters/gul.glb"
+   ],
+   "used_in_game": "Bölüm 7",
+   "deviations": "Yüz, saç ve kıyafet üretim tercihidir; referans görsellerle karşılaştırılmadı. Yüz ifadesi/göz kırpma yok",
+   "facts": {
+    "assets/characters/gul.glb": {
+     "tris": 96752,
+     "mb": 6.18,
+     "clips": [
+      "idle",
+      "walk",
+      "talk",
+      "sit"
+     ],
+     "bones": 54
+    }
+   }
+  },
+  {
+   "id": "CHR_HALUK_ERENSOY",
+   "ref_id": "CHR_HALUK_ERENSOY",
+   "kind": "character",
+   "name": "Prof. Dr. Haluk Erensoy",
+   "scenes": "08_01 13_02 17_02 17_04 19_02 20_04",
+   "priority": "hero",
+   "method": "3d_model + rig",
+   "wave": 0,
+   "ref_images": 1,
+   "model": "in_game",
+   "target": [
+    "assets/characters/haluk.glb"
+   ],
+   "used_in_game": "Bölüm 8, 14, 17, 19",
+   "deviations": "Yüz, saç ve kıyafet üretim tercihidir; referans görsellerle karşılaştırılmadı. Yüz ifadesi/göz kırpma yok",
+   "facts": {
+    "assets/characters/haluk.glb": {
+     "tris": 89464,
+     "mb": 6.14,
+     "clips": [
+      "idle",
+      "walk",
+      "talk",
+      "sit"
+     ],
+     "bones": 54
+    }
+   }
+  },
+  {
+   "id": "CHR_NEHIR",
+   "ref_id": "CHR_NEHIR",
+   "kind": "character",
+   "name": "Nehir",
+   "scenes": "01_01 01_03 02_01 03_02 03_04 04_05 19_04 20_04",
+   "priority": "hero",
+   "method": "3d_model + rig",
+   "wave": 0,
+   "ref_images": 1,
+   "model": "in_game",
+   "target": [
+    "assets/characters/nehir.glb"
+   ],
+   "used_in_game": "Bölüm 1, 2, 3, 4, 19",
+   "deviations": "Yüz, saç ve kıyafet üretim tercihidir; referans görsellerle karşılaştırılmadı. Yüz ifadesi/göz kırpma yok",
+   "facts": {
+    "assets/characters/nehir.glb": {
+     "tris": 96724,
+     "mb": 6.2,
+     "clips": [
+      "idle",
+      "walk",
+      "talk",
+      "sit"
+     ],
+     "bones": 54
+    }
+   }
+  },
+  {
+   "id": "CHR_ORHAN",
+   "ref_id": "CHR_ORHAN",
+   "kind": "character",
+   "name": "Orhan",
+   "scenes": "01_03 02_03 04_02 08_04 19_03 19_04 20_04",
+   "priority": "hero",
+   "method": "3d_model + rig",
+   "wave": 0,
+   "ref_images": 1,
+   "model": "in_game",
+   "target": [
+    "assets/characters/orhan.glb"
+   ],
+   "used_in_game": "Bölüm 1, 2, 4, 5, 8, 19",
+   "deviations": "Yüz, saç ve kıyafet üretim tercihidir; referans görsellerle karşılaştırılmadı. Yüz ifadesi/göz kırpma yok",
+   "facts": {
+    "assets/characters/orhan.glb": {
+     "tris": 88174,
+     "mb": 6.26,
+     "clips": [
+      "idle",
+      "walk",
+      "talk",
+      "sit"
+     ],
+     "bones": 54
+    }
+   }
+  },
+  {
+   "id": "CHR_RIFAT",
+   "ref_id": "CHR_RIFAT",
+   "kind": "character",
+   "name": "Rıfat",
+   "scenes": "07_03 16_06 19_01 20_04",
+   "priority": "hero",
+   "method": "3d_model + rig",
+   "wave": 0,
+   "ref_images": 1,
+   "model": "in_game",
+   "target": [
+    "assets/characters/rifat.glb"
+   ],
+   "used_in_game": "Bölüm 7, 16, 19",
+   "deviations": "Yüz, saç ve kıyafet üretim tercihidir; referans görsellerle karşılaştırılmadı. Yüz ifadesi/göz kırpma yok",
+   "facts": {
+    "assets/characters/rifat.glb": {
+     "tris": 92065,
+     "mb": 5.68,
+     "clips": [
+      "idle",
+      "walk",
+      "talk",
+      "sit"
+     ],
+     "bones": 54
+    }
+   }
+  },
+  {
    "id": "CHR_SILA",
    "ref_id": "CHR_VEYRA",
    "kind": "character",
@@ -215,7 +485,7 @@
    "target": [
     "assets/characters/baris.glb"
    ],
-   "used_in_game": "9C personel kapısı aralığı (Yıl 0); Bölüm 12, 16, 18 (K2), 19 (giriş, K2)",
+   "used_in_game": "9C personel kapısı aralığı (Yıl 0); Bölüm 11 (K2), 12, 16, 18 (K2), 19 (giriş, K2)",
    "deviations": "Yüz ifadesi/göz kırpma yok; ayakkabı aşınması hafif; kimlik kartında okunur yazı yok",
    "facts": {
     "assets/characters/baris.glb": {
@@ -244,12 +514,12 @@
    "target": [
     "assets/characters/nuray.glb"
    ],
-   "used_in_game": "9C personel kapısı aralığı (Yıl 0); Bölüm 16 (oda, K2 kapısı), 19 (K2), 20 (telefon başı)",
+   "used_in_game": "9C personel kapısı aralığı (Yıl 0); Bölüm 1–4, 7, 8, 10, 13, 16, 19, 20",
    "deviations": "Yüz ifadesi/göz kırpma yok; şakaklardaki kırlar referanstan daha az belirgin; kimlik kartında okunur yazı yok",
    "facts": {
     "assets/characters/nuray.glb": {
-     "tris": 103730,
-     "mb": 6.53,
+     "tris": 102646,
+     "mb": 6.49,
      "clips": [
       "idle",
       "walk",
@@ -273,7 +543,7 @@
    "target": [
     "assets/characters/zeki.glb"
    ],
-   "used_in_game": "Bölüm 10 (arşiv), 19 (hastane girişi)",
+   "used_in_game": "Bölüm 2, 10 (arşiv), 19 (hastane girişi)",
    "deviations": "Yüz ifadesi/göz kırpma yok; saç referanstan biraz daha gür ve gri; kemer yeleğin altında kalıyor; kimlik kartında okunur yazı yok",
    "facts": {
     "assets/characters/zeki.glb": {
@@ -320,8 +590,8 @@
    "target": [
     "assets/models/not1_mektup/not1_mektup.glb"
    ],
-   "used_in_game": "9B, Oda 214 dolabı (Yıl 1); arka tahta açılınca belirir",
-   "deviations": "İmza oyun metnindeki gibi \"— Sıla\" (referansta V.)",
+   "used_in_game": "9B, Oda 214 dolabı (Yıl 1); arka tahta öne devrilince ardında görünür",
+   "deviations": "İmza \"— Sıla\": D12 kararı (Veyra → Sıla). C2:463 ve referansta eski kısaltma \"V.\" duruyor",
    "facts": {
     "assets/models/not1_mektup/not1_mektup.glb": {
      "tris": 1728,
@@ -396,7 +666,7 @@
     "assets/models/yangin_panosu/yangin_panosu.glb"
    ],
    "used_in_game": "9B, aynı kanca (Yıl 1); kayınca bant izi ve ok görünür",
-   "deviations": "Talimat maddeleri oyun için yazıldı; kaynak belgede madde metni yok",
+   "deviations": "OYUN İÇİN YAZILMIŞ METİN: kaynak belgede madde metni yok. Boyut 40×60 cm dikey; referans önerisi 60×40 cm yatay tahliye planı. Dikey bırakıldı: C2 9B 'talimat panosu' diyor ve 60 cm boy kancayı, bant izini, oku ve gizli karonun yarısından fazlasını örtüyor",
    "facts": {
     "assets/models/yangin_panosu/yangin_panosu.glb": {
      "tris": 1920,
@@ -437,60 +707,6 @@
    "model": "missing",
    "target": [
     "assets/models/zemin_karo/zemin_karo.glb"
-   ],
-   "used_in_game": "",
-   "deviations": "",
-   "facts": {}
-  },
-  {
-   "id": "CHR_AYSEL",
-   "ref_id": "CHR_AYSEL",
-   "kind": "character",
-   "name": "Aysel",
-   "scenes": "02_02 03_04 03_05 04_04 08_03 14_03 16_06 19_01 19_04 19_05 20_02 20_04",
-   "priority": "hero",
-   "method": "3d_model + rig",
-   "wave": 2,
-   "ref_images": 1,
-   "model": "missing",
-   "target": [
-    "assets/characters/aysel.glb"
-   ],
-   "used_in_game": "",
-   "deviations": "",
-   "facts": {}
-  },
-  {
-   "id": "CHR_ECE_KARAMAN",
-   "ref_id": "CHR_ECE_KARAMAN",
-   "kind": "character",
-   "name": "Dr. Ece Karaman",
-   "scenes": "01_04 03_06 10_03 16_02 16_03 20_04",
-   "priority": "hero",
-   "method": "3d_model + rig",
-   "wave": 2,
-   "ref_images": 1,
-   "model": "missing",
-   "target": [
-    "assets/characters/ece_karaman.glb"
-   ],
-   "used_in_game": "",
-   "deviations": "",
-   "facts": {}
-  },
-  {
-   "id": "CHR_HALUK_ERENSOY",
-   "ref_id": "CHR_HALUK_ERENSOY",
-   "kind": "character",
-   "name": "Prof. Dr. Haluk Erensoy",
-   "scenes": "08_01 13_02 17_02 17_04 19_02 20_04",
-   "priority": "hero",
-   "method": "3d_model + rig",
-   "wave": 2,
-   "ref_images": 1,
-   "model": "missing",
-   "target": [
-    "assets/characters/haluk_erensoy.glb"
    ],
    "used_in_game": "",
    "deviations": "",
@@ -869,114 +1085,6 @@
    "model": "missing",
    "target": [
     "assets/models/tustakim_4renk/tustakim_4renk.glb"
-   ],
-   "used_in_game": "",
-   "deviations": "",
-   "facts": {}
-  },
-  {
-   "id": "CHR_CEMAL",
-   "ref_id": "CHR_CEMAL",
-   "kind": "character",
-   "name": "Cemal Bey",
-   "scenes": "03_07 17_01 20_04",
-   "priority": "normal",
-   "method": "3d_model + rig",
-   "wave": 3,
-   "ref_images": 1,
-   "model": "missing",
-   "target": [
-    "assets/characters/cemal.glb"
-   ],
-   "used_in_game": "",
-   "deviations": "",
-   "facts": {}
-  },
-  {
-   "id": "CHR_DEFNE",
-   "ref_id": "CHR_DEFNE",
-   "kind": "character",
-   "name": "Defne",
-   "scenes": "01_03 02_01 02_02 12_02 15_02 20_01 20_04",
-   "priority": "normal",
-   "method": "3d_model + rig",
-   "wave": 3,
-   "ref_images": 1,
-   "model": "missing",
-   "target": [
-    "assets/characters/defne.glb"
-   ],
-   "used_in_game": "",
-   "deviations": "",
-   "facts": {}
-  },
-  {
-   "id": "CHR_GUL",
-   "ref_id": "CHR_GUL",
-   "kind": "character",
-   "name": "Gül",
-   "scenes": "07_02 20_04",
-   "priority": "normal",
-   "method": "3d_model + rig",
-   "wave": 3,
-   "ref_images": 1,
-   "model": "missing",
-   "target": [
-    "assets/characters/gul.glb"
-   ],
-   "used_in_game": "",
-   "deviations": "",
-   "facts": {}
-  },
-  {
-   "id": "CHR_NEHIR",
-   "ref_id": "CHR_NEHIR",
-   "kind": "character",
-   "name": "Nehir",
-   "scenes": "01_01 01_03 02_01 03_02 03_04 04_05 19_04 20_04",
-   "priority": "normal",
-   "method": "3d_model + rig",
-   "wave": 3,
-   "ref_images": 1,
-   "model": "missing",
-   "target": [
-    "assets/characters/nehir.glb"
-   ],
-   "used_in_game": "",
-   "deviations": "",
-   "facts": {}
-  },
-  {
-   "id": "CHR_ORHAN",
-   "ref_id": "CHR_ORHAN",
-   "kind": "character",
-   "name": "Orhan",
-   "scenes": "01_03 02_03 04_02 08_04 19_03 19_04 20_04",
-   "priority": "normal",
-   "method": "3d_model + rig",
-   "wave": 3,
-   "ref_images": 1,
-   "model": "missing",
-   "target": [
-    "assets/characters/orhan.glb"
-   ],
-   "used_in_game": "",
-   "deviations": "",
-   "facts": {}
-  },
-  {
-   "id": "CHR_RIFAT",
-   "ref_id": "CHR_RIFAT",
-   "kind": "character",
-   "name": "Rıfat",
-   "scenes": "07_03 16_06 19_01 20_04",
-   "priority": "normal",
-   "method": "3d_model + rig",
-   "wave": 3,
-   "ref_images": 1,
-   "model": "missing",
-   "target": [
-    "assets/characters/rifat.glb"
    ],
    "used_in_game": "",
    "deviations": "",

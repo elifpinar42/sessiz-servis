@@ -1,19 +1,19 @@
 extends Node3D
-## Rigli karakter (Sila, Alp; NPC: Nuray, Zeki, Baris). mannequin.gd ile ayni arayuz: setup(r), walking, phone_pose, seated, role.
+## Rigli karakterler. mannequin.gd ile ayni arayuz: setup(r), walking, phone_pose, seated, role.
 ## Kaynak: tools/3d/build_character.py -> assets/characters/*.glb. Yuzu -Z'ye bakar (manken gibi).
-## Modeli olmayan roller (Final: Gorevli, Hemsire) icin main.gd mankeni kullanmaya devam eder.
 
-# 2 ve 3 mannequin.gd'nin Gorevli / Hemsire rolleridir; burada bilerek yoklar.
 const NURAY := 4
 const ZEKI := 5
 const BARIS := 6
-const MODELS := {
-	0: "res://assets/characters/sila.glb", 1: "res://assets/characters/alp.glb",
-	NURAY: "res://assets/characters/nuray.glb", ZEKI: "res://assets/characters/zeki.glb", BARIS: "res://assets/characters/baris.glb",
+# ad -> [kimlik, yurume klibinin yer hizi (m/sn): taban modelin adim boyu / 1.2 sn]
+const CAST := {
+	"sila": [0, 0.60], "alp": [1, 0.667], "gorevli": [2, 0.617], "hemsire": [3, 0.583], "nuray": [4, 0.583], "zeki": [5, 0.517], "baris": [6, 0.617],
+	"aysel": [7, 0.583], "rifat": [8, 0.617], "ece": [9, 0.60], "haluk": [10, 0.517], "nehir": [11, 0.60], "orhan": [12, 0.517], "defne": [13, 0.60],
+	"hatice": [14, 0.583], "cemal": [15, 0.517], "meltem": [16, 0.583], "gul": [17, 0.60], "tuna": [18, 0.617],
+	"hasta_e": [19, 0.617], "hasta_k": [20, 0.583], "alp_hasta": [21, 0.617],
 }
 const HANDSET := "res://assets/models/duvar_telefonu/ahize.glb"
 const EYE_H := [1.495, 1.670]     # portre kamerasi icin goz yuksekligi (m)
-const WALK_MS := {0: 0.60, 1: 0.667, NURAY: 0.583, ZEKI: 0.517, BARIS: 0.617}    # yurume klibinin yer hizi (m/sn): adim boyu / 1.2 sn
 const SEAT_Y := -0.418           # Alp otururken dugumun y'si: ayak tabanlari zeminde kalir
 const BLEND := 0.25
 
@@ -26,20 +26,68 @@ var phone_pose: bool = false:
 		if handset != null:
 			handset.visible = v
 var seated: bool = false
-var talking: bool = false          # yalnizca NPC modellerinde "talk" klibi var
+var talking: bool = false          # "talk" klibi Sila ve Alp disindaki herkeste var
+var pose: String = ""              # bos degilse bu klip oynar (situp, bend)
+var walk_ms: float = 0.6
+var blend: float = BLEND
 var ap: AnimationPlayer
 var skel: Skeleton3D
 var handset: Node3D
 var shown: bool = false
+var wake: float = 0.0              # K2 hastalari: 0 uyuyor, 1 gozleri acik ve basi kalkik
+var _wake_base: Dictionary = {}    # kemik -> uyanma baslarkenki yerel donus
+
+
+## Gozler once acilir, sonra bas ve omuzlar yastiktan kalkar. Yalnizca "uyan" hedefi olan modellerde.
+func _apply_wake() -> void:
+	if wake <= 0.0 and _wake_base.is_empty():
+		return
+	for mi: MeshInstance3D in skel.find_children("*", "MeshInstance3D", true, false):
+		var k := mi.find_blend_shape_by_name("uyan")
+		if k >= 0:
+			mi.set_blend_shape_value(k, smoothstep(0.0, 0.45, wake))
+	for q in [["spine_03", 9.0], ["neck_01", 14.0], ["head", 12.0]]:
+		var b := skel.find_bone(q[0])
+		if not _wake_base.has(b):
+			_wake_base[b] = skel.get_bone_pose_rotation(b)
+		var up := skel.get_bone_global_pose(skel.get_bone_parent(b)).basis.get_rotation_quaternion()
+		var lift := Quaternion(Vector3.RIGHT, deg_to_rad(q[1]) * smoothstep(0.35, 1.0, wake))
+		skel.set_bone_pose_rotation(b, up.inverse() * lift * up * _wake_base[b])
+	if wake <= 0.0:
+		_wake_base = {}
+
+
+func eyes_open() -> float:
+	for mi: MeshInstance3D in skel.find_children("*", "MeshInstance3D", true, false):
+		var k := mi.find_blend_shape_by_name("uyan")
+		if k >= 0:
+			return mi.get_blend_shape_value(k)
+	return 0.0
+
+
+static func id_of(v: Variant) -> int:
+	return int(CAST[v][0]) if v is String else int(v)
+
+
+static func name_of(r: int) -> String:
+	for n in CAST:
+		if int(CAST[n][0]) == r:
+			return n
+	return ""
+
+
+static func path_of(r: int) -> String:
+	return "res://assets/characters/%s.glb" % name_of(r)
 
 
 static func has_model(r: int) -> bool:
-	return MODELS.has(r) and ResourceLoader.exists(MODELS[r])
+	return name_of(r) != "" and ResourceLoader.exists(path_of(r))
 
 
 func setup(r: int) -> void:
 	role = r
-	var ps: PackedScene = load(MODELS[r])
+	var ps: PackedScene = load(path_of(r))
+	walk_ms = float(CAST[name_of(r)][1])
 	var body: Node3D = ps.instantiate()
 	body.rotation_degrees.y = 180.0      # glTF +Z'ye bakar
 	add_child(body)
@@ -59,7 +107,9 @@ func setup(r: int) -> void:
 
 
 func _wanted() -> String:
-	if seated:
+	if pose != "" and ap.has_animation(pose):
+		return pose
+	if seated and ap.has_animation("sit"):
 		return "sit"
 	if walking:
 		return "walk"
@@ -78,8 +128,9 @@ func _process(_d: float) -> void:
 	var vis := is_visible_in_tree()
 	ap.active = vis
 	if vis:
-		_play(_wanted(), BLEND if shown else 0.0)      # yeni gorunen karakter poza gecisle degil dogrudan girer
-		ap.speed_scale = ground_speed / WALK_MS[role] if walking else 1.0
+		_play(_wanted(), blend if shown else 0.0)      # yeni gorunen karakter poza gecisle degil dogrudan girer
+		ap.speed_scale = ground_speed / walk_ms if walking else 1.0
+		_apply_wake()                                  # AnimationPlayer'dan sonra calisir
 	shown = vis
 
 

@@ -124,7 +124,7 @@ im.save(os.path.join(OUT, "kagit_sembol.jpg"), quality=90)
 
 # ---------------------------------------------------------------- second batch (chapter 9B / 9C)
 def fire_board():
-    """Body text of the Year 1 board. General fire instructions only; the story gives no wording, no phone number and no plan."""
+    """Body text of the Year 1 board. WRITTEN FOR THE GAME, not from the story documents (C2 9B only names the board): general fire instructions, no phone number, no plan."""
     W, H = 1024, 1536
     im = paper(W, H, (244, 242, 236), 0.30)
     d = ImageDraw.Draw(im)
@@ -132,7 +132,7 @@ def fire_board():
     y = 60
     for head, rows in (
         ("YANGINI GÖRÜRSENİZ", ("Sakin olun, çevrenizdekileri uyarın.", "En yakın yangın ihbar düğmesine basın.", "Nöbetçi hemşireye ve itfaiyeye haber verin.")),
-        ("MÜDAHALE", ("Kendinizi tehlikeye atmadan söndürme", "cihazını kullanın.", "Elektrik ve oksijen vanalarını kapatın.")),
+        ("MÜDAHALE", ("Kendinizi tehlikeye atmadan söndürme", "cihazını kullanın.", "Elektriği kesin, oksijen vanasını kapatın.")),
         ("BOŞALTMA", ("Önce hastaları güvenli alana taşıyın.", "Asansörü kullanmayın, merdivenden inin.", "Kapıları kapatın, kilitlemeyin.", "Toplanma yerinde sayım yapın."))):
         d.rectangle((50, y, W - 50, y + 86), fill=red)
         d.text((80, y + 43), head, font=font("arialbd.ttf", 50), fill=(250, 248, 242), anchor="lm")
