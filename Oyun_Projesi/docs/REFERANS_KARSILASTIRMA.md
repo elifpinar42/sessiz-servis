@@ -2,13 +2,13 @@
 
 Referans klasörleri (`Karakterler`, `Objeler`) yalnızca okundu, depoya kopyalanmadı. Her satırdaki kimlik klasör adıdır; karakter görselleri dört açılı dönüş sayfasıdır, nesnelerde dosya `S2_main.png` (iki görselli olanlarda ayrıca `S3_views.png`).
 
-**Hiçbir model için "referansa uygun" denmiyor.** Aşağıda düzeltilen ve kalan farklar ayrı yazılıdır. Yüzler referans kişilerin kopyası değildir; yüz ifadesi yoktur.
+**Hiçbir model için "referansa uygun" denmiyor.** Aşağıda düzeltilen ve kalan farklar ayrı yazılıdır. Yüzler referans kişilerin kopyası değildir; yüzde yalnızca göz kırpma, hafif gülümseme ve kaygı vardır.
 
 ## Karakterler (14 görsel)
 
 | Kimlik | Referans dosyası | Referansta | Oyunda / düzeltilen | Kalan fark |
 |---|---|---|---|---|
-| `CHR_AYSEL` | `Hemşire Aysel Karakter Dönüş Sayfası.png` | Koyu saç, alçak at kuyruğu; açık mavi V yaka önlük, lacivert hırka ve pantolon, beyaz ayakkabı, yaka kartı, saat | Hırka yüzeyi düzeltildi, yaka örgü kenarlı; önlük ensede ve etekte hırkadan taşmaz; parmaklar tam; cepler dar. 16.6 ve 18.1'de yüzüne dolgu ışığı verildi | Hırkanın kolu referansta kıvrılmış, oyunda düz kesik; hırkanın alt köşeleri daha düz |
+| `CHR_AYSEL` | `Hemşire Aysel Karakter Dönüş Sayfası.png` | Koyu saç, alçak at kuyruğu; açık mavi V yaka önlük, lacivert hırka ve pantolon, beyaz ayakkabı, yaka kartı, saat | Hırka yüzeyi düzeltildi, yaka örgü kenarlı; önlük ensede ve etekte hırkadan taşmaz; parmaklar tam; cepler dar. 16.6 ve 18.1'de yüzüne dolgu ışığı verildi | Hırkanın kolu artık ön kolda toplanır ve fitilli manşetle biter; kıvrımlar referanstan az. Hırkanın alt köşeleri daha düz |
 | `CHR_BARIS` | `Dört Açılı Tıbbi Karakter Referansı.png` | Dağınık koyu saç; koyu kapüşonlu, lacivert önlük üstü, kargo pantolon, cebinde eldiven, beyaz spor ayakkabı | Referanstan kurulmuştu, değişmedi | Ayakkabı aşınması hafif |
 | `CHR_CEMAL` | `Takım Elbiseli Adam Dört Açıdan.png` | İri yapı, bıyık, kırlaşmış kısa saç; koyu gri takım, beyaz gömlek, bordo kravat, siyah ayakkabı | Ceket artık açık; gömlek, uzun kravat ve kemer görünür; düz paça; bıyık inceldi ve kırlaştı; deri daha yaşlı | Yüz referanstan genç; gömleğin üst kenarı yaka uçlarının altında biraz görünür |
 | `CHR_DEFNE` | `Karakter Referansında Dört Görünüm.png` | Kızıl-kahve küt saç; bordo hırka, kırık beyaz üst, uzun gri etek, koyu çorap, bileklik | Uzun gri etek, koyu çorap, küt saç (bu turda değişmedi) | Saç ortadan ayrık ve daha düz; üst yakalı gömlek (referansta yuvarlak yaka) |
@@ -35,7 +35,14 @@ Boy ve omuz genişliği referanstan ölçülmedi: görsellerde ölçek yok. Boyl
 |---|---|---|---|---|
 | `OBJ_AMPUL_SAFAK` | 2 | 7 cm cam ampul, ince boyun, düz mavi bant | Yapıldı: aynı boyun ve bant | Cam oyunda referanstan donuk |
 | `OBJ_ANAHTAR_216` | 2 | Eskimiş pirinç, halka başlı anahtar | Önceden yapılmıştı | Oyunda 1,5 kat büyük |
-| `OBJ_ANAHTARLIK_NURAY` | 2 | Halka, 3 pirinç + 2 nikel anahtar, üçgen plaket ve dişli ucu | Yapıldı | – |
+| `OBJ_ANAHTARLIK_NURAY` | 2 | Halka, 3 pirinç + 2 nikel anahtar, üçgen plaket ve dişli ucu | Yapıldı; 16.6'da seçilsin diye metalin yansıması azaltıldı | Referanstan mat |
+| `OBJ_ANKESORLU_TELEFON_BAHCE` | 1 | Lacivert gövde, çelik yüz, solda ahize, zırhlı kordon | Yapıldı; Yıl 1'de hoparlörü bantlı | Boya aşınması az; markasız |
+| `OBJ_BAKIMDA_KAGIT` | 1 | Kapıya bantlanmış buruşuk kâğıt | Yapıldı | Daha düz |
+| `OBJ_DOSYA_VEYRA (Sıla)` | 1 | Açık krem klasör, üstte metal tel, basılı form | Yapıldı; form Türkçe, kaynağın satırlarıyla | İngilizce metin yok |
+| `OBJ_GUN_SALONU_SAATI` | 1 | Kirli beyaz çerçeveli yuvarlak saat | Yapıldı; 9.33 | Saniye ibresi yok |
+| `OBJ_HARITA_KAEL (Alp)` | 1 | Katlanmış kıyı haritası | Yapıldı; uydurma kıyı | Ayrıntı daha az |
+| `OBJ_KART_ZK3` | 1 | Beyaz kart, siyah şerit, "ZK-3" | Yapıldı | Barkod ve İngilizce yazı yok |
+| `OBJ_KOLI_MAVI` | 1 | Çelik arabada dört kapaklı koli, mavi etiket | Yapıldı; arabada sekiz koli | Etiket yazısı okunmaz |
 | `OBJ_BONSAI` | 1 | S gövde, yassı koyu yeşil oval saksı | Yapıldı | Yaprak kümeleri daha sade |
 | `OBJ_DOLAP_PLAKA_3DUGME` | 1 | Aşınmış metal dolapta üç yuvarlak düğmeli plaka | Önceden yapılmıştı | – |
 | `OBJ_DUVAR_SAATI_HEMSIRE` | 1 | Beyaz kadran, siyah rakam, ince saniye ibresi | Önceden yapılmıştı | İbreler çalışmaz |

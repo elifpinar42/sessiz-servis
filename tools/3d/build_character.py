@@ -544,6 +544,62 @@ def cut_sleeves(o, t_cut, cuff=0.16, flare=0.004, ripple=0.0025):
         set_coords(o, c)
 
 
+def rib_cuffs(o, mat, t_end, length=0.17, name="Hirka_Manset"):
+    """Pushed-up knitted sleeve: a snug ribbed cuff over its end and soft folds gathered above it."""
+    bvh = tree(o)
+    N = 44
+    for s in "lr":
+        h, t = (Vector(x) for x in B["lowerarm_" + s])
+        d = t - h
+        L, ax = d.length, d.normalized()
+        e1 = ax.cross(Vector((0, 1, 0))).normalized()
+        e2 = ax.cross(e1)
+        dirs = [e1 * math.cos(TAU_ * i / N) + e2 * math.sin(TAU_ * i / N) for i in range(N)]
+        R = []
+        for u in (t_end - length * 0.9, t_end - length * 0.5):
+            r = []
+            for q in dirs:
+                hit = bvh.ray_cast(h + d * u, q, 0.12)
+                r.append(hit[3] if hit[0] else np.nan)
+            r = np.array(r)
+            r[np.isnan(r)] = np.nanmean(r)
+            for _ in range(6):
+                r = r * 0.5 + (np.roll(r, 1) + np.roll(r, -1)) * 0.25
+            R.append(0.45 * r + 0.55 * r.mean())
+        r = np.minimum(R[0], R[1]) * 0.95
+        prof = [(-length, -0.0015), (-length * 0.96, 0.0025), (-length * 0.6, 0.0022), (-length * 0.25, 0.0010), (0.0, 0.0010), (0.012, 0.0002), (0.014, -0.0015), (0.0, -0.0025), (-length * 0.5, -0.0025)]
+        vs, uv, fs = [], [], []
+        for j, (du, dr) in enumerate(prof):
+            for i in range(N + 1):
+                vs.append(h + d * (t_end + du) + dirs[i % N] * (r[i % N] + dr))
+                uv.append((i / N * 3.0, j * 0.1))
+        for j in range(len(prof) - 1):
+            for i in range(N):
+                a = j * (N + 1) + i
+                fs.append((a, a + 1, a + N + 2, a + N + 1))
+        c = new_mesh(name + "_" + s, vs, fs, uv)
+        copy_weights(o, c)
+        set_mat(c, mat)
+        extra.append(c)
+        # the sleeve itself: gathered above the cuff, tucked in under it
+        co = coords(o)
+        u, rad = arm_t(co, s)
+        w = weights(o, "lowerarm_" + s, "hand_" + s, "upperarm_" + s) > 0.5
+        rr = np.linalg.norm(rad, axis=1)
+        rn = rad / np.maximum(rr, 1e-5)[:, None]
+        an = np.arctan2(rad @ np.array(e2), rad @ np.array(e1))
+        rc = np.interp(an % TAU_, np.arange(N + 1) * TAU_ / N, np.append(r, r[0]))
+        x = (t_end - length - u) * L                   # metres above the cuff
+        fold = np.clip(x / 0.008, 0, 1) * np.clip((0.115 - x) / 0.05, 0, 1)
+        push = fold * (0.0035 + 0.0050 * np.sin(x * TAU_ / 0.027 + 1.1 * np.sin(an * 2 + (0.6 if s == "l" else 2.0))))
+        new = rr + push
+        under = (u > t_end - length * 0.93)
+        new = np.where(under, np.minimum(new, rc - 0.0035), new)
+        sel = w & (u > -0.35)
+        co[sel] += (rn * (new - rr)[:, None])[sel]
+        set_coords(o, co)
+
+
 def front_opening(o, x_top, z_top, x_bot, z_bot):
     """Two slanted cuts, then remove the strip between them on the front side."""
     for sx in (1, -1):
@@ -994,7 +1050,7 @@ def knit_mats(col, name):
     return knit, pbr("hirka_lastik", rough=0.95, spec=0.15, double=True, img=to_image(name + "_lastik", ribc, TEX), nrm=to_image(name + "_lastik_n", normal_from_height(rib, 1.2), TEX, noncolor=True))
 
 
-def cardigan(o, inner, col, cut=0.62, longer=0.035, xt=0.078, xb=0.060, gap=0.010, pockets=False, even=False):
+def cardigan(o, inner, col, cut=0.62, longer=0.035, xt=0.078, xb=0.060, gap=0.010, pockets=False, even=False, cuffs=False):
     """Open knitted cardigan from the sweater, same construction as Sila's."""
     zt, zb = float(coords(o)[:, 2].max()), float(coords(o)[:, 2].min())
     subdivide(o)
@@ -1012,8 +1068,10 @@ def cardigan(o, inner, col, cut=0.62, longer=0.035, xt=0.078, xb=0.060, gap=0.01
     zb -= longer
     front_opening(o, xt, zt, xb, zb)
     if cut < 0.95:
-        cut_sleeves(o, cut, cuff=0.20, flare=0.006, ripple=0.004)
+        cut_sleeves(o, cut - (0.02 if cuffs else 0), cuff=0.20, flare=0.006, ripple=0.0 if cuffs else 0.004)
     knit, rib = knit_mats(col, NAME + "_hirka")
+    if cuffs:
+        rib_cuffs(o, rib, cut)
     M_btn = pbr("dugme", (0.035, 0.028, 0.025), rough=0.35)
     for sx in (1, -1):
         ln = edge_line(o, sx, xt, zt, xb, zb)
@@ -1589,7 +1647,7 @@ elif BUILD == "nuray":
         e_ = np.clip((np.abs(c[:, 0]) - 0.055) / 0.05, 0, 1) * (c[:, 1] < body_axis(c, c[:, 2]))
         c[:, 1] += 0.014 * e_ * e_ * (3 - 2 * e_) * np.clip((c[:, 2] - hem) / 0.10, 0, 1)
         set_coords(g_outer, c)
-        cardigan(g_hirka, [g_outer, g_pants], HIRKA, cut=0.66, xt=0.088, xb=0.100, longer=0.045, gap=0.014, even=True)
+        cardigan(g_hirka, [g_outer, g_pants], HIRKA, cut=0.66, xt=0.088, xb=0.100, longer=0.045, gap=0.014, even=True, cuffs=True)
         collar(g_hirka, knit_mats(HIRKA, NAME + "_yaka")[1], h=0.010, fold=0.018, name="Hirka_Yaka", ends=0.0)
         js = tree(g_hirka, *[o for o in extra if o.name.startswith("Hirka_Kenar")])
         c = coords(g_outer)
@@ -1603,7 +1661,7 @@ elif BUILD == "nuray":
         for i in range(len(c)):                 # sides and back: the tunic stays inside the hem of the cardigan
             d = Vector((c[i, 0], c[i, 1] - ax[i], 0))
             r = d.length
-            if not hem + 0.015 < c[i, 2] < hem + 0.16 or r < 0.02 or (abs(c[i, 0]) < 0.105 and c[i, 1] < ax[i]):
+            if not hem + 0.015 < c[i, 2] < hem + 0.16 or r < 0.02 or (abs(c[i, 0]) < 0.092 and c[i, 1] < ax[i]):
                 continue
             lim = r
             for dz in (0.0, 0.012, 0.024, 0.036):
@@ -1612,7 +1670,7 @@ elif BUILD == "nuray":
                     lim = min(lim, (h - Vector((0, ax[i], c[i, 2] + dz))).length - 0.009 + dz * 0.15)
             c[i, :2] = (d.x / r * lim, ax[i] + d.y / r * lim)
         set_coords(g_outer, c)
-        delete_verts(g_pants, coords(g_pants)[:, 2] > hem + 0.032)      # the narrower tunic needs the room
+        delete_verts(g_pants, coords(g_pants)[:, 2] > hem + 0.016)      # the narrower tunic needs the room
         delete_verts(g_outer, (c[:, 2] > hem + 0.10) & (c[:, 1] > B["neck_01"][0].y - 0.004))      # back of the tunic collar: it came through the cardigan at the nape
         badge(g_hirka, 0.108, B["spine_03"][0].z + 0.070, (0.33, 0.45, 0.60), "Aysel_Kart", gap=0.010)
         CUT = 0.66

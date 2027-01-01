@@ -43,6 +43,11 @@ var lean: float = 0.0              # derece
 var held: Node3D                   # parmak ucunda tasinan nesne (sag el)
 var held_off: Variant = null       # Vector3: nesne kisinin yonune gore tutulur; null: ampul tutusu
 var held_rot: Vector3 = Vector3.ZERO
+# Yuz: goz kirpma kendiliginden; ifade yalnizca kaynaktaki sahne notundan gelir ("gulumser", "korkuyla").
+var mood: String = ""              # "", "gulumse", "kaygi"
+var _faces: Array = []             # [mesh, {hedef: sira}]
+var _face_w: Dictionary = {"gulumse": 0.0, "kaygi": 0.0}
+var _blink_in: float = 2.0
 var _ik: Dictionary = {}           # kemik -> [klipten gelen donus, bizim yazdigimiz]
 
 
@@ -223,7 +228,42 @@ func setup(r: int) -> void:
 		handset.visible = phone_pose
 		handset.rotation_degrees.x = 90.0      # kemik ekseni Blender'dan (Z yukari), GLB ise Y yukari
 		at.add_child(handset)
+	for mi: MeshInstance3D in skel.find_children("*", "MeshInstance3D", true, false):
+		if mi.find_blend_shape_by_name("kirp") >= 0:
+			_faces.append([mi, {"kirp": mi.find_blend_shape_by_name("kirp"), "gulumse": mi.find_blend_shape_by_name("gulumse"), "kaygi": mi.find_blend_shape_by_name("kaygi")}])
+	_blink_in = randf_range(0.5, 4.0)
 	_play(_wanted(), 0.0)
+
+
+static func mood_of(text: String) -> String:
+	if not text.begins_with("("):
+		return ""
+	var note := text.substr(1, text.find(")") - 1).to_lower()
+	if "donar" in note:                # "gulumsemesi hafifce donar"
+		return ""
+	for k in ["gülüms", "gülerek", "gülüş"]:
+		if k in note:
+			return "gulumse"
+	for k in ["kork", "titre", "yaş", "gözleri dol", "ağlayarak", "zorlukla", "yüzü çözülür"]:
+		if k in note and not "yavaş" in note:
+			return "kaygi"
+	return ""
+
+
+func _apply_face(dt: float) -> void:
+	if _faces.is_empty():
+		return
+	_blink_in -= dt
+	if _blink_in < -0.20:
+		_blink_in = randf_range(2.2, 6.0)
+	var shut := clampf(1.0 - absf(_blink_in + 0.09) / 0.09, 0.0, 1.0)      # 0.18 sn'lik tek kirpma
+	for m in _face_w:
+		_face_w[m] = move_toward(_face_w[m], 1.0 if mood == m else 0.0, dt * 2.5)
+	for f in _faces:
+		var mi: MeshInstance3D = f[0]
+		mi.set_blend_shape_value(f[1]["kirp"], shut)
+		for m in _face_w:
+			mi.set_blend_shape_value(f[1][m], _face_w[m])
 
 
 func _wanted() -> String:
@@ -243,13 +283,14 @@ func _play(n: String, blend: float) -> void:
 		ap.play(n, blend)
 
 
-func _process(_d: float) -> void:
+func _process(dt: float) -> void:
 	# gorunmezken iskelet hesaplanmaz
 	var vis := is_visible_in_tree()
 	ap.active = vis
 	if vis:
 		_play(_wanted(), blend if shown else 0.0)      # yeni gorunen karakter poza gecisle degil dogrudan girer
 		ap.speed_scale = ground_speed / walk_ms if walking else 1.0
+		_apply_face(dt)
 		_apply_wake()                                  # AnimationPlayer'dan sonra calisir
 		_apply_reach()
 		_tips = {"r": tip("r"), "l": tip("l")}

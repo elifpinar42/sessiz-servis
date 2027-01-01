@@ -544,10 +544,11 @@ def rot_cut(x, y, s):
 
 
 def build_anahtarlik():
+    """Only partly metallic: a fully metallic ring mirrors the dim rooms and cannot be told from the floor."""
     begin()
-    brass = mat3("anahtar_pirinc", brushed_metal("anahtar_pirinc", (0.62, 0.46, 0.23), 141, dirt=0.6, size=256))
-    nick = mat3("anahtar_nikel", brushed_metal("anahtar_nikel", (0.62, 0.61, 0.58), 142, dirt=0.35, size=256))
-    plaq = mat3("plaket", brushed_metal("plaket", (0.66, 0.66, 0.66), 143, dirt=0.15, size=512))
+    brass = mat3("anahtar_pirinc", brushed_metal("anahtar_pirinc", (0.62, 0.46, 0.23), 141, dirt=0.35, size=256, metal=0.35))
+    nick = mat3("anahtar_nikel", brushed_metal("anahtar_nikel", (0.62, 0.61, 0.58), 142, dirt=0.2, size=256, metal=0.35))
+    plaq = mat3("plaket", brushed_metal("plaket", (0.66, 0.66, 0.66), 143, dirt=0.1, size=512, metal=0.35))
     R = 0.015
     P = [finish(sweep("Halka", [(math.cos(a) * R, math.sin(a) * R, 0.0016) for a in np.linspace(0, 2 * math.pi, 41)[:-1]], 0.0010, 10, closed=True), nick, cube=30)]
     for i, (a, L, h, m) in enumerate(((140, 0.030, 0.0115, brass), (45, 0.029, 0.0110, nick), (10, 0.031, 0.0112, brass), (200, 0.032, 0.0115, brass), (240, 0.030, 0.0108, nick))):

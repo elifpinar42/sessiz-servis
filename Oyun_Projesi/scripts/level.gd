@@ -32,8 +32,8 @@ var last_door_open: bool = false
 var stage_nodes: Array = []   # [node, stage (-1 = hep), variant ("", "y0", "y1")]
 var clock_node: Node3D
 var staff_door: Node3D
-var staff_people: Array = []
-var staff_talk: bool = false     # 9C: Nuray ile Baris yalnizca gunduz (Faz 1) konusur; gece Hat'inda oda bos, kapi kapali
+var staff_voice: AudioStreamPlayer3D
+var staff_talk: bool = false     # 9C: Nuray ile Baris'in sesi yalnizca gunduz (Faz 1) duyulur; gece Hat'inda ses yok, kapi kapali
 var listen_body: StaticBody3D
 var staff_room: Node3D
 var back_board: Node3D           # Oda 214: dolabin gevsek arka tahtasi (alt kenarindan one devrilir)
@@ -301,7 +301,7 @@ func build() -> void:
 	prop("worn_metal_rack", Vector3(-3.2, 0.0, -11.4), 0.0)
 	prop("vintage_cabinet_01", Vector3(3.8, 0.0, -11.5), 0.0)
 	drawer_node = prop("vintage_wooden_drawer_01", Vector3(-2.0, 0.0, -11.6), 0.0)
-	prop("industrial_storage_cart", Vector3(3.2, 0.0, -3.2), 20.0)
+	prop("yemek_arabasi", Vector3(3.2, 0.0, -3.2), 110.0)
 	# serbest duran raf sirasi: 9A'da Sila arkasina saklanir
 	for i in 4:
 		var fz := -5.6 - i * 0.78
@@ -639,7 +639,7 @@ func _build_room214() -> void:
 
 
 func _build_staff_door() -> void:
-	# Kapi yalnizca 9C'de, Yil 0'da ve gunduz (staff_talk) aralik: icerideki Nuray ve Baris duyulur, araliktan gorunur.
+	# Kapi yalnizca 9C'de, Yil 0'da ve gunduz (staff_talk) aralik: icerideki Nuray ve Baris duyulur, gorunmez.
 	staff_door = Node3D.new()
 	staff_door.name = "PersonelKapi"
 	staff_door.position = Vector3(1.61, 0.0, 1.4)
@@ -672,14 +672,12 @@ func _build_staff_door() -> void:
 	lamp.light_color = Color(1.0, 0.85, 0.6)
 	lamp.shadow_enabled = true
 	room.add_child(lamp)
-	for p in [[CharScript.NURAY, Vector3(2.35, 0, 0.1), -110.0], [CharScript.BARIS, Vector3(3.2, 0, 0.4), 70.0]]:
-		var man := CharScript.new()
-		room.add_child(man)
-		man.setup(p[0])
-		man.talking = true
-		man.position = p[1]
-		man.rotation_degrees.y = p[2]
-		staff_people.append(man)
+	staff_voice = AudioStreamPlayer3D.new()
+	staff_voice.position = Vector3(2.6, 1.5, 0.2)
+	staff_voice.unit_size = 2.0
+	staff_voice.max_distance = 9.0
+	staff_voice.volume_db = -4.0
+	add_child(staff_voice)
 	_sreg(room, 2, "y0")
 	staff_room = room
 	var pl := _label3d(staff_door, "PERSONEL", Vector3(-0.035, 1.98, -0.5), 0.0026, Color(0.9, 0.9, 0.85))
@@ -769,7 +767,7 @@ func apply_variant(y1: bool, door_open: bool) -> void:
 	door_pivot.rotation.y = deg_to_rad(-100.0) if (y1 and door_open) else 0.0
 	cal_label.text = ("TAKVİM: %s\n(bir yıl sonra)" if y1 else "TAKVİM: %s") % cal_date
 	last_door_open = door_open
-	staff_door.rotation.y = deg_to_rad(-34.0) if (cur_stage == 2 and not y1 and staff_talk) else 0.0
+	staff_door.rotation.y = deg_to_rad(-9.0) if (cur_stage == 2 and not y1 and staff_talk) else 0.0
 	for e in stage_nodes:
 		var n: Node3D = e[0]
 		var vis: bool = (int(e[1]) == -1 or int(e[1]) == cur_stage)
@@ -785,6 +783,8 @@ func apply_variant(y1: bool, door_open: bool) -> void:
 
 
 func _process(delta: float) -> void:
+	if staff_voice.stream != null and staff_voice.playing != staff_room.is_visible_in_tree():
+		staff_voice.playing = not staff_voice.playing
 	if is_y1 and flicker_lamp != null:
 		flick_t -= delta
 		if flick_t <= 0.0:

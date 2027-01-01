@@ -151,7 +151,7 @@ def ch1():
     c.talk("ilac", "NURAY", "istasyon", 1.3, -1.6, 0, S("C1", "1.2", 0, 4) + [["act", 0.85, 1.15, -1.15, "İlacı al ve iç"]] + S("C1", "1.2", 4, 6), need=["m:uyan"])
     c.doc("", "NURAY'IN CEBİ", "istasyon", [1.55, 0.95, -1.4], 0, "Anahtarlık", "Nuray'ın cebinde bir saat, bir anahtarlık. Anahtarlığın ucunda üçgen şekilli bir plaket.", cond=["m:ilac"])
     c.talk("salon", "DEFNE", "gunsalon", -2.2, -3.5, 0, S("C1", "1.3") + [["act", 1.75, 0.85, -3.35, "Orhan'ın çizdiği kâğıda bak"],
-        ["doc", "Defter — üç sembol", "○     —     △\n\nHalka, çizgi, üçgen. Anlamı henüz yok."], ["act", -1.75, 0.85, -2.45, "Defne'nin köprüsüne bir ev çiz"], ["toast", "Defne gülmeye başlıyor."], ["wait", 1.5, 1]], need=["m:ilac"])
+        ["doc", "Defter — üç sembol", "○     —     △\n\nHalka, çizgi, üçgen. Anlamı henüz yok."], ["act", -1.75, 0.85, -2.45, "Defne'nin köprüsüne bir ev çiz"], ["gizle", "resim/Bos", 1], ["gizle", "resim/Ev", 0], ["toast", "Defne gülmeye başlıyor."], ["wait", 1.5, 1]], need=["m:ilac"])
     c.talk("terapi", "DR. ECE", "terapi", -0.2, -2.6, 0, S("C1", "1.4"), need=["m:salon"])
     c.doc("kart", "KARTPOSTAL", "kose", [1.9, 1.0, -3.4], 0, CARD, "Ön yüz: \"Mavi … Sayfa\", bir çapa.\nArka yüz: \"…koy\" ile biten bir yer adı.\n\nAlp ekranını göremez: gördüklerini ona anlat.")
     c.d["spots"][-1].pop("mark")
@@ -196,10 +196,10 @@ def ch2():
     c.start("ucgen", "ÇÖP SEPETİNİN DİBİ", "r216", [1.3, 0.35, -4.3], 0, [["cam", [1.3, 0.92, -4.22], [1.31, 0.03, -4.44], 1.8, 1], ["olay", "sepet dibi", "esya:sepet/Etiket", [1.32, 0.02, -4.42], 0.08], ["camoff"], ["doc", "Yapışkan", "Sepetin dibinde eski bir yapışkan parçası: △\n\nHalka, çizgi, üçgen: gruplama. Defne en son △ olmalı."]], cond=["s:oda216"], need=["m:orhan2"], needm="Sepet boş görünüyor.")
     c.start("arsiv2", "ARŞİV KAPISI", "zemin", [1.2, 1.4, -11.6], 0, [["near", 0.95, -11.4, 0.7, "Kapının kenarında dur ve dinle"], ["hold", 1]] + S("C1", "2.4") + [["hold", 0], ["toast", "Kapının yanında bir gölge: biri çıkıyor!"],
         ["hide", [-1.5, -11.75, -0.55, -10.7], "zeki", "Rafların arasına çekil"], ["snd", "step"], ["wait", 6.0], ["place", "zeki", "zemin", 1.15, -12.6, 90], ["walkw", "zeki", [[0.2, -13.0], [0.2, -18.0], [0.2, -24.0]], 1.5], ["vis", "zeki", 0], ["unhide"],
-        ["prop", "kart", "indeks_kartlari", 0.3, 0.02, -13.6, 30, 0.35], ["act", 0.3, 0.12, -13.6, "Yere düşen karta bak"], ["doc", "Arşiv kartı", "Zeki'nin düşürdüğü arşiv kartı. Alamazsın; yalnızca üzerindeki yazıyı görürsün:\n\nZK-3"], ["unprop", "kart"],
+        ["prop", "kart", "kart_zk3", 0.3, 0.006, -13.6, 12, 1.0], ["act", 0.3, 0.12, -13.6, "Yere düşen karta bak"], ["cam", [0.3, 0.42, -13.38], [0.3, 0.0, -13.6], 1.4, 1], ["wait", 0.8, 1], ["camoff"], ["doc", "Arşiv kartı", "Zeki'nin düşürdüğü arşiv kartı. Alamazsın; yalnızca üzerindeki yazıyı görürsün:\n\nZK-3"], ["unprop", "kart"],
         ["doc", "Defter", "\"ilk grup\" · \"yedi dosya\" · \"perşembe\" · \"Sükûn\" · \"onay\"\n\nCümle tamamlanmıyor."]], need=["m:ucgen"],
         retry=[["vis", "zeki", 0], ["goto", "zemin", 0.0, -9.0, 0]])
-    c.auto("kutu", "merdiven", 0, [["place", "nuray", "merdiven", -0.2, 0.2, 40], ["attach", "nuray", "industrial_storage_cart", 0.0, -1.0, 0.8, 90], ["attach", "nuray", "cardboard_box_01", 0.75, -1.0, 0.7], ["walkw", "nuray", [[-1.6, -2.6], [-1.75, -4.2]], 0.9], ["wait", 0.6],
+    c.auto("kutu", "merdiven", 0, [["place", "nuray", "merdiven", -0.2, 0.2, 40], ["attach", "nuray", "koli_arabasi", 0.0, -0.95, 1.0], ["walkw", "nuray", [[-1.6, -2.6], [-1.75, -4.2]], 0.9], ["wait", 0.6],
         ["snd", "step"], ["vis", "nuray", 0], ["act", -2.2, 1.4, -4.2, "Kapıya bak"], ["doc", "3-B", "\"3-B Fizik Tedavi — Kapalı\"\n\nKoliler mavi etiketli. Nuray kapıyı arkasından kapattı.\nBu kapıyı hiç açık görmedin."]], ph="day", cond=["m:arsiv2"])
     c.start("dosya", "HASTA DOSYALARI", "istasyon", [-1.6, 1.2, -2.3], 0, [["night", 1], ["act", -1.0, 1.25, -2.3, "Kendi dosyanı aç"],
         ["doc", "Dosya — Sıla", "Kapak: V-2144/K\n\nAcil durumda aranacak kişi: beyaz düzeltme sıvısıyla silinmiş, yerine kalemle \"—\" yazılmış.\nZiyaretçi: yok"]] + S("C1", "2.7") + [["doc", "Defter", "Beni görünmez yapıyorlar."], ["night", 0]], need=["m:kutu"])

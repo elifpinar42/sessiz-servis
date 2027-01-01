@@ -30,6 +30,10 @@ Dorduncu grup (`tools/3d/build_props4.py`, `tools/3d/render_foto.py`, `tools/3d/
 foto_genc_nuray (cercedeki resim oyunun kendi karakter modellerinden alinmis bir goruntudur). Sifirdan uretildi; dis varlik ya da referans fotografi icermez.
 Besinci grup (`tools/3d/build_props5.py`, `tools/3d/render_manzara.py`): bileklik_halka, bileklik_cizgi, araba_servis, battaniye, cop_sepeti, alp_telefon ve
 pencere manzarasi (assets/textures/manzara/manzara.jpg). Sifirdan uretildi; dis varlik ya da referans fotografi icermez.
+Altinci grup (`tools/3d/build_props6.py`, `tools/3d/make_documents6.py`): ss0417, ss0231, ss0303, mezarlik_kayit, dosya_sila, ruhsat, levha_fizik_tedavi,
+kart_zk3, telefon_karti, koli_mavi, koli_arabasi, yemek_arabasi, gun_salonu_saati, ankesorlu_telefon, bakimda_kagit, postit_yarim, resim_kopru, zemin_karo,
+harita_alp, kroki_sahil, takvim_oda214, takvim_kasim, takvim_aralik, plan_hastane, plan_farki. Sifirdan uretildi; gercek harita, dis varlik ya da referans fotografi icermez.
+korean_public_payphone_01 artik hicbir sahnede kullanilmiyor; depoda duruyor.
 Geometri ve dokular `tools/3d/build_props.py` ve `tools/3d/make_documents.py` ile sifirdan uretildi; dis varlik icermez.
 Yazilar Windows yazi tipleriyle dizilip geometriye/dokuya cevrildi (Arial Bold, Courier New, Segoe Print/Script); yazi tipi dosyasi dagitilmaz.
 Referans fotograflari yalnizca tasarim kaynagidir, depoda ve dokularda yer almaz.
@@ -43,3 +47,4 @@ MakeHuman temel mesh, hedefler ve asagidaki varliklar **CC0**'dir (http://www.ma
 - MRT (toigo): toigo_fisherman_sweater, toigo_wool_pants
 - Topluluk giysileri: namuhekam_male_polo_shirt (Nuray formasi), elvs_crude_t-shirt_male (Baris formasi)
 Sac (at kuyrugu, kut sac, sakal, biyik), beyaz onluk, hirkalar, etek, bogazli yaka, telsiz, bileklik, saat, gozluk, kimlik kartlari, anahtarlik, eldiven, kapuson, cepler, dugmeler, kumas renkleri ve animasyonlar bu oyun icin uretildi. MPFB'nin kendisi (GPL) dagitilmaz.
+Goz kirpma, gulumseme ve kaygi bicim hedefleri (`tools/3d/add_face_morphs.py`) MPFB ile gelen MakeHuman yuz birimlerinden (CC0) hesaplandi.

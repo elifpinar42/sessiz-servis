@@ -873,6 +873,8 @@ func _say(who: String, text: String) -> void:
 	var man: Node3D = dyn.actors[id]["node"] if id != "" else null
 	if man != null and not man.seated and not movers.has(id):
 		man.talking = true
+	if man != null:
+		man.mood = CharScript.mood_of(text)
 	m._sub_show(who, text)
 	skip = false
 	skippable = true
@@ -889,6 +891,7 @@ func _say(who: String, text: String) -> void:
 	skippable = false
 	if man != null and is_instance_valid(man):
 		man.talking = false
+		man.mood = ""
 	if m.run_id == my:
 		m.fsub.text = ""
 

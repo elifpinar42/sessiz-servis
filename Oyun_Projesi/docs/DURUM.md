@@ -286,3 +286,22 @@ Sahne ayrıntısı ve **hâlâ yalnızca yazı olan anlar**: `SENARYO_ESLEME.md`
 - **Test:** `skip` artık 2, 3, 11, 13, 16, 17, 18 ve 19'u sınar: geç tuşuna sürekli basılsa da sahnedeki olayların hepsi sırasıyla gerçekleşir.
 - **Değişmeyenler:** karar bekleyen beş konu (`KARARLAR_VE_PLAN.md`).
 - **Test edilmedi:** gerçek LAN/internet, dışa aktarılmış `.exe`, düşük donanım (başarım ölçülmedi), bir insanın baştan sona oynaması.
+
+---
+
+## GÜNCELLEME — Beş senaryo kararı, kalan 22 nesne, yüz (2 Ocak 2027)
+
+**YAPILDI**
+- Not-1 imzası "— V."; "K." kaldı; 20.4'te "…Üç."; 9C'de kimse görünmez, yalnızca boğuk ses gelir; kasa 120309 (`KARARLAR_VE_PLAN.md`).
+- Aysel: hırka kolu ön kolda toplanır, fitilli manşet; etek köşesindeki lekeler gitti.
+- 16.6: anahtarlık elden sarkar; Aysel aldıktan sonra kamera yaklaşır, metal seçilir.
+- Kalan 22 nesne modellendi ve sahnesine kondu: 80 nesnenin hepsi oyunda. Bölüm 12'de üç dosya ve mezarlık listesi kayıt odasının masasında; etkileşim kimlikleri aynı, iki noktanın yeri masaya taşındı.
+- Yüz: iskelette yüz kemiği yok. K2'de uyuyan iki hasta dışında 20 karakter biçim hedefiyle göz kırpar; gülümseme ve kaygı yalnızca kaynaktaki sahne notlarında ("gülümser", "korkuyla") çıkar.
+
+**YOK / TERCİH**
+- Dudak hareketi ve seslendirme yok. 9C'deki ses sözsüz bir mırıltıdır; kulakla dinlenip onaylanmadı.
+- Sekiz karakterin ve 40 nesnenin referansı yok; görünüşleri üretim tercihidir.
+- Takvimde hangi günlerin işaretli olduğu, köprü resminin ve krokinin çizimi, harita kıyısı, levhanın rengi kaynakta yazmaz.
+- Bölüm 2'deki ilan bilgisayarının ve Bölüm 5'teki haber kupürünün modeli yok: 80 nesnelik listede de yoklar.
+
+**TEST:** bütün gruplar (`tools/run_tests.ps1`) bu dosyalarla geçti. Denenmedi: gerçek LAN/internet, `.exe`, düşük donanım, insan oynanışı.

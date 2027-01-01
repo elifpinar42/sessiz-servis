@@ -1,5 +1,5 @@
 {
-    "rev": 12,
+    "rev": 13,
     "tasks": [
         {
             "id": "T0.1",
@@ -169,6 +169,15 @@
             "status": "done",
             "locks": [],
             "result": "Six text-only moments staged with measured events; 6 characters reworked; 12 more objects (58/80); 22 without a model; 9B room 214 keeps its old window view; 5 story decisions open. Not tested: real LAN/internet, exported exe, low-end hardware, full human play."
+        },
+        {
+            "id": "T5.12",
+            "title": "Five story decisions applied, last 22 objects, blink and mild expressions",
+            "phase": 5,
+            "owner": "claude",
+            "status": "done",
+            "locks": [],
+            "result": "Not-1 signed 'V.'; 'K.' kept; 20.4 '...Uc.' added; 9C voices only; safe stays 120309 (only C4:197 says three digits). 80/80 objects modelled, 40 of them and 8 characters without a reference. 20 characters blink; smile/worry only from source stage notes. No lip sync, no voice acting. Not tested: real LAN/internet, exported exe, low-end hardware, full human play."
         }
     ]
 }

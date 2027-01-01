@@ -7,7 +7,6 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from make_story import ROOT, SRC, clean
 
 MOVED = {"16.1": "15"}          # the last ten minutes of call H12 are played at the end of chapter 15
-OPTIONAL = {("20.4", "üç")}     # C4 marks it as optional and waiting for approval
 norm = lambda t: re.sub(r"[^\wçğıöşüâ]+", " ", re.sub(r"\([^)]*\)", " ", t).replace("İ", "i").replace("I", "ı").lower()).strip()
 text = lambda pat: " ".join(norm(l) for p in sorted(glob.glob(os.path.join(ROOT, "Belgeler", pat))) for l in open(p, encoding="utf-8"))
 CANON = text("C[1-4]_*.md")     # lines that the story quotes inside its narration
@@ -30,7 +29,7 @@ for f in sys.argv[1:]:
                 for w, t in lines:
                     t = norm(t)
                     src[w, t] += 1
-                    if not t or (k, t) in OPTIONAL:
+                    if not t:
                         continue
                     n += 1
                     hits = [i for i, (sw, st) in enumerate(said) if st == t and sw == w]

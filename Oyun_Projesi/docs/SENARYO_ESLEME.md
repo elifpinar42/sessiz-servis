@@ -53,11 +53,11 @@ Kanonik kaynak `Belgeler/C1–C4`; `H1–H2` yalnızca uygulama ayrıntısı iç
 
 | Konu | Durum |
 |---|---|
-| Not-1 imzası | Oyunda "— Sıla". C2:463 "— V." diyor. D12 adı değiştirdi ama imzayı anmıyor. **Açık** |
+| Not-1 imzası | "— V." (C2:463). Karar verildi, uygulandı |
 | "K." ve eski Kael adı | Kaynakta "Arayan 'K.'" ve "Diyet — K." duruyor. Karar kaydı olmadan toplu değişiklik yapılmadı |
-| Bölüm 17 kasası | C4:197 üç haneli der; C4:211'de Sıla bunu "Üç haneli değil… altı" diye düzeltir, C4:280 ve 120309 kodu da altı hanelidir. Oyun altı haneli. Kaynaktaki 197. satır düzeltilmeyi bekliyor |
-| 20.4 "…Üç." | C4:575 bu satıra "isteğe bağlı" diyor; oyuna eklenmedi, onay bekliyor |
-| 9C Nuray ve Barış | C2:472: Sıla konuşmayı kapı aralığından "yakalar (Dinle)"; görünüp görünmediklerini yazmaz. Oyunda aralıktan görünürler (önceki sahneleme). Bölüm 13'te yalnızca sesleri var |
+| Bölüm 17 kasası | Altı haneli, 120309. Yalnızca C4:197 "üç haneli" der; öteki bütün satırlar altı haneyi doğrular. C4:197 düzeltilmeyi bekliyor |
+| 20.4 "…Üç." | C4:500–501, :575. Karar verildi: telefon karardıktan sonra Alp söyler |
+| 9C Nuray ve Barış | C2:472. Karar verildi: yalnızca sesleri duyulur, kimse görünmez |
 | 8'de Sıla | Kaynak o gün Sıla'nın ne yaptığını yazmıyor; ona görev uydurulmadı |
 | 11'deki melodi tarifi (H8) | C3 melodiyi anlatır ama cümleleri vermez; yedi satır F belgesinden alınmış. Korundu |
 | Yeni telefon sahneleri T2/T3 | Yalnızca F belgesinde [YENİ] işaretli; C1–C4'te olmadığı için eklenmedi |
@@ -68,10 +68,10 @@ Kanonik kaynak `Belgeler/C1–C4`; `H1–H2` yalnızca uygulama ayrıntısı iç
 
 | Bölüm | Durum | Kalan |
 |---|---|---|
-| 1, 2, 4, 5, 6, 7 | Tam | Bazı nesneler yalnızca belge penceresi ya da işaret (`KARARLAR_VE_PLAN.md` listesi) |
+| 1, 2, 4, 5, 6, 7 | Tam | Bölüm 2'deki ilan bilgisayarı ve Bölüm 5'teki haber kupürü yalnızca belge penceresidir |
 | 3 | Tam | 3.4'te hastanın bilekliğindeki △ battaniyenin yanında seçilmez |
 | 8 | Tam | Kaynak Sıla'ya görev vermez; uydurulmadı |
-| 9 (9A, 9B, 9C) | Tam | 9C'de Nuray ile Barış'ın görünmesi karar bekler |
+| 9 (9A, 9B, 9C) | Tam | 9C'deki sesler sözsüz, üretilmiş bir mırıltıdır; sözler yazıyla gelir |
 | 10 | Tam | – |
 | 11 | Tam | – |
 | 12 | Tam | – |
@@ -81,7 +81,7 @@ Kanonik kaynak `Belgeler/C1–C4`; `H1–H2` yalnızca uygulama ayrıntısı iç
 | 17 | Tam | – |
 | 18 | Tam | 18.3 içme ve 18.4 uyanma sahnede; acı belirtisi oynatılmaz |
 | 19 | Tam | Çay, kayıt cihazı, sedyeler, palto, kartpostal, bahçe sahnede; Orhan'ın kâğıdının içi kaynakta yok |
-| 20 | Tam | 20.3 omuz dokunuşu sahnede; isteğe bağlı "…Üç." karar bekler |
+| 20 | Tam | 20.3 omuz dokunuşu ve 20.4 "…Üç." sahnede |
 | Final | Tam | – |
 
 ## Bilinen eksikler

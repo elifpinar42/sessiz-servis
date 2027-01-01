@@ -80,6 +80,23 @@ const SET := {
 	"not13": ["r212", "not_ndemirtas", Vector3(-3.15, 0.566, -3.55), 62.0, 1.0, ["13"], 1, ["!s:not"], []],
 	"telefon": ["daire", "alp_telefon", Vector3(-0.80, 0.787, -3.50), 24.0, 1.0, [], 1, [], []],
 	"sepet": ["r216", "cop_sepeti", Vector3(1.3, 0, -4.45), 0.0, 1.0, ["2"], 0, [], [Vector3(0.30, 0.40, 0.38), Vector3(0, 0.2, 0)]],
+	"resim": ["gunsalon", "resim_kopru", Vector3(-1.95, 0.752, -2.50), 0.0, 1.0, ["1"], 0, [], []],
+	"ekim": ["r214", "takvim_oda214", Vector3(3.998, 1.6, -3.1), -90.0, 1.0, ["1"], 0, [], []],
+	"kroki": ["r214", "kroki_sahil", Vector3(-3.25, 1.55, -4.998), 0.0, 1.0, [], 0, ["!s:gece4"], []],
+	"kasim": ["r212", "takvim_kasim", Vector3(3.998, 1.6, -3.0), -90.0, 1.0, ["8"], 1, [], []],
+	"aralik": ["daire", "takvim_aralik", Vector3(3.498, 1.5, -0.8), -90.0, 1.0, ["5"], 1, [], []],
+	"harita": ["daire", "harita_alp", Vector3(-1.38, 0.793, -3.68), 4.0, 1.0, ["1", "2", "4"], 1, [], []],
+	"dosya": ["istasyon", "dosya_sila", Vector3(-0.95, 1.052, -2.38), 0.0, 1.0, ["2"], 0, ["m:kutu"], []],
+	"ruhsat": ["ofis", "ruhsat", Vector3(-3.44, 0.83, -1.0), 90.0, 1.0, ["2", "3"], 1, [], []],
+	"plan": ["ofis", "plan_hastane", Vector3(0.45, 0.793, -3.38), 0.0, 1.0, ["2", "3"], 1, [], []],
+	"fark": ["ofis", "plan_farki", Vector3(2.66, 0.793, -1.2), -90.0, 1.0, ["3"], 1, ["m:fark"], []],
+	"tkart": ["bahce", "telefon_karti", Vector3(-5.54, 0.931, -5.455), 14.0, 1.0, ["3", "4"], 0, [], []],
+	"yarim": ["giris", "postit_yarim", Vector3(0.9, 1.002, -5.76), -8.0, 1.0, ["7"], 1, [], []],
+	"bakimda": ["kat2", "bakimda_kagit", Vector3(1.553, 1.45, -8.0), -90.0, 1.0, ["8"], 1, [], []],
+	"ss0417": ["k2", "ss0417", Vector3(5.40, 0.772, -2.62), 0.0, 1.0, ["12"], 1, [], []],
+	"ss0231": ["k2", "ss0231", Vector3(5.69, 0.772, -2.69), 0.0, 1.0, ["12"], 1, [], []],
+	"ss0303": ["k2", "ss0303", Vector3(5.69, 0.784, -2.62), 0.0, 1.0, ["12"], 1, [], []],
+	"mezarlik": ["k2", "mezarlik_kayit", Vector3(5.90, 0.800, -2.58), -6.0, 1.0, ["12"], 1, [], []],
 	"cekmece": ["nuray", "cekmeceli_dolap", Vector3(1.3, 0, -4.74), 0.0, 1.0, [], -1, [], [Vector3(0.55, 0.70, 0.48), Vector3(0, 0.35, 0)]],
 }
 
@@ -190,6 +207,10 @@ func refresh_set(sid: String, role: int, all: Callable) -> void:
 	var sk: Node3D = set_nodes["saksi"]                 # 13.1: toprak taze, kenarda tek hap
 	(sk.find_child("Taze", true, false) as Node3D).visible = sid.is_valid_int() and int(sid) >= 13
 	((set_nodes["sepet"] as Node3D).find_child("Etiket", true, false) as Node3D).visible = bool(all.call("m:orhan2"))      # 2.3: ilk bakista sepet bombos gorunur
+	var ev: bool = all.call("s:salon")                  # 1.3: evi oyuncu ekler
+	(set_nodes["resim"] as Node3D).find_child("Bos", true, false).visible = not ev
+	(set_nodes["resim"] as Node3D).find_child("Ev", true, false).visible = ev
+	(set_nodes["ankesor_bahce"] as Node3D).find_child("Bant", true, false).visible = sid.is_valid_int() and int(sid) >= 7      # yalnizca Yil 1 (C2 7.1)
 	(sk.find_child("Hap", true, false) as Node3D).visible = sid == "13" and bool(all.call("!f_hap"))
 
 
@@ -515,7 +536,7 @@ func _decor(root: Node3D, loc: String, d: Dictionary) -> void:
 		"mutfak":
 			_box(root, Vector3(2.4, 0.9, 0.8), Vector3(0, 0.45, z0 + 0.8), _surf(Color(0.70, 0.73, 0.74), "painted_plaster_wall", 1.4, 1.25))
 			_prop(root, "steel_frame_shelves_02", Vector3(-hx + 0.4, 0, -2.5), 90.0)
-			_prop(root, "industrial_storage_cart", Vector3(2.6, 0, -2.0), 20.0)
+			_prop(root, "yemek_arabasi", Vector3(2.6, 0, -2.0), 110.0)
 			_box(root, Vector3(0.8, 2.15, 0.45), Vector3(2.3, 1.075, z0 + 0.225), _surf(Color(0.60, 0.66, 0.64), "painted_plaster_wall", 1.4, 1.25))      # dolap; kapaginin arkasinda efsane kagidi (C3 15.1)
 			_door(root, "mdolap", Vector3(2.7, 0, z0 + 0.49), 0.8, 180.0, Color(0.66, 0.68, 0.66), 112.0)
 			((doors["mdolap"]["pivot"] as Node3D).get_child(0) as MeshInstance3D).material_override = _surf(Color(0.60, 0.66, 0.64), "painted_plaster_wall", 1.4, 1.25)
@@ -626,7 +647,11 @@ func _decor(root: Node3D, loc: String, d: Dictionary) -> void:
 			_prop(root, "painted_wooden_chair_01", Vector3(-0.6, 0, -2.4), 90.0, 1.0, false)
 			_window(root, 2.3, z0)
 			_window(root, -2.2, z0)
-			_clock(root, Vector3(0.0, 2.2, z0 + 0.03), 9, 33)       # uc dakika ileri (C1 1.4)
+			var ck := model("gun_salonu_saati")                 # 9.33: uc dakika ileri (C1 1.4)
+			ck.position = Vector3(0.0, 2.2, z0)
+			(ck.find_child("Akrep", true, false) as Node3D).rotation_degrees.z = -(9 * 30.0 + 33 * 0.5)
+			(ck.find_child("Yelkovan", true, false) as Node3D).rotation_degrees.z = -33 * 6.0
+			root.add_child(ck)
 			_prop(root, "potted_plant_02", Vector3(4.4, 0, z0 + 0.6), 0.0, 0.8, false)
 		"yemekhane":
 			for tx in [-2.4, 2.4]:
@@ -636,7 +661,7 @@ func _decor(root: Node3D, loc: String, d: Dictionary) -> void:
 				for cx in [-0.8, 0.0, 0.8]:
 					_prop(root, "painted_wooden_chair_01", Vector3(tx + cx, 0, -3.3), 0.0, 1.0, false)
 			_box(root, Vector3(5.0, 1.0, 0.6), Vector3(0, 0.5, z0 + 0.7), _surf(Color(0.70, 0.73, 0.74), "painted_plaster_wall", 1.4, 1.25))
-			_prop(root, "industrial_storage_cart", Vector3(4.0, 0, -5.6), 90.0)
+			_prop(root, "yemek_arabasi", Vector3(4.0, 0, -5.6), 0.0)
 		"bahce", "kapi":
 			var bark := _surf(Color(0.28, 0.22, 0.16), "old_wooden_floor_01", 0.8, 1.4)
 			_box(root, Vector3(0.45, 3.4, 0.45), Vector3(3.6, 1.7, -7.0), bark)
@@ -656,7 +681,8 @@ func _decor(root: Node3D, loc: String, d: Dictionary) -> void:
 			_box(root, Vector3(2.0, 0.08, 0.5), Vector3(0.8, 0.45, -5.6), bark)      # bank
 			for lx in [0.0, 1.6]:
 				_box(root, Vector3(0.1, 0.42, 0.4), Vector3(lx, 0.21, -5.6), bark, false)
-			_prop(root, "korean_public_payphone_01", Vector3(-5.6, 0.95, -5.6), 0.0)
+			set_nodes["ankesor_" + loc] = _prop(root, "ankesorlu_telefon", Vector3(-5.6, 0, -5.6), 0.0, 1.0, false)
+			_solid(root, Vector3(0.36, 1.68, 0.30), Vector3(-5.6, 0.84, -5.6))
 			var gl2 := SpotLight3D.new()                     # gece: telefonun golgesi yere duser (C4 19.5)
 			gl2.position = Vector3(-7.2, 3.0, -7.4)
 			gl2.spot_range = 11.0
@@ -677,7 +703,6 @@ func _decor(root: Node3D, loc: String, d: Dictionary) -> void:
 				root.add_child(ml)
 			root.add_child(gl2)
 			gl2.look_at_from_position(gl2.position, Vector3(-4.2, 0.0, -3.2)) if root.is_inside_tree() else gl2.set_basis(Basis.looking_at(Vector3(-4.2, 0.0, -3.2) - gl2.position))
-			_box(root, Vector3(0.6, 0.95, 0.4), Vector3(-5.6, 0.475, -5.7), _surf(Color(0.4, 0.42, 0.42), "metal_plate", 0.6, 1.3))
 			if loc == "kapi":
 				for k in 15:
 					_box(root, Vector3(0.05, 2.4, 0.05), Vector3(-2.1 + k * 0.3, 1.2, z0 + 0.5), _mat(Color(0.12, 0.12, 0.13)), false)
@@ -699,11 +724,18 @@ func _decor(root: Node3D, loc: String, d: Dictionary) -> void:
 			_prop(root, "desk_lamp_arm_01", Vector3(1.1, 0.76, -3.5), 0.0, 1.0, false)
 		"zemin":
 			# 60 cm karolar: yemekhane kapisi (z=0) -> bahce kapisi (z=-33.6) tam 56 karo (C1 3.3)
-			var ln := _mat(Color(0.2, 0.21, 0.2))
-			for i in range(1, 56):
-				_box(root, Vector3(3.0, 0.004, 0.018), Vector3(0, 0.002, -0.6 * i), ln, false)
-			for x in [-0.9, -0.3, 0.3, 0.9]:
-				_box(root, Vector3(0.018, 0.004, 33.6), Vector3(x, 0.002, -16.8), ln, false)
+			var kn := model("zemin_karo")
+			var km := (kn.find_child("Karo", true, false) as MeshInstance3D).mesh
+			kn.free()
+			var mm := MultiMesh.new()
+			mm.transform_format = MultiMesh.TRANSFORM_3D
+			mm.mesh = km
+			mm.instance_count = 56 * 5
+			for i in 56 * 5:
+				mm.set_instance_transform(i, Transform3D(Basis(Vector3.UP, ((i * 7 + i / 5) % 4) * PI * 0.5), Vector3(-1.2 + (i % 5) * 0.6, 0, -0.3 - (i / 5) * 0.6)))
+			var mmi := MultiMeshInstance3D.new()
+			mmi.multimesh = mm
+			root.add_child(mmi)
 			_box(root, Vector3(0.03, 2.8, 9.6), Vector3(1.49, 1.4, -19.2), _surf(Color(0.62, 0.68, 0.74), "painted_plaster_wall", 0.45, 1.3), false)
 			for q in [["YEMEKHANE", 0.0, 180.0], ["BAHÇE KAPISI", -33.6, 0.0]]:
 				var zz: float = q[1]
@@ -716,6 +748,7 @@ func _decor(root: Node3D, loc: String, d: Dictionary) -> void:
 				var t2 := _text(root, q[0], Vector3(1.44, 2.35, q[1]), 0.005, Color(0.95, 0.93, 0.85), false)
 				t2.rotation_degrees.y = -90.0
 				t2.no_depth_test = false
+			_prop(root, "levha_fizik_tedavi", Vector3(1.473, 1.8, -20.4), -90.0, 1.0, false)          # kapatilmis eski levha (C1 3.3)
 			_prop(root, "steel_frame_shelves_02", Vector3(-1.2, 0, -10.0), 90.0)
 			_box(root, Vector3(0.95, 2.6, 0.15), Vector3(-1.02, 1.3, -11.85), wall_m)        # dinleme sirasinda cekilinecek koseler
 		"merdiven":

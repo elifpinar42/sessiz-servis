@@ -212,7 +212,7 @@ def blur2(a, r):
     return a
 
 
-def brushed_metal(name, base, seed, dirt=0.35, size=512):
+def brushed_metal(name, base, seed, dirt=0.35, size=512, metal=1.0):
     r = np.random.default_rng(seed)
     st = np.repeat(r.random((size, 32)).astype(np.float32), size // 32, axis=1)
     for _ in range(3):
@@ -222,7 +222,7 @@ def brushed_metal(name, base, seed, dirt=0.35, size=512):
     d = np.clip((big - 0.45) * 3, 0, 1) * dirt
     col = np.array(base, np.float32) * (0.82 + 0.18 * st + 0.16 * (fine - 0.5))[..., None]
     col = col * (1 - d[..., None]) + d[..., None] * np.array(base, np.float32) * np.array([0.52, 0.44, 0.34], np.float32)
-    orm = np.stack([np.ones_like(st), np.clip(0.30 + 0.16 * st + 0.35 * d + 0.12 * fine, 0, 1), np.clip(1.0 - d * 0.35, 0, 1)], 2)
+    orm = np.stack([np.ones_like(st), np.clip(0.30 + 0.16 * st + 0.35 * d + 0.12 * fine, 0, 1), metal * np.clip(1.0 - d * 0.35, 0, 1)], 2)
     n = normal_from_height(st * 0.4 + fine * 0.5, 0.5)
     return (to_image(name, col, TEX), to_image(name + "_orm", orm, TEX, noncolor=True), to_image(name + "_n", n, TEX, noncolor=True))
 

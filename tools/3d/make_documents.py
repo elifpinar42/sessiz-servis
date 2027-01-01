@@ -168,7 +168,7 @@ def index_card(fn, number=None, lines=()):
 
 LETTER = ["Bunu okuyan kişi kimse, beni tanımıyor", "olabilirsin. Ama ben seni tanımıyorum diye", "bunu yazmaktan vazgeçmedim.", "",
           "Burada kayıtlar değişiyor. İnsanlar", "kayboluyor. Kimse sormuyor.", "Ben sormaya başladım. Eğer sorularım", "yarım kalırsa… sen devam et.", "",
-          "Alp'a söyle, 'kırmızı çay' dedi. O anlar.", "", "                                        — Sıla"]
+          "Alp'a söyle, 'kırmızı çay' dedi. O anlar.", "", "                                        — V."]
 
 
 def letter():

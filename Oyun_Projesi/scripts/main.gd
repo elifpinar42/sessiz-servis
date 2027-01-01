@@ -92,7 +92,7 @@ const CALL_C := [
 	{"s": 1, "t": "Biliyorum. Ben de senin yanındayım. Her zaman."},
 ]
 
-const LETTER := "Bunu okuyan kişi kimse, beni tanımıyor olabilirsin. Ama ben seni tanımıyorum diye bunu yazmaktan vazgeçmedim.\n\nBurada kayıtlar değişiyor. İnsanlar kayboluyor. Kimse sormuyor.\nBen sormaya başladım. Eğer sorularım yarım kalırsa… sen devam et.\n\nAlp'a söyle, 'kırmızı çay' dedi. O anlar.\n\n— Sıla\n\n(Alp'ın nefesi buğulanıyor.)"
+const LETTER := "Bunu okuyan kişi kimse, beni tanımıyor olabilirsin. Ama ben seni tanımıyorum diye bunu yazmaktan vazgeçmedim.\n\nBurada kayıtlar değişiyor. İnsanlar kayboluyor. Kimse sormuyor.\nBen sormaya başladım. Eğer sorularım yarım kalırsa… sen devam et.\n\nAlp'a söyle, 'kırmızı çay' dedi. O anlar.\n\n— V.\n\n(Alp'ın nefesi buğulanıyor.)"
 const LISTEN_TEXT := "Nuray: …\"V-iki-bir-dört-dört\"ü kapatın. SS'ye devredilecek.\nBarış: Sıfır… dört… bir yedi. Doğru mu?\nNuray: Doğru. Başka numara karışmasın.\nBarış: (sesi kısık) …Bu bir kız, değil mi?\nNuray: Barış.\nBarış: Tamam.\n\nSıla'nın net duyduğu: \"SS\" · \"sıfır-dört-bir-yedi\" · \"kapatılacak\". Kimin dosyası olduğunu \"iki-bir-dört-dört\"den çıkarıyor; kendi numarası olduğunu hâlâ kesin bilmiyor."
 
 # Bolum tablosu: gorevler (rol basina [anahtar, etiket]), Hat saati, ipuclari, test girdileri.
@@ -371,6 +371,7 @@ func _ready() -> void:
 	stepper.volume_db = -10.0
 	add_child(stepper)
 	_make_audio()
+	level.staff_voice.stream = _murmur()
 	level.apply_variant(false, false)
 	_build_ui()
 	for a in OS.get_cmdline_user_args():
@@ -924,6 +925,39 @@ func _breath() -> AudioStreamWAV:
 		var e: float = pow(maxf(0.0, sin(PI * t / 1.4)), 2.0) if t < 1.4 else 0.75 * pow(maxf(0.0, sin(PI * (t - 1.6) / 1.7)), 2.0) if t > 1.6 and t < 3.3 else 0.0
 		last = last * 0.78 + randf_range(-1.0, 1.0) * 0.22
 		data.encode_s16(i * 2, int(last * 7000.0 * e))
+	return _loop(_wav(data, rate))
+
+
+## 9C: kapinin ardindan bogulmus iki ses (kadin, erkek); sozcukler secilmez, konusma "Dinle" ile yaziyla gelir.
+func _murmur() -> AudioStreamWAV:
+	var rate := 11025
+	var r := RandomNumberGenerator.new()
+	r.seed = 9
+	var turns := [[205.0, 3.0], [118.0, 2.4], [205.0, 2.2], [112.0, 1.8], [200.0, 0.6], [112.0, 0.5]]      # C2 9C'deki sira ve uzunluklar
+	var out := PackedFloat32Array()
+	var ph := 0.0
+	var a := 0.0
+	var b := 0.0
+	for q in turns:
+		var left: float = q[1]
+		while left > 0.0:
+			var syl: float = minf(left, r.randf_range(0.13, 0.24))
+			var f: float = q[0] * r.randf_range(0.9, 1.12)
+			var loud := r.randf_range(0.55, 1.0) if r.randf() > 0.12 else 0.0
+			var n := int(syl * rate)
+			for i in range(n):
+				ph = fmod(ph + f * (1.0 - 0.06 * float(i) / n) / rate, 1.0)
+				var x := (ph * 2.0 - 1.0) * loud * pow(sin(PI * float(i) / n), 0.7)
+				a += 0.20 * (x - a)
+				b += 0.20 * (a - b)
+				out.append(b)
+			left -= syl
+		for i in range(int(0.7 * rate)):
+			out.append(0.0)
+	var data := PackedByteArray()
+	data.resize(out.size() * 2)
+	for i in range(out.size()):
+		data.encode_s16(i * 2, int(clampf(out[i], -1.0, 1.0) * 15000.0))
 	return _loop(_wav(data, rate))
 
 
@@ -2926,7 +2960,7 @@ func _set_blur(v: float) -> void:
 
 
 ## Siddet yok, dusme sesi yok: bir adim atilamaz, diz cokulur, yan yatilir; telefon tasin yanina kayar, isigi soner.
-## "...Uc." onay bekleyen istege bagli bir satir (C4 20.4); eklenmedi.
+## Son soz "...Uc.": telefonun ekrani karardiktan sonra, goruntu kararmadan once (C4 20.4).
 func _fall() -> void:
 	var my := run_id
 	var k: float = 0.08 if scn.bot else 1.0
@@ -2999,6 +3033,17 @@ func _fall() -> void:
 	await get_tree().create_timer(1.6 * k).timeout
 	if my != run_id:
 		return
+	scn.said.append(["Alp", "(kısık) …Üç."])
+	_sub_show("Alp", "(kısık) …Üç.")
+	if shots_dir != "":
+		await _shot("20_son_soz")
+	await get_tree().create_timer(3.0 * k).timeout
+	if my != run_id:
+		return
+	fsub.text = ""
+	await get_tree().create_timer(1.0 * k).timeout
+	if my != run_id:
+		return
 	await _fade(Color.BLACK, 1.0, 3.0 * k)
 	amb.stop()
 
@@ -3020,6 +3065,8 @@ func _sub(who: String, text: String, secs: float) -> void:
 
 
 func _sub_show(who: String, text: String) -> void:
+	if portrait_man != null and is_instance_valid(portrait_man):      # cagridaki portre: ayni kaynak notu
+		portrait_man.mood = CharScript.mood_of(text) if who == ["Sıla", "Alp"][1 - role] else ""
 	if fsub == null:
 		fsub = RichTextLabel.new()
 		fsub.bbcode_enabled = true
@@ -3361,6 +3408,28 @@ func _auto_call_turn(is_host: bool) -> void:
 			await get_tree().create_timer(2.6).timeout
 
 
+## Yuz: K2'de uyuyan iki hasta disinda her karakter goz kirpar; ifade yalnizca kaynaktaki sahne notundan gelir.
+func _test_faces() -> void:
+	for q in [["(gülümser) Günaydın.", "gulumse"], ["(korkuyla) Sen…", "kaygi"], ["(gülümsemesi hafifçe donar) Ben", ""], ["(çok yavaş, gülümseyerek) Ben", "gulumse"], ["(yavaşça, kendi kendine) Ben", ""], ["Gülümsedim.", ""]]:
+		_chk(CharScript.mood_of(q[0]) == q[1], "yuz ifadesi: %s -> '%s'" % [q[0], CharScript.mood_of(q[0])])
+	var bad: Array = []
+	for n: String in CharScript.CAST:
+		if n.begins_with("hasta_"):
+			continue
+		var man := CharScript.new()
+		portrait_vp.add_child(man)
+		man.setup(CharScript.id_of(n))
+		man.mood = "gulumse"
+		man._blink_in = -0.09
+		man._apply_face(0.0)
+		var shut: bool = man._faces.size() >= 3 and man._faces.all(func(f): return f[0].get_blend_shape_value(f[1]["kirp"]) > 0.99)
+		man._apply_face(1.0)
+		if not shut or not man._faces.all(func(f): return f[0].get_blend_shape_value(f[1]["gulumse"]) > 0.99 and f[0].get_blend_shape_value(f[1]["kaygi"]) < 0.01):
+			bad.append(n)
+		man.free()
+	_chk(bad.is_empty(), "goz kirpma ve ifade %d karakterde calisiyor %s" % [CharScript.CAST.size() - 2, bad])
+
+
 func _autotest() -> void:
 	_t_begin(400.0 if "--autotest-all" in OS.get_cmdline_user_args() else 120.0)
 	_test_texts()
@@ -3371,6 +3440,7 @@ func _autotest() -> void:
 			await _autotest_range(int(ab[0]), int(ab[1]))
 			_t_end("AUTOTEST PARCA %s" % a.substr(16))
 			return
+	await _test_faces()
 	await _shot("00_menu")
 	_start_local()
 	await get_tree().create_timer(1.4).timeout
@@ -3560,7 +3630,7 @@ func _autotest_shots() -> void:
 	await _wait_for(func(): return not in_cine, 10.0)
 	await _view(0, Vector3(-0.2, 0.02, 1.0), -PI / 2.0, 0.0, "s10_9c_personel_kapi")
 	_chk(prompt_label.text == "E — Kapı aralığından dinle", "9C gunduz yazi: " + prompt_label.text)
-	await _view(0, Vector3(0.95, 0.02, 1.35), -0.95, -0.15, "s10b_9c_nuray_yakin")
+	await _view(0, Vector3(0.95, 0.02, 1.35), -0.95, -0.15, "s10b_9c_aralik_yakin")
 	await _view(0, Vector3(-0.9, 0.02, 3.4), -PI / 2.0, 0.1, "s10c_9c_y0_karo_duvar")
 	_interact("listen")
 	await _shot("s11_9c_dinle")
@@ -3574,7 +3644,7 @@ func _autotest_shots() -> void:
 	_try_start_hat()
 	await _wait_for(func(): return phase == Phase.HAT and modal == "", 10.0)
 	await _view(0, Vector3(-0.2, 0.02, 1.0), -PI / 2.0, 0.0, "s13_9c_gece_hat_kapi")
-	_chk(_staff_state() == [false, false, false] and prompt_label.text == "", "9C gece Hat'i: figur yok, 'dinle' yazisi yok")
+	_chk(_staff_state() == [false, false, false, false] and prompt_label.text == "", "9C gece Hat'i: figur yok, 'dinle' yazisi yok")
 	phase = Phase.END
 	ev_finish([])
 	await _shot("s14_bitis_sonraki")
@@ -3691,14 +3761,15 @@ func _autotest_stage(st: int) -> void:
 	if st == 2:
 		role = 0
 		_enter_role()
-		_chk(_staff_state() == [true, true, true], "9C gunduz: kapi aralik, Nuray ve Baris icerde, dinleme noktasi acik")
+		await _wait_for(func(): return level.staff_voice.playing, 1.0)
+		_chk(_staff_state() == [true, false, true, true], "9C gunduz: kapi aralik, kimse gorunmuyor, sesler ve dinleme noktasi acik %s" % [_staff_state()])
 	_try_start_hat()
 	await _wait_for(func(): return phase == Phase.HAT and modal == "", 40.0)
 	for r in range(2):
 		role = r
 		_enter_role()
 		if st == 2:
-			_chk(_staff_state() == [false, false, false], "9C gece Hat'i (%s): kapi kapali, kisiler ve dinleme noktasi yok" % NAMES[r])
+			_chk(_staff_state() == [false, false, false, false], "9C gece Hat'i (%s): kapi kapali, ses, kisi ve dinleme noktasi yok" % NAMES[r])
 		_interact("phone")
 		await _wait_for(func(): return not in_cine, 40.0)
 	_chk(call_state == "connected", sid + " Hat baglandi")
@@ -3740,10 +3811,10 @@ func _autotest_stage(st: int) -> void:
 	_chk(phase == Phase.END, sid + " bitti")
 
 
-## [kapi aralik mi, kisiler gorunuyor mu, dinleme noktasi isina acik mi]
+## [kapi aralik mi, personel odasinda gorunen biri var mi, dinleme noktasi isina acik mi, sesler duyuluyor mu]
 func _staff_state() -> Array:
-	var seen: bool = level.staff_people.all(func(m): return m.is_visible_in_tree())
-	return [absf(level.staff_door.rotation.y) > 0.1, seen, level.listen_body.collision_layer == 2]
+	var seen: bool = level.find_children("*", "Node3D", true, false).any(func(n): return n.get_script() == level.CharScript and n.is_visible_in_tree() and n.global_position.distance_to(level.staff_door.global_position) < 4.0)
+	return [absf(level.staff_door.rotation.y) > 0.1, seen, level.listen_body.collision_layer == 2, level.staff_voice.playing]
 
 
 ## Iki tarafi da oyuncunun kullandigi yoldan baglar: dogrudan (_host/_join) ya da lobi sunucusu (--lobby).

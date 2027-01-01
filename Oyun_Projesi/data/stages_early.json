@@ -567,6 +567,16 @@
       "Defne'nin köprüsüne bir ev çiz"
      ],
      [
+      "gizle",
+      "resim/Bos",
+      1
+     ],
+     [
+      "gizle",
+      "resim/Ev",
+      0
+     ],
+     [
       "toast",
       "Defne gülmeye başlıyor."
      ],
@@ -1580,12 +1590,12 @@
      [
       "prop",
       "kart",
-      "indeks_kartlari",
+      "kart_zk3",
       0.3,
-      0.02,
+      0.006,
       -13.6,
-      30,
-      0.35
+      12,
+      1.0
      ],
      [
       "act",
@@ -1593,6 +1603,29 @@
       0.12,
       -13.6,
       "Yere düşen karta bak"
+     ],
+     [
+      "cam",
+      [
+       0.3,
+       0.42,
+       -13.38
+      ],
+      [
+       0.3,
+       0.0,
+       -13.6
+      ],
+      1.4,
+      1
+     ],
+     [
+      "wait",
+      0.8,
+      1
+     ],
+     [
+      "camoff"
      ],
      [
       "doc",
@@ -1639,19 +1672,10 @@
      [
       "attach",
       "nuray",
-      "industrial_storage_cart",
+      "koli_arabasi",
       0.0,
-      -1.0,
-      0.8,
-      90
-     ],
-     [
-      "attach",
-      "nuray",
-      "cardboard_box_01",
-      0.75,
-      -1.0,
-      0.7
+      -0.95,
+      1.0
      ],
      [
       "walkw",
