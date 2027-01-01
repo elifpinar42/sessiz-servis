@@ -75,3 +75,5 @@ foreach($k in 0..3){ Add-Scratch @(0..12|%{ Pt (360+$_*72) (720+$k*24+8*[math]::
 Add-Scratch @((Pt 200 470),(Pt 206 580),(Pt 210 700)); Add-Scratch @((Pt 1400 470),(Pt 1394 580),(Pt 1390 700))
 Add-Text $g 'Defne' 'Segoe Script' 96 1150 860 (Col 30 24 18 255); Add-Text $g 'Beni bulan, Sıla''ya söylesin:' 'Segoe Print' 88 130 985 $pen; Add-Text $g 'köprü hâlâ duruyor.' 'Segoe Print' 88 130 1105 $pen; $im.Save("$Out\kopru.png")
 "documents -> $Out"
+# note on the bed of room 212 (C3 13.1)
+$p=New-Paper 1050 744 240 236 222 0.3; Add-Hand $p[1] @('Odanız','temizlenmiştir.') 120 230 130 88 $ink; Add-Text $p[1] '— N.D.' 'Segoe Script' 84 640 590 $ink 'Regular' 'Near' -4; Save-Jpg $p[0] 'not_nd.jpg'

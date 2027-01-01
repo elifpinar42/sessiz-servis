@@ -2,6 +2,16 @@
 
 > Bölümler tarih sırasıyladır. En güncel durum **en alttadır**; üstteki eski ifadelerle çelişirse alttaki geçerlidir.
 
+**Hangi bilgi ne zamandan?** Eski satırlar silinmedi. Aşağıdaki tablo, eski bölümlerden hangilerinin artık geçersiz olduğunu gösterir.
+
+| Bölüm | Anlattığı sürüm | Bugün |
+|---|---|---|
+| VAR / YOK (ilk iki bölüm), Aşama 2-6 | İlk prototip, yalnızca 9A, Godot 4.7.2 | **Geçersiz:** manken, "karakter yok", "4.8 kurulu değil" |
+| Bölüm 9B ve 9C; Bölüm 10–20 ve Final | Kutu odalı sürüm, M ile mekân seçme | **Kısmen geçersiz:** kovalamaca (16.6), gizlenme ve Belirti artık oynanıyor; iki oyunculu test bütün bölümleri kapsıyor |
+| Çevrim içi lobi; Sunucu yayında; v1.1.0 | `main` dalındaki yayımlanmış sürüm | Sunucu ve sürüm bilgisi için geçerli. `feature/realistic-3d-assets` yayımlanmadı |
+| Gerçekçi 3B dikey dilim; ikinci grup; Denetim düzeltmeleri | `feature/realistic-3d-assets`, ilk adımlar | Model sayıları **geçersiz**; güncel sayı `VARLIK_MANIFESTI.md` |
+| Oynanabilir hikâye ve sonrası | Aynı dal, sonraki adımlar | Geçerli; sayılarda en alttaki bölüm esastır |
+
 ## VAR (oyunda çalışıyor, test edildi)
 - 25 adet CC0 3B model (Poly Haven) ve 9 PBR doku; `assets/LICENSES.md`.
 - Koridor + arşiv mekânı, iki zaman varyantı, gerçek ışıklar, floresan, sis, SSAO.
@@ -261,4 +271,17 @@ Sahne ayrıntısı ve **hâlâ yalnızca yazı olan anlar**: `SENARYO_ESLEME.md`
 - **Görsel:** dokuz karakterin giysi ve saç kesimi referansa göre yeniden yapıldı; 30 yeni nesne modeli. **80 objeden 34'ünün modeli yok.** Karşılaştırma: `REFERANS_KARSILASTIRMA.md`.
 - **Test betiği, sertifika uyarısı:** "Failed to read the root certificate store" iletisini Godot'nun `get_system_ca_certificates` işlevi yazar; Windows kök sertifika deposunu (`CertOpenSystemStore "ROOT"`) vermeyince çıkar. Oyun TLS bağlantısı açmaz. Betik yalnızca bu iletiyi "ORTAM UYARISI" olarak ayrı yazar; öteki bütün içe aktarma hataları testi düşürür. Uyarı bu bilgisayarda yeniden oluşmadı; ayrım, örnek bir günlükle sınandı.
 - **Test betiği, kapanış:** alt süreçler artık `Get-CimInstance` (yetki ister) yerine Windows süreç listesinden bulunur. Yalnızca betiğin başlattığı süreçler kapatılır; biri kalırsa "TEMIZLIK BASARISIZ" yazılır ve test düşer.
+- **Test edilmedi:** gerçek LAN/internet, dışa aktarılmış `.exe`, düşük donanım (başarım ölçülmedi), bir insanın baştan sona oynaması.
+
+---
+
+## GÜNCELLEME — Yazıda kalan sahneler, karakter düzeltmeleri, yakın plan nesneler (`feature/realistic-3d-assets`, Godot 4.8, 2027-01-01)
+
+- **Oyun:** 3.6, 3.7, 11.2, 13, 16.4 ve 17.2 artık sahnede. Ayrıntı ve kaynakta yazmayan tercihler: `SENARYO_ESLEME.md`.
+- **Karakterler:** Ece, Cemal, Nehir, Rıfat, Haluk ve Aysel referansla yeniden karşılaştırılıp düzeltildi. Her karakterin referans dosyası ve kalan farkı: `REFERANS_KARSILASTIRMA.md`. Sekiz karakterin referansı yok.
+- **Nesneler:** bileklik (○ ve —), çöp sepeti (△), gece koltuğu ve battaniye, Alp'ın telefonu, temizlik dolabı, saksı ve hap, not, kaşık, kaktüs, gençlik fotoğrafı, Ece'nin klasörü. **80 objeden 22'sinin modeli yok.**
+- **Odalar:** ortak pencere manzarası, ışığın altında görünen tavan lambası, süpürgelik. Duvarlar ve mobilyalar hâlâ sade. 9B'deki Oda 214 ayrı kurulduğu için penceresinde eski, düz ağaç şekli duruyor.
+- **Düzeltilen hatalar:** 16'da çekmeceler odaya bakmadan açılabiliyordu; gece koltuğundaki hasta havada oturuyordu; Oda 216'da sepet yoktu, oyuncu boş yere bakıyordu; 18.1'de Aysel'in yüzü karanlıkta kalıyordu.
+- **Test:** `skip` artık 2, 3, 11, 13, 16, 17, 18 ve 19'u sınar: geç tuşuna sürekli basılsa da sahnedeki olayların hepsi sırasıyla gerçekleşir.
+- **Değişmeyenler:** karar bekleyen beş konu (`KARARLAR_VE_PLAN.md`).
 - **Test edilmedi:** gerçek LAN/internet, dışa aktarılmış `.exe`, düşük donanım (başarım ölçülmedi), bir insanın baştan sona oynaması.

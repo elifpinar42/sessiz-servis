@@ -3,7 +3,7 @@
     play: a bot walks and presses E through every chapter 1-20 + Final (no teleport, no state writes) and tries everything that must still be locked;
           the spoken lines are then compared with Belgeler/ (tools/check_dialogue.py). late: the same bot is too slow or seen once and must fail first.
     netplay: the same bot in two processes, each playing only its own role, chapters 1-20 + Final, direct connection on 127.0.0.1.
-    skip: chapters 18 and 19 while the skip key is hammered; every staged event must still happen. scenes: the same two chapters in a window, with pictures.
+    skip: chapters 2, 3, 11, 13 and 16-19 while the skip key is hammered; every staged event must still happen. scenes: chapters 18 and 19 in a window, with pictures.
     drop: one of two processes closes its window, is killed, or freezes for 12 s (in play and while a chapter opens), directly and through the lobby;
           after a crash a new process joins again. The side that stays checks what its player sees. A rejoin always starts at chapter 1.
     keys: chapters 1 and 9A with real W / E key events. parts, 9a: engine checks that set marks directly, no proof of play.
@@ -76,7 +76,7 @@ try {
     $jobs = @(); $neg = @()
     if ($sel -contains 'play') { foreach ($r in '1,2,5', '3,6', '4,7', '8,9A,9B,9C,10', '11,12', '13,14,15,16', '17,18,19', '20,F') { $jobs += Start-Game "play_$($r -replace ',', '_')" "$h --autotest-play --play=$r" }; Wait-Game $jobs; $jobs = @()
         & $Python -X utf8 "$PSScriptRoot\check_dialogue.py" (Get-ChildItem "$log\play_*.txt" | Where-Object Name -notlike '*_err.txt' | ForEach-Object FullName); if ($LASTEXITCODE) { $fail++; 'FAIL dialogue' } else { 'PASS dialogue' }; Add-Result 'dialogue' (-not $LASTEXITCODE) }
-    if ($sel -contains 'skip') { foreach ($r in 18, 19) { $jobs += Start-Game "skip_$r" "$h --autotest-play --play=$r --play-skip" } }
+    if ($sel -contains 'skip') { foreach ($r in '2,3', '11,13', '16,17', '18,19') { $jobs += Start-Game "skip_$($r -replace ',', '_')" "$h --autotest-play --play=$r --play-skip" } }
     if ($sel -contains 'late') { foreach ($r in 2, 8, 11, 16) { $jobs += Start-Game "late_$r" "$h --autotest-play --play=$r --play-late" } }
     if ($sel -contains 'netplay') { Wait-Game $jobs; $port = 24700
         foreach ($wave in @('1,2', '3,4', '5,6,7', '8,9A,9B,9C'), @('10,11', '12,13,14', '15,16', '17,18'), @('19,20,F')) { $jobs = @()

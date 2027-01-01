@@ -2970,8 +2970,11 @@ func _fall() -> void:
 	dyn.add_child(fall_phone)
 	fall_phone.position = stone + Vector3(0.42, 0.45, 0.30)
 	fall_phone.rotation_degrees = Vector3(-25, 20, 0)
-	dyn._box(fall_phone, Vector3(0.075, 0.012, 0.15), Vector3.ZERO, dyn._mat(Color(0.04, 0.04, 0.05)), false)
-	var scr: MeshInstance3D = dyn._box(fall_phone, Vector3(0.068, 0.002, 0.138), Vector3(0, 0.0075, 0), dyn._mat(Color(0.75, 0.88, 1.0), 2.4), false)
+	var fp: Node3D = dyn.model("alp_telefon")
+	fp.position.y = -0.006
+	fall_phone.add_child(fp)
+	var scr := fp.find_child("Ekran", true, false) as MeshInstance3D
+	scr.material_override = dyn._mat(Color(0.75, 0.88, 1.0), 2.4)
 	var glow := OmniLight3D.new()
 	glow.light_color = Color(0.75, 0.88, 1.0)
 	glow.omni_range = 1.6
@@ -4159,11 +4162,15 @@ func _p_begin(st: int) -> void:
 
 
 const EVENTS := {
+	"11": {0: ["Sila dolapta", "melodi duyuldu", "melodi duyuldu"]},
+	"13": {1: ["hap saksida", "hap elde", "not okundu", "kasik elde", "uykuya yenildi", "goruntu salindi"]},
+	"3": {0: ["klasor Ece'de", "klasor cekette", "sayfalar Cemal'de", "bant cizgi"]},
+	"2": {0: ["bant halka", "sepet dibi"]},
 	"10": {1: ["Ece kopyaliyor", "Ece fark etmedi", "klasor yerde", "kapak yerde", "kapak elde", "kapiya yakin"]},
 	"14": {1: ["Alp bankta", "Aysel oturdu", "anahtar yerde", "anahtar elde"]},
 	"15": {0: ["efsane okundu"], 1: ["defter uzatildi", "tepsi Alp", "tepsi R", "tepsi B", "dolap cekildi", "kopru goruldu", "dolap S onunde"]},
-	"17": {0: ["Aysel getirdi"], 1: ["belgeler masada", "Cemal bakti", "yedek anahtar uzatildi", "yedek anahtar elde"]},
-	"16": {0: ["vida gevsedi"], 1: ["pencere aralandi", "ust cekmece acildi", "formlar elde", "alt cekmece acildi", "defter elde", "not yerinde", "anahtarlik Rifat'ta", "anahtarlik Aysel'de", "anahtarlik uzatildi"]},
+	"17": {0: ["Aysel getirdi", "cerceve goruldu", "kasa sayildi"], 1: ["belgeler masada", "Cemal bakti", "yedek anahtar uzatildi", "yedek anahtar elde"]},
+	"16": {0: ["vida gevsedi"], 1: ["pencere aralandi", "foto goruldu", "ust cekmece acildi", "formlar elde", "alt cekmece acildi", "defter elde", "not yerinde", "anahtarlik Rifat'ta", "anahtarlik Aysel'de", "anahtarlik uzatildi"]},
 	"18": {1: ["Aysel kolundan tuttu", "Alp oturdu", "Alp icti", "cizgi degismedi", "ampul R", "ritim R", "uyandi R", "ampul B", "ritim B", "uyandi B", "ampul M", "ritim M", "uyandi M", "Alp yatakta"]},
 	"19": {0: ["omuz Nehir", "iki el", "bilek halka", "kart Aysel'de", "kart cepte", "isik sondu"],
 		1: ["Haluk cay icti", "Ece kaydi aldi", "sedyede R", "sedyede B", "sedyede M", "cikti M", "cikti B", "cikti R", "kagit uzatildi", "bilek ucgen", "palto uzatildi", "kart uzatildi"]},

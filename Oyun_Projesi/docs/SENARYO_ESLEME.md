@@ -2,7 +2,7 @@
 
 Kanonik kaynak `Belgeler/C1–C4`; `H1–H2` yalnızca uygulama ayrıntısı içindir. Replikler elle yazılmadı:
 
-- Bölüm 1–8: `tools/make_story.py` replikleri C1/C2'den kopyalar ve `data/stages_early.json` dosyasını üretir. Kullanılmayan kaynak satırı kalırsa hata verir (47 sahne, 328 satır, 0 eksik).
+- Bölüm 1–8: `tools/make_story.py` replikleri C1/C2'den kopyalar ve `data/stages_early.json` dosyasını üretir. Kullanılmayan kaynak satırı kalırsa hata verir (48 sahne, 328 satır, 0 eksik).
 - Bölüm 10–20: `data/stages_more.json`.
 - `tools/check_dialogue.py`, oynayan botun ekranda gördüğü satırları kaynakla karşılaştırır: eksik, sırası bozuk, fazladan tekrarlanan ya da kaynakta olmayan satır varsa hata verir.
 
@@ -69,16 +69,16 @@ Kanonik kaynak `Belgeler/C1–C4`; `H1–H2` yalnızca uygulama ayrıntısı iç
 | Bölüm | Durum | Kalan |
 |---|---|---|
 | 1, 2, 4, 5, 6, 7 | Tam | Bazı nesneler yalnızca belge penceresi ya da işaret (`KARARLAR_VE_PLAN.md` listesi) |
-| 3 | Kısmen | 3.6 Ece'nin sakladığı klasör, 3.7 Cemal'in elindeki SK sayfaları yalnızca yazı |
+| 3 | Tam | 3.4'te hastanın bilekliğindeki △ battaniyenin yanında seçilmez |
 | 8 | Tam | Kaynak Sıla'ya görev vermez; uydurulmadı |
 | 9 (9A, 9B, 9C) | Tam | 9C'de Nuray ile Barış'ın görünmesi karar bekler |
 | 10 | Tam | – |
-| 11 | Kısmen | 11.2 Sıla'nın temizlik dolabında saklanması yalnızca yazı |
+| 11 | Tam | – |
 | 12 | Tam | – |
-| 13 | Kısmen | 13.1 saksıdaki hap, akşam uykuya yenilme yalnızca yazı |
+| 13 | Tam | Uykuya yenilme bulanıklık ve kararmayla verilir; oyuncunun bedeni görünmez |
 | 14, 15 | Tam | – |
-| 16 | Kısmen | 16.4 kaktüs ve gençlik fotoğrafı yok. 16.6 aktarımı sahnede: kutu → Rıfat → Aysel → Alp |
-| 17 | Kısmen | Kasaya çerçeveye bakıyormuş gibi bakma yalnızca yazı |
+| 16 | Tam | 16.6 aktarımı sahnede: kutu → Rıfat → Aysel → Alp |
+| 17 | Tam | – |
 | 18 | Tam | 18.3 içme ve 18.4 uyanma sahnede; acı belirtisi oynatılmaz |
 | 19 | Tam | Çay, kayıt cihazı, sedyeler, palto, kartpostal, bahçe sahnede; Orhan'ın kâğıdının içi kaynakta yok |
 | 20 | Tam | 20.3 omuz dokunuşu sahnede; isteğe bağlı "…Üç." karar bekler |
@@ -104,7 +104,17 @@ Kanonik kaynak `Belgeler/C1–C4`; `H1–H2` yalnızca uygulama ayrıntısı iç
 - **17 sahnede:** Aysel Sıla'yı odaya getirir ve çıkar; çerçeve yakından okunur; Alp SK bütçe sayfalarını Cemal'in masasına koyar, Cemal yedek anahtarı verir.
 - **18.1 sahnede:** Aysel eğilir, Alp'ın koluna uzanır, oyuncu ayağa kalkar.
 - **Kaynakta belirtilmeyen tercihler** (kaynak olayı söyler, ayrıntısını söylemez): kutunun masada durması ve Rıfat'ın anahtarlığı oradan alması · Zeki'nin dosyasının türü, kapağı Alp'ın yerden alması · fotokopi makinesinin görünüşü · bankın yeri · 216'daki dolabın yana kayması · mutfak dolabının ve çekmeceli dolabın yeri · iki tepsinin etiketinin boş olması · balkon penceresinin ve mandalın yeri · Cemal'in masanın arkasında durması, anahtarın kırmızı künyesi · Aysel'in Sıla'yı getirip çıkması · 18.1'de tuttuğu kol ve durduğu taraf.
-- **Hâlâ yalnızca yazı ya da belge penceresi olan anlar:** 3.6 Ece'nin ceketine sakladığı klasör · 3.7 Cemal'in elindeki SK sayfaları · 11.2 Sıla'nın temizlik dolabında saklanması · 13.1 saksıda kalan hap · 13 akşamı uykuya yenilmesi · 16.4 odadaki kaktüs ve gençlik fotoğrafı · 17.2 kasaya çerçeveye bakıyormuş gibi bakması.
+- **Yazıdan sahneye geçen son yedi an** (önceki sürümde yalnızca yazıydı):
+  - **3.6:** Ece klasörle gelir, oyuncu yaklaşır, Ece klasörü ceketinin içine kaydırır.
+  - **3.7:** Cemal SK sayfalarını iki eliyle tutar; yakından görünür.
+  - **11.2:** Sıla temizlik dolabına girer, kapı kapanır; panjur aralığından koridor görünür, adımlar ve melodi duyulur, melodi Defter'e yazılır.
+  - **13.1 ve akşam:** saksıdaki hap görülüp alınır, yataktaki not okunur; çorbadan sonra görüntü bulanır, salınır ve kararır.
+  - **16.4:** masada kaktüs, duvarda genç Nuray'ın iki hastayla fotoğrafı; çekmeceler bu bakıştan sonra açılır.
+  - **17.2:** oyuncu çerçeveye bakarken göz ucuyla kasayı sayar; kasaya dik bakınca sayım ilerlemez.
+  - Ölçülen olaylar sırasıyla beklenir. Sahne atlanarak ya da sırası bozularak bölüm bitirilemez.
+- **Yakından görünen nesneler:** 2.3'te bilekliğin altındaki ○ ve sepetin dibindeki △, 3.8'de —. Sepetteki △ Orhan'la konuşmadan önce görünmez. 3.4'te araba yüksek sırtlı koltuktur, hasta battaniyeye sarılı uyur.
+- **Bu anlarda kaynakta belirtilmeyen tercihler:** klasörün rengi ve boyu, ceketin hangi tarafına girdiği · Cemal'in sayfa sayısı ve tutuşu · temizlik dolabının yeri, boyu ve panjurlu kapısı · hapın saksının kenarında durması, notun yatağın üstünde olması · kaşık, çorbanın rengi, bulanma ve kararma süresi · kaktüsün masadaki, fotoğrafın duvardaki yeri; fotoğraftaki iki hastanın görünüşü · kasayı sayma biçimi ve süresi (6 saniye) · kamera açıları · bilekliğin görüşün önünde tek başına durması (oyuncunun eli yok) · battaniyenin rengi.
+- **Hâlâ yalnızca yazı ya da belge penceresi olan anlar:** listedeki sahnelerden kalan yok. Plan, ruhsat, SS-0417/0231/0303 dosyaları ve Mine'nin kayıtları belge penceresinde okunur; masada gerçek kâğıt olarak durmaz (`KARARLAR_VE_PLAN.md`).
 - Alp, 19.5'te aldığı paltoyu mezarlıkta üstünde taşımaz (model yok). Oyuncunun kendi eli yoktur: elindeki kart ve ampul görüşün önünde durur.
 - Yüz ifadesi, dudak hareketi ve "yüzünü elleriyle kapatma" gibi özel hareketler yok.
-- Odalar basit geometridir; görev işaretleri küçültüldü ama duruyor.
+- Odalar basit geometridir (süpürgelik, tavan lambası ve pencere manzarası eklendi); görev işaretleri küçültüldü ama duruyor.

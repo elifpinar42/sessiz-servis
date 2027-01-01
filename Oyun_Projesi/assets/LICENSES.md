@@ -26,6 +26,10 @@ Ucuncu grup (`tools/3d/build_props3.py`, `tools/3d/make_documents3.ps1`): hocam_
 taburcu_bos, mine_taburcu, mine_indeks, butce_sk, odeme_emri, kapak_v2144, ss0534, klasor_mavi_etiketli, kopru_kazima, efsane_kagidi, cerceve_sukun_2009,
 tepsi_mavi, tepsi_duz, yedek_anahtar_bashekim, bozuk_para, mandal_vida, kagit_bardak, plastik_bardak_final, cekmeceli_dolap, dolap_arka_tahta, dolap_s,
 sogutucu_sk9, pano_kapi_yeni, tustakim_4renk, fotokopi. Sifirdan uretildi; dis varlik, indirilen model ya da referans fotografi icermez.
+Dorduncu grup (`tools/3d/build_props4.py`, `tools/3d/render_foto.py`, `tools/3d/make_documents3.ps1`): klasor_duz, temizlik_dolabi, saksi_ilac, hap, kaktus, kasik, not_ndemirtas,
+foto_genc_nuray (cercedeki resim oyunun kendi karakter modellerinden alinmis bir goruntudur). Sifirdan uretildi; dis varlik ya da referans fotografi icermez.
+Besinci grup (`tools/3d/build_props5.py`, `tools/3d/render_manzara.py`): bileklik_halka, bileklik_cizgi, araba_servis, battaniye, cop_sepeti, alp_telefon ve
+pencere manzarasi (assets/textures/manzara/manzara.jpg). Sifirdan uretildi; dis varlik ya da referans fotografi icermez.
 Geometri ve dokular `tools/3d/build_props.py` ve `tools/3d/make_documents.py` ile sifirdan uretildi; dis varlik icermez.
 Yazilar Windows yazi tipleriyle dizilip geometriye/dokuya cevrildi (Arial Bold, Courier New, Segoe Print/Script); yazi tipi dosyasi dagitilmaz.
 Referans fotograflari yalnizca tasarim kaynagidir, depoda ve dokularda yer almaz.

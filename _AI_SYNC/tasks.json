@@ -160,6 +160,15 @@
             "status": "done",
             "locks": [],
             "result": "16.6 handover and narrated actions of 10, 13-18 staged with measured events; 9 characters rebuilt, 30 new props; manifest/licences updated; 34 objects still without a model; partial chapters 3, 11, 13, 16, 17 (docs/SENARYO_ESLEME.md); 5 story decisions open. Not tested: real LAN/internet, exported exe, low-end hardware, full human play."
+        },
+        {
+            "id": "T5.11",
+            "title": "Text-only scenes 3.6, 3.7, 11.2, 13, 16.4, 17.2 staged; character and prop differences; docs",
+            "phase": 5,
+            "owner": "claude",
+            "status": "done",
+            "locks": [],
+            "result": "Six text-only moments staged with measured events; 6 characters reworked; 12 more objects (58/80); 22 without a model; 9B room 214 keeps its old window view; 5 story decisions open. Not tested: real LAN/internet, exported exe, low-end hardware, full human play."
         }
     ]
 }

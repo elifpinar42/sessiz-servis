@@ -101,9 +101,9 @@
     "loc": "r212",
     "t": "SAKSI",
     "p": [
-     1.2,
-     1.0,
-     -4.3
+     0.35,
+     1.1,
+     -4.78
     ],
     "role": 1,
     "ph": "any",
@@ -371,9 +371,9 @@
      ],
      [
       "act",
-      1.2,
-      0.95,
-      -4.35,
+      0.35,
+      1.12,
+      -4.78,
       "İlacı saksının toprağına göm"
      ],
      [
@@ -791,7 +791,7 @@
      [
       "face",
       "nuray",
-      -20
+      5
      ],
      [
       "wait",
@@ -949,39 +949,26 @@
   "spots": [
    {
     "loc": "koridor",
-    "t": "TEMİZLİK DOLABI (Sıla saklanır)",
+    "t": "TEMİZLİK DOLABI",
     "p": [
-     1.45,
-     1.2,
+     0.62,
+     1.15,
      -1.6
     ],
     "role": 0,
     "ph": "any",
-    "kind": "doc",
-    "mark": "saklan",
-    "title": "Temizlik dolabı",
-    "doc": "Sıla, Sessiz Servis geçerken temizlik dolabında saklanır. Ayak sesleri… Kapının ardındaki elektronik kilitten bir melodi duyar.",
-    "ry": -90
-   },
-   {
-    "loc": "koridor",
-    "t": "KAPININ ARDINDAKİ MELODİ",
-    "p": [
-     1.45,
-     1.2,
-     -0.4
-    ],
-    "role": 0,
-    "ph": "any",
-    "kind": "doc",
+    "kind": "scene",
+    "ref": "dolap",
     "mark": "dinle",
-    "title": "Melodi (Defter çizgi çizelgesi)",
-    "doc": "Nuray ve Barış kapıyı açarken dört düğmeli bir tuş takımına basarlar; her düğmenin farklı bir tonu var.\n\nSıla'nın Defter'inde yalnızca kısa bir çizgi çizelgesi: alçak, alçak, yüksek, orta, alçak.\n\n(Kulağı bulanık; kesin değil.)",
-    "ry": -90,
-    "need": [
-     "m:saklan"
+    "small": true,
+    "size": [
+     0.12,
+     1.0,
+     0.8
     ],
-    "needm": "Önce listedeki bir önceki adımı tamamla."
+    "if": [
+     "!s:dolap"
+    ]
    },
    {
     "loc": "r212",
@@ -1595,6 +1582,197 @@
      ]
     ],
     "mark": "hazirlik"
+   },
+   "dolap": {
+    "loc": "koridor",
+    "beats": [
+     [
+      "snd",
+      "m"
+     ],
+     [
+      "kay",
+      "tdolap/Kapi",
+      [
+       0,
+       0,
+       0
+      ],
+      0.7,
+      [
+       0,
+       -100,
+       0
+      ]
+     ],
+     [
+      "near",
+      1.1,
+      -1.6,
+      0.28,
+      "Dolaba gir"
+     ],
+     [
+      "otur_ben",
+      1.1,
+      -1.6,
+      90,
+      1.6
+     ],
+     [
+      "snd",
+      "m"
+     ],
+     [
+      "kay",
+      "tdolap/Kapi",
+      [
+       0,
+       0,
+       0
+      ],
+      0.7,
+      [
+       0,
+       100,
+       0
+      ]
+     ],
+     [
+      "night",
+      1
+     ],
+     [
+      "look",
+      0.0,
+      1.56,
+      -1.6,
+      0.5
+     ],
+     [
+      "olay",
+      "Sila dolapta",
+      "goz",
+      [
+       1.1,
+       1.6,
+       -1.6
+      ],
+      0.3
+     ],
+     [
+      "snd",
+      "step"
+     ],
+     [
+      "wait",
+      0.55
+     ],
+     [
+      "snd",
+      "step"
+     ],
+     [
+      "wait",
+      0.55
+     ],
+     [
+      "snd",
+      "step"
+     ],
+     [
+      "wait",
+      0.55
+     ],
+     [
+      "snd",
+      "step"
+     ],
+     [
+      "wait",
+      0.8
+     ],
+     [
+      "mark",
+      "saklan"
+     ],
+     [
+      "act",
+      0.7,
+      1.52,
+      -1.6,
+      "Ayak sesleri durdu: dinle"
+     ],
+     [
+      "melodi",
+      "mel"
+     ],
+     [
+      "wait",
+      1.0
+     ],
+     [
+      "melodi",
+      "mel"
+     ],
+     [
+      "wait",
+      0.6
+     ],
+     [
+      "doc",
+      "Melodi (Defter çizgi çizelgesi)",
+      "Nuray ve Barış kapıyı açarken dört düğmeli bir tuş takımına basarlar; her düğmenin farklı bir tonu var.\n\nSıla'nın Defter'inde yalnızca kısa bir çizgi çizelgesi: alçak, alçak, yüksek, orta, alçak.\n\n(Kulağı bulanık; kesin değil.)"
+     ],
+     [
+      "wait",
+      0.4
+     ],
+     [
+      "snd",
+      "m"
+     ],
+     [
+      "kay",
+      "tdolap/Kapi",
+      [
+       0,
+       0,
+       0
+      ],
+      0.7,
+      [
+       0,
+       -100,
+       0
+      ]
+     ],
+     [
+      "kalk_ben",
+      0.0,
+      -1.6
+     ],
+     [
+      "night",
+      0
+     ],
+     [
+      "kay",
+      "tdolap/Kapi",
+      [
+       0,
+       0,
+       0
+      ],
+      0.7,
+      [
+       0,
+       100,
+       0
+      ]
+     ]
+    ],
+    "mark": "dinle"
    }
   },
   "actors": [
@@ -2070,24 +2248,27 @@
     "loc": "r212",
     "t": "SAKSI",
     "p": [
-     -1.2,
+     0.35,
      1.1,
-     -1.8
+     -4.78
     ],
     "role": 1,
     "ph": "any",
-    "kind": "doc",
+    "kind": "scene",
     "mark": "saksi",
-    "title": "Boş saksı",
-    "doc": "Sabah (8 Aralık). Saksı yerinde ama toprak taze. İlaçlar gitmiş. Saksının dibini yoklarsın: tek bir hap, kenara sıkışmış.\n\nDefter: \"Saksı keşfedildi. Çok kısa süre içinde bir şey olacak.\""
+    "ref": "saksi",
+    "small": true,
+    "if": [
+     "!s:saksi"
+    ]
    },
    {
     "loc": "r212",
     "t": "YATAKTAKİ NOT",
     "p": [
-     0.2,
-     1.1,
-     -1.8
+     -3.15,
+     0.62,
+     -3.55
     ],
     "role": 1,
     "ph": "any",
@@ -2156,20 +2337,23 @@
     "loc": "r212",
     "t": "AKŞAM — İLK BELİRTİLER",
     "p": [
-     1.6,
-     1.1,
-     -1.8
+     -2.85,
+     0.72,
+     -3.3
     ],
     "role": 1,
     "ph": "any",
-    "kind": "doc",
+    "kind": "scene",
     "mark": "belirti",
-    "title": "Oda 212, akşam",
-    "doc": "Alp yorgun; saat 21.00'da uykuya yenilir. Uyandığında 01.45.\n\nDefter: \"Yorgunluk. Neden?\"",
     "need": [
      "m:tepsi"
     ],
-    "needm": "Önce listedeki bir önceki adımı tamamla."
+    "needm": "Önce listedeki bir önceki adımı tamamla.",
+    "ref": "belirti",
+    "small": true,
+    "if": [
+     "!s:belirti"
+    ]
    }
   ],
   "call": [
@@ -2256,14 +2440,39 @@
     "loc": "r212",
     "beats": [
      [
-      "doc",
-      "Not",
-      "\"Odanız temizlenmiştir. — N.D.\""
+      "pov",
+      "not_ndemirtas",
+      [
+       0.0,
+       -0.02,
+       -0.2
+      ],
+      [
+       62,
+       0,
+       0
+      ],
+      1.0
+     ],
+     [
+      "wait",
+      1.6
+     ],
+     [
+      "olay",
+      "not okundu",
+      "pov",
+      "goz",
+      0.4
      ],
      [
       "say",
       "Alp",
       "(kendi kendine) Biliyorlar."
+     ],
+     [
+      "pov",
+      ""
      ]
     ],
     "mark": "not"
@@ -2372,9 +2581,258 @@
       "say",
       "Hatice",
       "(kısık) Ben bir şey söylemiyorum. (kısa) Ama yarın öğlen benim ocağımdan bir şey yersin."
+     ],
+     [
+      "act",
+      0.0,
+      1.06,
+      -4.02,
+      "Tepsiden bir kaşık al"
+     ],
+     [
+      "pov",
+      "kasik",
+      [
+       0.07,
+       -0.1,
+       -0.3
+      ],
+      [
+       18,
+       165,
+       0
+      ],
+      1.0
+     ],
+     [
+      "wait",
+      1.2
+     ],
+     [
+      "olay",
+      "kasik elde",
+      "pov",
+      "goz",
+      0.5
+     ],
+     [
+      "pov",
+      ""
      ]
     ],
     "mark": "tepsi"
+   },
+   "saksi": {
+    "loc": "r212",
+    "beats": [
+     [
+      "act",
+      0.35,
+      1.12,
+      -4.78,
+      "Saksının dibini yokla"
+     ],
+     [
+      "cam",
+      [
+       0.24,
+       1.42,
+       -4.62
+      ],
+      [
+       0.325,
+       1.09,
+       -4.87
+      ],
+      2.4,
+      1
+     ],
+     [
+      "olay",
+      "hap saksida",
+      "esya:saksi/Hap",
+      [
+       0.304,
+       1.099,
+       -4.886
+      ],
+      0.02
+     ],
+     [
+      "camoff"
+     ],
+     [
+      "flag",
+      "f_hap"
+     ],
+     [
+      "snd",
+      "tik"
+     ],
+     [
+      "pov",
+      "hap",
+      [
+       0.0,
+       -0.022,
+       -0.115
+      ],
+      [
+       38,
+       0,
+       0
+      ],
+      1.0
+     ],
+     [
+      "wait",
+      1.2
+     ],
+     [
+      "olay",
+      "hap elde",
+      "pov",
+      "goz",
+      0.35
+     ],
+     [
+      "doc",
+      "Defter",
+      "\"Saksı keşfedildi. Çok kısa süre içinde bir şey olacak.\""
+     ],
+     [
+      "pov",
+      ""
+     ]
+    ],
+    "mark": "saksi"
+   },
+   "belirti": {
+    "loc": "r212",
+    "beats": [
+     [
+      "fade",
+      1,
+      0.5
+     ],
+     [
+      "clock",
+      "21.00"
+     ],
+     [
+      "night",
+      1
+     ],
+     [
+      "otur_ben",
+      -2.55,
+      -3.4,
+      -60,
+      1.12
+     ],
+     [
+      "look",
+      0.35,
+      1.15,
+      -4.8,
+      0.1
+     ],
+     [
+      "fade",
+      0,
+      1.2
+     ],
+     [
+      "wait",
+      1.4
+     ],
+     [
+      "fade",
+      0.55,
+      1.0
+     ],
+     [
+      "fade",
+      0.12,
+      0.7
+     ],
+     [
+      "wait",
+      0.5
+     ],
+     [
+      "fade",
+      0.8,
+      1.1
+     ],
+     [
+      "fade",
+      0.3,
+      0.7
+     ],
+     [
+      "fade",
+      1,
+      1.4
+     ],
+     [
+      "olay",
+      "uykuya yenildi",
+      "goz",
+      [
+       -2.55,
+       1.14,
+       -3.4
+      ],
+      0.3
+     ],
+     [
+      "otur_ben",
+      -2.95,
+      -4.1,
+      180,
+      0.8
+     ],
+     [
+      "look",
+      -2.2,
+      2.9,
+      -1.6,
+      0.05
+     ],
+     [
+      "clock",
+      "01.45"
+     ],
+     [
+      "wait",
+      1.0
+     ],
+     [
+      "fade",
+      0,
+      2.4
+     ],
+     [
+      "salin",
+      5.5
+     ],
+     [
+      "doc",
+      "Defter",
+      "\"Yorgunluk. Neden?\""
+     ],
+     [
+      "kalk_ben",
+      -2.0,
+      -2.6
+     ],
+     [
+      "clock",
+      ""
+     ]
+    ],
+    "mark": "belirti"
    }
   },
   "actors": [
@@ -3944,6 +4402,7 @@
     ],
     "ref": "cek1",
     "if": [
+     "s:oda16",
      "!s:cek1"
     ]
    },
@@ -3966,6 +4425,7 @@
     "needm": "Önce üst çekmeceye bak.",
     "ref": "cek2",
     "if": [
+     "s:oda16",
      "!s:cek2"
     ],
     "size": [
@@ -5200,6 +5660,60 @@
     ],
     "loc": "nuray",
     "mark": "cek1"
+   },
+   "oda16": {
+    "loc": "nuray",
+    "beats": [
+     [
+      "cam",
+      [
+       -0.75,
+       1.62,
+       -3.05
+      ],
+      [
+       -1.72,
+       0.93,
+       -4.3
+      ],
+      1.9,
+      1,
+      [
+       -1.25,
+       1.5,
+       -5.0
+      ]
+     ],
+     [
+      "cam",
+      [
+       -1.2,
+       1.58,
+       -4.33
+      ],
+      [
+       -1.2,
+       1.55,
+       -5.0
+      ],
+      2.6,
+      1
+     ],
+     [
+      "olay",
+      "foto goruldu",
+      "esya:foto16",
+      [
+       -1.2,
+       1.55,
+       -4.995
+      ],
+      0.02
+     ],
+     [
+      "camoff"
+     ]
+    ]
    }
   },
   "actors": [
@@ -5305,6 +5819,15 @@
    }
   ],
   "autos": [
+   {
+    "loc": "nuray",
+    "ref": "oda16",
+    "role": 1,
+    "ph": "day",
+    "if": [
+     "s:pencere"
+    ]
+   },
    {
     "loc": "nuray",
     "ref": "nuray",
@@ -5472,10 +5995,8 @@
     ],
     "role": 0,
     "ph": "any",
-    "kind": "doc",
+    "kind": "scene",
     "mark": "kasa",
-    "title": "Kasa",
-    "doc": "Gri bir kasa: çevirmeli, düğmeli bir kilit. Üç haneli değil — altı. Çerçeveye bakıyormuş gibi yaparak saymaya çalışırsın: altı.\nKüçük bir çekmece de var: üçgen şeklinde bir anahtar deliği.",
     "small": true,
     "need": [
      "m:cerceve"
@@ -5485,6 +6006,10 @@
      0.38,
      0.22,
      0.16
+    ],
+    "ref": "kasa",
+    "if": [
+     "!s:kasa"
     ]
    },
    {
@@ -6038,27 +6563,23 @@
       1
      ],
      [
+      "olay",
+      "cerceve goruldu",
+      "goz",
+      [
+       2.0,
+       1.6,
+       -4.8
+      ],
+      2.7
+     ],
+     [
       "camoff"
      ],
      [
       "doc",
       "Çerçeve",
       "\"SÜKÛN PROTOKOLÜ — Onay: 12 Mart 2009.\""
-     ],
-     [
-      "say",
-      "Haluk",
-      "(gözlerini Sıla'nın baktığı yere çevirerek) Beğendiniz mi? İlk büyük çalışmam."
-     ],
-     [
-      "say",
-      "Sıla",
-      "(kendini toparlar) Eskiymiş."
-     ],
-     [
-      "say",
-      "Haluk",
-      "Eski olan, her zaman değersiz olan değildir."
      ]
     ],
     "mark": "cerceve"
@@ -6137,6 +6658,89 @@
      ]
     ],
     "loc": "hhodasi"
+   },
+   "kasa": {
+    "loc": "hhodasi",
+    "beats": [
+     [
+      "near",
+      1.3,
+      -2.4,
+      0.4,
+      "Çerçeveyi ve kasayı birlikte görebileceğin yere geç"
+     ],
+     [
+      "face",
+      "haluk0",
+      "player"
+     ],
+     [
+      "hold",
+      1
+     ],
+     [
+      "yanbak",
+      [
+       2.0,
+       1.7,
+       -5.0
+      ],
+      [
+       0.55,
+       0.69,
+       -4.6
+      ],
+      "Çerçeveye bakıyormuş gibi yap, kasanın hanelerini say"
+     ],
+     [
+      "cam",
+      [
+       0.95,
+       0.98,
+       -3.85
+      ],
+      [
+       0.58,
+       0.66,
+       -4.6
+      ],
+      2.2,
+      1
+     ],
+     [
+      "camoff"
+     ],
+     [
+      "doc",
+      "Kasa",
+      "Gri bir kasa: çevirmeli, düğmeli bir kilit. Üç haneli değil — altı.\nKüçük bir çekmece de var: üçgen şeklinde bir anahtar deliği."
+     ],
+     [
+      "face",
+      "haluk0",
+      "player"
+     ],
+     [
+      "say",
+      "Haluk",
+      "(gözlerini Sıla'nın baktığı yere çevirerek) Beğendiniz mi? İlk büyük çalışmam."
+     ],
+     [
+      "say",
+      "Sıla",
+      "(kendini toparlar) Eskiymiş."
+     ],
+     [
+      "say",
+      "Haluk",
+      "Eski olan, her zaman değersiz olan değildir."
+     ],
+     [
+      "hold",
+      0
+     ]
+    ],
+    "mark": "kasa"
    }
   },
   "actors": [
@@ -6431,6 +7035,16 @@
       -4.35,
       180,
       0.85
+     ],
+     [
+      "dolgu",
+      [
+       -3.45,
+       1.75,
+       -4.45
+      ],
+      0.35,
+      2.4
      ],
      [
       "fade",
@@ -9782,6 +10396,10 @@
       "walk",
       "nuray",
       [
+       [
+        0.25,
+        -2.6
+       ],
        [
         0.5,
         -3.2

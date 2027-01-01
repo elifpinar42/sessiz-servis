@@ -60,6 +60,7 @@ var set_nodes: Dictionary = {}   # SET'teki esyalar
 var moved: Dictionary = {}       # sahnede yeri degisen dugum -> ilk yeri; bolum basinda geri konur
 
 # Bolume / role bagli esyalar: ad -> [oda, model, yer, yon, olcek, bolumler ([]: hepsi), rol (-1: ikisi), kosullar, carpisma kutusu [boyut, merkez]]
+const VIEW_NIGHT := Color(0.055, 0.075, 0.13)
 const SET := {
 	"fotokopi": ["arsiv", "fotokopi", Vector3(4.66, 0, -6.5), -90.0, 1.0, [], -1, [], [Vector3(0.66, 0.95, 0.66), Vector3(0, 0.475, 0)]],
 	"form10": ["arsiv", "mine_taburcu", Vector3(-4.52, 0.962, -9.16), 82.0, 1.0, ["10"], 1, ["m:fis"], []],
@@ -74,6 +75,11 @@ const SET := {
 	"tepsi4": ["mutfak", "tepsi_duz", Vector3(-3.6, 1.115, -2.5), 90.0, 1.0, ["15"], 1, [], []],
 	"dolap216": ["r216", "dolap_arka_tahta", Vector3(2.72, 0, -1.4), -90.0, 1.0, ["15"], 1, [], [Vector3(0.70, 1.9, 0.54), Vector3(0, 0.95, 0)]],
 	"kopru": ["r216", "kopru_kazima", Vector3(2.990, 1.25, -1.4), -90.0, 1.0, ["15"], 1, [], []],
+	"tdolap": ["koridor", "temizlik_dolabi", Vector3(1.065, 0, -1.6), -90.0, 1.0, [], -1, [], [Vector3(1.0, 2.1, 0.03), Vector3(0, 1.05, -0.41), Vector3(0.03, 2.1, 0.85), Vector3(-0.485, 1.05, 0), Vector3(0.03, 2.1, 0.85), Vector3(0.485, 1.05, 0)]],
+	"saksi": ["r212", "saksi_ilac", Vector3(0.35, 0.966, -4.84), 0.0, 1.0, [], -1, [], []],
+	"not13": ["r212", "not_ndemirtas", Vector3(-3.15, 0.566, -3.55), 62.0, 1.0, ["13"], 1, ["!s:not"], []],
+	"telefon": ["daire", "alp_telefon", Vector3(-0.80, 0.787, -3.50), 24.0, 1.0, [], 1, [], []],
+	"sepet": ["r216", "cop_sepeti", Vector3(1.3, 0, -4.45), 0.0, 1.0, ["2"], 0, [], [Vector3(0.30, 0.40, 0.38), Vector3(0, 0.2, 0)]],
 	"cekmece": ["nuray", "cekmeceli_dolap", Vector3(1.3, 0, -4.74), 0.0, 1.0, [], -1, [], [Vector3(0.55, 0.70, 0.48), Vector3(0, 0.35, 0)]],
 }
 
@@ -152,7 +158,8 @@ func build() -> void:
 		n.scale = Vector3.ONE * float(q[4])
 		(rooms[q[0]] as Node3D).add_child(n)
 		if not (q[8] as Array).is_empty():
-			_box(n, q[8][0], q[8][1], null).visible = false
+			for j in range(0, (q[8] as Array).size(), 2):
+				_box(n, q[8][j], q[8][j + 1], null).visible = false
 		set_nodes[k] = n
 	for k in ["tepsi2", "tepsi3", "tepsi13"]:                # R. ve B.: mavi etiket, uzerinde yazi yok
 		((set_nodes[k] as Node3D).find_child("Etiket", true, false) as MeshInstance3D).material_override = _mat(Color(0.12, 0.33, 0.66))
@@ -180,6 +187,10 @@ func refresh_set(sid: String, role: int, all: Callable) -> void:
 		n.visible = v
 		for sb in n.find_children("*", "StaticBody3D", true, false):
 			(sb as StaticBody3D).collision_layer = 1 if v else 0
+	var sk: Node3D = set_nodes["saksi"]                 # 13.1: toprak taze, kenarda tek hap
+	(sk.find_child("Taze", true, false) as Node3D).visible = sid.is_valid_int() and int(sid) >= 13
+	((set_nodes["sepet"] as Node3D).find_child("Etiket", true, false) as Node3D).visible = bool(all.call("m:orhan2"))      # 2.3: ilk bakista sepet bombos gorunur
+	(sk.find_child("Hap", true, false) as Node3D).visible = sid == "13" and bool(all.call("!f_hap"))
 
 
 func _room(loc: String) -> void:
@@ -263,6 +274,13 @@ func _room(loc: String) -> void:
 			l4.light_energy = 0.9
 			l4.light_color = d["light"]
 			root.add_child(l4)
+	if not d.get("open", false):
+		var home: bool = loc in ["daire", "hhodasi"]
+		for l: Node in root.get_children():
+			if l is OmniLight3D and absf((l as OmniLight3D).position.y - (H - 0.4)) < 0.01:
+				_lamp(root, (l as OmniLight3D).position.x, (l as OmniLight3D).position.z, len_z > hx * 2.0 + 2.0, home, d["light"])
+		var wl: Color = d["wall"]
+		_skirting(root, hx, z0, z1, _surf(Color(0.30, 0.20, 0.13), "old_wooden_floor_01", 1.2, 1.6) if wood_f else _mat(Color(wl.r * 0.55, wl.g * 0.57, wl.b * 0.56)), loc != "final")
 	_decor(root, loc, d)
 
 
@@ -317,26 +335,62 @@ func _bed(root: Node3D, x: float, z: float, sheet: Color = Color(0.86, 0.87, 0.8
 
 func _window(root: Node3D, x: float, z: float, night: bool = false) -> void:
 	# agac + uzakta su deposu: 214, 212 ve Final'de ayni manzara (C1 0.1, C4 F kural 3)
-	_box(root, Vector3(1.8, 1.3, 0.05), Vector3(x, 1.6, z + 0.03), _mat(Color(0.06, 0.08, 0.13) if night else Color(0.55, 0.7, 0.85), 0.9), false).set_meta("gok", true)
-	_box(root, Vector3(0.10, 0.75, 0.02), Vector3(x - 0.40, 1.32, z + 0.07), _mat(Color(0.12, 0.1, 0.08)), false)
-	for q in [[-0.40, 1.88, 0.34], [-0.62, 1.74, 0.24], [-0.17, 1.76, 0.25], [-0.42, 1.66, 0.28]]:
-		var mi := MeshInstance3D.new()
-		var sm := SphereMesh.new()
-		sm.radius = q[2]
-		sm.height = q[2] * 1.7
-		mi.mesh = sm
-		mi.scale = Vector3(1, 1, 0.05)
-		mi.position = Vector3(x + q[0], q[1], z + 0.075)
-		mi.material_override = _mat(Color(0.10, 0.17, 0.10))
-		root.add_child(mi)
-	_box(root, Vector3(0.05, 0.30, 0.02), Vector3(x + 0.56, 1.16, z + 0.07), _mat(Color(0.33, 0.35, 0.38)), false)
-	_box(root, Vector3(0.05, 0.30, 0.02), Vector3(x + 0.70, 1.16, z + 0.07), _mat(Color(0.33, 0.35, 0.38)), false)
-	_box(root, Vector3(0.26, 0.17, 0.03), Vector3(x + 0.63, 1.39, z + 0.07), _mat(Color(0.38, 0.4, 0.43)), false)
+	var vw := MeshInstance3D.new()
+	var qm := QuadMesh.new()
+	qm.size = Vector2(1.8, 1.3)
+	vw.mesh = qm
+	var vm := StandardMaterial3D.new()
+	vm.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	vm.albedo_texture = load("res://assets/textures/manzara/manzara.jpg")
+	vm.albedo_color = VIEW_NIGHT if night else Color.WHITE
+	vw.material_override = vm
+	vw.position = Vector3(x, 1.6, z + 0.055)
+	vw.set_meta("manzara", true)
+	root.add_child(vw)
 	var fr := _mat(Color(0.82, 0.8, 0.75))
 	for sx in [-0.92, 0.0, 0.92]:
 		_box(root, Vector3(0.05, 1.4, 0.05), Vector3(x + sx, 1.6, z + 0.10), fr, false)
 	for sy in [0.94, 2.26]:
 		_box(root, Vector3(1.9, 0.05, 0.08), Vector3(x, sy, z + 0.10), fr, false)
+
+
+## Tavan lambasi: isik kaynaginin altinda gorunen armatur (koridor ve odalarda panel, evde ve makam odasinda yuvarlak).
+func _lamp(root: Node3D, x: float, z: float, along: bool, round_: bool, col: Color) -> void:
+	var glow := _mat(Color(0.96, 0.95, 0.92).lerp(col, 0.35), 1.1).duplicate() as StandardMaterial3D
+	var g: MeshInstance3D
+	if round_:
+		g = MeshInstance3D.new()
+		var sm := SphereMesh.new()
+		sm.radius = 0.17
+		sm.height = 0.17
+		sm.is_hemisphere = false
+		g.mesh = sm
+		g.position = Vector3(x, H - 0.045, z)
+		g.material_override = glow
+		root.add_child(g)
+		var rim := MeshInstance3D.new()
+		var cm := CylinderMesh.new()
+		cm.top_radius = 0.19
+		cm.bottom_radius = 0.19
+		cm.height = 0.035
+		rim.mesh = cm
+		rim.position = Vector3(x, H - 0.0175, z)
+		rim.material_override = _mat(Color(0.55, 0.47, 0.34))
+		root.add_child(rim)
+	else:
+		var sz := Vector3(0.30, 0.045, 1.20) if along else Vector3(1.20, 0.045, 0.30)
+		_box(root, sz, Vector3(x, H - 0.0225, z), _mat(Color(0.80, 0.81, 0.80)), false)
+		g = _box(root, Vector3(sz.x - 0.05, 0.012, sz.z - 0.05), Vector3(x, H - 0.049, z), glow, false)
+	g.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	g.set_meta("lamba", true)
+
+
+## Supurgelik: kapali odalarda duvar dibi boyunca (carpismasiz, 1,5 cm cikinti).
+func _skirting(root: Node3D, hx: float, z0: float, z1: float, mat: Material, west: bool) -> void:
+	for sx in ([-1.0, 1.0] if west else [1.0]):
+		_box(root, Vector3(0.015, 0.10, z1 - z0), Vector3(sx * (hx - 0.0075), 0.05, (z0 + z1) * 0.5), mat, false)
+	for q in [[z0, 1.0], [z1, -1.0]]:
+		_box(root, Vector3(hx * 2.0, 0.10, 0.015), Vector3(0, 0.05, float(q[0]) + float(q[1]) * 0.0075), mat, false)
 
 
 func _clock(root: Node3D, pos: Vector3, h: int, mn: int) -> void:
@@ -431,7 +485,7 @@ func _decor(root: Node3D, loc: String, d: Dictionary) -> void:
 				_clock(root, Vector3(-1.55, 2.2, z0 + 0.03), 16, 40)
 				_door(root, "final", Vector3(-hx + 0.02, 0, 1.6), 0.95, 90.0, Color(0.7, 0.66, 0.56), -88.0)
 			if loc == "r212":
-				_prop(root, "potted_plant_02", Vector3(1.2, 0, z0 + 0.45), 0.0, 0.7, false)
+				_box(root, Vector3(1.9, 0.03, 0.26), Vector3(0, 0.95, z0 + 0.16), _mat(Color(0.80, 0.78, 0.73)), false)       # pencere onu: saksi burada (C2 7.1, 13.1)
 		"hhodasi":
 			_prop(root, "metal_office_desk", Vector3(-1.0, 0, z0 + 1.6))
 			_prop(root, "painted_wooden_chair_01", Vector3(-1.0, 0, z0 + 0.75), 0.0, 1.0, false)
@@ -494,6 +548,8 @@ func _decor(root: Node3D, loc: String, d: Dictionary) -> void:
 				_box(root, Vector3(q[0], q[1], q[2]), Vector3(-0.5 + q[3], 0.79 + q[4], z0 + 1.15 + q[5]), wood, false)
 			office["kutu_anahtar"] = _prop(root, "anahtarlik_nuray", Vector3(-0.5, 0.797, z0 + 1.15), 80.0, 1.0, false)
 			_prop(root, "potted_plant_02", Vector3(2.5, 0, z0 + 0.6), 0.0, 0.5, false)
+			_prop(root, "kaktus", Vector3(-1.82, 0.79, z0 + 0.72), 30.0, 1.0, false)                  # C4 16.4
+			set_nodes["foto16"] = _prop(root, "foto_genc_nuray", Vector3(-1.2, 1.55, z0 + 0.005), 0.0, 1.35, false)
 			_door(root, "nuray", Vector3(0.5, 0, z1 - 0.02), 1.0, 180.0, Color(0.5, 0.42, 0.36), -75.0)
 		"koridor":
 			for z in [-6.0, -2.0, 2.0, 6.0]:
@@ -1221,6 +1277,10 @@ func set_night(loc: String, v: bool, k: float = 0.30) -> void:
 			n.material_override = _mat(Color(0.020, 0.028, 0.055), 0.12) if v else n.get_meta("m0")
 		elif n.has_meta("gece"):
 			n.visible = v
+		elif n.has_meta("manzara"):
+			(n.material_override as StandardMaterial3D).albedo_color = VIEW_NIGHT if v else Color.WHITE
+		elif n.has_meta("lamba"):
+			(n.material_override as StandardMaterial3D).emission_energy_multiplier = 1.1 * (k * 0.5 if v else 1.0)
 	for l in rooms[loc].find_children("*", "OmniLight3D", true, false):
 		if not l.has_meta("e0"):
 			l.set_meta("e0", l.light_energy)

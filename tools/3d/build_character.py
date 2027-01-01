@@ -133,6 +133,9 @@ elif BUILD == "zeki":
 elif BUILD == "suit":
     g_suit = add("clothes/male_elegantsuit01/male_elegantsuit01.mhclo")
     garments = [g_suit]
+    if "acik" in SPEC:                      # jacket worn open: own trousers, the front of shirt or knitwear is seen
+        g_pants = add("clothes/toigo_wool_pants/toigo_wool_pants.mhclo")
+        garments.append(g_pants)
     if "coat" in SPEC or "blazer" in SPEC:
         g_outer = add("clothes/toigo_fisherman_sweater/toigo_fisherman_sweater.mhclo")
         garments.append(g_outer)
@@ -991,7 +994,7 @@ def knit_mats(col, name):
     return knit, pbr("hirka_lastik", rough=0.95, spec=0.15, double=True, img=to_image(name + "_lastik", ribc, TEX), nrm=to_image(name + "_lastik_n", normal_from_height(rib, 1.2), TEX, noncolor=True))
 
 
-def cardigan(o, inner, col, cut=0.62, longer=0.035, xt=0.078, xb=0.060, gap=0.010, pockets=False):
+def cardigan(o, inner, col, cut=0.62, longer=0.035, xt=0.078, xb=0.060, gap=0.010, pockets=False, even=False):
     """Open knitted cardigan from the sweater, same construction as Sila's."""
     zt, zb = float(coords(o)[:, 2].max()), float(coords(o)[:, 2].min())
     subdivide(o)
@@ -1002,6 +1005,10 @@ def cardigan(o, inner, col, cut=0.62, longer=0.035, xt=0.078, xb=0.060, gap=0.01
     set_coords(o, c)
     keep_outside(o, inner, gap)
     push_out(o, inner, gap * 0.8)
+    if even:                                    # calm front panels: the edge bands need a smooth surface
+        c = coords(o)
+        smooth(o, 14, 0.5, mask=(1 - np.clip(weights(o, *ARM) * 3, 0, 1)) * (c[:, 1] < body_axis(c, c[:, 2])))
+        push_out(o, inner, gap * 0.6, it=1)
     zb -= longer
     front_opening(o, xt, zt, xb, zb)
     if cut < 0.95:
@@ -1028,7 +1035,7 @@ def cardigan(o, inner, col, cut=0.62, longer=0.035, xt=0.078, xb=0.060, gap=0.01
     o.name = "Hirka"
 
 
-def collar(o, mat, h=0.034, fold=0.026, lo=-50, hi=230, name="Yaka"):
+def collar(o, mat, h=0.034, fold=0.026, lo=-50, hi=230, name="Yaka", ends=0.35):
     """Turned-down collar that follows the neckline of a garment (front left -> back -> front right)."""
     nk = B["neck_01"][0]
     bm = bmesh.new()
@@ -1054,9 +1061,9 @@ def collar(o, mat, h=0.034, fold=0.026, lo=-50, hi=230, name="Yaka"):
     for i, q_ in enumerate(L):
         a = math.radians(g[i])
         out = Vector((math.cos(a), math.sin(a), 0))
-        e = min(1.0, min(i, N - i) / 4.0 + 0.35)
+        e = min(1.0, min(i, N - i) / (4.0 if ends > 0.3 else 9.0) + ends)
         for (ro, rz) in prof:
-            vs.append(Vector(q_) + out * (ro * fold) + Vector((0, 0, rz * h * e)))
+            vs.append(Vector(q_) + out * (ro * fold * (1.0 if ends > 0.3 else e)) + Vector((0, 0, rz * h * e)))
             uv.append((i / N * 1.2, ro * 0.2 + rz * 0.1))
     m = len(prof)
     for i in range(N):
@@ -1163,6 +1170,230 @@ def turtleneck(mat):
     extra.append(o)
 
 
+def atlas_shirt(f, uvl, L_):
+    """Face of the suit atlas that is not suit cloth: shirt, tie, cuffs."""
+    u = sum((l[uvl].uv for l in f.loops), Vector((0, 0))) / len(f.loops)
+    px = L_[min(511, int(u.y * 512)), min(511, int(u.x * 512))]
+    return px > 0.36 or (0.325 < u.x < 0.425 and u.y > 0.805) or (0.325 < u.x < 0.47 and u.y > 0.905)
+
+
+def open_jacket(o, pants, D, L_):
+    """Jacket worn open: trousers of the source suit go, the closed front is parted along the middle."""
+    c = coords(o)
+    low = np.zeros(len(c), bool)
+    for p in split_loose(o):
+        low[p] = c[p, 2].min() < 0.4
+    delete_verts(o, low)
+    def shirt(bm):
+        uvl = bm.loops.layers.uv.active
+        return {v.index for f in bm.faces if atlas_shirt(f, uvl, L_) for v in f.verts}, min((v.co.z for f in bm.faces if atlas_shirt(f, uvl, L_) and abs(f.calc_center_median().x) < 0.04 and f.calc_center_median().y < 0 for v in f.verts), default=B["spine_02"][0].z)
+    _, apex = edit(o, shirt)
+    print("CEKET apex", round(apex, 3))
+    zk = 9.0 if "blazer" in SPEC else B["neck_01"][0].z - 0.088     # only collar and knot of the source shirt stay, the lapels must move freely
+    def old_shirt(bm):
+        uvl = bm.loops.layers.uv.active
+        bmesh.ops.delete(bm, geom=[f for f in bm.faces if atlas_shirt(f, uvl, L_) and f.calc_center_median().z < zk and abs(f.calc_center_median().x) < 0.15], context="FACES")
+    edit(o, old_shirt)
+    def part(bm):
+        for sx in (1, -1):
+            fs = [q for q in bm.faces if q.calc_center_median().y < 0 and abs(q.calc_center_median().x) < 0.12 and q.calc_center_median().z < apex + 0.10]
+            bmesh.ops.bisect_plane(bm, geom=fs + list({e for q in fs for e in q.edges}) + list({v for q in fs for v in q.verts}), plane_co=(sx * 0.010, 0, 0), plane_no=(1, 0, 0))
+        uvl = bm.loops.layers.uv.active
+        bad = [q for q in bm.faces if q.calc_center_median().y < 0 and abs(q.calc_center_median().x) < 0.0099 and q.calc_center_median().z < apex + 0.10 and not atlas_shirt(q, uvl, L_)]
+        bmesh.ops.delete(bm, geom=bad, context="FACES")
+    edit(o, part)
+    keep, _ = edit(o, shirt)
+    c = coords(o)
+    ax = np.abs(c[:, 0])
+    k = np.clip((0.165 - ax) / 0.145, 0, 1)
+    k = k * k * (3 - 2 * k) * np.clip((body_axis(c, c[:, 2]) - 0.01 - c[:, 1]) / 0.05, 0, 1) * (1 - np.clip(weights(o, *ARM) * 3, 0, 1))
+    nz = B["neck_01"][0].z
+    d = D * (1 - 0.80 * np.clip((c[:, 2] - apex) / (nz - apex), 0, 1))
+    if zk < 9:                                                  # V of the lapels closes at the collar
+        d = D * np.clip((zk + 0.012 - c[:, 2]) / (zk + 0.012 - apex + 0.05), 0, 1) ** 0.6
+    if keep:
+        k[np.array(sorted(keep))] = 0
+    c[:, 0] += np.sign(c[:, 0]) * d * k
+    c[:, 1] += 0.006 * k                                        # an open front falls back a little
+    set_coords(o, c)
+    push_out(o, [pants], 0.007)
+    return apex
+
+
+def front_shell(mat, zlo, half, off, name, top=0.01, behind=None):
+    """Front of a shirt or knitted top seen in an open jacket: follows the body."""
+    o = dup(body, name)
+    delete_verts(o, np.arange(len(o.data.vertices)) >= BODY_N)
+    set_coords(o, coords(o) + vert_normals(o) * off)
+    subdivide(o)
+    c = coords(o)
+    delete_verts(o, (c[:, 2] > B["neck_01"][0].z + top) | (weights(o, *ARM) > 0.25) | (c[:, 1] > body_axis(c, c[:, 2])) | (np.abs(c[:, 0]) > half) | (c[:, 2] < zlo) | ((np.abs(c[:, 0]) > 0.052 + 0.9 * np.maximum(0, B["neck_01"][0].z + top - c[:, 2])) if behind else False))
+    smooth(o, 5, 0.5)
+    if behind:                                  # never in front of the jacket
+        js = tree(behind)
+        for _ in range(3):
+            c = coords(o)
+            for i in range(len(c)):
+                h = js.ray_cast(Vector((c[i, 0], -0.6, c[i, 2])), Vector((0, 1, 0)), 1.0)[0]
+                if h and h.y < c[i, 1] + 0.05 and c[i, 1] < h.y + 0.008:
+                    c[i, 1] = h.y + 0.008
+            set_coords(o, c)
+            smooth(o, 1, 0.3)
+    cube_uvs(o, 3.0)
+    set_mat(o, mat)
+    return o
+
+
+def belt(o, z, col):
+    t = tree(o)
+    vs, uv, fs, M_ = [], [], [], 56
+    rows = [(-0.017, 0.001), (-0.017, 0.0045), (0.017, 0.0045), (0.017, 0.001)]
+    R = []
+    ay = float(body_axis(None, z))
+    for k in range(M_):
+        d = Vector((math.cos(TAU_ * k / M_), math.sin(TAU_ * k / M_), 0))
+        h = [t.ray_cast(Vector((0, ay, z + dz)) + d * 0.5, -d, 0.5)[0] for dz in (-0.015, 0.0, 0.012)]
+        R.append(max([(q_ - Vector((0, ay, q_.z))).length for q_ in h if q_ is not None] or [0.15]))
+    R = np.array(R)
+    for _ in range(3):
+        R = np.maximum(R, R * 0.5 + (np.roll(R, 1) + np.roll(R, -1)) * 0.25)
+    for k in range(M_):
+        d = Vector((math.cos(TAU_ * k / M_), math.sin(TAU_ * k / M_), 0))
+        for dz, off in rows:
+            vs.append(Vector((0, ay, z + dz)) + d * (R[k] + off))
+            uv.append((k / M_ * 6, dz * 10))
+    for k in range(M_):
+        for j in range(3):
+            n_ = (k + 1) % M_
+            fs.append((k * 4 + j, n_ * 4 + j, n_ * 4 + j + 1, k * 4 + j + 1))
+    b = new_mesh("Kemer", vs, fs, uv)
+    copy_weights(o, b)
+    set_mat(b, pbr("kemer", col, rough=0.45, double=True))
+    extra.append(b)
+    y = ay - float(R[int(M_ * 0.75)]) - 0.0055
+    bk = tube("Kemer_Toka", [(-0.019, y, z - 0.014), (0.019, y, z - 0.014), (0.019, y, z + 0.014), (-0.019, y, z + 0.014)], 0.0022, 6, True)
+    copy_weights(b, bk, 1)
+    set_mat(bk, pbr("kemer_toka", (0.50, 0.49, 0.46), rough=0.3, metal=1.0))
+    extra.append(bk)
+
+
+def long_tie(o, z1, z0, col):
+    """Blade of the tie from the existing knot down to the belt."""
+    t = tree(o, *[q_ for q_ in garments if q_ is not o and q_.name.startswith("Gomlek_On")])
+    vs, uv, fs, n = [], [], [], 22
+    for i in range(n + 1):
+        u = i / n
+        z = z1 + (z0 - z1) * u
+        w = 0.0200 + 0.0190 * min(1.0, u / 0.88)
+        if u > 0.90:
+            w *= max(0.03, (1 - u) / 0.10)
+        ys = [h.y for x in (-w * 0.6, 0.0, w * 0.6) for h in [t.ray_cast(Vector((x, -0.6, z)), Vector((0, 1, 0)), 1.0)[0]] if h is not None]
+        y = min(ys) if ys else vs[-1].y
+        for a, dy in ((-1, 0.0), (-0.9, -0.0035), (0, -0.0055), (0.9, -0.0035), (1, 0.0)):
+            vs.append(Vector((a * w, y + dy - 0.002, z)))
+            uv.append((0.5 + a * 0.5 * w / 0.039, u * 4))
+    Y_ = np.array([v.y for v in vs]).reshape(-1, 5)
+    for _ in range(4):
+        Y_[1:-1] = np.minimum(Y_[1:-1], Y_[1:-1] * 0.5 + (Y_[:-2] + Y_[2:]) * 0.25)
+    for v, y in zip(vs, Y_.ravel()):
+        v.y = y
+    for i in range(n):
+        for j in range(4):
+            k = i * 5 + j
+            fs.append((k, k + 5, k + 6, k + 1))
+    b = new_mesh("Kravat", vs, fs, uv)
+    copy_weights(o, b)
+    tx = np.array(col, np.float32) * (0.9 + 0.2 * value_noise(256, 60, rng, 2))[..., None]
+    set_mat(b, pbr("kravat", rough=0.55, spec=0.3, double=True, img=to_image("kravat", tx, TEX)))
+    extra.append(b)
+
+
+def polo_collar(mat, top, h=0.030, fold=0.019, gap=17):
+    """Turned-down knitted collar close to the neck, open at the front, with a buttoned placket on the shirt front."""
+    nk = B["neck_01"][0]
+    t_ = BVHTree.FromPolygons([v.co for v in body.data.vertices], [p.vertices for p in body.data.polygons if max(p.vertices) < BODY_N])
+    N, vs, uv, fs = 52, [], [], []
+    g = np.linspace(-90 + gap, 270 - gap, N + 1)
+    L, D_ = [], []
+    for a in np.radians(g):
+        d = Vector((math.cos(a), math.sin(a), 0))
+        z_ = nk.z - 0.006 - 0.046 * max(0.0, -math.sin(a)) ** 1.5 + 0.016 * max(0.0, math.sin(a))
+        o_ = Vector((0, nk.y + 0.008 - 0.2 * (z_ - nk.z), z_))
+        hit = t_.ray_cast(o_, d, 0.2)[0]
+        L.append((hit - o_).length if hit else 0.065)
+        D_.append((o_, d))
+    L = np.minimum(np.array(L), np.median(L) * 1.12)
+    for _ in range(6):
+        L[1:-1] = L[1:-1] * 0.5 + (L[:-2] + L[2:]) * 0.25
+    prof = [(0.000, -0.35), (0.002, 0.55), (0.006, 1.0), (0.012, 0.98), (0.60, 0.40), (1.0, -0.30), (0.96, -0.36), (0.50, 0.26), (0.10, 0.80)]
+    for i in range(N + 1):
+        o_, d = D_[i]
+        for ro, rz in prof:
+            vs.append(o_ + d * (L[i] + 0.007 + ro * fold) + Vector((0, 0, rz * h)))
+            uv.append((i / N * 1.2, ro * 0.2 + rz * 0.1))
+    m = len(prof)
+    for i in range(N):
+        if D_[i][1].y > -0.35 or D_[i + 1][1].y > -0.35:            # the rest is under the collar of the jacket
+            continue
+        for k in range(m):
+            j = (k + 1) % m
+            fs.append((i * m + k, i * m + j, (i + 1) * m + j, (i + 1) * m + k))
+    c = new_mesh("Polo_Yaka", vs, fs, uv)
+    copy_weights(body, c)
+    set_mat(c, mat)
+    extra.append(c)
+    bv = tree(*top)
+    top = top[0]
+    zs = np.linspace(nk.z - 0.165, nk.z - 0.052, 14)
+    ln = []
+    for z in zs:
+        q_ = bv.ray_cast(Vector((0, -0.6, z)), Vector((0, 1, 0)), 1.0)[0]
+        if q_ is not None:
+            ln.append((-0.014, q_.y, z))
+    pl = placket(top, np.array(ln), 1, 0.028, 0.0020, "Polo_Pat")
+    set_mat(pl, mat)
+    extra.append(pl)
+    for i in (4, 9):
+        b = disc("Polo_Dugme%d" % i, (0.0, ln[i][1] - 0.0024, ln[i][2]), (0, -1, 0.1), 0.0055, 0.002, 12)
+        copy_weights(pl, b, 1)
+        set_mat(b, pbr("polo_dugme", (0.03, 0.05, 0.04), rough=0.4))
+        extra.append(b)
+
+
+def skirt_weights(o, z_hip, drop=0.14, split=0.10):
+    """Coat below the hip follows the thighs only (no shin), so it lies on the lap when its owner sits."""
+    c = coords(o)
+    G = {n: o.vertex_groups.get(n) or o.vertex_groups.new(name=n) for n in ("pelvis", "thigh_l", "thigh_r")}
+    for i in np.nonzero(c[:, 2] < z_hip)[0]:
+        for g in list(o.data.vertices[i].groups):
+            o.vertex_groups[g.group].remove([int(i)])
+        l = float(np.clip(0.5 + c[i, 0] / split, 0, 1))
+        l = l * l * (3 - 2 * l)
+        p_ = float(np.clip((c[i, 2] - (z_hip - drop)) / drop, 0, 1))
+        for n, w in (("pelvis", p_), ("thigh_l", (1 - p_) * l), ("thigh_r", (1 - p_) * (1 - l))):
+            if w > 0.002:
+                G[n].add([int(i)], w, "REPLACE")
+
+
+def denim(size=1024):
+    """Washed denim on the seams of the jacket atlas: twill, lighter raised seams, ochre top stitching."""
+    d = os.path.join(MH, "clothes", "male_casualsuit05")
+    L = lum(resize(load_rgba(os.path.join(d, next(f for f in os.listdir(d) if "diffuse" in f.lower())))[..., :3], size))
+    cloth = blur((L > 0.10).astype(np.float32), 3)
+    seam = np.clip((0.93 - L / (blur(L, 9) / np.maximum(blur((L > 0.10).astype(np.float32), 9), 0.2) + 1e-3)) * 7, 0, 1) * (blur((L > 0.10).astype(np.float32), 5) > 0.97)
+    rim = blur(seam, 3)
+    yy, xx = np.mgrid[0:size, 0:size]
+    twill = 0.5 + 0.5 * np.sin((xx + yy) * TAU_ / 5.0)
+    wash = value_noise(size, 7, rng, 4)
+    slub = value_noise(size, 300, rng, 2)
+    col = np.array(SPEC["c3"], np.float32) * (0.72 + 0.30 * wash + 0.16 * twill + 0.20 * (slub - 0.5))[..., None]
+    col = col * (1 + 0.45 * np.clip(rim * 2 - seam, 0, 1) - 0.35 * seam)[..., None]
+    st = (np.clip(rim * 2.2, 0, 1) > 0.35) & (np.clip(rim * 2.2, 0, 1) < 0.62) & ((xx // 4 + yy // 4) % 2 == 0)
+    col[st] = np.array((0.42, 0.30, 0.16), np.float32)
+    n = normal_from_height(0.25 * twill + 0.3 * slub + 1.6 * rim, 1.0)
+    return to_image("kot_ceket", col, TEX, quality=90), to_image("kot_ceket_n", n, TEX, quality=85, noncolor=True)
+
+
 extra = []
 if BUILD == "sila":
     # --- blouse: keep the shirt part of the suit, drop the skirt and sleeves (hidden by the cardigan)
@@ -1263,9 +1494,9 @@ elif BUILD == "alp":
     c = coords(g_outer)
     slim = 0.004 + 0.012 * np.clip(weights(g_outer, *ARM, "clavicle_l", "clavicle_r") * 1.3, 0, 1)
     set_coords(g_outer, c - vert_normals(g_outer) * slim[:, None])
-    keep_outside(g_outer, [g_inner], 0.005)
+    keep_outside(g_outer, [g_inner], 0.005 if "kot" not in SPEC else 0.009)
     cut_sleeves(g_outer, 0.55, cuff=0.17, flare=0.007, ripple=0.004)
-    d, n = garment_tex("male_casualsuit05", SPEC.get("c3", (0.225, 0.215, 0.175)), "alp_gomlek", detail=0.45, ao=SPEC.get("ao", 0.7))
+    d, n = garment_tex("male_casualsuit05", SPEC.get("c3", (0.225, 0.215, 0.175)), "alp_gomlek", detail=0.45, ao=SPEC.get("ao", 0.7)) if "kot" not in SPEC else denim()
     set_mat(g_outer, pbr("gomlek_haki", rough=0.9, img=d, nrm=n, spec=0.2, double=True))
     solidify(g_outer, 0.003)
     g_outer.name = "Alp_Gomlek"
@@ -1318,7 +1549,7 @@ elif BUILD == "nuray":
     extra.append(fly)
     hz = hem + 0.105
     for sx in (1, -1):
-        e = pocket(g_outer, "Nuray_Cep%d" % sx, (sx * 0.105, 0, hz), (1, 0, 0), (0, 0, 1), 0.115, 0.135, (0, 1, 0), reach=0.45)
+        e = pocket(g_outer, "Nuray_Cep%d" % sx, (sx * (0.048 if HIRKA else 0.105), 0, hz), (1, 0, 0), (0, 0, 1), 0.070 if HIRKA else 0.115, 0.135, (0, 1, 0), reach=0.45)
         set_mat(e, M_sage)
         extra.append(e)
     e = pocket(g_outer, "Nuray_CepG", (0.082, 0, B["spine_03"][0].z + 0.085), (1, 0, 0), (0, 0, 1), 0.085, 0.095, (0, 1, 0))
@@ -1353,14 +1584,19 @@ elif BUILD == "nuray":
     CUT = 0.0
     if HIRKA:
         c = coords(g_outer)                     # the covered part of the tunic goes, only the front and the hem are seen
-        delete_verts(g_outer, (c[:, 2] > hem + 0.10) & (c[:, 2] < B["neck_01"][0].z - 0.055) & ((np.abs(c[:, 0]) > 0.125) | (c[:, 1] > body_axis(c, c[:, 2]) + 0.01)))
-        cardigan(g_hirka, [g_outer, g_pants], HIRKA, cut=0.66, xt=0.088, xb=0.100, longer=0.045)
-        js = tree(g_hirka)
+        delete_verts(g_outer, (c[:, 2] > hem + 0.10) & (c[:, 2] < B["neck_01"][0].z - 0.055) & ((np.abs(c[:, 0]) > 0.125) | (c[:, 1] > body_axis(c, c[:, 2]) + 0.01)) | (c[:, 2] > hem + 0.10) & (np.abs(c[:, 0]) > 0.112))
+        c = coords(g_outer)                     # the tunic falls back towards the edges, so the open front lies cleanly on it
+        e_ = np.clip((np.abs(c[:, 0]) - 0.055) / 0.05, 0, 1) * (c[:, 1] < body_axis(c, c[:, 2]))
+        c[:, 1] += 0.014 * e_ * e_ * (3 - 2 * e_) * np.clip((c[:, 2] - hem) / 0.10, 0, 1)
+        set_coords(g_outer, c)
+        cardigan(g_hirka, [g_outer, g_pants], HIRKA, cut=0.66, xt=0.088, xb=0.100, longer=0.045, gap=0.014, even=True)
+        collar(g_hirka, knit_mats(HIRKA, NAME + "_yaka")[1], h=0.010, fold=0.018, name="Hirka_Yaka", ends=0.0)
+        js = tree(g_hirka, *[o for o in extra if o.name.startswith("Hirka_Kenar")])
         c = coords(g_outer)
         for i in range(len(c)):                 # tunic stays behind the edges of the cardigan
             h = js.ray_cast(Vector((c[i, 0], -0.6, c[i, 2])), Vector((0, 1, 0)), 1.0)[0]
-            if h and h.y < c[i, 1] + 0.035 and c[i, 1] < h.y + 0.008:
-                c[i, 1] = h.y + 0.008
+            if h and h.y < c[i, 1] + 0.035 and c[i, 1] < h.y + 0.012:
+                c[i, 1] = h.y + 0.012
         set_coords(g_outer, c)
         badge(g_hirka, 0.108, B["spine_03"][0].z + 0.070, (0.33, 0.45, 0.60), "Aysel_Kart", gap=0.010)
         CUT = 0.66
@@ -1426,16 +1662,25 @@ elif BUILD == "suit":
     M_suit = pbr("takim", rough=0.88, spec=0.2, double=True, img=suit_tex(), nrm=to_image("takim_n", normal_from_height(value_noise(1024, 300, rng, 2) * 0.5 + value_noise(1024, 6, rng, 3) * 4.0, 0.6), TEX, noncolor=True), nrm_strength=0.5)
     g_suit.name = "Takim"
     set_mat(g_suit, M_suit)
+    L_ = lum(resize(load_rgba(os.path.join(MH, "clothes", "male_elegantsuit01", "male_elegantsuit01_diffuse.png"))[..., :3], 512))
+    if "acik" in SPEC:
+        straight_legs(g_pants, SPEC.get("paca", 0.088))
+        tw = np.array(SPEC.get("pantolon", SPEC["c1"]), np.float32) * (0.85 + 0.25 * value_noise(1024, 8, rng, 3) + 0.25 * (value_noise(1024, 256, rng, 2) - 0.5))[..., None]
+        set_mat(g_pants, pbr("pantolon", rough=0.90, spec=0.2, double=True, img=to_image(NAME + "_pantolon", tw, TEX), nrm=to_image("pantolon_n", normal_from_height(value_noise(1024, 256, rng, 2) * 0.6 + value_noise(1024, 6, rng, 3) * 6.0, 0.8), TEX, noncolor=True), nrm_strength=0.7))
+        g_pants.name = "Pantolon"
+        apex = open_jacket(g_suit, g_pants, SPEC["acik"], L_)
+        waist = float(coords(g_pants)[:, 2].max())
+        if "blazer" not in SPEC:
+            sh_ = np.array(SPEC["c3"], np.float32) * (0.95 + 0.08 * value_noise(512, 5, rng, 3))[..., None]
+            g_on = front_shell(pbr("gomlek_on", rough=0.8, spec=0.25, double=True, img=to_image("gomlek_on", sh_, TEX)), waist - 0.05, 0.125, 0.008, "Gomlek_On", top=-0.036, behind=g_suit)
+            garments.append(g_on)
+            belt(g_pants, waist - 0.020, (0.018, 0.016, 0.015))
+            if "kravat" in SPEC:
+                long_tie(g_suit, B["neck_01"][0].z - 0.074, waist - 0.004, SPEC["kravat"])
     if "blazer" in SPEC:
         def cut_shirt(bm):
-            uvl, bad = bm.loops.layers.uv.active, []
-            for f in bm.faces:                  # shirt, tie, cuffs: everything that is not suit cloth in the atlas
-                u = sum((l[uvl].uv for l in f.loops), Vector((0, 0))) / len(f.loops)
-                px = L_[min(511, int(u.y * 512)), min(511, int(u.x * 512))]
-                if px > 0.36 or (0.325 < u.x < 0.425 and u.y > 0.805) or (0.325 < u.x < 0.47 and u.y > 0.905):
-                    bad.append(f)
-            bmesh.ops.delete(bm, geom=bad, context="FACES")
-        L_ = lum(resize(load_rgba(os.path.join(MH, "clothes", "male_elegantsuit01", "male_elegantsuit01_diffuse.png"))[..., :3], 512))
+            uvl = bm.loops.layers.uv.active
+            bmesh.ops.delete(bm, geom=[f for f in bm.faces if atlas_shirt(f, uvl, L_)], context="FACES")
         edit(g_suit, cut_shirt)
         knit = np.array(SPEC["c3"], np.float32) * (0.80 + 0.22 * (np.sin(np.arange(512) * TAU_ / 9) * 0.5 + 0.5)[None, :, None] + 0.10 * value_noise(512, 128, rng, 2)[..., None])
         M_kn = pbr("bogazli", rough=0.95, spec=0.12, double=True, img=to_image("bogazli", knit, TEX))
@@ -1447,7 +1692,7 @@ elif BUILD == "suit":
         set_coords(g_outer, coords(g_outer) + vert_normals(g_outer) * 0.006)
         subdivide(g_outer)
         c = coords(g_outer)
-        delete_verts(g_outer, (c[:, 2] > B["neck_01"][0].z + 0.01) | (weights(g_outer, *ARM) > 0.25) | (c[:, 1] > body_axis(c, c[:, 2])) | (np.abs(c[:, 0]) > 0.10) | (c[:, 2] < B["spine_02"][0].z - 0.02))
+        delete_verts(g_outer, (c[:, 2] > B["neck_01"][0].z + 0.01) | (weights(g_outer, *ARM) > 0.25) | (c[:, 1] > body_axis(c, c[:, 2])) | (np.abs(c[:, 0]) > (0.10 if "acik" not in SPEC else 0.14)) | (c[:, 2] < (B["spine_02"][0].z - 0.02 if "acik" not in SPEC else waist - 0.05)))
         js = tree(g_suit)
         c = coords(g_outer)
         for i in range(len(c)):                             # stays behind the lapels
@@ -1468,8 +1713,9 @@ elif BUILD == "suit":
         loosen(g_outer, 0.016, 1.0, zt - 0.16)
         keep_outside(g_outer, [g_suit], 0.011)
         hem = B["calf_l"][0].z + 0.045
-        new_skirt(g_outer, g_suit, zb + 0.060, hem, rings=26, gap=0.018, flare=1.10)
+        new_skirt(g_outer, g_suit, zb + 0.060, hem, rings=26, gap=0.011, flare=1.03)
         reweight_low(g_outer, g_suit, B["thigh_l"][0].z + 0.02)
+        skirt_weights(g_outer, B["thigh_l"][0].z + 0.05)
         push_out(g_outer, [g_suit], 0.008)
         XT, XB = 0.060, 0.062
         front_opening(g_outer, XT, zt, XB, hem)
@@ -1502,7 +1748,14 @@ elif BUILD == "suit":
         e = pocket(g_outer, "Onluk_CepG", (0.108, 0, B["spine_03"][0].z + 0.050), (1, 0, 0), (0, 0, 1), 0.085, 0.100, (0, 1, 0), lift=0.0035)
         set_mat(e, M_cs)
         extra.append(e)
-        collar(g_outer, M_cs)
+        collar(g_outer, M_cs, h=0.022, fold=0.036)
+        px_, pz_ = 0.128, B["spine_03"][0].z + 0.095               # pen clipped in the breast pocket
+        ph_ = tree(g_outer, e).ray_cast(Vector((px_, -0.6, pz_)), Vector((0, 1, 0)), 1.0)[0]
+        if ph_:
+            kl = tube("Onluk_Kalem", [ph_ + Vector((0, -0.003, -0.030)), ph_ + Vector((0, -0.004, 0.030))], 0.0036, 8)
+            set_mat(kl, pbr("kalem", (0.03, 0.04, 0.09), rough=0.3))
+            rigid(kl, g_outer, ph_)
+            extra.append(kl)
         set_mat(g_outer, M_coat)
         cube_uvs(g_outer, 2.0)
         solidify(g_outer, 0.0026)
@@ -1523,7 +1776,7 @@ elif BUILD == "suit":
             copy_weights(g_suit, st)
             set_mat(st, M_ip)
             extra.append(st)
-        badge(g_suit, 0.0, zc, (0.10, 0.25, 0.27), "Ece_Kart", drop=0.020, gap=0.006)
+        badge(g_outer if "acik" in SPEC else g_suit, 0.0, zc, (0.10, 0.25, 0.27), "Ece_Kart", drop=0.020, gap=0.006)
     if SPEC.get("gozluk"):
         glasses()
     CUT = 1.0
@@ -1548,18 +1801,23 @@ else:
     c = coords(g_inner)
     zi = float(c[:, 2].min())
     k = np.clip((B["spine_02"][0].z - c[:, 2]) / (B["spine_02"][0].z - zi), 0, 1) * (1 - np.clip(weights(g_inner, *ARM) * 2, 0, 1))
-    c[:, 2] -= k * (zi - (B["thigh_l"][0].z - SPEC.get("etek", 0.055)))
+    c[:, 2] -= k * (zi - (B["thigh_l"][0].z - SPEC.get("etek", SPEC.get("boy", 0.055))))
     set_coords(g_inner, c + vert_normals(g_inner) * 0.004)
     keep_outside(g_inner, [g_pants], 0.005 if "etek" not in SPEC else 0.016)
     if "etek" in SPEC:                          # the long gown follows the thighs when the figure sits
         reweight_low(g_inner, g_pants, B["thigh_l"][0].z + 0.02)
-    V = v_neck(g_inner, 0.098, 0.170)
+    V = v_neck(g_inner, 0.098, 0.170) if "polo" not in SPEC else None
     tone = np.array(NAVY, np.float32) * (0.88 + 0.22 * value_noise(1024, 6, rng, 3) + 0.10 * (value_noise(1024, 256, rng, 2) - 0.5))[..., None]
     nn = to_image("baris_kumas_n", normal_from_height(value_noise(1024, 256, rng, 2) * 0.35 + value_noise(1024, 5, rng, 3) * 7.0, 0.7), TEX, quality=85, noncolor=True)
     M_navy = pbr("scrub", rough=0.88, img=to_image("baris_scrub", tone, TEX), nrm=nn, nrm_strength=0.6, spec=0.2, double=True)
-    v_edges(g_inner, V, 0.020, 0.0022, M_navy, "Baris_ScrubYaka")
+    if V:
+        v_edges(g_inner, V, 0.020, 0.0022, M_navy, "Baris_ScrubYaka")
     set_mat(g_inner, M_navy)
     cube_uvs(g_inner, 2.2)
+    if "polo" in SPEC:
+        g_on = front_shell(M_navy, B["spine_03"][0].z - 0.02, 0.120, 0.0065, "Polo_On", top=-0.046)
+        garments.append(g_on)
+        polo_collar(M_navy, [g_on, g_inner])
     # hoodie from the sweater
     zt, zb = float(coords(g_outer)[:, 2].max()), float(coords(g_outer)[:, 2].min())
     subdivide(g_outer)
@@ -1583,7 +1841,7 @@ else:
         ln = edge_line(g_outer, sx, XT, zt, XB, zb)
         bd = placket(g_outer, ln, sx, 0.013, 0.0030, "Baris_Kenar%d" % sx)
         set_mat(bd, M_fleece)
-        z_ = placket(g_outer, ln, -sx, 0.0040, 0.0018, "Baris_Fermuar%d" % sx)
+        z_ = placket(g_outer, ln, -sx, SPEC.get("fermuar", 0.0040), 0.0018, "Baris_Fermuar%d" % sx)
         set_mat(z_, M_zip)
         extra += [bd, z_]
         e = pocket(g_outer, "Baris_Cep%d" % sx, (sx * 0.125, 0, zb + 0.125), (1, 0, 0), (0, 0, 1), 0.095, 0.140, (0, 1, 0))
@@ -1644,7 +1902,7 @@ else:
     if NPC.get("yaka"):
         collar(g_outer, M_fleece, h=0.040, fold=0.022)
     solidify(g_outer, 0.0040)
-    badge(g_outer, 0.092, B["spine_03"][0].z + 0.070, (0.20, 0.34, 0.52), "Baris_Kart", gap=0.010)
+    badge(g_outer, 0.092, B["spine_03"][0].z + 0.070, (0.20, 0.34, 0.52), "Baris_Kart", gap=0.010 if "polo" not in SPEC else 0.020)
     # disposable gloves tucked into the left trouser pocket
     M_gl = pbr("eldiven", (0.80, 0.80, 0.76), rough=0.55, double=True)
     gp = Vector((B["thigh_l"][0].x + 0.075, B["thigh_l"][0].y - 0.062, B["thigh_l"][0].z - 0.015))
@@ -1727,6 +1985,8 @@ if HIRKA or BUILD == "suit":                # arms under long sleeves
     for s in "lr":
         u, _ = arm_t(bc, s)
         kill |= (weights(body, "upperarm_" + s, "lowerarm_" + s) > 0.5) & (u < CUT - 0.20)
+if HIRKA and BUILD == "nuray":              # shoulders and sides of the chest under the cardigan
+    kill |= (np.abs(bc[:, 0]) > 0.092) & (bc[:, 2] < B["neck_01"][0].z - 0.02) & (bc[:, 2] > B["spine_01"][0].z) & (weights(body, "lowerarm_l", "lowerarm_r", "hand_l", "hand_r") < 0.05)
 kill |= hidden & ~fore
 scalp_keep = scalp_w.copy()
 hairbase = dup(body, "hairbase")            # untouched copy used for growing hair
@@ -1837,7 +2097,7 @@ def grow_hair():
             sweep = np.array([0.45 * mess * up + 0.25 * np.sign(p[0]) * (1 - up), -0.75 * front * up + 0.50 * (1 - front), 0.20 * up - 0.9 * (1 - up)])
             v = n * (0.08 + 0.14 * up) + sweep * 0.95 + rng.normal(0, 0.12, 3)
             zend, off = -9, 0.003 + 0.016 * layer * (0.35 + 0.65 * up) * SPEC.get("sac_boy", 1.0)
-            grav, amp, wl = 0.20, rng.uniform(0.0020, 0.0045), rng.uniform(0.034, 0.052)
+            grav, amp, wl = 0.20, rng.uniform(0.0020, 0.0045) * min(1.0, SPEC.get("sac_boy", 1.0) * 1.3), rng.uniform(0.034, 0.052)
             width = rng.uniform(0.010, 0.017)
         else:
             ln = (0.030 + 0.034 * up + 0.012 * front) * rng.uniform(0.8, 1.15)
@@ -1933,6 +2193,8 @@ def grow_hair():
                 F.append((b - 2, b - 1, b + 1, b))
     if "kuyruk" in SPEC:
         add_tail(V, F, U, NR, bvh)
+        if "bukle" in SPEC:
+            add_locks(V, F, U, NR, bvh)
     elif HAIR == "nuray":
         add_bun(V, F, U, NR)
     if "biyik" in SPEC or "sakal_boy" in SPEC:
@@ -2047,6 +2309,44 @@ def add_tail(V, F, U, NR, bvh):
     extra.append(tie)
 
 
+def add_locks(V, F, U, NR, bvh):
+    """Loose curls that escape the ponytail at the temples and the hairline."""
+    fy = float(eye_c[:, 1].min())
+    for sg, dy, dz, ln, nc in [(s_, *q_) for s_ in (1, -1) for q_ in ((0.050, 0.050, 0.120, 26), (0.060, 0.040, 0.145, 30), (0.072, 0.030, 0.130, 26), (0.034, 0.066, 0.070, 14))]:
+        h = bvh.ray_cast(Vector((sg * 0.2, fy + dy, EYE_Z + dz)), Vector((-sg, 0, 0)), 0.3)[0]
+        if h is None:
+            continue
+        ph0 = rng.uniform(0, TAU_)
+        for i in range(nc):
+            m, seg = int(ln * rng.uniform(0.75, 1.05) / 0.006), 0.006
+            jit, ph = rng.normal(0, 0.0032, 3), ph0 + rng.normal(0, 0.45)
+            pts = []
+            for k in range(m + 1):
+                q = k / m
+                a = TAU_ * k * seg / 0.040 + ph
+                r_ = 0.0095 * min(1.0, q * 4) * (1 - 0.3 * q)
+                p = np.array(h) + jit + np.array([sg * (0.004 + 0.010 * math.sin(math.pi * min(1, q * 1.2))) + r_ * math.cos(a), -0.008 * q + r_ * math.sin(a), 0.004 - k * seg * 0.92])
+                loc, nn, _, _ = bvh.find_nearest(Vector(p))
+                if loc is not None and (Vector(p) - loc).dot(nn) < 0.003:
+                    p = np.array(loc + nn * 0.003)
+                pts.append(p)
+            pts = np.array(pts)
+            tan = np.gradient(pts, axis=0)
+            tan /= np.maximum(np.linalg.norm(tan, axis=1, keepdims=True), 1e-6)
+            out, s, w, base = np.array([sg * 0.8, -0.6, 0.1]), rng.integers(0, 6), rng.uniform(0.0028, 0.0045), len(V)
+            for k in range(m + 1):
+                o_ = out - tan[k] * (out @ tan[k])
+                o_ /= max(np.linalg.norm(o_), 1e-6)
+                sd = np.cross(tan[k], o_)
+                for g_ in (-1, 1):
+                    V.append(pts[k] + sd * g_ * w)
+                    U.append(((s + (0.02 if g_ < 0 else 0.98)) / 8, 0.995 - 0.97 * k / m))
+                    NR.append(o_ + np.array([0, 0, 0.2]))
+                if k:
+                    b = base + 2 * k
+                    F.append((b - 2, b - 1, b + 1, b))
+
+
 def face_hair(V, F, U, NR, P, N, tris):
     """Short cards for a real beard ("sakal_boy": length) or a moustache ("biyik": length)."""
     lw = weights(hairbase, "lips")[:BODY_N]
@@ -2058,7 +2358,7 @@ def face_hair(V, F, U, NR, P, N, tris):
     jobs = []
     if "biyik" in SPEC:
         arch = top + 0.0005 - 0.010 * np.clip(np.abs(cen[:, 0]) / (half + 0.006), 0, 1.3) ** 2
-        jobs.append((fr & (np.abs(cen[:, 0]) < half + 0.002) & (cen[:, 2] > arch + 0.002) & (cen[:, 2] < arch + 0.0125), 560, SPEC["biyik"]))
+        jobs.append((fr & (np.abs(cen[:, 0]) < half + 0.002) & (cen[:, 2] > arch + 0.002) & (cen[:, 2] < arch + 0.0105), 460, SPEC["biyik"]))
     if "sakal_boy" in SPEC:
         full = np.zeros(len(P), np.float32)
         full[:len(beard)] = beard
@@ -2724,7 +3024,7 @@ if PREV:
     shot(PREV + "/%s_face.png" % NAME, (0, 0, ez - 0.03), (0.22, -0.95, ez), 75, (620, 860))
     show("walk", 4)
     shot(PREV + "/%s_walk.png" % NAME, (0, 0, HEIGHT * 0.5), (3.2, -2.7, HEIGHT * 0.55), 62, (480, 860))
-    if not PLAYER:
+    if not PLAYER or NAME != ROLE:
         shot(PREV + "/%s_chest.png" % NAME, (0, 0, B["spine_03"][0].z + 0.08), (0.1, -1.0, B["spine_03"][0].z + 0.15), 60, (620, 620))
         shot(PREV + "/%s_walk2.png" % NAME, (0, 0, HEIGHT * 0.5), (-3.2, -2.7, HEIGHT * 0.55), 62, (480, 860))
         show("talk", 40)

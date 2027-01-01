@@ -16,8 +16,11 @@ extends Node
 ##   otur_ben x z yon goz | kalk_ben x z | bilek kisi r|l isaret sn | drink kisi [kamera] [bakis] | silence monitor sn1 sn2 [kamera] [bakis] | ofis esya 0/1 | detach kisi | egil kisi derece sn | dark oda
 ##   reach2 kisi r|l nokta sn: eli birakmadan yeni noktaya
 ##   nokta: [x,y,z] | "el:kisi" | "omuz:kisi:r" | "dudak:kisi" | "cep:kisi" | "kol:kisi" | "prop:ad"
+##   yanbak [cerceve] [kasa] yazi: kasaya dik bakmadan sayar
+##   melodi ad: kilit seslerini calar | salin sn: goruntu salinir
 ##   kay esya [dx,dy,dz] sn [[rx,ry,rz]] [olay]: esyayi kendi ekseninde kaydirir / dondurur; esya "ad", "ad/parca" ya da "prop:ad" (dyn.gd SET)
 ##   dus ad model nokta [x,y,z] [rx,ry,rz] sn: nesne o noktadan yere duser | gormedi kisi ad: kisi oyuncuya bakmiyor
+##   reach kisi rl [sag nokta, sol nokta] sn: iki el | nokta "on:kisi:x:y:z" govdeye gore
 ##   ek noktalar: "esya:ad/parca" | "goz" (oyuncunun gozu) | "pov" (elindeki) | "kolum" | "kisi:ad"
 ##   attach kisi model|"@kisi" y z olcek | link soru [kart] dogru yanit yanlis
 
@@ -369,8 +372,8 @@ func _beat(b: Array) -> void:
 				props[String(b[1])] = pn
 		"reach":
 			var rs := String(b[2])
-			var rc := _pt(b[3])
-			_hands(b[1], rc if rs == "r" else Callable(), rc if rs == "l" else Callable(), float(b[5]) if b.size() > 5 else 0.0)
+			var rc := _pt(b[3][0] if rs == "rl" else b[3])
+			_hands(b[1], Callable() if rs == "l" else rc, _pt(b[3][1]) if rs == "rl" else rc if rs == "l" else Callable(), float(b[5]) if b.size() > 5 else 0.0)
 			var rn: Node3D = dyn.actors[b[1]]["node"]
 			rn.reach_w = 0.0
 			await _done(_tween(rn, "reach_w", 1.0, float(b[4])))
@@ -380,6 +383,11 @@ func _beat(b: Array) -> void:
 			var nw := _pt(b[3])
 			var q2 := {"t": 0.0}
 			r2.reach[b[2]] = func() -> Vector3: return (old.call() as Vector3).lerp(nw.call(), smoothstep(0.0, 1.0, q2["t"]))
+			if b.size() > 5:                       # elindeki nesne yeni yerine kayar (ceketin icine)
+				var ho: Vector3 = r2.held_off
+				var tw2: Tween = m.create_tween()
+				tweens.append(tw2)
+				tw2.tween_method(func(v: float): r2.held_off = ho.lerp(Vector3(b[5][0], b[5][1], b[5][2]), v), 0.0, 1.0, float(b[4]))
 			await _done(_tween(q2, "t", 1.0, float(b[4])))
 			r2.reach[b[2]] = nw
 		"unreach":
@@ -402,6 +410,17 @@ func _beat(b: Array) -> void:
 				tn.held = hn
 				tn.held_off = Vector3(b[3][0], b[3][1], b[3][2])
 				tn.held_rot = Vector3(b[4][0], b[4][1], b[4][2])
+		"gizle":                               # SET esyasi elde / cepte: yerinde gorunmez
+			_piece(String(b[1])).visible = not bool(b[2])
+		"dolgu":                               # yumusak dolgu isigi: karanlikta kalan yuz okunur
+			var dg := OmniLight3D.new()
+			dg.omni_range = float(b[3])
+			dg.light_energy = float(b[2])
+			dg.light_color = Color(1.0, 0.95, 0.88)
+			dg.light_specular = 0.0
+			dyn.add_child(dg)
+			dg.global_position = w(b[1][0], b[1][2], b[1][1])
+			carried.append(dg)
 		"pov":
 			_pov(String(b[1]), b[2] if b.size() > 2 else [], b[3] if b.size() > 3 else [], float(b[4]) if b.size() > 4 else 1.0)
 		"olay":
@@ -492,6 +511,65 @@ func _beat(b: Array) -> void:
 			await _chase()
 		"fall":
 			await m._fall()
+		"melodi":                              # kilidin tuslari: bolumun "seqs" tablosundaki cozum sirasiyla calinir
+			var mq: Dictionary = m.STAGES[m.stage]["seqs"][b[1]]
+			var played: Array = []
+			for k in mq["sol"]:
+				m.sfx.stream = m._tone(float(mq["tones"][int(k)]), 0.34)
+				m.sfx.play()
+				played.append(int(k))
+				await _beat(["wait", 0.55])
+				if m.run_id != my:
+					return
+			_event("melodi duyuldu", played == (mq["sol"] as Array).map(func(v): return int(v)))
+		"yanbak":                              # C4 17.2: kasaya dik bakmadan, cerceveye bakiyormus gibi sayar; Haluk izler
+			var fr := w(b[1][0], b[1][2], b[1][1])
+			var ks := w(b[2][0], b[2][2], b[2][1])
+			var cnt := 0.0
+			var warn := 0.0
+			var tried := 0.0                      # bot once dik bakar: sayilmamali
+			while cnt < 6.0 and m.run_id == my:
+				await _tick()
+				var eye: Vector3 = m.player.cam.global_position
+				if bot:
+					var ba: Vector3 = (ks if tried < 1.2 else fr) - eye
+					m.player.yaw = atan2(-ba.x, -ba.z)
+					m.player.pitch = atan2(ba.y, Vector2(ba.x, ba.z).length())
+					m.player.apply_look()
+				tried += get_process_delta_time()
+				var fw: Vector3 = -m.player.cam.global_basis.z
+				var far: bool = Vector2(eye.x - fr.x, eye.z - fr.z).length() > 4.0
+				if rad_to_deg(fw.angle_to(ks - eye)) < 14.0:
+					cnt = 0.0
+					warn += get_process_delta_time()
+				elif rad_to_deg(fw.angle_to(fr - eye)) < 16.0 and not far:
+					cnt += get_process_delta_time() / 0.7
+					warn = 0.0
+				obj = "Haluk bakıyor: bakmayı bırak" if warn > 0.0 else "%s  (%d / 6)" % [String(b[3]), int(cnt)]
+				m._update_hud()
+				if bot and tried >= 1.15 and tried < 1.2 and cnt > 0.0:
+					_event("dik bakinca sayildi", false)
+			obj = ""
+			m._update_hud()
+			if m.run_id == my:
+				_event("kasa sayildi", cnt >= 6.0)
+				await _pic("olay")
+		"salin":                               # belirti: goruntu agir agir yana yatar (C3 13.4)
+			var sq := {"t": 0.0}
+			var st := _tween(sq, "t", 1.0, float(b[1]))
+			var top := 0.0
+			while st.is_valid() and st.is_running() and m.run_id == my:
+				await _tick()
+				var sv: float = sin(float(sq["t"]) * float(b[1]) * 1.5) * sin(PI * float(sq["t"]))
+				m.player.cam.rotation.z = sv * 0.085
+				m.player.cam.h_offset = sv * 0.05
+				top = maxf(top, absf(m.player.cam.rotation.z))
+				if shots and not sq.has("pic") and sq["t"] > 0.4:
+					sq["pic"] = 1
+					await _pic("salinim")
+			m.player.cam.rotation.z = 0.0
+			m.player.cam.h_offset = 0.0
+			_event("goruntu salindi", top > 0.03)
 		_:
 			push_error("bilinmeyen vurus: %s" % [b])
 
@@ -564,6 +642,9 @@ func _pt(t: Variant) -> Callable:
 			return func() -> Vector3: return m.player.cam.global_transform * Vector3(-0.27, -0.30, -0.34)
 		"kisi":
 			return func() -> Vector3: return pos_of(q[1]) + Vector3(0, 1.3, 0)
+		"on":                                  # kisinin govdesine gore nokta: on:kisi:x:y:z (-z onu)
+			var gv := Vector3(float(q[2]), float(q[3]), float(q[4]))
+			return func() -> Vector3: return (dyn.actors[q[1]]["node"] as Node3D).global_transform * gv
 	if q[0] == "kept":
 		return func() -> Vector3: return kept[-1].global_position
 	var man: Node3D = dyn.actors[q[1]]["node"]

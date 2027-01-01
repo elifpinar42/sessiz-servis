@@ -192,8 +192,8 @@ def ch2():
         ["doc", "Pervaz", "Kurşun kalemle, kâğıtsız, doğrudan duvara kazınmış küçük bir köprü.\n\nDefne'nin imzası."]], need=["m:bos"])
     c.talk("celiski", "AYSEL", "istasyon", 0.9, -1.5, 0, S("C1", "2.2", 0, 2) + [["place", "nuray", "istasyon", 3.2, -3.3, 120], ["walkw", "nuray", [[2.2, -1.7]], 1.0], ["face", "nuray", "aysel"]] + S("C1", "2.2", 2)
         + [["choice", "Nuray gülümsüyor. Ne yaparsın?", ["Israr et", "Sessiz kal", "Konuyu değiştir"], ["Nuray'ın bakışı üzerinde bir an fazla kalıyor.", "", ""]]], need=["m:oda216"])
-    c.talk("orhan2", "ORHAN", "gunsalon", 2.3, -4.5, 0, S("C1", "2.3") + [["act", 1.6, 0.95, -3.4, "Kendi bilekliğinin bandını kaldır"], ["doc", "Bileklik", "Bandın altında küçük bir yapışkan: ○ halka.\n\nNehir'inkinde de ○."]], need=["m:celiski"])
-    c.doc("ucgen", "ÇÖP SEPETİNİN DİBİ", "r216", [1.3, 0.35, -4.3], 0, "Yapışkan", "Sepetin dibinde eski bir yapışkan parçası: △\n\nHalka, çizgi, üçgen: gruplama. Defne en son △ olmalı.", cond=["s:oda216"], need=["m:orhan2"], needm="Sepet boş görünüyor.")
+    c.talk("orhan2", "ORHAN", "gunsalon", 2.3, -4.5, 0, S("C1", "2.3") + [["act", 1.6, 0.95, -3.4, "Kendi bilekliğinin bandını kaldır"], ["pov", "bileklik_halka", [0.0, -0.022, -0.135], [66, 0, 0], 1.0], ["wait", 1.8, 1], ["olay", "bant halka", "pov", "goz", 0.3], ["pov", ""], ["doc", "Bileklik", "Bandın altında küçük bir yapışkan: ○ halka.\n\nNehir'inkinde de ○."]], need=["m:celiski"])
+    c.start("ucgen", "ÇÖP SEPETİNİN DİBİ", "r216", [1.3, 0.35, -4.3], 0, [["cam", [1.3, 0.92, -4.22], [1.31, 0.03, -4.44], 1.8, 1], ["olay", "sepet dibi", "esya:sepet/Etiket", [1.32, 0.02, -4.42], 0.08], ["camoff"], ["doc", "Yapışkan", "Sepetin dibinde eski bir yapışkan parçası: △\n\nHalka, çizgi, üçgen: gruplama. Defne en son △ olmalı."]], cond=["s:oda216"], need=["m:orhan2"], needm="Sepet boş görünüyor.")
     c.start("arsiv2", "ARŞİV KAPISI", "zemin", [1.2, 1.4, -11.6], 0, [["near", 0.95, -11.4, 0.7, "Kapının kenarında dur ve dinle"], ["hold", 1]] + S("C1", "2.4") + [["hold", 0], ["toast", "Kapının yanında bir gölge: biri çıkıyor!"],
         ["hide", [-1.5, -11.75, -0.55, -10.7], "zeki", "Rafların arasına çekil"], ["snd", "step"], ["wait", 6.0], ["place", "zeki", "zemin", 1.15, -12.6, 90], ["walkw", "zeki", [[0.2, -13.0], [0.2, -18.0], [0.2, -24.0]], 1.5], ["vis", "zeki", 0], ["unhide"],
         ["prop", "kart", "indeks_kartlari", 0.3, 0.02, -13.6, 30, 0.35], ["act", 0.3, 0.12, -13.6, "Yere düşen karta bak"], ["doc", "Arşiv kartı", "Zeki'nin düşürdüğü arşiv kartı. Alamazsın; yalnızca üzerindeki yazıyı görürsün:\n\nZK-3"], ["unprop", "kart"],
@@ -242,14 +242,17 @@ def ch3():
         + S("C1", "3.3") + [["amb", "oda"]], need=["m:karo", "f_fark"], needm="Alp farkı bulmadan nereye bakacağını bilmiyorsun.")
     retry = [["vis", "nuray", 0], ["vis", "aysel", 0], ["goto", "kat2", 0.4, -6.4, 0]]
     c.auto("servis", "kat2", 0, [["night", 1], ["near", 1.05, -7.6, 0.6, "214'ün kapı aralığına geç"], ["snd", "car"], ["hide", [0.5, -9.0, 1.6, -6.4], "nuray", "Kapı aralığında kal; sessiz ol"], ["wait", 2.5],
-        ["place", "aysel", "kat2", -0.7, 3.0, 0], ["attach", "aysel", "wheelchair_01", 0.0, -0.75, 1.0, 180], ["attach", "aysel", "@hasta_k", 0.02, -0.80, 1.0], ["place", "nuray", "kat2", 0.1, 3.2, 0], ["snd", "car"],
+        ["place", "aysel", "kat2", -0.7, 3.0, 0], ["attach", "aysel", "araba_servis", 0.0, -0.80, 1.0, 180], ["attach", "aysel", "battaniye", 0.0, -0.80, 1.0, 180], ["attach", "aysel", "@hasta_k", -0.40, -0.62, 1.0], ["place", "nuray", "kat2", 0.1, 3.2, 0], ["snd", "car"],
         ["walk", "aysel", [[-0.7, -13.0]], 1.05], ["walk", "nuray", [[0.0, -13.0]], 1.05], ["wait", 5.0]] + S("C1", "3.4", 0, 3) + [["snd", "car"], ["walkw", "nuray", [[0.0, -13.2]], 1.3], ["vis", "aysel", 0], ["vis", "nuray", 0], ["unhide"]]
         + S("C1", "3.4", 3) + [["toast", "Araba asansöre değil, zemin kat merdivenine gitti."], ["doc", "Defter", "Sessiz Servis."], ["night", 0]], ph="day", cond=["m:duvar"], retry=retry)
     c.talk("cay3", "AYSEL", "kose", -0.4, -3.4, 0, [["night", 1]] + S("C1", "3.5", 0, 3) + S("C1", "3.5", 3) + [["night", 0]], need=["m:servis"])
-    c.auto("ece3", "zemin", 0, [["night", 1], ["place", "ece", "zemin", 1.1, -12.6, 90], ["walkw", "ece", [[0.3, -12.4], [0.2, -9.5]], 1.2], ["near", 0.0, -7.4, 1.6, "Arşivden çıkan kişiye yaklaş"], ["face", "ece", "player"], ["toast", "Ece'nin elinde bir klasör var; ceketine gizlemeye çalışıyor."]]
+    c.auto("ece3", "zemin", 0, [["night", 1], ["place", "ece", "zemin", 1.1, -12.6, 90], ["tut", "ece", "klasor_duz", [-0.07, -0.05, -0.028], [90, 0, 0], 1.0], ["reach", "ece", "r", "on:ece:0.10:1.10:-0.33", 0.1], ["walkw", "ece", [[0.3, -12.4], [0.2, -9.5]], 1.2],
+        ["near", 0.0, -7.4, 1.6, "Arşivden çıkan kişiye yaklaş"], ["look", 0.2, 1.2, -9.5, 0.5], ["olay", "klasor Ece'de", "el:ece", "on:ece:0.10:1.10:-0.33", 0.06], ["cam", [0.0, 1.45, -8.45], [0.2, 1.18, -9.5], 0.5, 1], ["reach2", "ece", "r", "on:ece:-0.02:1.16:-0.19", 1.1, [-0.03, -0.06, 0.085]],
+        ["olay", "klasor cekette", "el:ece", "on:ece:-0.02:1.16:-0.19", 0.06], ["camoff"], ["face", "ece", "player"], ["wait", 0.6]]
         + S("C1", "3.6") + [["walkw", "ece", [[-0.9, -8.0], [-0.9, -2.0], [0.0, -0.6]], 1.4], ["vis", "ece", 0], ["night", 0]], ph="day", cond=["m:cay3"])
-    c.auto("cemal3", "bahce", 0, [["toast", "Cemal Bey bir yetkiliyle konuşuyor; elinde \"SK\" harfli bütçe sayfaları."], ["near", 1.0, -2.6, 0.9, "Ayaküstü kulak ver"], ["say", "Cemal", quote("C1", "…SK kalemini yine kısmayalım, Başhekim memnun kalır.")], ["wait", 1.0]], ph="day", cond=["m:ece3"])
-    c.start("cizgi", "BİLEKLİĞİN", "r214", [-1.9, 0.9, -3.0], 0, [["act", -1.2, 1.0, -3.6, "Bandı kaldır"], ["doc", "Bileklik", "Bandın altındaki yapışkan artık halka değil: — çizgi.\n\nNehir'inki hâlâ ○."]] + S("C1", "3.8"), need=["m:cemal3"], cond=["m:cemal3"])
+    c.auto("cemal3", "bahce", 0, [["tut", "cemal", "butce_sk", [-0.10, 0.02, 0.02], [38, 0, 0], 1.0], ["reach", "cemal", "rl", ["on:cemal:0.12:1.06:-0.36", "on:cemal:-0.12:1.06:-0.36"], 0.1], ["near", 1.0, -2.6, 0.9, "Ayaküstü kulak ver"], ["look", 2.1, 1.15, -4.1, 0.5],
+        ["olay", "sayfalar Cemal'de", "el:cemal", "on:cemal:0.12:1.06:-0.36", 0.06], ["cam", [2.18, 1.62, -3.92], [2.03, 1.03, -4.21], 2.4, 1], ["camoff"], ["say", "Cemal", quote("C1", "…SK kalemini yine kısmayalım, Başhekim memnun kalır.")], ["wait", 1.0]], ph="day", cond=["m:ece3"])
+    c.start("cizgi", "BİLEKLİĞİN", "r214", [-1.9, 0.9, -3.0], 0, [["act", -1.2, 1.0, -3.6, "Bandı kaldır"], ["pov", "bileklik_cizgi", [0.0, -0.022, -0.135], [66, 0, 0], 1.0], ["wait", 1.8, 1], ["olay", "bant cizgi", "pov", "goz", 0.3], ["pov", ""], ["doc", "Bileklik", "Bandın altındaki yapışkan artık halka değil: — çizgi.\n\nNehir'inki hâlâ ○."]] + S("C1", "3.8"), need=["m:cemal3"], cond=["m:cemal3"])
     c.doc("olcu", "RESMÎ PLAN — ZEMİN KAT", "ofis", [0.6, 0.95, -3.3], 1, "Zemin kat koridoru", "Ölçek çizgisine göre yemekhane kapısı ile bahçe kapısı arası:\n\n24 m", flag="f_plan")
     c.code("fark", "FARKI HESAPLA", "ofis", [2.7, 1.0, -1.2], 1, "fark", 3, "9,6", "f_fark", "Sıla'nın saydığı karo × 60 cm, eksi plandaki 24 m. Fark kaç metre? (ör. 4,5)", "9,6 m. Yaklaşık on metre; arşiv ile depo arasındaki duvarda kalıyor. Sıla'ya söyle.", "Bu fark tutmuyor. Sıla'ya karo sayısını yeniden sor.",
            need=["m:olcu", "f_karo"], needm="Önce planı ölç; sonra Sıla'nın karo sayısı gerekli.")
@@ -294,8 +297,8 @@ def ch4():
     beats = [["clock", "17.00"], ["amb", ""], ["near", -1.0, -1.9, 0.9, "Masaya geç"]]
     for tm, y, tx in [("17.00", None, None), ("17.30", [-2.4, 1.0, 0.4], "Çaydanlığı kaynat"), ("17.55", [-1.5, 0.9, -3.6], "Haritayı çevir"), ("18.10", [-0.8, 0.9, -3.5], "Telefona bak")]:
         beats += [["clock", tm], ["wait", 14.0, 1]] + ([["act", *y, tx]] if tx else [])
-    c.auto("bekle", "daire", 1, beats + [["wait", 8.0, 1], ["clock", "18.15"], ["ring", 1], ["act", -0.8, 0.9, -3.5, "Telefonu aç — bilinmeyen numara"], ["ring", 0]] + S("C1", "4.6")
-        + [["snd", "step"], ["slow", 0.5], ["act", -0.8, 0.9, -3.5, "Telefonu masaya koy"], ["wait", 4.0, 1], ["slow", 1.0], ["clock", ""]], ph="after")
+    c.auto("bekle", "daire", 1, beats + [["wait", 8.0, 1], ["clock", "18.15"], ["ring", 1], ["act", -0.8, 0.9, -3.5, "Telefonu aç — bilinmeyen numara"], ["gizle", "telefon", 1], ["ring", 0]] + S("C1", "4.6")
+        + [["snd", "step"], ["slow", 0.5], ["act", -0.8, 0.9, -3.5, "Telefonu masaya koy"], ["gizle", "telefon", 0], ["wait", 4.0, 1], ["slow", 1.0], ["clock", ""]], ph="after")
     c.auto("kayita", "hhodasi", 1, pen, ph="after", cond=["s:bekle"])
     c.d["lock"]["hhodasi"] = [["call"], "Şimdi oraya gidemezsin."]
     c.actor("nehir", 0, [["r214", 1.7, 0.3, 60, "idle", ["!s:orhan4"]]])
@@ -323,7 +326,7 @@ def ch5():
         ["act", -0.8, 0.95, -3.5, "Yaz: \"Kimsin?\""], ["toast", "İletilmedi."], ["act", -0.8, 0.95, -3.5, "Yaz: \"Kırmızı çay?\""], ["wait", 2.5, 1], ["toast", "Cevap yok."], ["act", -0.8, 0.95, -3.5, "Numarayı ara"], ["toast", quote("C2", "Abone şu anda kullanılmamaktadır.")], ["wait", 2.0, 1]]
         + S("C2", "5.3") + [["night", 0], ["clock", ""]], need=["m:sabah"])
     c.talk("tuna5", "TUNA", "ofis", 1.9, -2.4, 1, [["act", 0.6, 0.95, -3.3, "Haber kupürüne bak"], ["doc", "Haber kupürü", quote("C2", "Özel bir psikiyatri hastanesinde genç hasta ölümü: Soruşturmaya gerek görülmedi.") + "\n\nAltında hastane müdürlüğünün açıklaması: Cemal Bey imzalı.\nFotoğrafta hastanenin çıkış kapısı; arkada bir ağaç ve bir su deposu."]] + S("C2", "5.4"), need=["m:mesaj"])
-    c.auto("calar", "daire", 1, [["night", 1], ["clock", "02.10"], ["amb", ""], ["near", -0.9, -2.2, 1.0, "Telefonun başında bekle"], ["wait", 5.0, 1], ["fx", "tik"], ["ring", 1], ["act", -0.8, 0.95, -3.5, "Telefona uzan"], ["ring", 0], ["fade", 1, 0.5], ["clock", ""]], cond=["m:tuna5"])
+    c.auto("calar", "daire", 1, [["night", 1], ["clock", "02.10"], ["amb", ""], ["near", -0.9, -2.2, 1.0, "Telefonun başında bekle"], ["wait", 5.0, 1], ["fx", "tik"], ["ring", 1], ["act", -0.8, 0.95, -3.5, "Telefona uzan"], ["gizle", "telefon", 1], ["ring", 0], ["fade", 1, 0.5], ["clock", ""]], cond=["m:tuna5"])
     c.actor("orhan", 0, [["gunsalon", 2.3, -4.55, 180, "sit"]])
     c.actor("tuna", 1, [["ofis", 1.9, -2.4, 150, "idle", ["s:mesaj"]]])
     return c
@@ -383,7 +386,7 @@ def ch8():
         c.task(1, k, t)
     c.auto("haluk8", "hhodasi", 1, [["fade", 1, 0], ["amb", ""], ["snd", "pen"], ["text", quote("C2", "Yatış ve gözlem"), 3.5], ["wait", 1.0, 1], ["text", quote("C2", "Alp bir süreliğine kalacaktır."), 4.0], ["amb", "oda"], ["fade", 0, 2.0], ["near", -1.0, -2.1, 0.8, "Masaya yaklaş"]] + S("C2", "8.1")
         + [["choice", "Haluk'a nasıl davranırsın?", ["Direnmek", "Güvenmek gibi davranmak", "Sessiz kalmak"], ["", "", ""]]], ph="day")
-    c.talk("nuray8", "NURAY", "r212", 0.6, -1.9, 1, S("C2", "8.2") + [["act", 0.2, 1.1, -1.5, "İlacı iç"], ["act", 1.2, 1.0, -4.3, "Saksıya bak"], ["toast", "Solmakta olan bir çiçek. Pencerede aynı ağaç."], ["act", 3.85, 1.6, -3.0, "Duvar takvimi"], ["toast", "Kasım."], ["act", -2.5, 0.85, -3.4, "Hasta bilekliğine bak"], ["toast", "○ halka."]], need=["m:haluk8"])
+    c.talk("nuray8", "NURAY", "r212", 0.6, -1.9, 1, S("C2", "8.2") + [["act", 0.2, 1.1, -1.5, "İlacı iç"], ["act", 0.35, 1.12, -4.78, "Saksıya bak"], ["toast", "Solmakta olan bir çiçek. Pencerede aynı ağaç."], ["act", 3.85, 1.6, -3.0, "Duvar takvimi"], ["toast", "Kasım."], ["act", -2.5, 0.85, -3.4, "Hasta bilekliğine bak"], ["toast", "○ halka."]], need=["m:haluk8"])
     c.start("aysel8", "214", "kat2", [1.45, 1.45, -8.0], 1, [["act", 1.5, 1.5, -8.0, "Kapıdaki kâğıdı oku"], ["toast", "\"Bakımda.\" Kilit yeni."], ["near", 1.0, -8.0, 0.6, "Kapıya kulak ver"], ["wait", 2.5], ["toast", "Hiçbir şey. Sonra yankı."], ["place", "aysel", "kat2", 0.0, -3.0, 0], ["walkw", "aysel", [[0.0, -6.4]], 1.1], ["face", "aysel", "player"]]
         + S("C2", "8.3") + [["walkw", "aysel", [[0.0, 2.6]], 1.1], ["vis", "aysel", 0]], need=["m:nuray8"])
     c.talk("orhan8", "ORHAN", "gunsalon", 2.3, -4.5, 1, S("C2", "8.4"), need=["m:aysel8"])

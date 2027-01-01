@@ -1017,16 +1017,16 @@
     ],
     "role": 0,
     "ph": "any",
-    "kind": "doc",
-    "title": "Yapışkan",
-    "doc": "Sepetin dibinde eski bir yapışkan parçası: △\n\nHalka, çizgi, üçgen: gruplama. Defne en son △ olmalı.",
-    "small": true,
+    "kind": "scene",
+    "ref": "ucgen",
     "mark": "ucgen",
+    "small": true,
     "need": [
      "m:orhan2"
     ],
     "needm": "Sepet boş görünüyor.",
     "if": [
+     "!s:ucgen",
      "s:oda216"
     ]
    },
@@ -1393,12 +1393,83 @@
       "Kendi bilekliğinin bandını kaldır"
      ],
      [
+      "pov",
+      "bileklik_halka",
+      [
+       0.0,
+       -0.022,
+       -0.135
+      ],
+      [
+       66,
+       0,
+       0
+      ],
+      1.0
+     ],
+     [
+      "wait",
+      1.8,
+      1
+     ],
+     [
+      "olay",
+      "bant halka",
+      "pov",
+      "goz",
+      0.3
+     ],
+     [
+      "pov",
+      ""
+     ],
+     [
       "doc",
       "Bileklik",
       "Bandın altında küçük bir yapışkan: ○ halka.\n\nNehir'inkinde de ○."
      ]
     ],
     "mark": "orhan2"
+   },
+   "ucgen": {
+    "loc": "r216",
+    "beats": [
+     [
+      "cam",
+      [
+       1.3,
+       0.92,
+       -4.22
+      ],
+      [
+       1.31,
+       0.03,
+       -4.44
+      ],
+      1.8,
+      1
+     ],
+     [
+      "olay",
+      "sepet dibi",
+      "esya:sepet/Etiket",
+      [
+       1.32,
+       0.02,
+       -4.42
+      ],
+      0.08
+     ],
+     [
+      "camoff"
+     ],
+     [
+      "doc",
+      "Yapışkan",
+      "Sepetin dibinde eski bir yapışkan parçası: △\n\nHalka, çizgi, üçgen: gruplama. Defne en son △ olmalı."
+     ]
+    ],
+    "mark": "ucgen"
    },
    "arsiv2": {
     "loc": "zemin",
@@ -2346,9 +2417,18 @@
      [
       "attach",
       "aysel",
-      "wheelchair_01",
+      "araba_servis",
       0.0,
-      -0.75,
+      -0.8,
+      1.0,
+      180
+     ],
+     [
+      "attach",
+      "aysel",
+      "battaniye",
+      0.0,
+      -0.8,
       1.0,
       180
      ],
@@ -2356,8 +2436,8 @@
       "attach",
       "aysel",
       "@hasta_k",
-      0.02,
-      -0.8,
+      -0.4,
+      -0.62,
       1.0
      ],
      [
@@ -2556,6 +2636,29 @@
       90
      ],
      [
+      "tut",
+      "ece",
+      "klasor_duz",
+      [
+       -0.07,
+       -0.05,
+       -0.028
+      ],
+      [
+       90,
+       0,
+       0
+      ],
+      1.0
+     ],
+     [
+      "reach",
+      "ece",
+      "r",
+      "on:ece:0.10:1.10:-0.33",
+      0.1
+     ],
+     [
       "walkw",
       "ece",
       [
@@ -2578,13 +2681,64 @@
       "Arşivden çıkan kişiye yaklaş"
      ],
      [
+      "look",
+      0.2,
+      1.2,
+      -9.5,
+      0.5
+     ],
+     [
+      "olay",
+      "klasor Ece'de",
+      "el:ece",
+      "on:ece:0.10:1.10:-0.33",
+      0.06
+     ],
+     [
+      "cam",
+      [
+       0.0,
+       1.45,
+       -8.45
+      ],
+      [
+       0.2,
+       1.18,
+       -9.5
+      ],
+      0.5,
+      1
+     ],
+     [
+      "reach2",
+      "ece",
+      "r",
+      "on:ece:-0.02:1.16:-0.19",
+      1.1,
+      [
+       -0.03,
+       -0.06,
+       0.085
+      ]
+     ],
+     [
+      "olay",
+      "klasor cekette",
+      "el:ece",
+      "on:ece:-0.02:1.16:-0.19",
+      0.06
+     ],
+     [
+      "camoff"
+     ],
+     [
       "face",
       "ece",
       "player"
      ],
      [
-      "toast",
-      "Ece'nin elinde bir klasör var; ceketine gizlemeye çalışıyor."
+      "wait",
+      0.6
      ],
      [
       "say",
@@ -2651,8 +2805,30 @@
     "loc": "bahce",
     "beats": [
      [
-      "toast",
-      "Cemal Bey bir yetkiliyle konuşuyor; elinde \"SK\" harfli bütçe sayfaları."
+      "tut",
+      "cemal",
+      "butce_sk",
+      [
+       -0.1,
+       0.02,
+       0.02
+      ],
+      [
+       38,
+       0,
+       0
+      ],
+      1.0
+     ],
+     [
+      "reach",
+      "cemal",
+      "rl",
+      [
+       "on:cemal:0.12:1.06:-0.36",
+       "on:cemal:-0.12:1.06:-0.36"
+      ],
+      0.1
      ],
      [
       "near",
@@ -2660,6 +2836,38 @@
       -2.6,
       0.9,
       "Ayaküstü kulak ver"
+     ],
+     [
+      "look",
+      2.1,
+      1.15,
+      -4.1,
+      0.5
+     ],
+     [
+      "olay",
+      "sayfalar Cemal'de",
+      "el:cemal",
+      "on:cemal:0.12:1.06:-0.36",
+      0.06
+     ],
+     [
+      "cam",
+      [
+       2.18,
+       1.62,
+       -3.92
+      ],
+      [
+       2.03,
+       1.03,
+       -4.21
+      ],
+      2.4,
+      1
+     ],
+     [
+      "camoff"
      ],
      [
       "say",
@@ -2682,6 +2890,37 @@
       1.0,
       -3.6,
       "Bandı kaldır"
+     ],
+     [
+      "pov",
+      "bileklik_cizgi",
+      [
+       0.0,
+       -0.022,
+       -0.135
+      ],
+      [
+       66,
+       0,
+       0
+      ],
+      1.0
+     ],
+     [
+      "wait",
+      1.8,
+      1
+     ],
+     [
+      "olay",
+      "bant cizgi",
+      "pov",
+      "goz",
+      0.3
+     ],
+     [
+      "pov",
+      ""
      ],
      [
       "doc",
@@ -3858,6 +4097,11 @@
       "Telefonu aç — bilinmeyen numara"
      ],
      [
+      "gizle",
+      "telefon",
+      1
+     ],
+     [
       "ring",
       0
      ],
@@ -3910,6 +4154,11 @@
       0.9,
       -3.5,
       "Telefonu masaya koy"
+     ],
+     [
+      "gizle",
+      "telefon",
+      0
      ],
      [
       "wait",
@@ -4766,6 +5015,11 @@
       0.95,
       -3.5,
       "Telefona uzan"
+     ],
+     [
+      "gizle",
+      "telefon",
+      1
      ],
      [
       "ring",
@@ -6102,9 +6356,9 @@
      ],
      [
       "act",
-      1.2,
-      1.0,
-      -4.3,
+      0.35,
+      1.12,
+      -4.78,
       "Saksıya bak"
      ],
      [
