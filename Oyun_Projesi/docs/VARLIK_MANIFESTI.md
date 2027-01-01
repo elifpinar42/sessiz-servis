@@ -24,53 +24,53 @@ Referans klasörleri eski adları taşır. Klasör kimliği korunur, oyunda ve d
 
 | Kimlik | Nerede | Üçgen | Boyut | Animasyon | Referanstan sapma |
 |---|---|---|---|---|---|
-| `CHR_ALP` | Açılış planı, Hat planı, çağrı portresi, Final (oturan) | 86.612 | 6.32 MB | idle, walk, phone, sit | Yüzde yalnızca göz kırpma, hafif gülümseme ve kaygı var; dudak hareketi yok; ceketin alt cepleri referansta yok |
-| `CHR_AYSEL` | Bölüm 2, 3, 4, 8, 14, 16, 18, 19, 20 | 112.810 | 7.73 MB | idle, walk, talk, sit | Hırka kolu ön kolda toplanır, ucunda fitilli manşet var. Kalan: kıvrımlar referanstan az, gevşek saç telleri yok. Yüzde yalnızca göz kırpma, hafif gülümseme ve kaygı var; dudak hareketi yok |
-| `CHR_CEMAL` | Bölüm 3, 17, 19 | 76.368 | 5.84 MB | idle, walk, talk, sit | Açık ceket, uzun kravat, kemer, düz paça ve ince kır bıyık yapıldı. Kalan: yüz referanstan genç; gömleğin üst kenarı yaka altında biraz görünür. Yüzde yalnızca göz kırpma, hafif gülümseme ve kaygı var; dudak hareketi yok |
-| `CHR_DEFNE` | Bölüm 1 | 85.690 | 6.32 MB | idle, walk, talk, sit | Uzun gri etek, koyu çorap ve küt saç eklendi. Kalan: saç ortadan ayrık ve daha düz, üst yakalı gömlek (referansta yuvarlak yaka). Yüzde yalnızca göz kırpma, hafif gülümseme ve kaygı var; dudak hareketi yok |
-| `CHR_ECE_KARAMAN` | Bölüm 1, 3, 10, 16, 19 | 80.505 | 5.79 MB | idle, walk, talk, sit | Açık blazer, örgü kazak, düz paça ve askılı kart yapıldı. Kalan: saç daha düz. Yüzde yalnızca göz kırpma, hafif gülümseme ve kaygı var; dudak hareketi yok |
-| `CHR_GUL` | Bölüm 7 | 112.980 | 7.75 MB | idle, walk, talk, sit | At kuyruğu, yaka kartı ve siyah ayakkabı eklendi. Kalan: ayakkabı babet değil, kol biraz kısa. Yüzde yalnızca göz kırpma, hafif gülümseme ve kaygı var; dudak hareketi yok |
-| `CHR_HALUK_ERENSOY` | Bölüm 8, 14, 17, 19 | 99.956 | 6.50 MB | idle, walk, talk, sit | Cepte kalem var, önlük eteği otururken dizi izler. Kalan: pantolon kesimi referanstan dar, yüz daha genç. Yüzde yalnızca göz kırpma, hafif gülümseme ve kaygı var; dudak hareketi yok |
-| `CHR_NEHIR` | Bölüm 1, 2, 3, 4, 19 | 120.650 | 8.86 MB | idle, walk, talk, sit | Kot dokusu, dikiş ve yüze düşen bukleler yapıldı. Kalan: küçük farklar yaka ve ceket boyunda. Yüzde yalnızca göz kırpma, hafif gülümseme ve kaygı var; dudak hareketi yok |
-| `CHR_ORHAN` | Bölüm 1, 2, 4, 5, 8, 19 | 117.598 | 8.17 MB | idle, walk, talk, sit | Uzun kollu kahverengi hırka, ekose gömlek, dolgun kır sakal ve kahverengi ayakkabı eklendi. Kalan: terlik değil bağcıksız ayakkabı. Yüzde yalnızca göz kırpma, hafif gülümseme ve kaygı var; dudak hareketi yok |
-| `CHR_RIFAT` | Bölüm 7, 16, 19 | 111.606 | 7.52 MB | idle, walk, talk, sit | Düğmeli polo yaka, görünür fermuar ve daha iri gövde yapıldı. Kalan: polo yakasının ucu ceket yakasının yanından az taşar. Yüzde yalnızca göz kırpma, hafif gülümseme ve kaygı var; dudak hareketi yok |
-| `CHR_SILA` | Açılış planı, Hat planı, çağrı portresi (tüm bölümler) | 96.746 | 7.12 MB | idle, walk, phone, sit | Yüzde yalnızca göz kırpma, hafif gülümseme ve kaygı var; dudak hareketi yok; birinci şahıs bedeni yok |
+| `CHR_ALP` | Açılış planı, Hat planı, çağrı portresi, Final (oturan) | 88.404 | 7.02 MB | idle, walk, phone, sit | Yüzde yalnızca göz kırpma, hafif gülümseme ve kaygı var; dudak hareketi yok; ceketin alt cepleri referansta yok |
+| `CHR_AYSEL` | Bölüm 2, 3, 4, 8, 14, 16, 18, 19, 20 | 114.602 | 8.43 MB | idle, walk, talk, sit | Hırka kolu ön kolda toplanır, ucunda fitilli manşet var. Kalan: kıvrımlar referanstan az, gevşek saç telleri yok. Yüzde yalnızca göz kırpma, hafif gülümseme ve kaygı var; dudak hareketi yok |
+| `CHR_CEMAL` | Bölüm 3, 17, 19 | 78.160 | 7.28 MB | idle, walk, talk, sit | Açık ceket, uzun kravat, kemer, düz paça ve ince kır bıyık yapıldı. Kalan: yüz referanstan genç; gömleğin üst kenarı yaka altında biraz görünür. Yüzde yalnızca göz kırpma, hafif gülümseme ve kaygı var; dudak hareketi yok |
+| `CHR_DEFNE` | Bölüm 1 | 87.482 | 7.76 MB | idle, walk, talk, sit | Uzun gri etek, koyu çorap ve küt saç eklendi. Kalan: saç ortadan ayrık ve daha düz, üst yakalı gömlek (referansta yuvarlak yaka). Yüzde yalnızca göz kırpma, hafif gülümseme ve kaygı var; dudak hareketi yok |
+| `CHR_ECE_KARAMAN` | Bölüm 1, 3, 10, 16, 19 | 82.297 | 7.24 MB | idle, walk, talk, sit | Açık blazer, örgü kazak, düz paça ve askılı kart yapıldı. Kalan: saç daha düz. Yüzde yalnızca göz kırpma, hafif gülümseme ve kaygı var; dudak hareketi yok |
+| `CHR_GUL` | Bölüm 7 | 114.772 | 8.50 MB | idle, walk, talk, sit | At kuyruğu, yaka kartı ve siyah ayakkabı eklendi. Kalan: ayakkabı babet değil, kol biraz kısa. Yüzde yalnızca göz kırpma, hafif gülümseme ve kaygı var; dudak hareketi yok |
+| `CHR_HALUK_ERENSOY` | Bölüm 8, 14, 17, 19 | 101.748 | 7.17 MB | idle, walk, talk, sit | Cepte kalem var, önlük eteği otururken dizi izler. Kalan: pantolon kesimi referanstan dar, yüz daha genç. Yüzde yalnızca göz kırpma, hafif gülümseme ve kaygı var; dudak hareketi yok |
+| `CHR_NEHIR` | Bölüm 1, 2, 3, 4, 19 | 122.442 | 11.33 MB | idle, walk, talk, sit | Kot dokusu, dikiş ve yüze düşen bukleler yapıldı. Kalan: küçük farklar yaka ve ceket boyunda. Yüzde yalnızca göz kırpma, hafif gülümseme ve kaygı var; dudak hareketi yok |
+| `CHR_ORHAN` | Bölüm 1, 2, 4, 5, 8, 19 | 119.390 | 10.02 MB | idle, walk, talk, sit | Uzun kollu kahverengi hırka, ekose gömlek, dolgun kır sakal ve kahverengi ayakkabı eklendi. Kalan: terlik değil bağcıksız ayakkabı. Yüzde yalnızca göz kırpma, hafif gülümseme ve kaygı var; dudak hareketi yok |
+| `CHR_RIFAT` | Bölüm 7, 16, 19 | 113.398 | 8.22 MB | idle, walk, talk, sit | Düğmeli polo yaka, görünür fermuar ve daha iri gövde yapıldı. Kalan: polo yakasının ucu ceket yakasının yanından az taşar. Yüzde yalnızca göz kırpma, hafif gülümseme ve kaygı var; dudak hareketi yok |
+| `CHR_SILA` | Açılış planı, Hat planı, çağrı portresi (tüm bölümler) | 98.538 | 8.74 MB | idle, walk, phone, sit | Yüzde yalnızca göz kırpma, hafif gülümseme ve kaygı var; dudak hareketi yok; birinci şahıs bedeni yok |
 | `OBJ_DOLAP_PLAKA_3DUGME` | 9A dolabı: gövde, menteşeli kapak, 3 ayrı düğme; Yıl 1'de △ ve — aşınmış | 11.508 | 1.14 MB | – | – |
 | `OBJ_DUVAR_TELEFONU_KOSE` | Arşivdeki Hat noktası (tüm Hat sahneleri) + eldeki ahize | 13.558 | 0.68 MB | – | Referans hemşire köşesi telefonudur; aynı model arşivde kullanılıyor |
 | `OBJ_KAGIT_SEMBOL` | 9A ipucu, arşiv masası (Yıl 1) | 504 | 0.24 MB | – | Referans kâğıda oyundaki şiir satırları eklendi |
-| `OBJ_SERVIS_CIZELGE` | 9A ödülü, dolap rafı (Yıl 1) | 1.116 | 0.47 MB | – | – |
+| `OBJ_SERVIS_CIZELGE` | 9A ödülü, dolap rafı (Yıl 1) | 1.116 | 0.47 MB | – | **Yorum**, referans görseli yok. |
 | `OBJ_ANAHTAR_216` | 9B, saatin arkasındaki kanca (Yıl 0) | 3.180 | 0.26 MB | – | Oyunda 1,5 kat ölçekli; 214/216 yazılı künye oyun metninden eklendi |
-| `CHR_BARIS` | 9C'de yalnızca sesi (Yıl 0); Bölüm 11 (K2), 12, 16, 18 (K2), 19 (giriş, K2) | 113.649 | 7.70 MB | idle, walk, talk | Yüzde yalnızca göz kırpma, hafif gülümseme ve kaygı var; dudak hareketi yok; ayakkabı aşınması hafif; kimlik kartında okunur yazı yok |
-| `CHR_NURAY_DEMIRTAS` | 9C'de yalnızca sesi (Yıl 0); Bölüm 1–4, 7, 8, 10, 13, 16, 19, 20 | 102.646 | 7.25 MB | idle, walk, talk | Yüzde yalnızca göz kırpma, hafif gülümseme ve kaygı var; dudak hareketi yok; şakaklardaki kırlar referanstan daha az belirgin; kimlik kartında okunur yazı yok |
-| `CHR_ZEKI` | Bölüm 2, 10 (arşiv), 19 (hastane girişi) | 90.024 | 7.35 MB | idle, walk, talk | Yüzde yalnızca göz kırpma, hafif gülümseme ve kaygı var; dudak hareketi yok; saç referanstan biraz daha gür ve gri; kemer yeleğin altında kalıyor; kimlik kartında okunur yazı yok |
+| `CHR_BARIS` | 9C'de yalnızca sesi (Yıl 0); Bölüm 11 (K2), 12, 16, 18 (K2), 19 (giriş, K2) | 115.441 | 8.40 MB | idle, walk, talk | Yüzde yalnızca göz kırpma, hafif gülümseme ve kaygı var; dudak hareketi yok; ayakkabı aşınması hafif; kimlik kartında okunur yazı yok |
+| `CHR_NURAY_DEMIRTAS` | 9C'de yalnızca sesi (Yıl 0); Bölüm 1–4, 7, 8, 10, 13, 16, 19, 20 | 104.438 | 8.05 MB | idle, walk, talk | Yüzde yalnızca göz kırpma, hafif gülümseme ve kaygı var; dudak hareketi yok; şakaklardaki kırlar referanstan daha az belirgin; kimlik kartında okunur yazı yok |
+| `CHR_ZEKI` | Bölüm 2, 10 (arşiv), 19 (hastane girişi) | 91.816 | 8.03 MB | idle, walk, talk | Yüzde yalnızca göz kırpma, hafif gülümseme ve kaygı var; dudak hareketi yok; saç referanstan biraz daha gür ve gri; kemer yeleğin altında kalıyor; kimlik kartında okunur yazı yok |
 | `OBJ_DOLAP_ARKA_TAHTA` | Bölüm 15: Oda 216, Alp yana çeker | 840 | 0.69 MB | – | 9B'deki dolap bundan ayrıdır, hâlâ kutu geometridir |
-| `OBJ_NOT1` | 9B, Oda 214 dolabı (Yıl 1); arka tahta öne devrilince ardında görünür | 1.728 | 0.60 MB | – | İmza kaynaktaki gibi "— V." (C2:463) |
+| `OBJ_NOT1` | 9B, Oda 214 dolabı (Yıl 1); arka tahta öne devrilince ardında görünür | 1.728 | 0.60 MB | – | **Yorum**, referans görseli yok. İmza kaynaktaki gibi "— V." (C2:463) |
 | `OBJ_DUVAR_SAATI_HEMSIRE` | 9B, hemşire istasyonu duvarı (Yıl 0); kayınca kanca ve anahtar görünür. Yıl 0 koridorunda 9A ve 9C'de de asılı | 5.692 | 0.46 MB | – | Akrep/yelkovan sabit (çalışmaz) |
 | `OBJ_INDEKS_SS0417` | 9C, arşiv indeks çekmecesi (Yıl 1); SS-0417 ve çeldirici SS-0471 ayrı kartlar, seçilince döner | 2.124 | 0.73 MB | – | Ön yüzde yalnızca numara var: ayrıntı, bulmaca önceden çözülmesin diye arka yüzde |
-| `OBJ_YANGIN_TALIMAT_PANOSU` | 9B, aynı kanca (Yıl 1); kayınca bant izi ve ok görünür | 1.920 | 0.92 MB | – | OYUN İÇİN YAZILMIŞ METİN: kaynak belgede madde metni yok. Boyut 40×60 cm dikey; referans önerisi 60×40 cm yatay tahliye planı. Dikey bırakıldı: C2 9B 'talimat panosu' diyor ve 60 cm boy kancayı, bant izini, oku ve gizli karonun yarısından fazlasını örtüyor |
-| `OBJ_YEMEK_ARABASI` | Mutfak, yemekhane ve 9A arşivi | 7.712 | 0.41 MB | – | Referans görseli yok; biçim üretim tercihidir |
-| `OBJ_ZEMIN_KARO` | Zemin kat koridoru: 56 sıra, 280 karo | 2 | 0.04 MB | – | Referans görseli yok; biçim üretim tercihidir |
+| `OBJ_YANGIN_TALIMAT_PANOSU` | 9B, aynı kanca (Yıl 1); kayınca bant izi ve ok görünür | 1.920 | 0.92 MB | – | **Yorum**, referans görseli yok. OYUN İÇİN YAZILMIŞ METİN: kaynak belgede madde metni yok. Boyut 40×60 cm dikey; referans önerisi 60×40 cm yatay tahliye planı. Dikey bırakıldı: C2 9B 'talimat panosu' diyor ve 60 cm boy kancayı, bant izini, oku ve gizli karonun yarısından fazlasını örtüyor |
+| `OBJ_YEMEK_ARABASI` | Mutfak, yemekhane ve 9A arşivi | 7.712 | 0.41 MB | – | **Yorum**, referans görseli yok. |
+| `OBJ_ZEMIN_KARO` | Zemin kat koridoru: 56 sıra, 280 karo | 2 | 0.04 MB | – | **Yorum**, referans görseli yok. |
 | `OBJ_ALP_TELEFON` | Alp'ın dairesi (masada); Bölüm 20: taşın yanında | 1.420 | 0.04 MB | – | Ekranı boş; mesajlar ve çağrılar arayüzde |
 | `OBJ_AMPUL_SAFAK` | Bölüm 18: kasa çekmecesi, eldeki ampul, K2 hastaları | 2.444 | 0.13 MB | – | – |
 | `OBJ_ANAHTARLIK_NURAY` | Bölüm 16 (Aysel uzatır), Bölüm 18 (masada) | 3.074 | 0.34 MB | – | – |
 | `OBJ_BARIS_GUNLUK` | K2 masası | 4.800 | 0.57 MB | – | Yazılar okunmayan çizgilerdir: kaynak defterin metnini vermez |
-| `OBJ_BILEKLIK_FINAL` | Final: Alp'ın bileğinde, karakter modelinin parçası | 93.529 | 6.91 MB | idle, walk, talk, sit, situp | Çıtçıtı ve delikleri yok, düz beyaz bant |
+| `OBJ_BILEKLIK_FINAL` | Final: Alp'ın bileğinde, karakter modelinin parçası | 95.321 | 7.62 MB | idle, walk, talk, sit, situp | Çıtçıtı ve delikleri yok, düz beyaz bant |
 | `OBJ_CERCEVE_SUKUN_2009` | Başhekim odası duvarı; Bölüm 17'de yakından okunur | 102 | 0.42 MB | – | Oyunda 1,7 kat büyük; kaynakta metni olmayan maddeler okunmaz çizgidir, süsleme daha sade |
 | `OBJ_DOLAP_S` | K2; Bölüm 15'te ŞAFAK etiketiyle | 2.056 | 0.58 MB | – | Referanstan dar; boyası daha yıpranmış, üstte havalandırma yarığı var |
 | `OBJ_HOCAM_DEFTERI` | Bölüm 16: Nuray'ın masasının alt çekmecesi | 1.548 | 0.36 MB | – | İngilizce metin alınmadı |
 | `OBJ_KARTPOSTAL` | Bölüm 19 (Sıla → Aysel → Alp), Bölüm 20 ve Final (K-17 taşı) | 864 | 0.31 MB | – | Yazılar oyunun metninden; referanstaki İngilizce tabela ve adres kullanılmadı |
 | `OBJ_KASA_6HANE` | Başhekim odası (Bölüm 4, 8, 14, 17–19), bonsainin arkasında; kapı ve çekmece açılır | 5.982 | 0.68 MB | – | Boya düz gri; çizik ve aşınma yok denecek kadar az |
 | `OBJ_KAYIT_CIHAZI` | Başhekim masası (Bölüm 14, 17, 19); Ece eline alır | 2.500 | 0.17 MB | – | – |
-| `OBJ_MANDAL_VIDA` | Bölüm 16: terapi odasının balkon penceresi | 654 | 0.07 MB | – | Referans görseli yok; biçim üretim tercihidir |
-| `OBJ_ONAY_DEFTERI` | Bölüm 18: çekmece açılınca masada | 1.560 | 0.44 MB | – | Referans görseli yok; biçim üretim tercihidir |
-| `OBJ_PANO_KAPI_YENI` | Zemin kat koridoru (Bölüm 10, 11) | 4.468 | 0.46 MB | – | Referans görseli yok; biçim üretim tercihidir |
-| `OBJ_POSTIT_SUCLAMAK` | Bölüm 16: alt çekmece | 288 | 0.07 MB | – | Referans görseli yok; biçim üretim tercihidir |
-| `OBJ_SAKSI_ILAC` | Oda 212 pencere pervazı (Bölüm 8, 10, 13); 13'te kenarda hap | 5.980 | 0.66 MB | – | Referans görseli yok; biçim üretim tercihidir |
-| `OBJ_SOGUTUCU_SK9` | K2 deposu (Bölüm 11, 15) | 1.948 | 0.20 MB | – | Referans görseli yok; biçim üretim tercihidir |
-| `OBJ_SS0417` | Bölüm 12: K2 kayıt odası masası | 1.784 | 0.37 MB | – | Referans görseli yok; biçim üretim tercihidir. Yalnızca seçim formu okunur; öteki sayfalar belge penceresinde |
-| `OBJ_SS0534` | Bölüm 15: K2 kayıt odası masası | 1.760 | 0.27 MB | – | Referans görseli yok; biçim üretim tercihidir |
-| `OBJ_TEPSI_MAVI` | Bölüm 13 ve 15: mutfak tezgâhı (13'te boş mavi etiketli tepsi_duz) | 2.342 | 0.21 MB | – | Referans görseli yok; biçim üretim tercihidir |
-| `OBJ_TUSTAKIM_4RENK` | Bölüm 11: pano kapısının yanı; düğmelere basılır | 1.048 | 0.03 MB | – | Referans görseli yok; biçim üretim tercihidir. Oyunda 3 kat büyük: düğmeler rahat seçilsin diye |
+| `OBJ_MANDAL_VIDA` | Bölüm 16: terapi odasının balkon penceresi | 654 | 0.07 MB | – | **Yorum**, referans görseli yok. |
+| `OBJ_ONAY_DEFTERI` | Bölüm 18: çekmece açılınca masada | 1.560 | 0.44 MB | – | **Yorum**, referans görseli yok. |
+| `OBJ_PANO_KAPI_YENI` | Zemin kat koridoru (Bölüm 10, 11) | 4.468 | 0.46 MB | – | **Yorum**, referans görseli yok. |
+| `OBJ_POSTIT_SUCLAMAK` | Bölüm 16: alt çekmece | 288 | 0.07 MB | – | **Yorum**, referans görseli yok. |
+| `OBJ_SAKSI_ILAC` | Oda 212 pencere pervazı (Bölüm 8, 10, 13); 13'te kenarda hap | 5.980 | 0.66 MB | – | **Yorum**, referans görseli yok. |
+| `OBJ_SOGUTUCU_SK9` | K2 deposu (Bölüm 11, 15) | 1.948 | 0.20 MB | – | **Yorum**, referans görseli yok. |
+| `OBJ_SS0417` | Bölüm 12: K2 kayıt odası masası | 1.784 | 0.37 MB | – | **Yorum**, referans görseli yok. Yalnızca seçim formu okunur; öteki sayfalar belge penceresinde |
+| `OBJ_SS0534` | Bölüm 15: K2 kayıt odası masası | 1.760 | 0.27 MB | – | **Yorum**, referans görseli yok. |
+| `OBJ_TEPSI_MAVI` | Bölüm 13 ve 15: mutfak tezgâhı (13'te boş mavi etiketli tepsi_duz) | 2.342 | 0.21 MB | – | **Yorum**, referans görseli yok. |
+| `OBJ_TUSTAKIM_4RENK` | Bölüm 11: pano kapısının yanı; düğmelere basılır | 1.048 | 0.03 MB | – | **Yorum**, referans görseli yok. Oyunda 3 kat büyük: düğmeler rahat seçilsin diye |
 | `OBJ_BONSAI` | Başhekim odası | 12.600 | 1.31 MB | – | – |
 | `OBJ_BOZUK_PARA` | Bölüm 16: Sıla vidayı bununla söker | 1.684 | 0.12 MB | – | Referans Amerikan dolarıdır; kaynak para birimini yazmaz, oyunda yalnızca "1" yazar |
 | `OBJ_BUTCE_SK` | Bölüm 17: Cemal'in masası; bir satırı sarı işaretli | 1.556 | 0.32 MB | – | Tablo sadeleştirildi, İngilizce metin alınmadı |
@@ -80,48 +80,48 @@ Referans klasörleri eski adları taşır. Klasör kimliği korunur, oyunda ve d
 | `OBJ_KAPAK_V2144` | Bölüm 10: Zeki düşürür | 2.884 | 0.21 MB | – | Kenar yıpranması az |
 | `OBJ_KLASOR_MAVI_ETIKETLI` | K2 kayıt odası: 22 klasör | 254 | 0.12 MB | – | Hepsi aynı kalınlıkta; etiketlerde okunur yazı yok |
 | `OBJ_KOPRU_KAZIMA` | Bölüm 15: Oda 216, dolabın arkasındaki duvar | 2 | 0.12 MB | – | Referanstan sade; altında kaynağın notu yazılı |
-| `OBJ_KOPRU_NOT` | Kazımanın altında, aynı model | 2 | 0.12 MB | – | Ayrı kâğıt değildir; duvara kurşun kalemle yazılı üretildi |
-| `OBJ_MEZARLIK_KAYIT` | Bölüm 12: aynı masada | 504 | 0.22 MB | – | Referans görseli yok; biçim üretim tercihidir. K-14 ve K-15 adları okunmaz: kaynak vermez |
-| `OBJ_MINE_INDEKS` | Bölüm 10: arşiv masası | 516 | 0.10 MB | – | Referans görseli yok; biçim üretim tercihidir |
-| `OBJ_MINE_TABURCU` | Bölüm 10: arşiv masası | 240 | 0.14 MB | – | Referans görseli yok; biçim üretim tercihidir |
-| `OBJ_MONITOR_K2` | K2, yatak başları ve Bölüm 18 masası | 3.556 | 0.29 MB | – | Referans görseli yok; biçim üretim tercihidir |
-| `OBJ_MUTFAK_DEFTER` | Bölüm 15: mutfak tezgâhı | 1.548 | 0.56 MB | – | Referans görseli yok; biçim üretim tercihidir |
-| `OBJ_NOT_NDEMIRTAS` | Bölüm 13: Alp'ın yatağında | 504 | 0.08 MB | – | Referans görseli yok; biçim üretim tercihidir |
-| `OBJ_PLASTIK_BARDAK_FINAL` | Final: biri dolu biri boş iki bardak | 944 | 0.03 MB | – | Referans görseli yok; biçim üretim tercihidir |
-| `OBJ_SS0231` | Bölüm 12: aynı masada | 3.484 | 0.23 MB | – | Referans görseli yok; biçim üretim tercihidir. Kaynak 'yanındaki raflarda' der; okunsun diye masaya kondu |
-| `OBJ_SS0303` | Bölüm 12: aynı masada | 3.724 | 0.24 MB | – | Referans görseli yok; biçim üretim tercihidir. Kaynak 'yanındaki raflarda' der; okunsun diye masaya kondu |
-| `OBJ_TEMIZLIK_DOLABI` | Zemin kat koridoru; Bölüm 11'de Sıla içine saklanır | 2.544 | 0.48 MB | – | Referans görseli yok; biçim, boy ve yer üretim tercihidir |
-| `OBJ_YATAK_K2` | K2, beş yatak (Bölüm 11, 12, 15, 16, 18, 19) | 12.868 | 1.34 MB | – | Referans görseli yok; biçim üretim tercihidir |
-| `OBJ_YEDEK_ANAHTAR_BASHEKIM` | Bölüm 17: Cemal uzatır | 1.124 | 0.09 MB | – | Referans görseli yok; biçim üretim tercihidir |
+| `OBJ_KOPRU_NOT` | Kazımanın altında, aynı model | 2 | 0.12 MB | – | **Yorum**, referans görseli yok. Ayrı kâğıt değildir; duvara kurşun kalemle yazılı üretildi |
+| `OBJ_MEZARLIK_KAYIT` | Bölüm 12: aynı masada | 504 | 0.22 MB | – | **Yorum**, referans görseli yok. K-14 ve K-15 adları okunmaz: kaynak vermez |
+| `OBJ_MINE_INDEKS` | Bölüm 10: arşiv masası | 516 | 0.10 MB | – | **Yorum**, referans görseli yok. |
+| `OBJ_MINE_TABURCU` | Bölüm 10: arşiv masası | 240 | 0.14 MB | – | **Yorum**, referans görseli yok. |
+| `OBJ_MONITOR_K2` | K2, yatak başları ve Bölüm 18 masası | 3.556 | 0.29 MB | – | **Yorum**, referans görseli yok. |
+| `OBJ_MUTFAK_DEFTER` | Bölüm 15: mutfak tezgâhı | 1.548 | 0.56 MB | – | **Yorum**, referans görseli yok. |
+| `OBJ_NOT_NDEMIRTAS` | Bölüm 13: Alp'ın yatağında | 504 | 0.08 MB | – | **Yorum**, referans görseli yok. |
+| `OBJ_PLASTIK_BARDAK_FINAL` | Final: biri dolu biri boş iki bardak | 944 | 0.03 MB | – | **Yorum**, referans görseli yok. |
+| `OBJ_SS0231` | Bölüm 12: aynı masada | 3.484 | 0.23 MB | – | **Yorum**, referans görseli yok. Kaynak 'yanındaki raflarda' der; okunsun diye masaya kondu |
+| `OBJ_SS0303` | Bölüm 12: aynı masada | 3.724 | 0.24 MB | – | **Yorum**, referans görseli yok. Kaynak 'yanındaki raflarda' der; okunsun diye masaya kondu |
+| `OBJ_TEMIZLIK_DOLABI` | Zemin kat koridoru; Bölüm 11'de Sıla içine saklanır | 2.544 | 0.48 MB | – | **Yorum**, referans görseli yok. |
+| `OBJ_YATAK_K2` | K2, beş yatak (Bölüm 11, 12, 15, 16, 18, 19) | 12.868 | 1.34 MB | – | **Yorum**, referans görseli yok. |
+| `OBJ_YEDEK_ANAHTAR_BASHEKIM` | Bölüm 17: Cemal uzatır | 1.124 | 0.09 MB | – | **Yorum**, referans görseli yok. |
 | `OBJ_ANKESORLU_TELEFON_BAHCE` | Bahçe ve hastane kapısı; Yıl 1'de hoparlörü bantlı | 8.290 | 0.59 MB | – | Referanstaki marka ve İngilizce yazılar yok; boya aşınması daha az |
 | `OBJ_ARABA_SESSIZ_SERVIS` | Bölüm 3: gece koridoru; battaniyeli, uyuyan hasta | 12.778 | 0.44 MB | – | Sırt iki yastık (referansta tek parça); battaniye katlı değil, hastanın üstünde (C1 3.4) |
 | `OBJ_BILEKLIK` | Bölüm 2 (○) ve 3 (—): Sıla bandını kaldırınca yakından | 1.528 | 0.04 MB | – | Ad ve barkod yok: yalnızca bandın iç yüzü görünür. Kişilerin bileğinde düz beyaz bant var |
 | `OBJ_DEFTER_SILA` | Bölüm 10: Sıla'nın yatağında | 1.592 | 0.34 MB | – | Yazılar okunmayan çizgidir; öteki bölümlerde defter yalnızca arayüzdedir |
 | `OBJ_DOSYA_SILA` | Bölüm 2: istasyon bankosu, kutular görüldükten sonra | 2.016 | 0.38 MB | – | İngilizce metin alınmadı; kaynağın vermediği satırlar okunmaz çizgidir |
-| `OBJ_LEVHA_FIZIK_TEDAVI_KAPALI` | Bölüm 3: zemin kat, boyası farklı duvar | 1.148 | 0.16 MB | – | Referans görseli yok; biçim üretim tercihidir |
+| `OBJ_LEVHA_FIZIK_TEDAVI_KAPALI` | Bölüm 3: zemin kat, boyası farklı duvar | 1.148 | 0.16 MB | – | **Yorum**, referans görseli yok. |
 | `OBJ_COP_SEPETI_BOS` | Bölüm 2: Oda 216 | 772 | 0.12 MB | – | Torbanın kıvrımları daha sade |
 | `OBJ_FINCAN_IKI` | Bölüm 19: Haluk içer | 1.628 | 0.10 MB | – | Tek fincan; Bölüm 5'teki iki fincanlık sahnede kullanılmıyor |
 | `OBJ_HARITA_ALP` | Bölüm 1, 2, 4: Alp'ın masası | 504 | 0.19 MB | – | Uydurma bir kıyı: gerçek harita kullanılmadı |
 | `OBJ_KART_ZK3` | Bölüm 2: Zeki düşürür, kamera yaklaşır | 518 | 0.02 MB | – | Barkod ve İngilizce yazı yok: kaynakta yalnızca ZK-3 okunur |
 | `OBJ_KOLI_MAVI` | Bölüm 2: Nuray'ın ittiği arabada sekiz koli (`koli_arabasi`) | 7.820 | 0.71 MB | – | Referansta dört koli; etiket yazısı okunmaz |
-| `OBJ_KROKI_SAHIL` | Oda 214, yatağın başı (Yıl 0) | 504 | 0.27 MB | – | Referans görseli yok; biçim üretim tercihidir |
-| `OBJ_PLAN_FARKI` | Bölüm 3: fark bulununca masada | 504 | 0.24 MB | – | Referans görseli yok; biçim üretim tercihidir |
-| `OBJ_PLAN_HASTANE` | Bölüm 2, 3: imar arşivi masası | 504 | 0.49 MB | – | Referans görseli yok; biçim üretim tercihidir. Koridor ölçek çizgisine göre 24 m çizildi |
-| `OBJ_POSTIT_YARIM` | Bölüm 7: resepsiyon | 3.200 | 0.13 MB | – | Referans görseli yok; biçim üretim tercihidir |
-| `OBJ_RESIM_KOPRU` | Bölüm 1: gün salonu masası; oyuncu çizince ev eklenir | 1.008 | 0.45 MB | – | Referans görseli yok; biçim üretim tercihidir |
-| `OBJ_TAKVIM_ODA214` | Bölüm 1: Oda 214 duvarı | 504 | 0.24 MB | – | Referans görseli yok; biçim üretim tercihidir. Kaynak hangi günlerin işaretli olduğunu yazmaz; C2 9'daki çizelge gibi pazartesi ve perşembe seçildi |
-| `OBJ_TELEFON_KARTI` | Bölüm 3, 4: ankesörlü telefonun rafı | 882 | 0.04 MB | – | Referans görseli yok; biçim üretim tercihidir |
-| `OBJ_YAPISKAN_CIZGI` | Bölüm 3: bandın altında, aynı model | 730 | 0.02 MB | – | Referans görseli yok; biçim üretim tercihidir |
-| `OBJ_YAPISKAN_HALKA` | Bölüm 2: bandın altında, aynı model | 798 | 0.02 MB | – | Referans görseli yok; biçim üretim tercihidir |
-| `OBJ_YAPISKAN_UCGEN` | Bölüm 2: sepetin dibinde, aynı model; Orhan'la konuşmadan görünmez | 772 | 0.12 MB | – | Referans görseli yok; biçim üretim tercihidir |
+| `OBJ_KROKI_SAHIL` | Oda 214, yatağın başı (Yıl 0) | 504 | 0.27 MB | – | **Yorum**, referans görseli yok. |
+| `OBJ_PLAN_FARKI` | Bölüm 3: fark bulununca masada | 504 | 0.24 MB | – | **Yorum**, referans görseli yok. |
+| `OBJ_PLAN_HASTANE` | Bölüm 2, 3: imar arşivi masası | 504 | 0.49 MB | – | **Yorum**, referans görseli yok. Koridor ölçek çizgisine göre 24 m çizildi |
+| `OBJ_POSTIT_YARIM` | Bölüm 7: resepsiyon | 3.200 | 0.13 MB | – | **Yorum**, referans görseli yok. |
+| `OBJ_RESIM_KOPRU` | Bölüm 1: gün salonu masası; oyuncu çizince ev eklenir | 1.008 | 0.45 MB | – | **Yorum**, referans görseli yok. |
+| `OBJ_TAKVIM_ODA214` | Bölüm 1: Oda 214 duvarı | 504 | 0.24 MB | – | **Yorum**, referans görseli yok. Kaynak hangi günlerin işaretli olduğunu yazmaz; C2 9'daki çizelge gibi pazartesi ve perşembe seçildi |
+| `OBJ_TELEFON_KARTI` | Bölüm 3, 4: ankesörlü telefonun rafı | 882 | 0.04 MB | – | **Yorum**, referans görseli yok. |
+| `OBJ_YAPISKAN_CIZGI` | Bölüm 3: bandın altında, aynı model | 730 | 0.02 MB | – | **Yorum**, referans görseli yok. |
+| `OBJ_YAPISKAN_HALKA` | Bölüm 2: bandın altında, aynı model | 798 | 0.02 MB | – | **Yorum**, referans görseli yok. |
+| `OBJ_YAPISKAN_UCGEN` | Bölüm 2: sepetin dibinde, aynı model; Orhan'la konuşmadan görünmez | 772 | 0.12 MB | – | **Yorum**, referans görseli yok. |
 | `OBJ_BAKIMDA_KAGIT` | Bölüm 8: 214'ün kapısı | 564 | 0.19 MB | – | Kâğıt referanstan düz |
 | `OBJ_GUN_SALONU_SAATI` | Gün salonu; 9.33'ü gösterir | 4.476 | 0.31 MB | – | Akrep ve yelkovan sabit; saniye ibresi yok |
 | `OBJ_KAGIT_BARDAK` | Bölüm 10: Sıla'nın ilacı | 1.248 | 0.06 MB | – | – |
-| `OBJ_RUHSAT` | Bölüm 2, 3: imar arşivi rafı | 3.672 | 0.24 MB | – | Referans görseli yok; biçim üretim tercihidir |
+| `OBJ_RUHSAT` | Bölüm 2, 3: imar arşivi rafı | 3.672 | 0.24 MB | – | **Yorum**, referans görseli yok. |
 
 ## Referans klasörü olmayan nesneler
 
-Biçimleri üretim tercihidir.
+**Yorum:** referans görseli yok; biçimleri yazılı tariften ve `GORSEL_YON.md` kurallarından türetildi.
 
 | Dosya | Nerede | Üçgen | Boyut |
 |---|---|---|---|
@@ -139,21 +139,50 @@ Biçimleri üretim tercihidir.
 | `assets/models/foto_genc_nuray/foto_genc_nuray.glb` | Bölüm 16: Nuray'ın duvarındaki gençlik fotoğrafı | 470 | 1.42 MB |
 | `assets/models/takvim_kasim/takvim_kasim.glb` | Bölüm 8: Oda 212 duvarı | 504 | 0.21 MB |
 | `assets/models/takvim_aralik/takvim_aralik.glb` | Bölüm 5: Alp'ın dairesi; 14 Aralık işaretsiz | 504 | 0.21 MB |
+| `assets/models/bilgisayar/bilgisayar.glb` | Bölüm 2: imar arşivi masası; ekranda gece vardiyası ilanları (etkileşimli) | 3.806 | 0.42 MB |
+| `assets/models/haber_kupuru/haber_kupuru.glb` | Bölüm 5: imar arşivi masası (etkileşimli) | 504 | 0.45 MB |
+| `assets/models/hasta_yatagi/hasta_yatagi.glb` | Oda 209, 212, 214, 216, Final ve Alp'ın dairesi | 9.060 | 1.36 MB |
+| `assets/models/komodin/komodin.glb` | Hasta odaları | 1.388 | 0.17 MB |
+| `assets/models/masa_salon/masa_salon.glb` | Gün salonu | 948 | 0.12 MB |
+| `assets/models/masa_yemekhane/masa_yemekhane.glb` | Yemekhane | 684 | 0.10 MB |
+| `assets/models/koltuk/koltuk.glb` | Dinlenme köşesi, terapi odası, gün salonu | 4.192 | 0.35 MB |
+| `assets/models/radyator/radyator.glb` | Pencere altları | 15.240 | 0.61 MB |
+| `assets/models/perde/perde.glb` | Pencereler | 1.832 | 0.14 MB |
+| `assets/models/hali/hali.glb` | Terapi, başhemşire, gün salonu, daire | 8 | 0.20 MB |
+| `assets/models/kapi_oda/kapi_oda.glb` | Oda kapıları (açılmaz) | 992 | 0.29 MB |
+| `assets/models/kapi_metal/kapi_metal.glb` | 3-B, giriş ve teknik kapılar (açılmaz) | 884 | 0.33 MB |
+| `assets/models/banko_istasyon/banko_istasyon.glb` | Hemşire istasyonu | 1.172 | 0.12 MB |
+| `assets/models/banko_giris/banko_giris.glb` | Hastane girişi | 1.388 | 0.21 MB |
+| `assets/models/tezgah_mutfak/tezgah_mutfak.glb` | Mutfak | 1.172 | 0.16 MB |
+| `assets/models/tezgah_servis/tezgah_servis.glb` | Yemekhane | 1.820 | 0.18 MB |
+| `assets/models/tezgah_istasyon/tezgah_istasyon.glb` | Hemşire istasyonu | 740 | 0.14 MB |
+| `assets/models/tezgah_daire/tezgah_daire.glb` | Alp'ın dairesi | 956 | 0.11 MB |
+| `assets/models/ocak/ocak.glb` | Mutfak | 3.516 | 0.31 MB |
+| `assets/models/dosya_dolabi/dosya_dolabi.glb` | Bürolar ve arşiv | 1.324 | 0.23 MB |
+| `assets/models/pano_mantar/pano_mantar.glb` | Giriş, istasyon, yemekhane, terapi | 1.308 | 0.23 MB |
+| `assets/models/bank_koridor/bank_koridor.glb` | 1. kat koridoru, Bölüm 14 | 1.128 | 0.27 MB |
+| `assets/models/bank_bahce/bank_bahce.glb` | Bahçe | 692 | 0.25 MB |
+| `assets/models/agac/agac.glb` | Bahçe, hastane kapısı | 17.912 | 1.02 MB |
+| `assets/models/su_deposu/su_deposu.glb` | Bahçede uzakta | 2.072 | 0.39 MB |
+| `assets/models/cesme/cesme.glb` | Bahçe | 840 | 0.19 MB |
+| `assets/models/korkuluk/korkuluk.glb` | Merdiven | 464 | 0.25 MB |
+| `assets/models/menfez/menfez.glb` | Koridor, mutfak, yemekhane | 552 | 0.16 MB |
+| `assets/models/elektrik_anahtari/elektrik_anahtari.glb` | Oda kapılarının yanı | 216 | 0.04 MB |
 
 ## Referans klasörü olmayan karakter modelleri
 
-Görünüşleri üretim tercihidir.
+**Yorum:** referans görseli yok; görünüşleri yazılı rolden ve `GORSEL_YON.md` kurallarından türetildi.
 
 | Dosya | Kim | Üçgen | Boyut |
 |---|---|---|---|
-| `assets/characters/hatice.glb` | Hatice | 100.104 | 6.93 MB |
-| `assets/characters/meltem.glb` | Meltem | 101.112 | 7.00 MB |
-| `assets/characters/tuna.glb` | Tuna; ayrıca Bölüm 19'daki Denetçi, Nuray'a eşlik eden görevli ve sağlık ekibinden biri | 94.157 | 6.67 MB |
-| `assets/characters/gorevli.glb` | Final Görevlisi; ayrıca Bölüm 19'daki Doktor ve sağlık ekibinden ikisi (maskeli) | 89.981 | 6.50 MB |
-| `assets/characters/hemsire.glb` | Final Hemşiresi | 103.370 | 7.19 MB |
-| `assets/characters/alp_hasta.glb` | Final: Alp, hastane kıyafeti ve bileklik | 93.529 | 6.91 MB |
-| `assets/characters/hasta_k.glb` | K2 hastası | 100.402 | 6.47 MB |
-| `assets/characters/hasta_e.glb` | K2 hastası | 93.247 | 6.30 MB |
+| `assets/characters/hatice.glb` | Hatice; mutfak önlüğü eklendi | 103.600 | 7.79 MB |
+| `assets/characters/meltem.glb` | Meltem | 102.904 | 7.80 MB |
+| `assets/characters/tuna.glb` | Tuna; ayrıca Bölüm 19'daki Denetçi, Nuray'a eşlik eden görevli ve sağlık ekibinden biri | 95.949 | 7.37 MB |
+| `assets/characters/gorevli.glb` | Final Görevlisi; ayrıca Bölüm 19'daki Doktor ve sağlık ekibinden ikisi (maskeli) | 91.773 | 7.21 MB |
+| `assets/characters/hemsire.glb` | Final Hemşiresi | 105.162 | 7.99 MB |
+| `assets/characters/alp_hasta.glb` | Final: Alp, hastane kıyafeti ve bileklik | 95.321 | 7.62 MB |
+| `assets/characters/hasta_k.glb` | K2 hastası | 102.194 | 7.27 MB |
+| `assets/characters/hasta_e.glb` | K2 hastası | 95.039 | 7.00 MB |
 
 ## Dalga 0 — Dikey dilim
 

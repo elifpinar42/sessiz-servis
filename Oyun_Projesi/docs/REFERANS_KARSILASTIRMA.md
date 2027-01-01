@@ -77,17 +77,10 @@ Boy ve omuz genişliği referanstan ölçülmedi: görsellerde ölçek yok. Boyl
 
 ## Nesneler: referansı var, modeli yok
 
-Çoğu oyunda yalnızca yazı ya da işaret olarak var.
+Yok: 80 nesnenin hepsi modellendi. Sonradan yapılanların referanstan farkı `VARLIK_MANIFESTI.md` içinde "Referanstan sapma" sütunundadır.
 
-| Kimlik | Referansta (parantez: oyundaki karşılığı) |
-|---|---|
-| `OBJ_BAKIMDA_KAGIT` | Bantlı beyaz kâğıtta BAKIMDA |
-| `OBJ_DOSYA_VEYRA` | Klipsli hasta dosyası |
-| `OBJ_GUN_SALONU_SAATI` | Kirli beyaz duvar saati |
-| `OBJ_HARITA_KAEL` | Katlı kıyı haritası, üstünde fincan |
-| `OBJ_KART_ZK3` | Manyetik şeritli ZK-3 kartı |
-| `OBJ_KOLI_MAVI` | Arabada dört mavi etiketli koli |
+## Referans görseli olmayıp yapılanlar — yorum
 
-## Referans görseli olmayıp yapılanlar — üretim tercihi
+Hiçbiri "referansla birebir" değildir; görünüş yazılı tariften ve `GORSEL_YON.md` kurallarından türetildi. Tam liste: `VARLIK_MANIFESTI.md` (40 nesne, 8 karakter, oda eşyaları).
 
 Temizlik dolabı, saksı ve hap, "Odanız temizlenmiştir" notu, kaktüs, Nuray'ın gençlik fotoğrafı, kaşık, Ece'nin klasörü, battaniye, pencere manzarası, tavan lambaları, K2 yatağı, K2 monitörü, onay defteri, sedye, palto, Orhan'ın katlı kâğıdı, fotokopi makinesi, çekmeceli dolap, boş taburcu formları, ödeme emri, mandal ve vida, Final bardakları, pano kapısı, tuş takımı, SK-9, SS-0534, tepsiler, mutfak defteri, Mine'nin formu ve fişi, yapışkan not, yedek anahtar. Kaynakta ölçü ve renk yok; Orhan'ın kâğıdında ne yazdığı da kaynakta yok, bu yüzden katlı durur.

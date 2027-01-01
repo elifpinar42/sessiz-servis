@@ -68,7 +68,7 @@ Kanonik kaynak `Belgeler/C1–C4`; `H1–H2` yalnızca uygulama ayrıntısı iç
 
 | Bölüm | Durum | Kalan |
 |---|---|---|
-| 1, 2, 4, 5, 6, 7 | Tam | Bölüm 2'deki ilan bilgisayarı ve Bölüm 5'teki haber kupürü yalnızca belge penceresidir |
+| 1, 2, 4, 5, 6, 7 | Tam | Bölüm 2'deki ilan bilgisayarı ve Bölüm 5'teki haber kupürü masada gerçek nesnedir; kamera yaklaşır, sonra belge penceresi açılır |
 | 3 | Tam | 3.4'te hastanın bilekliğindeki △ battaniyenin yanında seçilmez |
 | 8 | Tam | Kaynak Sıla'ya görev vermez; uydurulmadı |
 | 9 (9A, 9B, 9C) | Tam | 9C'deki sesler sözsüz, üretilmiş bir mırıltıdır; sözler yazıyla gelir |
@@ -116,5 +116,8 @@ Kanonik kaynak `Belgeler/C1–C4`; `H1–H2` yalnızca uygulama ayrıntısı iç
 - **Bu anlarda kaynakta belirtilmeyen tercihler:** klasörün rengi ve boyu, ceketin hangi tarafına girdiği · Cemal'in sayfa sayısı ve tutuşu · temizlik dolabının yeri, boyu ve panjurlu kapısı · hapın saksının kenarında durması, notun yatağın üstünde olması · kaşık, çorbanın rengi, bulanma ve kararma süresi · kaktüsün masadaki, fotoğrafın duvardaki yeri; fotoğraftaki iki hastanın görünüşü · kasayı sayma biçimi ve süresi (6 saniye) · kamera açıları · bilekliğin görüşün önünde tek başına durması (oyuncunun eli yok) · battaniyenin rengi.
 - **Hâlâ yalnızca yazı ya da belge penceresi olan anlar:** listedeki sahnelerden kalan yok. Plan, ruhsat, SS-0417/0231/0303 dosyaları ve Mine'nin kayıtları belge penceresinde okunur; masada gerçek kâğıt olarak durmaz (`KARARLAR_VE_PLAN.md`).
 - Alp, 19.5'te aldığı paltoyu mezarlıkta üstünde taşımaz (model yok). Oyuncunun kendi eli yoktur: elindeki kart ve ampul görüşün önünde durur.
-- Yüz ifadesi, dudak hareketi ve "yüzünü elleriyle kapatma" gibi özel hareketler yok.
-- Odalar basit geometridir (süpürgelik, tavan lambası ve pencere manzarası eklendi); görev işaretleri küçültüldü ama duruyor.
+- **Arabayı iten kişiler (2.4 Nuray, 3.4 Aysel):** eller tutamağı kavrar, yürürken ayrılmaz; oyun içi test elin tutamaktan 2 cm'den çok açılmadığını ölçer.
+- **Dudak:** altyazıdaki satırı söyleyen kişinin dudağı, satırın yazımına göre oynar; susan kişininki oynamaz. 18.4'te "Neredeyim?" diyen hastanın kim olduğunu kaynak yazmaz; Barış'ın yanındaki hasta seçildi.
+- **Haber kupürü ve ilan ekranı:** okunur yazılar yalnızca C1 ve C2'deki sözlerdir. Haberin gövdesi, müdürlük açıklamasının metni ve ilanların ayrıntısı kaynakta yok; okunmaz çizgidir.
+- Seslendirme yok. "Yüzünü elleriyle kapatma" gibi özel hareketler yok.
+- Oda eşyasının çoğu yorumdur (`GORSEL_YON.md`); süs kapıları açılmaz. Görev işaretleri oyuncuya yardım için duruyor.

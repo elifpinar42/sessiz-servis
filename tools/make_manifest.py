@@ -113,7 +113,7 @@ SLICE = {  # game id: (files, where it is used in the playable game, known devia
     "OBJ_TELEFON_KARTI": (["assets/models/telefon_karti/telefon_karti.glb"], "Bölüm 3, 4: ankesörlü telefonun rafı", "Referans görseli yok; biçim üretim tercihidir"),
     "OBJ_ZEMIN_KARO": (["assets/models/zemin_karo/zemin_karo.glb"], "Zemin kat koridoru: 56 sıra, 280 karo", "Referans görseli yok; biçim üretim tercihidir"),
 }
-EXTRA = [("hatice", "Hatice"), ("meltem", "Meltem"), ("tuna", "Tuna; ayrıca Bölüm 19'daki Denetçi, Nuray'a eşlik eden görevli ve sağlık ekibinden biri"), ("gorevli", "Final Görevlisi; ayrıca Bölüm 19'daki Doktor ve sağlık ekibinden ikisi (maskeli)"), ("hemsire", "Final Hemşiresi"),
+EXTRA = [("hatice", "Hatice; mutfak önlüğü eklendi"), ("meltem", "Meltem"), ("tuna", "Tuna; ayrıca Bölüm 19'daki Denetçi, Nuray'a eşlik eden görevli ve sağlık ekibinden biri"), ("gorevli", "Final Görevlisi; ayrıca Bölüm 19'daki Doktor ve sağlık ekibinden ikisi (maskeli)"), ("hemsire", "Final Hemşiresi"),
          ("alp_hasta", "Final: Alp, hastane kıyafeti ve bileklik"), ("hasta_k", "K2 hastası"), ("hasta_e", "K2 hastası")]  # no reference folder
 # scenes per character come from Belgeler/H1-H2 (SCN blocks that name them)
 CHR_SCN = {
@@ -155,6 +155,8 @@ for kind, ref in (("character", REF_C), ("object", REF_O)):
         gid = ALIAS.get(d, d)
         pngs = glob.glob(os.path.join(ref, d, "**", "*.png"), recursive=True)
         files, use, dev = SLICE.get(gid, ([], "", ""))
+        if not pngs:                                         # no picture: the look comes from the written description
+            dev = ("**Yorum**, referans görseli yok. " + re.sub(r"^Referans görseli yok(; biçim[^.]* üretim tercihidir)?[.;]? ?", "", dev)).strip()
         ok = bool(files) and all(os.path.exists(os.path.join(ROOT, f)) for f in files)
         name = m.get("name", d).replace("Veyra", "Sıla").replace("Kael", "Alp")
         if kind == "character":
@@ -193,14 +195,43 @@ o += ["", "## Oyundaki modeller", "", "| Kimlik | Nerede | Üçgen | Boyut | Ani
 for r in done:
     f = list(r["facts"].values())
     o.append("| `%s` | %s | %s | %.2f MB | %s | %s |" % (r["id"], r["used_in_game"], format(sum(x["tris"] for x in f), ",").replace(",", "."), sum(x["mb"] for x in f), ", ".join(f[0]["clips"]) or "–", r["deviations"] or "–"))
-o += ["", "## Referans klasörü olmayan nesneler", "", "Biçimleri üretim tercihidir.", "", "| Dosya | Nerede | Üçgen | Boyut |", "|---|---|---|---|"]
+o += ["", "## Referans klasörü olmayan nesneler", "", "**Yorum:** referans görseli yok; biçimleri yazılı tariften ve `GORSEL_YON.md` kurallarından türetildi.", "", "| Dosya | Nerede | Üçgen | Boyut |", "|---|---|---|---|"]
 for f, who in (("sedye", "Bölüm 19: üç sedye"), ("palto", "Bölüm 19: Haluk'un kolunda, Aysel'in Alp'a verdiği palto"),
                ("fotokopi", "Bölüm 10: Ece'nin başında durduğu fotokopi makinesi"), ("cekmeceli_dolap", "Bölüm 16: Nuray'ın çekmeceleri"), ("taburcu_bos", "Bölüm 16: üst çekmecedeki boş formlar"),
                ("odeme_emri", "Bölüm 17: Cemal'in masasındaki ikinci kâğıt"), ("tepsi_duz", "Bölüm 13 ve 15: adı yazılmamış mavi etiketli tepsiler"), ("klasor_duz", "Bölüm 3: Ece'nin ceketine sakladığı klasör"),
-               ("hap", "Bölüm 13: saksıdaki hap"), ("kasik", "Bölüm 13: Alp'ın çorba kaşığı"), ("kaktus", "Bölüm 16: Nuray'ın masası"), ("foto_genc_nuray", "Bölüm 16: Nuray'ın duvarındaki gençlik fotoğrafı"), ("takvim_kasim", "Bölüm 8: Oda 212 duvarı"), ("takvim_aralik", "Bölüm 5: Alp'ın dairesi; 14 Aralık işaretsiz")):
+               ("hap", "Bölüm 13: saksıdaki hap"), ("kasik", "Bölüm 13: Alp'ın çorba kaşığı"), ("kaktus", "Bölüm 16: Nuray'ın masası"), ("foto_genc_nuray", "Bölüm 16: Nuray'ın duvarındaki gençlik fotoğrafı"), ("takvim_kasim", "Bölüm 8: Oda 212 duvarı"), ("takvim_aralik", "Bölüm 5: Alp'ın dairesi; 14 Aralık işaretsiz"),
+               ("bilgisayar", "Bölüm 2: imar arşivi masası; ekranda gece vardiyası ilanları (etkileşimli)"),
+               ("haber_kupuru", "Bölüm 5: imar arşivi masası (etkileşimli)"),
+               ("hasta_yatagi", "Oda 209, 212, 214, 216, Final ve Alp'ın dairesi"),
+               ("komodin", "Hasta odaları"),
+               ("masa_salon", "Gün salonu"),
+               ("masa_yemekhane", "Yemekhane"),
+               ("koltuk", "Dinlenme köşesi, terapi odası, gün salonu"),
+               ("radyator", "Pencere altları"),
+               ("perde", "Pencereler"),
+               ("hali", "Terapi, başhemşire, gün salonu, daire"),
+               ("kapi_oda", "Oda kapıları (açılmaz)"),
+               ("kapi_metal", "3-B, giriş ve teknik kapılar (açılmaz)"),
+               ("banko_istasyon", "Hemşire istasyonu"),
+               ("banko_giris", "Hastane girişi"),
+               ("tezgah_mutfak", "Mutfak"),
+               ("tezgah_servis", "Yemekhane"),
+               ("tezgah_istasyon", "Hemşire istasyonu"),
+               ("tezgah_daire", "Alp'ın dairesi"),
+               ("ocak", "Mutfak"),
+               ("dosya_dolabi", "Bürolar ve arşiv"),
+               ("pano_mantar", "Giriş, istasyon, yemekhane, terapi"),
+               ("bank_koridor", "1. kat koridoru, Bölüm 14"),
+               ("bank_bahce", "Bahçe"),
+               ("agac", "Bahçe, hastane kapısı"),
+               ("su_deposu", "Bahçede uzakta"),
+               ("cesme", "Bahçe"),
+               ("korkuluk", "Merdiven"),
+               ("menfez", "Koridor, mutfak, yemekhane"),
+               ("elektrik_anahtari", "Oda kapılarının yanı")):
     i = glb_info(os.path.join(ROOT, "assets", "models", f, f + ".glb"))
     o.append("| `assets/models/%s/%s.glb` | %s | %s | %.2f MB |" % (f, f, who, format(i["tris"], ",").replace(",", "."), i["mb"]))
-o += ["", "## Referans klasörü olmayan karakter modelleri", "", "Görünüşleri üretim tercihidir.", "", "| Dosya | Kim | Üçgen | Boyut |", "|---|---|---|---|"]
+o += ["", "## Referans klasörü olmayan karakter modelleri", "", "**Yorum:** referans görseli yok; görünüşleri yazılı rolden ve `GORSEL_YON.md` kurallarından türetildi.", "", "| Dosya | Kim | Üçgen | Boyut |", "|---|---|---|---|"]
 for f, who in EXTRA:
     i = glb_info(os.path.join(ROOT, "assets", "characters", f + ".glb"))
     o.append("| `assets/characters/%s.glb` | %s | %s | %.2f MB |" % (f, who, format(i["tris"], ",").replace(",", "."), i["mb"]))

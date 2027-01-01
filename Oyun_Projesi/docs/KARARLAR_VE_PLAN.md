@@ -46,13 +46,19 @@ Ayrıntı: `REFERANS_KARSILASTIRMA.md`. Referansı olan dokuz karakterin giysisi
 
 ## Nesneler
 
-Listedeki 80 nesnenin hepsi bir sahnede (`VARLIK_MANIFESTI.md`). 40 nesnenin referans görseli yoktur: biçimleri üretim tercihidir, referans gibi sunulmaz.
+Listedeki 80 nesnenin hepsi bir sahnede (`VARLIK_MANIFESTI.md`). 40 nesnenin referans görseli yoktur: biçimleri yorumdur, referans gibi sunulmaz. Listede olmayan ilan bilgisayarı (Bölüm 2) ve haber kupürü (Bölüm 5) de artık sahnededir; ikisi de yorumdur.
 
 ## Yeni sahneleme tercihleri (3.6, 3.7, 11.2, 13, 16.4, 17.2)
 
 Kaynakta yazmayan ayrıntılar `SENARYO_ESLEME.md` içinde "Kaynakta belirtilmeyen tercihler" altındadır. Hikâye değişmedi.
 
-## Sade kalan odalar, önem sırasıyla
+## Seslendirme: bekleyen gereksinim
+
+Dudak hareketi yapıldı, **seslendirme yapılmadı**. Projede ses kaydı ve lisansı doğrulanmış bir ses üretme yöntemi yok. Windows sesleri (Tolga, Zira) için dağıtım izni veren resmî bir metin bulunamadı; Piper'ın Türkçe seslerinin veri kümesi lisansı doğrulanamadı. İkisi de kullanılmadı.
+
+Gereken: depo kökündeki `SESLENDIRME_LISTESI.csv` içindeki satırların, kullanım izni yazılı kayıtları. Dosyalar listedeki adla `assets/voice/` klasörüne (`.ogg` ya da `.wav`, tek kanal) konur ve Godot'da içe aktarılır. Kod değişmez: satır ses kadar sürer, dudak aynı süreye yayılır, geçilen satırın sesi kesilir.
+
+## Odalar — yapılan ve kalan
 
 Bütün kapalı odalara süpürgelik ve ışığın altında görünen tavan lambası, pencereli odalara ortak manzara eklendi. Kalan: 9B'deki Oda 214'ün penceresi (`scripts/level.gd`) hâlâ eski manzarayı gösterir. Aşağıdaki sıra duvar ve mobilya için geçerlidir.
 
@@ -61,4 +67,4 @@ Bütün kapalı odalara süpürgelik ve ışığın altında görünen tavan lam
 3. **Bölüm 9–17:** 1. kat koridorları (kovalamaca) → Başhemşire odası → Arşiv → Oda 216 → Mutfak → İdari müdür odası → Terapi odası.
 4. **Bölüm 1–8:** Hemşire istasyonu → 2. kat koridoru → Yemekhane → Bahçe → Hastane kapısı → Alp'ın dairesi → Zemin kat ve merdiven → Oda 209 → Belediye imar arşivi.
 
-Havada duran oda adları kaldırıldı (yer adı varışta kısa süre yazılır); görev işaretleri küçük noktalara indi, adları yalnızca yaklaşınca okunur. Kapı üstü levhaları ve 9A/9C yönlendirme yazıları duruyor. Odaların mobilyaları ve duvarları hâlâ sade.
+Havada duran oda adları kaldırıldı (yer adı varışta kısa süre yazılır); görev işaretleri küçük noktalara indi, adları yalnızca yaklaşınca okunur. Kapı üstü levhaları ve 9A/9C yönlendirme yazıları duruyor. 2 Ocak 2027: kapalı odaların çoğu ve bahçe yeni eşyayla dolduruldu, işaretler ince halkaya çevrildi (`GORSEL_YON.md`). Yukarıdaki sıra, bundan sonra ayrıntı eklenecekse geçerlidir; 9A ve 9B'nin ayrı kurulan odalarına, 1. kat kovalamaca koridorlarına ve K2'ye dokunulmadı.

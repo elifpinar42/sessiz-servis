@@ -1,5 +1,5 @@
 {
-    "rev": 13,
+    "rev": 14,
     "tasks": [
         {
             "id": "T0.1",
@@ -178,6 +178,15 @@
             "status": "done",
             "locks": [],
             "result": "Not-1 signed 'V.'; 'K.' kept; 20.4 '...Uc.' added; 9C voices only; safe stays 120309 (only C4:197 says three digits). 80/80 objects modelled, 40 of them and 8 characters without a reference. 20 characters blink; smile/worry only from source stage notes. No lip sync, no voice acting. Not tested: real LAN/internet, exported exe, low-end hardware, full human play."
+        },
+        {
+            "id": "T5.13",
+            "title": "Cart grip, ad computer, news clipping, lip motion, room furniture, markers",
+            "phase": 5,
+            "owner": "claude",
+            "status": "done",
+            "locks": [],
+            "result": "Hands on cart bar (Nuray, Aysel); 2 missing props in scene; lips on 22 characters; 29 furniture models; 40 objects + 8 characters marked as interpretation. No voice acting: no licensed source, 736 lines listed in SESLENDIRME_LISTESI.csv. Not tested: real LAN/internet, exported exe, low-end hardware, full human play."
         }
     ]
 }

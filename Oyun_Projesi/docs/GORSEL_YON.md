@@ -30,7 +30,27 @@ Ortak kural: gerçek insan oranı, PBR kumaş ve deri, sade ve kullanılmış k�
 - **Zeki** (~1,73 m, hafif öne eğik): yana taranmış kır saç, yuvarlak tel gözlük, kahve-bej örgü yelek, mavi-beyaz çizgili gömlek, koyu kahve pantolon, siyah ayakkabı.
 - **Barış** (~1,80 m): alnına düşen dağınık siyah saç, kirli sakal, lacivert forma, kolları sıyrılmış antrasit kapüşonlu, koyu kargo pantolon, beyaz spor ayakkabı, cebinde eldiven.
 
-**Uygulanmadı** (yalnızca niyet): Haluk ve diğer 8 karakter. Kaynak ve öncelik sırası: `VARLIK_MANIFESTI.md`.
+Referansı olan öteki karakterler: `REFERANS_KARSILASTIRMA.md`.
+
+**Yorum** (referans görseli yok; görünüş yazılı rolden ve yukarıdaki ortak kuraldan türetildi, referansla birebir değildir)
+- **Hatice:** mutfak işi yaptığı için kırık beyaz forma üstüne koyu mavi mutfak önlüğü, topuz. Kaynak yalnızca aşçı olduğunu söyler.
+- **Meltem:** hemşire; Nuray'ınkiyle aynı kesimde leylak forma, kimlik kartı.
+- **Tuna:** sivil; kahverengi hırka, koyu pantolon.
+- **Görevli ve Hemşire (Final):** açık renk, sade iş kıyafeti.
+- **Alp (hasta):** açık mavi hastane kıyafeti üstüne koyu hırka, bileklik.
+- **K2'nin iki hastası:** aynı açık mavi hastane kıyafeti.
+
+**Yüz:** konuşan kişinin dudağı, dişi ve çenesi biçim hedefiyle oynar. Ağız içi koyudur; açılma küçük tutulur.
+
+## Odalar (yorum)
+Kaynak odaların çoğunda yalnızca adı ve birkaç eşyayı verir. Gerisi şu kurala göre dolduruldu: eski, bakımlı, kullanılmış bir hastane.
+- Hastane duvarının alt yarısı yağlı boya, üstünde ince çizgi. Ev ve imar arşivi bu çizgiyi taşımaz.
+- Kapılar: odalarda ahşap, 3-B, giriş ve teknik yerlerde metal. Süs kapıları açılmaz; geçişler bölüm akışıyla olur.
+- Renkler: adaçayı yeşili, kırık beyaz, koyu ahşap. Halı yalnızca insanın oturup konuştuğu odalarda.
+- Yeni eşyada senaryoda geçmeyen okunur yazı bulunmaz; pano ve ekrandaki ayrıntı satırları okunmaz çizgidir.
+
+## Görev işaretleri
+Hikâyenin parçası değil, oyuncuya yardımdır. Parlayan küp yerine kameraya dönük ince halka ve nokta (8,5 cm); iş bitince yeşile döner ve solar. Adı yalnızca 3,2 metreden yakında okunur.
 
 ## Hero objeler
 Yıpranma hikâyeye hizmet eder: Yıl 1'de yalnızca ipucunu değiştiren yerler aşınır (düğme kabartmaları, telefon kablosu). Semboller her zaman ○ — △ biçimindedir ve oyun mesafesinden okunur.

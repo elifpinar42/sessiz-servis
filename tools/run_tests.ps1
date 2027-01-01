@@ -55,14 +55,29 @@ function Add-Result($name, $ok) {
     if (-not $sum.Contains($k)) { $sum[$k] = @(0, 0) }
     $sum[$k][[int](-not $ok)]++
 }
+function Wait-Room {       # single-player games do not depend on each other: start the next one only when there is memory for it (about 1.7 GB each)
+    $end = (Get-Date).AddSeconds(420)
+    while ((Get-Date) -lt $end) {
+        $run = @($started | Where-Object { -not $_.HasExited })
+        $young = @($run | Where-Object { $_.StartTime -gt (Get-Date).AddSeconds(-25) }).Count          # still loading: memory not taken yet
+        $free = (Get-CimInstance Win32_OperatingSystem).FreeVirtualMemory / 1MB - 1.7 * $young
+        if (-not $run -or ($run.Count -lt 6 -and $free -gt 4)) { return }
+        Start-Sleep -Milliseconds 700
+    }
+}
 function Start-Game($name, $a) {
+    if ($name -match '^(play|skip|late|part)_') { Wait-Room }
     $p = Start-Process $Godot -ArgumentList "$a" -RedirectStandardOutput "$log\$name.txt" -RedirectStandardError "$log\${name}_err.txt" -PassThru -WindowStyle Hidden
     $null = $p.Handle; $null = $started.Add($p); [pscustomobject]@{ Name = $name; P = $p }
 }
 function Wait-Game($jobs, $want = 0) {
     foreach ($j in $jobs) {
         if (-not $j.P.WaitForExit(420000)) { "     sure doldu: $($j.Name)"; Stop-Started $j.P }
-        $ok = $j.P.ExitCode -eq $want; if (-not $ok) { $script:fail++ }; Add-Result $j.Name $ok
+        $ok = $j.P.ExitCode -eq $want
+        if ($ok -and -not $want -and $j.Name -ne 'import' -and -not (Get-Content "$log\$($j.Name).txt" -Encoding UTF8 | Select-String ' OK \(\d+ kontrol\)')) {       # a game window that is closed half-way also exits with 0
+            $ok = $false; "     YARIDA KAPANDI: $($j.Name) (bitis satiri yok)"
+        }
+        if (-not $ok) { $script:fail++ }; Add-Result $j.Name $ok
         "{0} {1} (exit {2})" -f $(if ($ok) { 'PASS' } else { 'FAIL' }), $j.Name, $j.P.ExitCode
         Get-Content "$log\$($j.Name).txt" -Encoding UTF8 | Select-String $(if ($ok) { ' OK \(|BASARISIZ' } else { 'KALDI|HATA|BASARISIZ|ASIMI|GIRDI' }) | ForEach-Object { "     $($_.Line.Trim())" }
         if (-not $ok) { Get-Content "$log\$($j.Name)_err.txt" | Select-Object -First 8 }

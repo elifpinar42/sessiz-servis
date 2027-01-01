@@ -22,6 +22,7 @@ extends Node
 ##   dus ad model nokta [x,y,z] [rx,ry,rz] sn: nesne o noktadan yere duser | gormedi kisi ad: kisi oyuncuya bakmiyor
 ##   reach kisi rl [sag nokta, sol nokta] sn: iki el | nokta "on:kisi:x:y:z" govdeye gore
 ##   ek noktalar: "esya:ad/parca" | "goz" (oyuncunun gozu) | "pov" (elindeki) | "kolum" | "kisi:ad"
+##   kavra kisi yarim y z egilme: iki el, itilen aracin cubugunda (govdeye gore) | kavradi kisi ad: bastan beri elleri cubuktaydi
 ##   attach kisi model|"@kisi" y z olcek | link soru [kart] dogru yanit yanlis
 
 const CharScript := preload("res://scripts/character.gd")
@@ -505,6 +506,14 @@ func _beat(b: Array) -> void:
 			m._fx(String(b[1]))
 		"attach":
 			_attach(b)
+		"kavra":
+			(dyn.actors[b[1]]["node"] as Node3D).hold_bar(float(b[2]), float(b[3]), float(b[4]), float(b[5]))
+		"kavradi":
+			var gm: Node3D = dyn.actors[b[1]]["node"]
+			if gm.grip_err > 0.02 or gm.grip_n < 20:
+				print("  kavrama %s: en cok %.3f m, %d kare" % [b[1], gm.grip_err, gm.grip_n])
+			_event(String(b[2]), gm.is_visible_in_tree() and gm.grip and gm.grip_n >= 20 and gm.grip_err <= 0.02)
+			await _pic("itme")
 		"link":
 			await _link(b)
 		"chase":
@@ -871,6 +880,7 @@ func _say(who: String, text: String) -> void:
 	said.append([who, text])
 	var id := _actor_of(who)
 	var man: Node3D = dyn.actors[id]["node"] if id != "" else null
+	var lips: Node3D = man if man != null else dyn.patients[2] if who == "Hasta" else null      # 18.4: kaynak hangi hasta oldugunu soylemez; Baris'in yanindaki
 	if man != null and not man.seated and not movers.has(id):
 		man.talking = true
 	if man != null:
@@ -883,7 +893,14 @@ func _say(who: String, text: String) -> void:
 			await _look(man.global_position + Vector3(0, 1.35, 0), 0.3)
 		shot_n += 1
 		await m._shot("%s_%03d_%s" % [m.STAGES[m.stage]["id"], shot_n, running])
-	var secs := 0.12 if bot else clampf(1.5 + 0.055 * text.length(), 2.2, 9.0)
+	var secs := clampf(1.5 + 0.055 * text.length(), 2.2, 9.0)
+	var vo: float = m.voice(who, text)                 # ses dosyasi varsa satir onun kadar surer
+	if vo > 0.0:
+		secs = vo + 0.35
+	if lips != null:
+		lips.speak(text, vo if vo > 0.0 else CharScript.speech_secs(text, secs))
+	if bot:
+		secs = 0.12
 	var t := 0.0
 	while t < secs and not skip and m.run_id == my and not caught:
 		await _tick()
@@ -892,6 +909,10 @@ func _say(who: String, text: String) -> void:
 	if man != null and is_instance_valid(man):
 		man.talking = false
 		man.mood = ""
+	if lips != null and is_instance_valid(lips):
+		lips.hush()
+	if not bot:
+		m.voice_stop()                                 # gecilen satirin sesi de kesilir
 	if m.run_id == my:
 		m.fsub.text = ""
 
@@ -973,13 +994,14 @@ func _marker(at: Vector3, v: bool) -> void:
 	if ring_node == null:
 		ring_node = MeshInstance3D.new()
 		var tm := TorusMesh.new()
-		tm.inner_radius = 0.34
+		tm.inner_radius = 0.37
 		tm.outer_radius = 0.40
 		ring_node.mesh = tm
-		ring_node.material_override = dyn._mat(Color(0.95, 0.8, 0.35), 1.2)
+		ring_node.scale.y = 0.35                       # yere cizilmis ince halka
+		ring_node.material_override = dyn._mat(Color(0.95, 0.8, 0.35), 0.8)
 		dyn.add_child(ring_node)
 	ring_node.visible = v
-	ring_node.global_position = at + Vector3(0, 0.04, 0)
+	ring_node.global_position = at + Vector3(0, 0.02, 0)
 
 
 # ------------------------------------------------------------ kisiler

@@ -305,3 +305,25 @@ Sahne ayrıntısı ve **hâlâ yalnızca yazı olan anlar**: `SENARYO_ESLEME.md`
 - Bölüm 2'deki ilan bilgisayarının ve Bölüm 5'teki haber kupürünün modeli yok: 80 nesnelik listede de yoklar.
 
 **TEST:** bütün gruplar (`tools/run_tests.ps1`) bu dosyalarla geçti. Denenmedi: gerçek LAN/internet, `.exe`, düşük donanım, insan oynanışı.
+
+---
+
+## GÜNCELLEME — Koli arabası, ilan bilgisayarı, kupür, dudak, odalar (2 Ocak 2027)
+
+**Başlangıç notu:** iş `feature/realistic-3d-assets` dalında, `d887a6b` üzerinde, temiz çalışma klasörüyle başladı; `main` = `9df59c3`. O gün eksik olanlar: arabayı iten eller, ilan bilgisayarı ve kupür modeli, dudak hareketi, seslendirme, sade odalar.
+
+**YAPILDI**
+- **Araba:** Nuray (2.4) ve Aysel (3.4) tutamağı iki eliyle kavrar; yürürken el ayrılmaz. Oyun içi test sapmayı ölçer (en çok 2 cm).
+- **İlan bilgisayarı (Bölüm 2) ve haber kupürü (Bölüm 5):** imar arşivinde gerçek nesne; kamera yaklaşır, sonra belge penceresi açılır. Okunur yazı yalnızca kaynaktakilerdir.
+- **Dudak:** 22 karakterin hepsinde ağız biçimleri ve üst dişler var. Dudak, altyazıdaki satırın yazımına ve süresine göre oynar; susan kişininki oynamaz. Hece düzeyinde ses eşlemesi değildir, çünkü ses yoktur.
+- **Ses yolu:** `assets/voice/` içinde satırın dosyası varsa oyun onu çalar, dudağı ve satır süresini ona uydurur. Geçici bir deneme sesiyle sınandı; deneme dosyası depoda yoktur.
+- **Odalar:** 29 yeni model (`tools/3d/build_props7.py`), yağlı boya duvar çizgisi, kapılar, perdeler. Görev işaretleri ince halkaya çevrildi.
+- **Referansı olmayan 40 nesne ve 8 karakter:** manifestten doğrulandı, tek tek görüldü, "Yorum" diye işaretlendi. Hatice'ye mutfak önlüğü eklendi.
+
+**YOK / TERCİH**
+- **Seslendirme yok.** Kayıt ya da lisansı doğrulanmış ses üretme yöntemi bulunamadı. Gereken 736 satır: depo kökündeki `SESLENDIRME_LISTESI.csv` (Godot `.csv` dosyasını çeviri sandığı için oyun klasörüne konmadı).
+- Yeni eşyaların görünüşü yorumdur. Süs kapıları açılmaz.
+- 9A ve 9B'nin ayrı kurulan odaları, 1. kat kovalamaca koridorları ve K2 bu turda değişmedi.
+- Bölüm 2'de bir oyun kopyasının en yüksek bellek kullanımı 1471 MB'den 1607 MB'ye çıktı (başsız ölçüm).
+
+**TEST:** bütün gruplar (`tools/run_tests.ps1`) bu oyun dosyalarıyla geçti; testlerden önceki ve sonraki dosya özeti aynı. İlk koşu bellek yetmediği için kalmıştı (aynı anda 12 oyun); betik artık tek oyunculu testleri boş belleğe göre açar, geçme koşulları gevşetilmedi. Betik, penceresi yarıda kapanan testi çıkış kodu 0 olduğu için geçmiş sayıyordu; artık bitiş satırı yoksa test kalır. Denenmedi: gerçek LAN/internet, `.exe`, düşük donanım, insan oynanışı, gerçek seslendirme.

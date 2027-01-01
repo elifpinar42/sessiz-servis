@@ -226,6 +226,7 @@ var player: CharacterBody3D
 var cam_ext: Camera3D
 var mans: Array = []
 var portrait_man: Node3D
+var voice_player: AudioStreamPlayer
 var sfx: AudioStreamPlayer
 var amb: AudioStreamPlayer
 var stepper: AudioStreamPlayer
@@ -2185,6 +2186,14 @@ func ev_call_say(a: Array) -> void:
 	call_log.append({"s": int(e["s"]), "t": String(a[1]), "time": Time.get_ticks_msec() / 1000.0 - call_t0})
 	call_idx = i + 1
 	sub_until = Time.get_ticks_msec() / 1000.0 + 7.0
+	voice_stop()
+	var vo := voice(NAMES[int(e["s"])], String(a[1]))
+	sub_until += maxf(0.0, vo - 6.0)
+	if portrait_man != null and is_instance_valid(portrait_man):      # portrede yalnizca karsi taraf konusurken dudak oynar
+		if int(e["s"]) == 1 - role:
+			portrait_man.speak(String(a[1]), vo if vo > 0.0 else CharScript.speech_secs(String(a[1]), 7.0))
+		else:
+			portrait_man.hush()
 	_beep("ring" if false else "m")
 	if e.get("noise", false):
 		noise_until = Time.get_ticks_msec() / 1000.0 + 2.4
@@ -3061,7 +3070,36 @@ var final_log: Array = []          # [olay, konusma/hareket sirasi] testler icin
 
 func _sub(who: String, text: String, secs: float) -> void:
 	_sub_show(who, text)
+	var vo := voice(who, text)
+	secs = maxf(secs, vo + 0.35)
+	if final_men.has(who) and is_instance_valid(final_men[who]):
+		final_men[who].speak(text, vo if vo > 0.0 else CharScript.speech_secs(text, secs))
 	await get_tree().create_timer(secs).timeout
+
+
+## Seslendirme: assets/voice/<ad>.ogg ya da .wav varsa calar ve suresini verir; yoksa 0 (oyun su an sessizdir, yazi ve dudak hareketi vardir).
+## Dosya adlari: SESLENDIRME_LISTESI.csv (tools/make_voice_list.py).
+static func voice_id(who: String, text: String) -> String:
+	return ("%s|%s" % [who, text]).md5_text().left(12)
+
+
+func voice(who: String, text: String) -> float:
+	for ext in ["ogg", "wav"]:
+		var path := "res://assets/voice/%s.%s" % [voice_id(who, text), ext]
+		if ResourceLoader.exists(path):
+			if voice_player == null:
+				voice_player = AudioStreamPlayer.new()
+				voice_player.volume_db = -3.0
+				add_child(voice_player)
+			voice_player.stream = load(path)
+			voice_player.play()
+			return voice_player.stream.get_length()
+	return 0.0
+
+
+func voice_stop() -> void:
+	if voice_player != null:
+		voice_player.stop()
 
 
 func _sub_show(who: String, text: String) -> void:
@@ -3422,12 +3460,21 @@ func _test_faces() -> void:
 		man.mood = "gulumse"
 		man._blink_in = -0.09
 		man._apply_face(0.0)
-		var shut: bool = man._faces.size() >= 3 and man._faces.all(func(f): return f[0].get_blend_shape_value(f[1]["kirp"]) > 0.99)
+		var lids: Array = man._faces.filter(func(f): return f[1].has("kirp"))
+		var shut: bool = lids.size() >= 3 and lids.all(func(f): return f[0].get_blend_shape_value(f[1]["kirp"]) > 0.99)
 		man._apply_face(1.0)
-		if not shut or not man._faces.all(func(f): return f[0].get_blend_shape_value(f[1]["gulumse"]) > 0.99 and f[0].get_blend_shape_value(f[1]["kaygi"]) < 0.01):
+		man.speak("(alçak sesle) Ama o.", 1.0)          # not soylenmez: A-m-a-bosluk-o; ilk ses "A"
+		var heard: Array = man._say.map(func(q): return q[1])
+		man._apply_lips(0.1)
+		var opened: float = man._lip.x
+		man._apply_lips(0.1)
+		for k in 20:
+			man._apply_lips(0.1)
+		var lips_ok: bool = heard.size() == 5 and heard[0] == 1.0 and heard[1] == 0.0 and opened > 0.3 and man._lip == Vector2.ZERO and not man.speaking() and man._faces.any(func(f): return f[1].has("agiz"))
+		if not lips_ok or not shut or not lids.all(func(f): return f[0].get_blend_shape_value(f[1]["gulumse"]) > 0.99 and f[0].get_blend_shape_value(f[1]["kaygi"]) < 0.01):
 			bad.append(n)
 		man.free()
-	_chk(bad.is_empty(), "goz kirpma ve ifade %d karakterde calisiyor %s" % [CharScript.CAST.size() - 2, bad])
+	_chk(bad.is_empty(), "goz kirpma, ifade ve dudak hareketi %d karakterde calisiyor %s" % [CharScript.CAST.size() - 2, bad])
 
 
 func _autotest() -> void:
@@ -4235,8 +4282,9 @@ func _p_begin(st: int) -> void:
 const EVENTS := {
 	"11": {0: ["Sila dolapta", "melodi duyuldu", "melodi duyuldu"]},
 	"13": {1: ["hap saksida", "hap elde", "not okundu", "kasik elde", "uykuya yenildi", "goruntu salindi"]},
-	"3": {0: ["klasor Ece'de", "klasor cekette", "sayfalar Cemal'de", "bant cizgi"]},
-	"2": {0: ["bant halka", "sepet dibi"]},
+	"3": {0: ["Aysel arabayi iter", "klasor Ece'de", "klasor cekette", "sayfalar Cemal'de", "bant cizgi"]},
+	"2": {0: ["bant halka", "sepet dibi", "Nuray kolileri iter"], 1: ["ilan ekrani"]},
+	"5": {1: ["haber kupuru"]},
 	"10": {1: ["Ece kopyaliyor", "Ece fark etmedi", "klasor yerde", "kapak yerde", "kapak elde", "kapiya yakin"]},
 	"14": {1: ["Alp bankta", "Aysel oturdu", "anahtar yerde", "anahtar elde"]},
 	"15": {0: ["efsane okundu"], 1: ["defter uzatildi", "tepsi Alp", "tepsi R", "tepsi B", "dolap cekildi", "kopru goruldu", "dolap S onunde"]},

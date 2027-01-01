@@ -15,7 +15,7 @@ old_linoleum_flooring_01, painted_plaster_wall, worn_plaster_wall, ceiling_inter
 peeling_painted_wall, green_metal_rust, metal_plate, old_wooden_floor_01
 
 ## Ses
-Hazir ses dosyasi KULLANILMADI. Ortam uğultusu, adim ve etkilesim sesleri kodla uretilmis basit sentetik seslerdir.
+Hazir ses dosyasi KULLANILMADI, seslendirme yok (neden ve gereken kayitlar: `docs/KARARLAR_VE_PLAN.md`, depo kokunde `SESLENDIRME_LISTESI.csv`). Ortam uğultusu, adim ve etkilesim sesleri kodla uretilmis basit sentetik seslerdir.
 
 ## Bu oyun icin uretilen modeller
 dolap_plaka_3dugme, servis_cizelge, kagit_sembol, duvar_telefonu (+ ahize), anahtar_216,
@@ -33,6 +33,10 @@ pencere manzarasi (assets/textures/manzara/manzara.jpg). Sifirdan uretildi; dis 
 Altinci grup (`tools/3d/build_props6.py`, `tools/3d/make_documents6.py`): ss0417, ss0231, ss0303, mezarlik_kayit, dosya_sila, ruhsat, levha_fizik_tedavi,
 kart_zk3, telefon_karti, koli_mavi, koli_arabasi, yemek_arabasi, gun_salonu_saati, ankesorlu_telefon, bakimda_kagit, postit_yarim, resim_kopru, zemin_karo,
 harita_alp, kroki_sahil, takvim_oda214, takvim_kasim, takvim_aralik, plan_hastane, plan_farki. Sifirdan uretildi; gercek harita, dis varlik ya da referans fotografi icermez.
+Yedinci grup (`tools/3d/build_props7.py`, `tools/3d/make_documents7.py`): bilgisayar, haber_kupuru, hali, hasta_yatagi, komodin, masa_salon, masa_yemekhane, koltuk, radyator,
+kapi_oda, kapi_metal, banko_istasyon, banko_giris, tezgah_mutfak, tezgah_servis, tezgah_istasyon, tezgah_daire, ocak, bank_bahce, bank_koridor, agac, su_deposu, cesme, perde,
+dosya_dolabi, pano_mantar, korkuluk, menfez, elektrik_anahtari. Sifirdan uretildi; indirilen model, doku ya da referans fotografi icermez. Gorunusleri yorumdur.
+Hatice'nin mutfak onlugu (`tools/3d/add_apron.py`) de sifirdan uretildi.
 korean_public_payphone_01 artik hicbir sahnede kullanilmiyor; depoda duruyor.
 Geometri ve dokular `tools/3d/build_props.py` ve `tools/3d/make_documents.py` ile sifirdan uretildi; dis varlik icermez.
 Yazilar Windows yazi tipleriyle dizilip geometriye/dokuya cevrildi (Arial Bold, Courier New, Segoe Print/Script); yazi tipi dosyasi dagitilmaz.
@@ -47,4 +51,5 @@ MakeHuman temel mesh, hedefler ve asagidaki varliklar **CC0**'dir (http://www.ma
 - MRT (toigo): toigo_fisherman_sweater, toigo_wool_pants
 - Topluluk giysileri: namuhekam_male_polo_shirt (Nuray formasi), elvs_crude_t-shirt_male (Baris formasi)
 Sac (at kuyrugu, kut sac, sakal, biyik), beyaz onluk, hirkalar, etek, bogazli yaka, telsiz, bileklik, saat, gozluk, kimlik kartlari, anahtarlik, eldiven, kapuson, cepler, dugmeler, kumas renkleri ve animasyonlar bu oyun icin uretildi. MPFB'nin kendisi (GPL) dagitilmaz.
-Goz kirpma, gulumseme ve kaygi bicim hedefleri (`tools/3d/add_face_morphs.py`) MPFB ile gelen MakeHuman yuz birimlerinden (CC0) hesaplandi.
+Ust disler: MakeHuman teeth_base (CC0; lisans dosyanin basinda yazili, Eylul 2020 surumu).
+Goz kirpma, gulumseme, kaygi ve dudak (agiz, yuvar) bicim hedefleri (`tools/3d/add_face_morphs.py`) MPFB ile gelen MakeHuman yuz birimlerinden (CC0) hesaplandi.
